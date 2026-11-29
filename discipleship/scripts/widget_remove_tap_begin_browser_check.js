@@ -12,7 +12,7 @@ const specs = [
  ['mission-map.html','203-09','Where does God want you on mission, and who is with you?'],
  ['oia-method.html','201-07','Three questions, asked in order.'],
  ['personal-ministry-map.html',null,'Who has God already placed around you?'],
- ['three-spaces.html','203-06','Where does your week actually happen?']
+ ['three-spaces.html',null,'Where does your week actually happen?']
 ];
 let checks=0,cases=0;
 const ck=(label,ok)=>{assert.ok(ok,label);checks++;};
