@@ -1,7 +1,7 @@
 # FIX-LESSON-JUMP: home page lesson choice opened lesson 1
 Date: 2026-11-27
 Agent: Claude
-Status: REVIEW
+Status: DONE (Dave approved merge of PR #380, 2026-11-29)
 Branch: claude/fix-lesson-jump
 
 Dave reported: from the home page, opening a course and choosing a lesson other than the first sometimes lands on lesson 1.

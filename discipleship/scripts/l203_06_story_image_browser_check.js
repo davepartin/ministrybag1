@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 203-06 Faithful in Babylon story-image browser check.
+ * 203-06 A City on a Hill story-image browser check.
  * Confirms the B&W-to-color dissolve loads both layers, fades on
  * scroll, keeps touchNext on the parable card, and does not shift
  * the page at phone and laptop widths. Synthetic navigation only.
@@ -13,7 +13,7 @@ var BASE = process.env.L20306_STORY_BASE_URL || 'http://127.0.0.1:8765/index.htm
 var QUESTION_IDS = [
     '203-06-story',
     '203-06-space',
-    '203-06-faithful',
+    '203-06-light',
     '203-06-people',
     '203-06-key',
     '203-06-step',
@@ -53,11 +53,14 @@ async function setDissolveProgress(page, targetProgress) {
         var viewportHeight = window.innerHeight || document.documentElement.clientHeight || 1;
         var contentTop = topbar ? topbar.getBoundingClientRect().bottom : 0;
         var visibleHeight = Math.max(viewportHeight - contentTop, 1);
-        var fadeStartY = contentTop + (visibleHeight * 0.40);
-        var fadeEndY = contentTop + (visibleHeight * -0.22);
-        var fadeRange = Math.max(fadeStartY - fadeEndY, 1);
+        // 203-06 uses the on-entry dissolve: full color when the picture is centered.
+        if (!el.hasAttribute('data-dissolve-on-entry')) throw new Error('203-06 picture should dissolve on entry');
         var rect = el.getBoundingClientRect();
-        var desiredTop = fadeStartY - progress * fadeRange;
+        var docTop = rect.top + (window.scrollY || window.pageYOffset || 0);
+        var entryStartY = Math.min(contentTop + visibleHeight * 0.90, docTop);
+        var entryEndY = contentTop + Math.max((visibleHeight - rect.height) / 2, 0);
+        var raw = 0.20 + progress * 0.80;
+        var desiredTop = entryStartY - raw * Math.max(entryStartY - entryEndY, 1);
         window.scrollBy({ top: rect.top - desiredTop, behavior: 'instant' });
     }, targetProgress);
     await page.waitForTimeout(80);
@@ -146,34 +149,33 @@ function srcMatches(src, expected) {
         assert(width + ': parable card follows the image', rest.nextIsParable);
         assert(width + ': art is not framed', rest.framed === false);
         assert(
-            width + ': color layer src is the Daniel window color art',
-            rest.color && (srcMatches(rest.color.src, '203-06-daniel-window-color') ||
-                srcMatches(rest.color.currentSrc, '203-06-daniel-window-color')),
+            width + ': color layer src is the city on a hill color art',
+            rest.color && (srcMatches(rest.color.src, '203-06-city-hill-color') ||
+                srcMatches(rest.color.currentSrc, '203-06-city-hill-color')),
             rest.color && (rest.color.src + ' | ' + rest.color.currentSrc)
         );
         assert(
-            width + ': bw layer src is the Daniel window charcoal art',
-            rest.bw && (srcMatches(rest.bw.src, '203-06-daniel-window-bw') ||
-                srcMatches(rest.bw.currentSrc, '203-06-daniel-window-bw')),
+            width + ': bw layer src is the city on a hill charcoal art',
+            rest.bw && (srcMatches(rest.bw.src, '203-06-city-hill-bw') ||
+                srcMatches(rest.bw.currentSrc, '203-06-city-hill-bw')),
             rest.bw && (rest.bw.src + ' | ' + rest.bw.currentSrc)
         );
         var alt = rest.color && rest.color.alt || '';
         assert(
-            width + ': color alt names Daniel at the window',
-            alt.indexOf('Daniel kneeling in prayer') !== -1 &&
-                alt.indexOf('open window toward Jerusalem') !== -1 &&
-                alt.indexOf('officials watch') !== -1,
+            width + ': color alt names the town on a hilltop',
+            alt.indexOf('town on a hilltop') !== -1 &&
+                alt.indexOf('Jesus sits on a dark hillside') !== -1,
             alt
         );
         assert(
-            width + ': both layers load with reserved 1248x832 size',
+            width + ': both layers load with reserved 1792x1008 size',
             rest.color && rest.bw &&
-                rest.color.widthAttr === '1248' && rest.color.heightAttr === '832' &&
-                rest.bw.widthAttr === '1248' && rest.bw.heightAttr === '832' &&
+                rest.color.widthAttr === '1792' && rest.color.heightAttr === '1008' &&
+                rest.bw.widthAttr === '1792' && rest.bw.heightAttr === '1008' &&
                 rest.color.naturalWidth > 0 && rest.bw.naturalWidth > 0 &&
                 rest.color.naturalWidth === rest.bw.naturalWidth &&
                 rest.color.naturalHeight === rest.bw.naturalHeight &&
-                Math.abs((rest.color.naturalWidth / rest.color.naturalHeight) - (1248 / 832)) < 0.02,
+                Math.abs((rest.color.naturalWidth / rest.color.naturalHeight) - (1792 / 1008)) < 0.02,
             JSON.stringify({
                 color: rest.color && [rest.color.naturalWidth, rest.color.naturalHeight, rest.color.widthAttr, rest.color.heightAttr, rest.color.currentSrc],
                 bw: rest.bw && [rest.bw.naturalWidth, rest.bw.naturalHeight, rest.bw.widthAttr, rest.bw.heightAttr, rest.bw.currentSrc]
