@@ -41,6 +41,7 @@
         'personal-ministry-map.html': 'Your Personal Ministry Map',
         'read-discover-respond.html': 'Read, Discover, Respond',
         'romans-road.html': 'The Romans Road',
+        'stewardship-bridge.html': 'The Generosity Bridge',
         'stewardship-flip.html': 'The Stewardship Flip',
         'stop-turn-walk.html': 'Repentance is 180 Degrees',
         'three-circles-video.html': 'Watch Someone Draw the 3 Circles',
