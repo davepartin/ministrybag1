@@ -13,7 +13,7 @@ var { chromium } = require('playwright');
 var BASE = process.env.L20309_STORY_BASE_URL || 'http://127.0.0.1:8765/index.html';
 var QUESTION_IDS = [
     '203-09-story',
-    '203-09-city',
+    '203-09-serve',
     '203-09-plant',
     '203-09-nations',
     '203-09-key',

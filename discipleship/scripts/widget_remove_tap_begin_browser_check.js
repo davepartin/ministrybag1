@@ -9,7 +9,7 @@ const specs = [
  ['covenant-triangle.html','202-08','Two people, one faithful God.'],
  ['cross-the-road.html',null,'Who counts as my neighbor?'],
  ['guide-spirit2.html','201-03','Each stop shows one steady work of the Holy Spirit.'],
- ['mission-map.html','203-09','Where does God want you on mission, and who is with you?'],
+ ['mission-map.html',null,'Where does God want you on mission, and who is with you?'],
  ['oia-method.html','201-07','Three questions, asked in order.'],
  ['personal-ministry-map.html',null,'Who has God already placed around you?'],
  ['three-spaces.html',null,'Where does your week actually happen?']
