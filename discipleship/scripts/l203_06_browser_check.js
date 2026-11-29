@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * L-203-06 browser check. The Faith at Work and School lesson renders, its
- * Your Three Spaces widget loads, answers survive navigation and reload, and the
+ * Go Be a Light widget loads, answers survive navigation and reload, and the
  * page fits phone and laptop widths. Synthetic answers only.
  */
 'use strict';
@@ -9,7 +9,7 @@
 var { chromium } = require('playwright');
 
 var BASE = process.env.L20306_BASE_URL || 'http://127.0.0.1:8765/index.html';
-var IDS = ['203-06-story', '203-06-space', '203-06-faithful', '203-06-people', '203-06-key', '203-06-step', '203-06-prayer'];
+var IDS = ['203-06-story', '203-06-space', '203-06-light', '203-06-people', '203-06-key', '203-06-step', '203-06-prayer'];
 var failed = 0;
 var passed = 0;
 
@@ -31,16 +31,16 @@ function assert(name, condition, detail) {
         page.on('pageerror', function (err) { errors.push(String(err)); });
         await page.goto(BASE + '#203-6', { waitUntil: 'domcontentloaded' });
         await page.waitForSelector('#question-203-203-06-story', { timeout: 20000 });
-        await page.locator('iframe[src*="three-spaces"]').scrollIntoViewIfNeeded();
+        await page.locator('iframe[src*="go-be-a-light"]').scrollIntoViewIfNeeded();
         await page.waitForTimeout(600);
         var info = await page.evaluate(function (ids) {
-            var frame = document.querySelector('iframe[src*="three-spaces"]');
+            var frame = document.querySelector('iframe[src*="go-be-a-light"]');
             var doc = frame && frame.contentDocument;
             return {
                 present: ids.map(function (id) { return !!document.getElementById('question-203-' + id); }),
                 retired: ['203-06-devos', '203-7-1', '203-07-bless'].some(function (id) { return !!document.getElementById('question-203-' + id); }),
-                parable: document.body.textContent.indexOf('Faithful in Babylon') !== -1,
-                widgetLoaded: !!(doc && doc.querySelector('#tri') && doc.querySelector('[data-control="begin"]')),
+                parable: document.body.textContent.indexOf('A City on a Hill') !== -1,
+                widgetLoaded: !!(doc && doc.querySelector('#fy-svg') && doc.querySelector('#next-btn')),
                 widgetTitle: doc ? doc.title : '',
                 widgetFits: !!frame && frame.getBoundingClientRect().width <= window.innerWidth,
                 scrollWidth: document.documentElement.scrollWidth,
@@ -49,8 +49,8 @@ function assert(name, condition, detail) {
         }, IDS);
         assert(width + ': all seven 203-06 questions render', info.present.every(Boolean), JSON.stringify(info.present));
         assert(width + ': retired 203-06 IDs are not rendered', info.retired === false);
-        assert(width + ': Daniel parable renders', info.parable);
-        assert(width + ': Your Three Spaces widget loads within page width', info.widgetLoaded && info.widgetTitle === 'Your Three Spaces' && info.widgetFits);
+        assert(width + ': City on a Hill parable renders', info.parable);
+        assert(width + ': Go Be a Light widget loads within page width', info.widgetLoaded && info.widgetTitle === 'Go Be a Light' && info.widgetFits);
         assert(width + ': page does not scroll sideways', info.scrollWidth <= info.viewport, info.scrollWidth + ' > ' + info.viewport);
 
         if (width === 390) {

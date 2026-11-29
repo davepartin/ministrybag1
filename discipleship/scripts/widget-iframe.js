@@ -28,6 +28,7 @@
         'front-yard-life.html': 'Front Yard Life',
         'fruit-of-spirit.html': 'The Fruit of the Spirit',
         'grace-diagram.html': 'The Grace and Mercy Cycle',
+        'go-be-a-light.html': 'Go Be a Light',
         'great-command-v5-203-10.html': 'The Greatest Commandment',
         'great-command.html': 'The Great Command',
         'great-exchange3.html': 'The Great Exchange',
