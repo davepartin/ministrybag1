@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Generosity Bridge</title>
+<style>
+  :root {
+    --ink: #2c2416;
+    --muted: #6e6559;
+    --paper: #fff;
+    --tray: #f6f4ee;
+    --line: #ebe5d9;
+    --green: #1f684a;
+    --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f8f6f1;
+    color: var(--ink);
+    font-family: Georgia, Cambria, serif;
+  }
+
+  .widget-outer {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    background: var(--paper);
+    --accent: var(--ink);
+  }
+
+  @media (min-width: 560px) {
+    body { padding: 16px; }
+    .widget-outer {
+      max-width: 460px;
+      margin: 0 auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(44, 36, 22, 0.08);
+    }
+  }
+
+  .title-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 14px;
+    background: var(--ink);
+    color: #faf8f3;
+    font-family: var(--sans);
+  }
+
+  .title-bar h1 {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.15;
+    font-weight: 600;
+  }
+
+  .course-tag {
+    color: #e5dec9;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.9px;
+    white-space: nowrap;
+  }
+
+  .board { position: relative; }
+  .board svg { display: block; }
+
+  .opening-cue {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .opening-cue span {
+    padding: 12px 18px;
+    border: 1px solid #e5ddcc;
+    border-radius: 12px;
+    background: #fffdf8;
+    box-shadow: 0 4px 16px rgba(44, 36, 22, 0.06);
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  [data-stage="0"] .opening-cue { opacity: 1; }
+  [data-stage="0"] .scene, .pier { opacity: 0; }
+  .pier.is-built { opacity: 1; }
+  .time { --color: #7d5604; --wash: #fcf2d6; }
+  .talents { --color: #164e37; --wash: #e1f1e9; }
+  .treasure { --color: #1e435c; --wash: #e2eef6; }
+
+  .pier path {
+    fill: var(--wash);
+    stroke: var(--color);
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+
+  .pier text {
+    fill: var(--color);
+    text-anchor: middle;
+    font: 700 16px var(--sans);
+  }
+
+  .person {
+    fill: none;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  [data-stage="4"] .walkers { transform: translateX(354px); }
+
+  .step-dots {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 3px 8px;
+    border-block: 1px solid var(--line);
+    background: var(--tray);
+  }
+
+  button { font-family: var(--sans); cursor: pointer; }
+
+  .step-dots button {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+  }
+
+  .step-dots button::before {
+    content: "";
+    width: 15px;
+    height: 15px;
+    border: 2px solid var(--color, var(--ink));
+    border-radius: 50%;
+    background: var(--paper);
+  }
+
+  .step-dots button[aria-pressed="true"]::before {
+    background: var(--color, var(--ink));
+  }
+
+  #card-area {
+    background: var(--tray);
+    padding: 8px 12px 10px;
+  }
+
+  .verse-card {
+    display: grid;
+    min-height: 116px;
+    border-top: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 9px 13px 10px;
+    background: var(--paper);
+    box-shadow: 0 2px 14px rgba(44, 36, 22, 0.06);
+  }
+
+  /* All steps reserve the same space as the longest card at this width. */
+  .step-card { grid-area: 1 / 1; visibility: hidden; }
+  .step-card.is-current { visibility: visible; }
+
+  .verse-card h2 {
+    margin: 0;
+    color: var(--accent);
+    font: 700 1rem/1.2 var(--sans);
+  }
+
+  .scripture {
+    margin: 4px 0;
+    font-size: 0.91rem;
+    line-height: 1.3;
+  }
+
+  .reference {
+    white-space: nowrap;
+    color: var(--muted);
+    font: 600 0.75rem var(--sans);
+  }
+
+  .note {
+    margin: 0;
+    font: 0.82rem/1.35 var(--sans);
+  }
+
+  .nav-bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+    margin-top: 9px;
+    font: 600 0.8rem var(--sans);
+  }
+
+  .nav-btn {
+    min-height: 44px;
+    padding: 6px 13px;
+    border: 1.5px solid #d4cfc4;
+    border-radius: 10px;
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  #back { justify-self: start; }
+  #step-count { color: var(--muted); text-align: center; }
+
+  #next {
+    justify-self: end;
+    border-color: var(--green);
+    background: var(--green);
+    color: white;
+  }
+
+  .nav-btn:disabled { opacity: 0.48; cursor: default; }
+  button:focus-visible { outline: 2px solid #2a5b7c; outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .leaving-opening .opening-cue { animation: dismiss 220ms ease both; }
+    .leaving-opening .scene { animation: appear 200ms 195ms ease both; }
+    .leaving-opening { --draw-delay: 225ms; }
+
+    .is-drawing path {
+      stroke-dasharray: 1;
+      animation: draw 650ms var(--draw-delay, 0ms) ease-out both;
+    }
+
+    .is-drawing text {
+      animation: appear 160ms calc(var(--draw-delay, 0ms) + 490ms) ease both;
+    }
+
+    [data-stage="4"] .walkers {
+      animation: cross 2.35s 150ms cubic-bezier(0.45, 0, 0.55, 1) both;
+    }
+
+    [data-stage="4"] .stride {
+      transform-origin: 0 -11px;
+      animation: stride 470ms 150ms ease-in-out 5;
+    }
+
+    [data-stage="4"] .stride.other { animation-direction: reverse; }
+
+    @keyframes dismiss { from { opacity: 1; } to { opacity: 0; } }
+    @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes draw {
+      from { stroke-dashoffset: 1; fill-opacity: 0; }
+      72% { fill-opacity: 0; }
+      to { stroke-dashoffset: 0; fill-opacity: 1; }
+    }
+    @keyframes cross {
+      from { transform: translateX(0); }
+      to { transform: translateX(354px); }
+    }
+    @keyframes stride {
+      25% { transform: rotate(20deg); }
+      75% { transform: rotate(-20deg); }
+    }
+  }
+</style>
+</head>
+<body>
+<main class="widget-outer" data-stage="0">
+  <header class="title-bar">
+    <h1>The Generosity Bridge</h1>
+    <span class="course-tag">202-07</span>
+  </header>
+
+  <div class="board">
+    <svg viewBox="0 28 440 250" width="100%" role="img" aria-labelledby="drawing-title drawing-description">
+      <title id="drawing-title">The Generosity Bridge</title>
+      <desc id="drawing-description">A whiteboard ready for the bridge drawing.</desc>
+      <g class="scene" aria-hidden="true">
+        <path d="M93 211H347L343 228H97Z" fill="#eef6f9"/>
+        <path d="M14 137H76L97 228M426 137H364L343 228" fill="none" stroke="#8a8274" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M97 228H343M148 217h45m54 4h42" fill="none" stroke="#b8d6e5" stroke-width="1.6" stroke-linecap="round"/>
+
+        <g class="pier time">
+          <path pathLength="1" d="M76 137H172V161H133V228H115V161H76Z"/>
+          <text x="124" y="155">Time</text>
+        </g>
+        <g class="pier talents">
+          <path pathLength="1" d="M172 137H268V161H229V228H211V161H172Z"/>
+          <text x="220" y="155">Talents</text>
+        </g>
+        <g class="pier treasure">
+          <path pathLength="1" d="M268 137H364V161H325V228H307V161H268Z"/>
+          <text x="316" y="155">Treasure</text>
+        </g>
+
+        <g class="walkers">
+          <g class="person" stroke="#1f684a" transform="translate(27 136)">
+            <circle cx="0" cy="-36" r="5.5"/>
+            <path d="M0-28V-11M-6-20L0-25 7-19"/>
+            <path class="stride" d="M0-11L-5 0"/>
+            <path class="stride other" d="M0-11L5 0"/>
+          </g>
+          <g class="person" stroke="#2c2416" transform="translate(55 136)">
+            <circle cx="0" cy="-36" r="5.5"/>
+            <path d="M0-28V-11M-6-20L0-25 7-19"/>
+            <path class="stride other" d="M0-11L-5 0"/>
+            <path class="stride" d="M0-11L5 0"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+    <div class="opening-cue" aria-hidden="true"><span>What has God put in your hands?</span></div>
+  </div>
+
+  <div class="step-dots" role="group" aria-label="Bridge steps">
+    <button type="button" aria-label="Start: God Gives First" aria-pressed="true"></button>
+    <button type="button" class="time" aria-label="Step 1: Time" aria-pressed="false"></button>
+    <button type="button" class="talents" aria-label="Step 2: Talents" aria-pressed="false"></button>
+    <button type="button" class="treasure" aria-label="Step 3: Treasure" aria-pressed="false"></button>
+    <button type="button" style="--color: #1f684a" aria-label="Step 4: Walk Together" aria-pressed="false"></button>
+  </div>
+
+  <div id="card-area">
+    <section class="verse-card" aria-live="polite" aria-atomic="true"></section>
+    <nav class="nav-bar" aria-label="Bridge navigation">
+      <button class="nav-btn" type="button" id="back" disabled>&larr; Back</button>
+      <span id="step-count">Ready</span>
+      <button class="nav-btn" type="button" id="next">Begin &rarr;</button>
+    </nav>
+  </div>
+</main>
+
+<template id="step-card-template">
+  <div class="step-card">
+    <h2></h2>
+    <p class="scripture"><span class="verse"></span> <span class="reference"></span></p>
+    <p class="note"></p>
+  </div>
+</template>
+
+<script>
+  const steps = [
+    {
+      title: 'God Gives First',
+      verse: '“…entrusted to them his property.”',
+      reference: 'Matthew 25:14',
+      note: 'God puts time, abilities, and resources in your hands. See how those gifts can help a neighbor.',
+      drawing: 'A whiteboard ready for the bridge drawing.',
+      accent: '#2c2416'
+    },
+    {
+      title: 'Make Time to Be There',
+      verse: '“Now after a long time the master of those servants came…”',
+      reference: 'Matthew 25:19',
+      note: 'Make room in your week to sit with a neighbor who could use some company.',
+      drawing: 'Two people stand by a gap. The first T, Time, reaches from their side into the gap.',
+      accent: '#7d5604'
+    },
+    {
+      title: 'Use What You Know',
+      verse: '“…to each according to his ability.”',
+      reference: 'Matthew 25:15',
+      note: 'Put a skill you already have to work. You could cook a meal to share on that visit.',
+      drawing: 'Time and Talents join at the top, making a longer stretch of bridge.',
+      accent: '#164e37'
+    },
+    {
+      title: 'Share What You Have',
+      verse: '“…went at once and traded with them…”',
+      reference: 'Matthew 25:16',
+      note: 'Use what you have to buy ingredients or share food from your own kitchen.',
+      drawing: 'Treasure joins Time and Talents. The tops of all three T shapes now span the gap.',
+      accent: '#1e435c'
+    },
+    {
+      title: 'Walk Together',
+      verse: '“Bear one another’s burdens, and so fulfill the law of Christ.”',
+      reference: 'Galatians 6:2',
+      note: 'You brought a meal and stayed to listen. All three gifts helped you walk with someone.',
+      drawing: 'Both people cross the bridge together and stand beside each other on the far side.',
+      accent: '#1f684a'
+    }
+  ];
+
+  const widget = document.querySelector('.widget-outer');
+  const piers = document.querySelectorAll('.pier');
+  const dots = document.querySelectorAll('.step-dots button');
+  const card = document.querySelector('.verse-card');
+  const template = document.getElementById('step-card-template');
+  const cards = steps.map(function (step, index) {
+    const page = template.content.firstElementChild.cloneNode(true);
+    page.querySelector('h2').textContent = step.title;
+    page.querySelector('.verse').textContent = step.verse;
+    page.querySelector('.reference').textContent = step.reference;
+    page.querySelector('.note').textContent = step.note;
+    page.classList.toggle('is-current', index === 0);
+    card.appendChild(page);
+    return page;
+  });
+  const description = document.getElementById('drawing-description');
+  const count = document.getElementById('step-count');
+  const back = document.getElementById('back');
+  const next = document.getElementById('next');
+  const lastStep = steps.length - 1;
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  let current = 0;
+  let openingEnds = 0;
+
+  function showStep(index) {
+    const now = performance.now();
+    if (index === current || now < openingEnds) return;
+
+    const leavingOpening = current === 0 && motion.matches;
+    if (leavingOpening) openingEnds = now + 220;
+    widget.classList.toggle('leaving-opening', leavingOpening);
+    widget.dataset.stage = index;
+    piers.forEach(function (pier, position) {
+      pier.classList.toggle('is-built', position < index);
+      pier.classList.toggle('is-drawing', index > current && position === index - 1);
+    });
+    dots.forEach(function (dot, position) {
+      dot.setAttribute('aria-pressed', String(position === index));
+    });
+
+    cards[current].classList.remove('is-current');
+    cards[index].classList.add('is-current');
+    current = index;
+    const step = steps[current];
+    widget.style.setProperty('--accent', step.accent);
+    description.textContent = step.drawing;
+    count.textContent = current === 0 ? 'Ready' : 'Step ' + current + ' of ' + lastStep;
+    back.disabled = current === 0;
+    next.textContent = current === 0 ? 'Begin →' : current === lastStep ? 'Start Over' : 'Next →';
+  }
+
+  dots.forEach(function (dot, index) {
+    dot.addEventListener('click', function () { showStep(index); });
+  });
+  back.addEventListener('click', function () { showStep(current - 1); });
+  next.addEventListener('click', function () { showStep(current === lastStep ? 0 : current + 1); });
+</script>
+</body>
+</html>
