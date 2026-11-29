@@ -36,6 +36,7 @@
         'learning-circle2.html': 'The Learning Circle',
         'lords-prayer.html': "The Lord's Prayer",
         'marks-of-genuine-love.html': 'Marks of a True Christian',
+        'one-body.html': 'One Body, Many Parts',
         'oia-method.html': 'Observe, Interpret, Apply',
         'one-another.html': 'One Another',
         'personal-ministry-map.html': 'Your Personal Ministry Map',
