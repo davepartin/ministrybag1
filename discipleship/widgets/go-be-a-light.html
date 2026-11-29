@@ -1,694 +1,1309 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Go Be a Light</title>
-<style>
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Go Be a Light</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FAF6EE;
+      --paper-warm: #F4EFE4;
+      --card: #FFFDF8;
+      --ink: #1C1917;
+      --ink-body: #38332E;
+      --muted: #665E52;
+      --hairline: #DED7C9;
+      --gold: #A8760A;
+      --gold-bright: #E8A825;
+      --gold-soft: #F7E8C2;
+      --gold-wash: #FDF7E6;
+      --gold-ink: #5C3D02;
+      --green: #1A5C3A;
+      --green-wash: #E7F2EC;
+      --blue: #234E70;
+      --blue-wash: #E6EFF6;
+      --crimson: #8F2424;
+      --slate: #525B66;
+      --slate-dark: #252A32;
+    }
 
-:root {
-  --ink: #2C2416;
-  --muted: #6E6559;
-  --tray: #F6F4EE;
-  --border: #EBE5D9;
-  --paper: #FFFFFF;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  --gold: #A8760A;
-  --gold-dark: #7D5604;
-  --gold-wash: #FCF2D6;
+    html, body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
 
-  --sage: #1F684A;
-  --sage-dark: #164E37;
-  --sage-wash: #E1F1E9;
+    .widget-shell {
+      max-width: 560px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(28, 25, 23, 0.05);
+      content-visibility: auto;
+      contain-intrinsic-size: auto 560px;
+    }
 
-  --blue: #2A5B7C;
-  --blue-dark: #1E435C;
-  --blue-wash: #E2EEF6;
+    .title-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 12px;
+      background: #2C2724;
+      color: #FAF8F5;
+      border-bottom: 1px solid #221E1B;
+    }
 
-  --plum: #5F4684;
-  --plum-dark: #473366;
-  --plum-wash: #EDE7F6;
+    .title-bar h1 {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #FAF8F5;
+      line-height: 1.2;
+      margin: 0;
+    }
 
-  --crimson: #8B1A2B;
-  --crimson-dark: #6D1422;
+    .course-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #EAE4DC;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
 
-  --step-color: #A8760A;
-  --step-dark: #7D5604;
-  --card-h: 118px;
-}
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      background: #1B212D;
+      border-bottom: 1px solid var(--hairline);
+      overflow: hidden;
+    }
 
-body {
-  font-family: Georgia, Cambria, serif;
-  background: #F8F6F1;
-  color: var(--ink);
-  -webkit-font-smoothing: antialiased;
-  margin: 0;
-  padding: 0;
-}
+    .stage-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 440 / 256;
+      user-select: none;
+      -webkit-user-select: none;
+    }
 
-.widget-outer {
-  background: var(--paper);
-  width: 100%;
-  max-width: 100%;
-  margin: 0;
-  overflow: hidden;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-  position: relative;
-}
+    .lay {
+      opacity: 0;
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .lay.is-on {
+      opacity: 1;
+    }
 
-@media (min-width: 560px) {
-  body {
-    padding: 16px;
-    background: #F8F6F1;
-  }
-  .widget-outer {
-    max-width: 460px;
-    margin: 0 auto;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    box-shadow: 0 6px 20px rgba(44, 36, 22, 0.08);
-  }
-}
+    /* Woven basket lifting animation */
+    .basket-cover {
+      transform-box: fill-box;
+      transform-origin: center top;
+      transform: translateY(-52px) scale(0.88) rotate(-5deg);
+    }
+    .basket-cover.is-on {
+      transform: translateY(0) scale(1) rotate(0deg);
+    }
 
-.title-bar {
-  background: var(--ink);
-  padding: 8px 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
+    /* Revealed lamp & LIGHT letter bloom */
+    .lamp-lit {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      transform: translateY(4px) scale(0.95);
+    }
+    .lamp-lit.is-on {
+      transform: translateY(0) scale(1);
+    }
 
-.title-bar h1 {
-  font: 600 17px/1.15 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #FAF8F3;
-  letter-spacing: 0.2px;
-  margin: 0;
-}
+    /* Gentle flame flicker when lit and visible */
+    @keyframes flamePulse {
+      0%, 100% { transform: scaleY(1) scaleX(1); }
+      50% { transform: scaleY(1.06) scaleX(0.96); }
+    }
+    .flame-core {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: flamePulse 2.4s ease-in-out infinite;
+    }
+    .widget-shell.is-offscreen .flame-core {
+      animation-play-state: paused;
+    }
 
-.course-tag {
-  font: 600 11px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  letter-spacing: 0.9px;
-  text-transform: uppercase;
-  color: #E5DEC9;
-  white-space: nowrap;
-}
+    /* Interactive basket/lamp hit targets */
+    .win-hit {
+      cursor: pointer;
+      pointer-events: all;
+      fill: transparent;
+      outline: none;
+    }
+    .win-hit:focus-visible {
+      stroke: #FFD66B;
+      stroke-width: 2;
+      stroke-dasharray: 4 2;
+      fill: rgba(255, 224, 140, 0.08);
+    }
 
-.stage {
-  background: var(--paper);
-  padding: 6px 8px 4px;
-  border-bottom: 1px solid var(--border);
-}
+    .verse-card {
+      background: var(--card);
+      border-bottom: 1px solid var(--hairline);
+    }
 
-#fy-svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
+    .verse-card-content {
+      padding: 12px 16px;
+      height: var(--card-h, auto);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
 
-.svg-sans {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-}
+    .step-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
 
-/* Compositor-only state reveals */
-.fy-layer {
-  opacity: 0;
-  pointer-events: none;
-}
+    .step-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.22;
+    }
 
-.fy-layer.is-on {
-  opacity: 1;
-}
+    .verse-block {
+      background: var(--paper-warm);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 8px 8px 0;
+      padding: 7px 10px;
+    }
 
-.fy-rise {
-  transform: translateY(5px);
-}
+    .verse-text {
+      font-family: 'Newsreader', Georgia, serif;
+      font-style: italic;
+      font-size: 13.5px;
+      line-height: 1.38;
+      color: var(--ink);
+    }
 
-.fy-rise.is-on {
-  transform: translateY(0);
-}
+    .verse-ref {
+      display: inline-block;
+      margin-left: 4px;
+      font-family: 'Inter', sans-serif;
+      font-style: normal;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-ink);
+      letter-spacing: 0.02em;
+    }
 
-#garage-door {
-  transform: translateY(0);
-}
+    .step-note {
+      font-size: 12.8px;
+      line-height: 1.42;
+      color: var(--ink-body);
+    }
 
-#fy-svg.is-open #garage-door {
-  transform: translateY(-44px);
-}
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--paper);
+    }
 
-#front-dark-veil {
-  opacity: 0.22;
-}
+    .nav-btn {
+      appearance: none;
+      border: 1px solid var(--hairline);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 12px;
+      min-height: 40px;
+      border-radius: 9px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+    }
 
-#fy-svg.is-open #front-dark-veil {
-  opacity: 0;
-}
+    .nav-btn:hover:not(:disabled) {
+      background: var(--paper-warm);
+      border-color: #C7BEB0;
+    }
 
-#gate-closed {
-  opacity: 1;
-}
+    .nav-btn:disabled {
+      opacity: 0.38;
+      cursor: default;
+    }
 
-#fy-svg.is-moved #gate-closed {
-  opacity: 0;
-}
+    .nav-btn.primary {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #FFFFFF;
+    }
 
-#gate-open {
-  opacity: 0;
-}
+    .nav-btn.primary:hover:not(:disabled) {
+      background: #8E6307;
+      border-color: #8E6307;
+    }
 
-#fy-svg.is-moved #gate-open {
-  opacity: 1;
-}
+    .nav-btn:focus-visible,
+    .dot-btn:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
 
-#backyard-movable {
-  opacity: 1;
-}
+    .dots {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
 
-#fy-svg.is-moved #backyard-movable {
-  opacity: 0;
-}
+    .dot-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 5px 2px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-@media (prefers-reduced-motion: no-preference) {
-  .fy-layer,
-  #garage-door,
-  #front-dark-veil,
-  #gate-closed,
-  #gate-open,
-  #backyard-movable {
-    transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  #finish-night-sky,
-  #finish-night-ambient {
-    transition: opacity 0.45s ease;
-  }
-  #porch-night-beam,
-  #porch-bulb-lit {
-    transition: opacity 0.25s ease 0s;
-  }
-  #porch-night-beam.is-on,
-  #porch-bulb-lit.is-on {
-    transition: opacity 1.5s ease-in-out 0.95s;
-  }
-  .step-dot-fill {
-    transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
-  }
-  .nav-btn.primary,
-  .verse-card-bar,
-  .card-heading {
-    transition: background-color 0.24s ease, border-color 0.24s ease, color 0.24s ease;
-  }
-}
+    .dot-pip {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #CFC7B8;
+      transition: width 0.22s ease, background 0.22s ease;
+    }
 
-.step-strip {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px 5px;
-  background: var(--tray);
-  border-bottom: 1px solid var(--border);
-}
+    .dot-btn[aria-current="step"] .dot-pip {
+      width: 18px;
+      background: var(--gold);
+    }
 
-.step-dot {
-  appearance: none;
-  min-width: 28px;
-  min-height: 28px;
-  padding: 4px;
-  border: none;
-  background: transparent;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  border-radius: 50%;
-  -webkit-tap-highlight-color: transparent;
-}
+    @media (max-width: 640px) {
+      html, body {
+        background: var(--card);
+      }
+      .widget-shell {
+        max-width: none;
+        margin: 0;
+        border-top: none;
+        border-bottom: none;
+        border-left: 1px solid rgba(44, 39, 36, 0.16);
+        border-right: 1px solid rgba(44, 39, 36, 0.16);
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
 
-.step-dot-fill {
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  border: 2.4px solid var(--dot-color, var(--ink));
-  background: var(--paper);
-  display: block;
-}
+    @media (max-width: 380px) {
+      .verse-card-content { padding: 10px 13px; }
+      .step-title { font-size: 15.5px; }
+      .verse-text { font-size: 13px; }
+      .step-note { font-size: 12.2px; }
+      .controls { padding: 8px 11px; }
+      .nav-btn { padding: 7px 11px; font-size: 12.5px; }
+    }
 
-.step-dot.passed .step-dot-fill {
-  background: color-mix(in srgb, var(--dot-color, var(--ink)) 22%, #FFFFFF);
-}
-
-.step-dot.active .step-dot-fill {
-  background: var(--dot-color, var(--ink));
-  transform: scale(1.14);
-}
-
-.card-area {
-  background: var(--tray);
-  padding: 7px 12px 10px;
-}
-
-.verse-card {
-  background: var(--paper);
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  box-shadow: 0 2px 10px rgba(44, 36, 22, 0.05);
-}
-
-.verse-card-bar {
-  height: 4px;
-  background: var(--step-color);
-}
-
-.verse-card-content {
-  padding: 9px 13px;
-  min-height: var(--card-h, 118px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.card-heading {
-  font: 700 15px/1.22 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: var(--step-dark);
-  margin: 0 0 4px;
-}
-
-.card-verse {
-  font: 13.5px/1.36 Georgia, Cambria, serif;
-  color: #3D3426;
-  margin: 0;
-}
-
-.card-verse.is-empty {
-  display: none;
-}
-
-.verse-ref {
-  font: 600 11.5px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: var(--muted);
-  white-space: nowrap;
-}
-
-.card-note {
-  display: block;
-  margin-top: 5px;
-  font: 12.5px/1.36 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #4A4238;
-}
-
-.card-note.is-lead {
-  margin-top: 0;
-  font: 13.5px/1.36 Georgia, Cambria, serif;
-  color: #3D3426;
-}
-
-.card-subnote {
-  display: block;
-  margin-top: 5px;
-  font: italic 12px/1.34 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #5C5347;
-}
-
-.card-subnote.is-empty {
-  display: none;
-}
-
-.nav-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-top: 7px;
-}
-
-.nav-btn {
-  appearance: none;
-  min-height: 44px;
-  min-width: 96px;
-  padding: 10px 14px;
-  border-radius: 10px;
-  border: 1.5px solid #D4CFC4;
-  background: var(--paper);
-  color: var(--ink);
-  font: 700 13.5px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.nav-btn.primary {
-  background: var(--step-color);
-  border-color: var(--step-color);
-  color: #FFFFFF;
-}
-
-.nav-btn:disabled {
-  opacity: 0.36;
-  cursor: default;
-}
-
-.step-count {
-  font: 600 12px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: var(--muted);
-  text-align: center;
-}
-
-button:focus-visible {
-  outline: 3px solid #E0A526;
-  outline-offset: 2px;
-}
-
-@media (max-width: 395px) {
-  .card-area {
-    padding: 6px 10px 8px;
-  }
-  .verse-card-content {
-    padding: 8px 11px;
-  }
-  .card-heading {
-    font-size: 14.5px;
-  }
-  .card-verse {
-    font-size: 13px;
-  }
-  .nav-btn {
-    min-width: 88px;
-    padding: 10px 12px;
-  }
-}
-
-.win-hit:focus-visible { outline: 3px solid #E0A526; }
-.visually-hidden {
-  position: absolute;
-  clip-path: inset(50%);
-  overflow: hidden;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  border: 0;
-  white-space: nowrap;
-}
-</style>
-<style>
-.lay { opacity: 0; }
-.lay.is-on { opacity: 1; }
-.svg-label { font: 700 10.5px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #2C2416; letter-spacing: 0.4px; }
-.svg-small { font: 600 9.5px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #6E6559; letter-spacing: 0.3px; }
-@media (prefers-reduced-motion: no-preference) {
-  .lay { transition: opacity 0.5s ease; }
-  .lay.d1.is-on { transition-delay: 0.15s; }
-  .lay.d2.is-on { transition-delay: 0.3s; }
-  .lay.d3.is-on { transition-delay: 0.45s; }
-}
-@media (min-width: 560px) { .widget-outer { border-radius: 16px; } }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-</style>
-
+    @media (prefers-reduced-motion: reduce) {
+      .lay,
+      .basket-cover,
+      .lamp-lit,
+      .dot-pip,
+      .nav-btn {
+        transition: none !important;
+        animation: none !important;
+      }
+      .flame-core {
+        animation: none !important;
+      }
+    }
+  </style>
 </head>
 <body>
-<main class="widget-outer" id="widget" aria-label="Interactive Go Be a Light diagram for 203-06">
-  <header class="title-bar">
-    <h1>Go Be a Light</h1>
-    <span class="course-tag lesson-code">203-06</span>
-  </header>
-  <div class="stage">
-    <svg id="fy-svg" viewBox="0 0 440 250" width="100%" role="img" aria-labelledby="fy-svg-title fy-svg-desc">
-      <title id="fy-svg-title">Go Be a Light</title>
-      <desc id="fy-svg-desc">An empty page.</desc>
-<g id="spaces" class="lay"><text class="svg-label" x="220" y="70" text-anchor="middle">YOUR WAKING WEEK</text><rect x="20.0" y="86" width="129.7" height="70" rx="8" fill="#E2EEF6" stroke="#2A5B7C" stroke-width="1.6"/><text class="svg-label" x="84.9" y="117" text-anchor="middle" style="fill:#2A5B7C">1st Space</text><text class="svg-small" x="84.9" y="134" text-anchor="middle">Home</text><text class="svg-small" x="84.9" y="176" text-anchor="middle">about 38 hrs</text><rect x="155.7" y="86" width="172.6" height="70" rx="8" fill="#E1F1E9" stroke="#1F684A" stroke-width="3"/><text class="svg-label" x="242.0" y="117" text-anchor="middle" style="fill:#1F684A">2nd Space</text><text class="svg-small" x="242.0" y="134" text-anchor="middle">Work or School</text><text class="svg-small" x="242.0" y="176" text-anchor="middle">about 50 hrs</text><rect x="334.3" y="86" width="79.7" height="70" rx="8" fill="#EDE7F6" stroke="#5F4684" stroke-width="1.6"/><text class="svg-label" x="374.1" y="117" text-anchor="middle" style="fill:#5F4684">3rd Space</text><text class="svg-small" x="374.1" y="134" text-anchor="middle">Everywhere</text><text class="svg-small" x="374.1" y="146" text-anchor="middle">else</text><text class="svg-small" x="374.1" y="176" text-anchor="middle">about 24 hrs</text></g><g id="night" class="lay"><rect x="0" y="0" width="440" height="250" fill="#26303F"/><circle cx="30" cy="18" r="1.3" fill="#E5DEC9"/><circle cx="88" cy="34" r="1.3" fill="#E5DEC9"/><circle cx="150" cy="14" r="1.3" fill="#E5DEC9"/><circle cx="300" cy="22" r="1.3" fill="#E5DEC9"/><circle cx="360" cy="40" r="1.3" fill="#E5DEC9"/><circle cx="410" cy="16" r="1.3" fill="#E5DEC9"/><circle cx="250" cy="30" r="1.3" fill="#E5DEC9"/><rect x="6" y="40" width="34" height="58" fill="#30313A"/><rect x="44" y="26" width="48" height="72" fill="#30313A"/><rect x="346" y="30" width="44" height="68" fill="#30313A"/><rect x="388" y="46" width="30" height="52" fill="#30313A"/><rect x="24" y="58" width="22" height="40" fill="#30313A"/><rect x="408" y="60" width="24" height="38" fill="#30313A"/><rect x="12" y="78" width="416" height="164" rx="4" fill="#3B3A42" stroke="#55545E" stroke-width="1.5"/><text class="svg-label" x="220" y="98" text-anchor="middle" style="fill:#C9C3B6">YOUR 2ND SPACE</text><line x1="0" y1="242" x2="440" y2="242" stroke="#55545E" stroke-width="1.5"/></g><g id="winDark0" class="lay"><rect x="19" y="108" width="74" height="60" rx="4" fill="#1E1F26" stroke="#55545E" stroke-width="1.4"/><text class="svg-small" x="56.0" y="140.0" text-anchor="middle" style="fill:#9A948A">Selfish</text></g><g id="winLit0" class="lay"><rect x="19" y="108" width="74" height="60" rx="4" fill="#FCE8AE" stroke="#C48F10" stroke-width="1.8"/><text x="56.0" y="138" text-anchor="middle" style="font:800 22px/1 system-ui,-apple-system,sans-serif;fill:#7D5604">L</text><text class="svg-small" x="56.0" y="156" text-anchor="middle" style="fill:#2C2416">Loving</text></g><rect class="win-hit" data-goto="3" role="button" tabindex="0" aria-label="Turn on the light: Loving" x="19" y="108" width="74" height="60" rx="4" fill="transparent" style="cursor:pointer"/><g id="winDark1" class="lay"><rect x="101" y="108" width="74" height="60" rx="4" fill="#1E1F26" stroke="#55545E" stroke-width="1.4"/><text class="svg-small" x="138.0" y="134.0" text-anchor="middle" style="fill:#9A948A">Cutting</text><text class="svg-small" x="138.0" y="146.0" text-anchor="middle" style="fill:#9A948A">corners</text></g><g id="winLit1" class="lay"><rect x="101" y="108" width="74" height="60" rx="4" fill="#FCE8AE" stroke="#C48F10" stroke-width="1.8"/><text x="138.0" y="138" text-anchor="middle" style="font:800 22px/1 system-ui,-apple-system,sans-serif;fill:#7D5604">I</text><text class="svg-small" x="138.0" y="156" text-anchor="middle" style="fill:#2C2416">Integrity</text></g><rect class="win-hit" data-goto="4" role="button" tabindex="0" aria-label="Turn on the light: Integrity" x="101" y="108" width="74" height="60" rx="4" fill="transparent" style="cursor:pointer"/><g id="winDark2" class="lay"><rect x="183" y="108" width="74" height="60" rx="4" fill="#1E1F26" stroke="#55545E" stroke-width="1.4"/><text class="svg-small" x="220.0" y="140.0" text-anchor="middle" style="fill:#9A948A">Complaining</text></g><g id="winLit2" class="lay"><rect x="183" y="108" width="74" height="60" rx="4" fill="#FCE8AE" stroke="#C48F10" stroke-width="1.8"/><text x="220.0" y="138" text-anchor="middle" style="font:800 22px/1 system-ui,-apple-system,sans-serif;fill:#7D5604">G</text><text class="svg-small" x="220.0" y="156" text-anchor="middle" style="fill:#2C2416">Grateful</text></g><rect class="win-hit" data-goto="5" role="button" tabindex="0" aria-label="Turn on the light: Grateful" x="183" y="108" width="74" height="60" rx="4" fill="transparent" style="cursor:pointer"/><g id="winDark3" class="lay"><rect x="265" y="108" width="74" height="60" rx="4" fill="#1E1F26" stroke="#55545E" stroke-width="1.4"/><text class="svg-small" x="302.0" y="140.0" text-anchor="middle" style="fill:#9A948A">Lazy</text></g><g id="winLit3" class="lay"><rect x="265" y="108" width="74" height="60" rx="4" fill="#FCE8AE" stroke="#C48F10" stroke-width="1.8"/><text x="302.0" y="138" text-anchor="middle" style="font:800 22px/1 system-ui,-apple-system,sans-serif;fill:#7D5604">H</text><text class="svg-small" x="302.0" y="156" text-anchor="middle" style="fill:#2C2416">Hardworking</text></g><rect class="win-hit" data-goto="6" role="button" tabindex="0" aria-label="Turn on the light: Hardworking" x="265" y="108" width="74" height="60" rx="4" fill="transparent" style="cursor:pointer"/><g id="winDark4" class="lay"><rect x="347" y="108" width="74" height="60" rx="4" fill="#1E1F26" stroke="#55545E" stroke-width="1.4"/><text class="svg-small" x="384.0" y="140.0" text-anchor="middle" style="fill:#9A948A">Lone wolf</text></g><g id="winLit4" class="lay"><rect x="347" y="108" width="74" height="60" rx="4" fill="#FCE8AE" stroke="#C48F10" stroke-width="1.8"/><text x="384.0" y="138" text-anchor="middle" style="font:800 22px/1 system-ui,-apple-system,sans-serif;fill:#7D5604">T</text><text class="svg-small" x="384.0" y="156" text-anchor="middle" style="fill:#2C2416">Teamwork</text></g><rect class="win-hit" data-goto="7" role="button" tabindex="0" aria-label="Turn on the light: Teamwork" x="347" y="108" width="74" height="60" rx="4" fill="transparent" style="cursor:pointer"/><g id="spark" class="lay"><rect x="11" y="46" width="4" height="5" fill="#FCE8AE"/><rect x="20" y="46" width="4" height="5" fill="#FCE8AE"/><rect x="29" y="46" width="4" height="5" fill="#FCE8AE"/><rect x="11" y="56" width="4" height="5" fill="#FCE8AE"/><rect x="20" y="56" width="4" height="5" fill="#FCE8AE"/><rect x="29" y="56" width="4" height="5" fill="#FCE8AE"/><rect x="11" y="66" width="4" height="5" fill="#FCE8AE"/><rect x="20" y="66" width="4" height="5" fill="#FCE8AE"/><rect x="29" y="66" width="4" height="5" fill="#FCE8AE"/><rect x="49" y="32" width="4" height="5" fill="#FCE8AE"/><rect x="58" y="32" width="4" height="5" fill="#FCE8AE"/><rect x="67" y="32" width="4" height="5" fill="#FCE8AE"/><rect x="76" y="32" width="4" height="5" fill="#FCE8AE"/><rect x="85" y="32" width="4" height="5" fill="#FCE8AE"/><rect x="49" y="42" width="4" height="5" fill="#FCE8AE"/><rect x="58" y="42" width="4" height="5" fill="#FCE8AE"/><rect x="67" y="42" width="4" height="5" fill="#FCE8AE"/><rect x="76" y="42" width="4" height="5" fill="#FCE8AE"/><rect x="85" y="42" width="4" height="5" fill="#FCE8AE"/><rect x="49" y="52" width="4" height="5" fill="#FCE8AE"/><rect x="58" y="52" width="4" height="5" fill="#FCE8AE"/><rect x="67" y="52" width="4" height="5" fill="#FCE8AE"/><rect x="76" y="52" width="4" height="5" fill="#FCE8AE"/><rect x="85" y="52" width="4" height="5" fill="#FCE8AE"/><rect x="49" y="62" width="4" height="5" fill="#FCE8AE"/><rect x="58" y="62" width="4" height="5" fill="#FCE8AE"/><rect x="67" y="62" width="4" height="5" fill="#FCE8AE"/><rect x="76" y="62" width="4" height="5" fill="#FCE8AE"/><rect x="85" y="62" width="4" height="5" fill="#FCE8AE"/><rect x="49" y="72" width="4" height="5" fill="#FCE8AE"/><rect x="58" y="72" width="4" height="5" fill="#FCE8AE"/><rect x="67" y="72" width="4" height="5" fill="#FCE8AE"/><rect x="76" y="72" width="4" height="5" fill="#FCE8AE"/><rect x="85" y="72" width="4" height="5" fill="#FCE8AE"/><rect x="351" y="36" width="4" height="5" fill="#FCE8AE"/><rect x="360" y="36" width="4" height="5" fill="#FCE8AE"/><rect x="369" y="36" width="4" height="5" fill="#FCE8AE"/><rect x="378" y="36" width="4" height="5" fill="#FCE8AE"/><rect x="351" y="46" width="4" height="5" fill="#FCE8AE"/><rect x="360" y="46" width="4" height="5" fill="#FCE8AE"/><rect x="369" y="46" width="4" height="5" fill="#FCE8AE"/><rect x="378" y="46" width="4" height="5" fill="#FCE8AE"/><rect x="351" y="56" width="4" height="5" fill="#FCE8AE"/><rect x="360" y="56" width="4" height="5" fill="#FCE8AE"/><rect x="369" y="56" width="4" height="5" fill="#FCE8AE"/><rect x="378" y="56" width="4" height="5" fill="#FCE8AE"/><rect x="351" y="66" width="4" height="5" fill="#FCE8AE"/><rect x="360" y="66" width="4" height="5" fill="#FCE8AE"/><rect x="369" y="66" width="4" height="5" fill="#FCE8AE"/><rect x="378" y="66" width="4" height="5" fill="#FCE8AE"/><rect x="393" y="52" width="4" height="5" fill="#FCE8AE"/><rect x="402" y="52" width="4" height="5" fill="#FCE8AE"/><rect x="411" y="52" width="4" height="5" fill="#FCE8AE"/><rect x="393" y="62" width="4" height="5" fill="#FCE8AE"/><rect x="402" y="62" width="4" height="5" fill="#FCE8AE"/><rect x="411" y="62" width="4" height="5" fill="#FCE8AE"/><rect x="393" y="72" width="4" height="5" fill="#FCE8AE"/><rect x="402" y="72" width="4" height="5" fill="#FCE8AE"/><rect x="411" y="72" width="4" height="5" fill="#FCE8AE"/><rect x="29" y="64" width="4" height="5" fill="#FCE8AE"/><rect x="38" y="64" width="4" height="5" fill="#FCE8AE"/><rect x="29" y="74" width="4" height="5" fill="#FCE8AE"/><rect x="38" y="74" width="4" height="5" fill="#FCE8AE"/><rect x="413" y="66" width="4" height="5" fill="#FCE8AE"/><rect x="422" y="66" width="4" height="5" fill="#FCE8AE"/><rect x="13" y="102" width="414" height="72" rx="8" fill="none" stroke="#E0A526" stroke-width="1.6"/><rect x="9" y="98" width="422" height="80" rx="10" fill="none" stroke="#E0A526" stroke-width="0.8"/><text x="226" y="214" text-anchor="middle" style="font:800 28px/1 system-ui,-apple-system,sans-serif;fill:#FCE8AE;letter-spacing:12px">LIGHT</text></g>
-    </svg>
-  </div>
-  <div class="step-strip" id="step-strip" role="group" aria-label="Go Be a Light steps"></div>
-  <section class="card-area" aria-label="Teaching note and navigation">
-    <div class="verse-card">
-      <div class="verse-card-bar" id="card-bar"></div>
+  <main class="widget-shell" aria-label="Go Be a Light interactive teaching">
+    <header class="title-bar">
+      <h1>Go Be a Light</h1>
+      <span class="course-tag lesson-code">203-06</span>
+    </header>
+
+    <div class="stage-wrap">
+      <svg id="fy-svg" class="stage-svg" viewBox="0 0 440 256" role="img" aria-labelledby="svg-title svg-desc">
+        <title id="svg-title">Five Lamps Under Baskets and a City on a Hill</title>
+        <desc id="svg-desc">Five oil lamps on stands sit on a table in a dark room looking out toward a city set on a hill. Lifting each woven basket removes a dark habit and reveals Loving, Integrity, Grateful, Hardworking, and Teamwork as the room and hilltop city grow progressively brighter.</desc>
+
+        <defs>
+          <!-- Base Night Sky & Dark Room Gradients -->
+          <linearGradient id="night-sky-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#121926"/>
+            <stop offset="65%" stop-color="#1D273A"/>
+            <stop offset="100%" stop-color="#273247"/>
+          </linearGradient>
+
+          <linearGradient id="bright-sky-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2D3C56"/>
+            <stop offset="45%" stop-color="#6B5A45"/>
+            <stop offset="80%" stop-color="#C8963E"/>
+            <stop offset="100%" stop-color="#F6D586"/>
+          </linearGradient>
+
+          <linearGradient id="dark-wall-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#23201D"/>
+            <stop offset="100%" stop-color="#191715"/>
+          </linearGradient>
+
+          <linearGradient id="warm-wall-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F4E2B8"/>
+            <stop offset="55%" stop-color="#E6C987"/>
+            <stop offset="100%" stop-color="#C89E54"/>
+          </linearGradient>
+
+          <linearGradient id="table-dark-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#352B22"/>
+            <stop offset="18%" stop-color="#282019"/>
+            <stop offset="100%" stop-color="#1B1510"/>
+          </linearGradient>
+
+          <linearGradient id="table-warm-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#B07D3A"/>
+            <stop offset="22%" stop-color="#7D5524"/>
+            <stop offset="100%" stop-color="#4B3214"/>
+          </linearGradient>
+
+          <radialGradient id="hill-sunrise-glow" cx="50%" cy="62%" r="55%">
+            <stop offset="0%" stop-color="#FFE699" stop-opacity="0.95"/>
+            <stop offset="45%" stop-color="#F2B441" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#F2B441" stop-opacity="0"/>
+          </radialGradient>
+
+          <radialGradient id="room-ambient-glow" cx="50%" cy="65%" r="60%">
+            <stop offset="0%" stop-color="#FFE494" stop-opacity="0.72"/>
+            <stop offset="55%" stop-color="#E8A634" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="#E8A634" stop-opacity="0"/>
+          </radialGradient>
+
+          <radialGradient id="lamp-halo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF3B8" stop-opacity="0.95"/>
+            <stop offset="42%" stop-color="#F7BD45" stop-opacity="0.48"/>
+            <stop offset="100%" stop-color="#F7BD45" stop-opacity="0"/>
+          </radialGradient>
+
+          <linearGradient id="basket-weave-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#473B2F"/>
+            <stop offset="55%" stop-color="#332A21"/>
+            <stop offset="100%" stop-color="#231D16"/>
+          </linearGradient>
+
+          <linearGradient id="candle-body-grad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#F5E6C4"/>
+            <stop offset="45%" stop-color="#FFFDF7"/>
+            <stop offset="100%" stop-color="#E2CCA0"/>
+          </linearGradient>
+        </defs>
+
+        <!-- ======================================================= -->
+        <!-- LAYER A: STEP 1 - YOUR THREE SPACES (112 WAKING HOURS)  -->
+        <!-- ======================================================= -->
+        <g id="lay-spaces" class="lay">
+          <rect x="0" y="0" width="440" height="256" fill="#F8F3E8"/>
+          <g transform="translate(150, 12)">
+            <rect width="140" height="20" rx="10" fill="#EAE2D2" stroke="#D5CBB7"/>
+            <text x="70" y="13.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#544C41" letter-spacing="0.08em">YOUR WAKING WEEK</text>
+          </g>
+
+          <!-- 1st Space: Home -->
+          <g transform="translate(18, 44)">
+            <rect width="124" height="154" rx="12" fill="#FFFDF8" stroke="#D5CBB8" stroke-width="1.5"/>
+            <rect x="12" y="12" width="100" height="20" rx="10" fill="#E7F2EC"/>
+            <text x="62" y="25.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1A5C3A" letter-spacing="0.06em">1ST SPACE</text>
+            <path d="M46 66 L62 52 L78 66 V86 H46 Z" fill="#E7F2EC" stroke="#1A5C3A" stroke-width="1.8" stroke-linejoin="round"/>
+            <rect x="57" y="73" width="10" height="13" rx="1.5" fill="#1A5C3A"/>
+            <text x="62" y="108" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="16" font-weight="700" fill="#1C1917">Home</text>
+            <text x="62" y="127" text-anchor="middle" font-size="13" font-weight="700" fill="#1A5C3A">~38 hrs</text>
+            <text x="62" y="142" text-anchor="middle" font-size="10" fill="#665E52">Family &amp; rest</text>
+          </g>
+
+          <!-- 2nd Space: Work or School -->
+          <g transform="translate(154, 38)">
+            <rect width="132" height="166" rx="13" fill="#FDF7E6" stroke="#C58B16" stroke-width="2.2"/>
+            <rect x="14" y="12" width="104" height="22" rx="11" fill="#A8760A"/>
+            <text x="66" y="26.5" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF" letter-spacing="0.06em">2ND SPACE</text>
+            <rect x="44" y="50" width="44" height="38" rx="4" fill="#FFFDF8" stroke="#A8760A" stroke-width="1.8"/>
+            <rect x="50" y="56" width="8" height="7" rx="1" fill="#E8A825"/>
+            <rect x="62" y="56" width="8" height="7" rx="1" fill="#E8A825"/>
+            <rect x="74" y="56" width="8" height="7" rx="1" fill="#E8A825"/>
+            <rect x="50" y="67" width="8" height="7" rx="1" fill="#E8A825"/>
+            <rect x="62" y="67" width="8" height="7" rx="1" fill="#E8A825"/>
+            <rect x="74" y="67" width="8" height="7" rx="1" fill="#E8A825"/>
+            <text x="66" y="110" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="16.5" font-weight="700" fill="#1C1917">Work or School</text>
+            <text x="66" y="131" text-anchor="middle" font-size="15" font-weight="700" fill="#8A5E04">~50 hrs / wk</text>
+            <text x="66" y="148" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5C3D02">Primary mission field</text>
+          </g>
+
+          <!-- 3rd Space: Everywhere else -->
+          <g transform="translate(298, 44)">
+            <rect width="124" height="154" rx="12" fill="#FFFDF8" stroke="#D5CBB8" stroke-width="1.5"/>
+            <rect x="12" y="12" width="100" height="20" rx="10" fill="#E6EFF6"/>
+            <text x="62" y="25.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#234E70" letter-spacing="0.06em">3RD SPACE</text>
+            <circle cx="62" cy="69" r="15" fill="#E6EFF6" stroke="#234E70" stroke-width="1.8"/>
+            <path d="M54 69 H70 M62 61 V77" stroke="#234E70" stroke-width="1.6" stroke-linecap="round"/>
+            <text x="62" y="108" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="15" font-weight="700" fill="#1C1917">Everywhere else</text>
+            <text x="62" y="127" text-anchor="middle" font-size="13" font-weight="700" fill="#234E70">~24 hrs</text>
+            <text x="62" y="142" text-anchor="middle" font-size="10" fill="#665E52">Gym, shops, church</text>
+          </g>
+
+          <g transform="translate(56, 216)">
+            <rect width="328" height="24" rx="12" fill="#FFFDF8" stroke="#DED7C9"/>
+            <text x="164" y="15.5" text-anchor="middle" font-size="11" font-weight="600" fill="#38332E">More than 40% of your waking life happens in your 2nd Space.</text>
+          </g>
+        </g>
+
+        <!-- =============================================================== -->
+        <!-- LAYER B: BASKETS OVER LAMPS & CITY ON A HILL (STEPS 0, 2..8)    -->
+        <!-- =============================================================== -->
+        <g id="lay-scene" class="lay is-on">
+          <!-- 1. Base Night Sky & Dark Room -->
+          <rect x="0" y="0" width="440" height="114" fill="url(#night-sky-grad)"/>
+          <rect x="0" y="114" width="440" height="90" fill="url(#dark-wall-grad)"/>
+          <rect x="0" y="204" width="440" height="52" fill="url(#table-dark-grad)"/>
+
+          <!-- Subtle night stars in upper sky -->
+          <g opacity="0.55" fill="#FCE9B5">
+            <circle cx="34" cy="22" r="1.1"/>
+            <circle cx="78" cy="14" r="0.9"/>
+            <circle cx="136" cy="18" r="1.2"/>
+            <circle cx="308" cy="16" r="1.1"/>
+            <circle cx="368" cy="13" r="0.9"/>
+            <circle cx="408" cy="24" r="1.2"/>
+          </g>
+
+          <!-- Opening Step 0 subtle horizon star cue (distinguishes Step 0 from Step 2) -->
+          <g id="lay-opening-cue" class="lay is-on">
+            <ellipse cx="220" cy="64" rx="145" ry="38" fill="url(#hill-sunrise-glow)" opacity="0.28"/>
+          </g>
+
+          <!-- 2. Progressive Brightness Layers (1 of 5 -> 5 of 5 Baskets Removed) -->
+          <!-- 1/5 lit (20% brightness) -->
+          <g id="room-glow-1" class="lay">
+            <ellipse cx="220" cy="68" rx="150" ry="44" fill="url(#hill-sunrise-glow)" opacity="0.32"/>
+            <ellipse cx="220" cy="176" rx="190" ry="70" fill="url(#room-ambient-glow)" opacity="0.26"/>
+          </g>
+          <!-- 2/5 lit (40% brightness) -->
+          <g id="room-glow-2" class="lay">
+            <rect x="0" y="0" width="440" height="114" fill="url(#bright-sky-grad)" opacity="0.28"/>
+            <ellipse cx="220" cy="66" rx="175" ry="52" fill="url(#hill-sunrise-glow)" opacity="0.48"/>
+            <rect x="0" y="114" width="440" height="90" fill="url(#warm-wall-grad)" opacity="0.22"/>
+            <ellipse cx="220" cy="172" rx="210" ry="78" fill="url(#room-ambient-glow)" opacity="0.45"/>
+          </g>
+          <!-- 3/5 lit (60% brightness) -->
+          <g id="room-glow-3" class="lay">
+            <rect x="0" y="0" width="440" height="114" fill="url(#bright-sky-grad)" opacity="0.52"/>
+            <ellipse cx="220" cy="64" rx="198" ry="58" fill="url(#hill-sunrise-glow)" opacity="0.68"/>
+            <rect x="0" y="114" width="440" height="90" fill="url(#warm-wall-grad)" opacity="0.44"/>
+            <rect x="0" y="204" width="440" height="52" fill="url(#table-warm-grad)" opacity="0.45"/>
+            <ellipse cx="220" cy="168" rx="225" ry="84" fill="url(#room-ambient-glow)" opacity="0.65"/>
+          </g>
+          <!-- 4/5 lit (80% brightness) -->
+          <g id="room-glow-4" class="lay">
+            <rect x="0" y="0" width="440" height="114" fill="url(#bright-sky-grad)" opacity="0.76"/>
+            <ellipse cx="220" cy="60" rx="215" ry="64" fill="url(#hill-sunrise-glow)" opacity="0.85"/>
+            <rect x="0" y="114" width="440" height="90" fill="url(#warm-wall-grad)" opacity="0.68"/>
+            <rect x="0" y="204" width="440" height="52" fill="url(#table-warm-grad)" opacity="0.72"/>
+            <ellipse cx="220" cy="164" rx="235" ry="90" fill="url(#room-ambient-glow)" opacity="0.82"/>
+          </g>
+          <!-- 5/5 lit (100% full radiant brightness) -->
+          <g id="room-glow-5" class="lay">
+            <rect x="0" y="0" width="440" height="114" fill="url(#bright-sky-grad)" opacity="0.96"/>
+            <ellipse cx="220" cy="56" rx="230" ry="70" fill="url(#hill-sunrise-glow)"/>
+            <rect x="0" y="114" width="440" height="90" fill="url(#warm-wall-grad)" opacity="0.88"/>
+            <rect x="0" y="204" width="440" height="52" fill="url(#table-warm-grad)" opacity="0.95"/>
+            <ellipse cx="220" cy="160" rx="240" ry="95" fill="url(#room-ambient-glow)"/>
+          </g>
+
+          <!-- 3. Step 8 Finale Rays Behind the City on a Hill -->
+          <g id="city-finale" class="lay">
+            <g stroke="#FFE8A3" stroke-linecap="round" opacity="0.65">
+              <line x1="220" y1="58" x2="108" y2="10" stroke-width="2.2"/>
+              <line x1="220" y1="58" x2="158" y2="6" stroke-width="2"/>
+              <line x1="220" y1="58" x2="220" y2="4" stroke-width="2.5"/>
+              <line x1="220" y1="58" x2="282" y2="6" stroke-width="2"/>
+              <line x1="220" y1="58" x2="332" y2="10" stroke-width="2.2"/>
+            </g>
+          </g>
+
+          <!-- 4. THE CITY ON A HILL (Upper Vista y: 24..114) -->
+          <!-- Distant Hill Silhouette -->
+          <path d="M 0 114 Q 95 62 220 58 Q 345 62 440 114 Z" fill="#1E2636" stroke="#39455B" stroke-width="1"/>
+          <!-- Warm Hilltop Overlay (brightens with lamps) -->
+          <path id="hill-warm-overlay" d="M 0 114 Q 95 62 220 58 Q 345 62 440 114 Z" fill="#5A482D" opacity="0.15"/>
+          <!-- Winding path up the hill -->
+          <path d="M 205 114 Q 214 92 220 74 Q 226 92 235 114 Z" fill="#7A6548" opacity="0.35"/>
+
+          <!-- Base Dark Silhouette of the 5 City-on-a-Hill Building Clusters -->
+          <g fill="#222B3B" stroke="#3B475E" stroke-width="1" stroke-linejoin="round">
+            <!-- Cluster 0 base (left slope: x 74..124) -->
+            <rect x="76" y="64" width="22" height="22"/>
+            <polygon points="74,64 87,53 100,64"/>
+            <rect x="98" y="58" width="24" height="26"/>
+            <polygon points="96,58 110,47 124,58"/>
+
+            <!-- Cluster 1 base (left-center crest: x 130..182) -->
+            <rect x="132" y="48" width="26" height="28"/>
+            <polygon points="130,48 145,36 160,48"/>
+            <rect x="158" y="44" width="24" height="30"/>
+            <path d="M 158 44 Q 170 33 182 44 Z"/>
+
+            <!-- Cluster 2 base (central summit watchtower & hall: x 188..252) -->
+            <rect x="188" y="42" width="20" height="28"/>
+            <rect x="208" y="28" width="24" height="42"/>
+            <path d="M 206 28 Q 220 15 234 28 Z"/>
+            <rect x="232" y="42" width="20" height="28"/>
+
+            <!-- Cluster 3 base (right-center crest: x 258..310) -->
+            <rect x="258" y="44" width="24" height="30"/>
+            <polygon points="256,44 270,33 284,44"/>
+            <rect x="282" y="48" width="26" height="28"/>
+            <polygon points="280,48 295,37 310,48"/>
+
+            <!-- Cluster 4 base (right slope: x 316..366) -->
+            <rect x="318" y="58" width="24" height="26"/>
+            <polygon points="316,58 330,47 344,58"/>
+            <rect x="342" y="64" width="22" height="22"/>
+            <polygon points="340,64 353,53 366,64"/>
+          </g>
+
+          <!-- Illuminated City Clusters (Each lights up when its corresponding basket 0..4 is removed!) -->
+          <!-- Cluster 0 Lit (above Lamp 0: Loving) -->
+          <g id="city-cluster-0" class="lay">
+            <circle cx="99" cy="64" r="34" fill="url(#lamp-halo)" opacity="0.7"/>
+            <rect x="76" y="64" width="22" height="22" fill="#EBD8B0" stroke="#9C7538" stroke-width="1"/>
+            <polygon points="74,64 87,53 100,64" fill="#C47D3B" stroke="#8C521E" stroke-width="1"/>
+            <rect x="98" y="58" width="24" height="26" fill="#F4E4C1" stroke="#9C7538" stroke-width="1"/>
+            <polygon points="96,58 110,47 124,58" fill="#B86E2E" stroke="#8C521E" stroke-width="1"/>
+            <!-- Glowing windows -->
+            <rect x="83" y="69" width="7" height="9" rx="3.5" fill="#FFE07D" stroke="#C98A1A" stroke-width="0.8"/>
+            <rect x="103" y="64" width="6" height="8" rx="3" fill="#FFE07D" stroke="#C98A1A" stroke-width="0.8"/>
+            <rect x="112" y="64" width="6" height="8" rx="3" fill="#FFE07D" stroke="#C98A1A" stroke-width="0.8"/>
+          </g>
+
+          <!-- Cluster 1 Lit (above Lamp 1: Integrity) -->
+          <g id="city-cluster-1" class="lay">
+            <circle cx="156" cy="54" r="36" fill="url(#lamp-halo)" opacity="0.75"/>
+            <rect x="132" y="48" width="26" height="28" fill="#F3E2BC" stroke="#9C7538" stroke-width="1"/>
+            <polygon points="130,48 145,36 160,48" fill="#C27835" stroke="#8C521E" stroke-width="1"/>
+            <rect x="158" y="44" width="24" height="30" fill="#FAF0D7" stroke="#9C7538" stroke-width="1"/>
+            <path d="M 158 44 Q 170 33 182 44 Z" fill="#D4953B" stroke="#8C521E" stroke-width="1"/>
+            <!-- Glowing windows -->
+            <rect x="138" y="54" width="6" height="8" rx="3" fill="#FFE382" stroke="#C98A1A" stroke-width="0.8"/>
+            <rect x="147" y="54" width="6" height="8" rx="3" fill="#FFE382" stroke="#C98A1A" stroke-width="0.8"/>
+            <rect x="164" y="50" width="5.5" height="9" rx="2.7" fill="#FFE382" stroke="#C98A1A" stroke-width="0.8"/>
+            <rect x="172" y="50" width="5.5" height="9" rx="2.7" fill="#FFE382" stroke="#C98A1A" stroke-width="0.8"/>
+          </g>
+
+          <!-- Cluster 2 Lit (above Lamp 2: Grateful - Central Citadel) -->
+          <g id="city-cluster-2" class="lay">
+            <circle cx="220" cy="44" r="44" fill="url(#lamp-halo)" opacity="0.85"/>
+            <rect x="188" y="42" width="20" height="28" fill="#F2E1BA" stroke="#9C7538" stroke-width="1"/>
+            <rect x="208" y="28" width="24" height="42" fill="#FFF4DA" stroke="#9C7538" stroke-width="1.1"/>
+            <path d="M 206 28 Q 220 15 234 28 Z" fill="#E0A034" stroke="#8C521E" stroke-width="1"/>
+            <rect x="232" y="42" width="20" height="28" fill="#F2E1BA" stroke="#9C7538" stroke-width="1"/>
+            <!-- Glowing windows -->
+            <rect x="195" y="49" width="6" height="9" rx="3" fill="#FFE68A" stroke="#C98A1A" stroke-width="0.8"/>
+            <rect x="213" y="34" width="6" height="10" rx="3" fill="#FFF0A8" stroke="#C98A1A" stroke-width="0.8"/>
+            <rect x="221" y="34" width="6" height="10" rx="3" fill="#FFF0A8" stroke="#C98A1A" stroke-width="0.8"/>
+            <rect x="216" y="49" width="8" height="12" rx="4" fill="#FFE68A" stroke="#C98A1A" stroke-width="0.8"/>
+            <rect x="239" y="49" width="6" height="9" rx="3" fill="#FFE68A" stroke="#C98A1A" stroke-width="0.8"/>
+          </g>
+
+          <!-- Cluster 3 Lit (above Lamp 3: Hardworking) -->
+          <g id="city-cluster-3" class="lay">
+            <circle cx="284" cy="54" r="36" fill="url(#lamp-halo)" opacity="0.75"/>
+            <rect x="258" y="44" width="24" height="30" fill="#FAF0D7" stroke="#9C7538" stroke-width="1"/>
+            <polygon points="256,44 270,33 284,44" fill="#C27835" stroke="#8C521E" stroke-width="1"/>
+            <rect x="282" y="48" width="26" height="28" fill="#F3E2BC" stroke="#9C7538" stroke-width="1"/>
+            <polygon points="280,48 295,37 310,48" fill="#B86E2E" stroke="#8C521E" stroke-width="1"/>
+            <!-- Glowing windows -->
+            <rect x="263" y="50" width="5.5" height="9" rx="2.7" fill="#FFE382" stroke="#C98A1A" stroke-width="0.8"/>
+            <rect x="271" y="50" width="5.5" height="9" rx="2.7" fill="#FFE382" stroke="#C98A1A" stroke-width="0.8"/>
+            <rect x="287" y="54" width="6" height="8" rx="3" fill="#FFE382" stroke="#C98A1A" stroke-width="0.8"/>
+            <rect x="296" y="54" width="6" height="8" rx="3" fill="#FFE382" stroke="#C98A1A" stroke-width="0.8"/>
+          </g>
+
+          <!-- Cluster 4 Lit (above Lamp 4: Teamwork) -->
+          <g id="city-cluster-4" class="lay">
+            <circle cx="341" cy="64" r="34" fill="url(#lamp-halo)" opacity="0.7"/>
+            <rect x="318" y="58" width="24" height="26" fill="#F4E4C1" stroke="#9C7538" stroke-width="1"/>
+            <polygon points="316,58 330,47 344,58" fill="#B86E2E" stroke="#8C521E" stroke-width="1"/>
+            <rect x="342" y="64" width="22" height="22" fill="#EBD8B0" stroke="#9C7538" stroke-width="1"/>
+            <polygon points="340,64 353,53 366,64" fill="#C47D3B" stroke="#8C521E" stroke-width="1"/>
+            <!-- Glowing windows -->
+            <rect x="322" y="64" width="6" height="8" rx="3" fill="#FFE07D" stroke="#C98A1A" stroke-width="0.8"/>
+            <rect x="331" y="64" width="6" height="8" rx="3" fill="#FFE07D" stroke="#C98A1A" stroke-width="0.8"/>
+            <rect x="350" y="69" width="7" height="9" rx="3.5" fill="#FFE07D" stroke="#C98A1A" stroke-width="0.8"/>
+          </g>
+
+          <!-- Hill Crest Wall & Foreground Sill Divider (y: 112..116) -->
+          <rect x="0" y="111" width="440" height="5" fill="#46392B"/>
+          <line x1="0" y1="111" x2="440" y2="111" stroke="#8C714E" stroke-width="1" opacity="0.6"/>
+
+          <!-- Top Status Pill (Updates dynamically with how many baskets are removed!) -->
+          <g transform="translate(105, 6)">
+            <rect id="status-pill-bg" width="230" height="19" rx="9.5" fill="rgba(22, 27, 38, 0.86)" stroke="#635645" stroke-width="1"/>
+            <text id="status-pill-text" x="115" y="12.8" text-anchor="middle" font-size="9" font-weight="700" fill="#F3E5C8" letter-spacing="0.07em">CITY ON A HILL · 0 OF 5 LAMPS LIT</text>
+          </g>
+
+          <!-- Table Sill & Foreground Ledge (y: 202..206) -->
+          <rect x="0" y="201" width="440" height="5" fill="#5A452E"/>
+          <line x1="0" y1="201" x2="440" y2="201" stroke="#B89058" stroke-width="1" opacity="0.65"/>
+
+          <!-- ======================================================= -->
+          <!-- 5. THE 5 LAMP STANDS, LIT LAMPS, AND WOVEN BASKETS      -->
+          <!-- Centers: 56, 138, 220, 302, 384                         -->
+          <!-- ======================================================= -->
+
+          <!-- Permanent Lamp Stand Bases & Dimmed Under-Plaques (visible when covered) -->
+          <g>
+            <!-- Station 0 base (cx = 56) -->
+            <ellipse cx="56" cy="202" rx="20" ry="3.5" fill="#7D5D3B" stroke="#4D3720" stroke-width="1"/>
+            <rect x="19" y="211" width="74" height="22" rx="6" fill="#231E19" stroke="#4A3F35" stroke-width="1"/>
+            <text x="56" y="225.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#7A6E5D" letter-spacing="0.04em">L · Hidden</text>
+
+            <!-- Station 1 base (cx = 138) -->
+            <ellipse cx="138" cy="202" rx="20" ry="3.5" fill="#7D5D3B" stroke="#4D3720" stroke-width="1"/>
+            <rect x="101" y="211" width="74" height="22" rx="6" fill="#231E19" stroke="#4A3F35" stroke-width="1"/>
+            <text x="138" y="225.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#7A6E5D" letter-spacing="0.04em">I · Hidden</text>
+
+            <!-- Station 2 base (cx = 220) -->
+            <ellipse cx="220" cy="202" rx="20" ry="3.5" fill="#7D5D3B" stroke="#4D3720" stroke-width="1"/>
+            <rect x="183" y="211" width="74" height="22" rx="6" fill="#231E19" stroke="#4A3F35" stroke-width="1"/>
+            <text x="220" y="225.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#7A6E5D" letter-spacing="0.04em">G · Hidden</text>
+
+            <!-- Station 3 base (cx = 302) -->
+            <ellipse cx="302" cy="202" rx="20" ry="3.5" fill="#7D5D3B" stroke="#4D3720" stroke-width="1"/>
+            <rect x="265" y="211" width="74" height="22" rx="6" fill="#231E19" stroke="#4A3F35" stroke-width="1"/>
+            <text x="302" y="225.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#7A6E5D" letter-spacing="0.04em">H · Hidden</text>
+
+            <!-- Station 4 base (cx = 384) -->
+            <ellipse cx="384" cy="202" rx="20" ry="3.5" fill="#7D5D3B" stroke="#4D3720" stroke-width="1"/>
+            <rect x="347" y="211" width="74" height="22" rx="6" fill="#231E19" stroke="#4A3F35" stroke-width="1"/>
+            <text x="384" y="225.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#7A6E5D" letter-spacing="0.04em">T · Hidden</text>
+          </g>
+
+          <!-- ======================================================= -->
+          <!-- REVEALED LIT LAMPS & LIGHT WORDS (#lamp-lit-0 .. 4)     -->
+          <!-- ======================================================= -->
+
+          <!-- LAMP 0: L - Loving (cx = 56) -->
+          <g id="lamp-lit-0" class="lay lamp-lit">
+            <circle cx="56" cy="154" r="52" fill="url(#lamp-halo)"/>
+            <circle cx="56" cy="156" r="28" fill="#FFE694" opacity="0.35"/>
+            <!-- Brass stand & candle pillar -->
+            <ellipse cx="56" cy="201" rx="18" ry="3.5" fill="#D99B26" stroke="#8C5A08" stroke-width="1"/>
+            <rect x="45" y="175" width="22" height="25" rx="3.5" fill="url(#candle-body-grad)" stroke="#C28B2C" stroke-width="1.2"/>
+            <ellipse cx="56" cy="175" rx="11" ry="2.5" fill="#FFFDF7" stroke="#D49E3A" stroke-width="0.9"/>
+            <line x1="56" y1="170" x2="56" y2="175" stroke="#3A2814" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- Living flame -->
+            <g class="flame-core">
+              <path d="M 56 146 C 48 156, 49 169, 56 171 C 63 169, 64 156, 56 146 Z" fill="#F59E0B"/>
+              <path d="M 56 152 C 51.5 159, 52 168, 56 169.5 C 60 168, 60.5 159, 56 152 Z" fill="#FFF8C9"/>
+            </g>
+            <!-- L Medallion above flame -->
+            <circle cx="56" cy="127" r="14.5" fill="#FFF9E6" stroke="#D8961C" stroke-width="2"/>
+            <text x="56" y="133.5" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="19" font-weight="700" fill="#7A4700">L</text>
+            <!-- Glowing word plaque below lamp -->
+            <rect x="19" y="211" width="74" height="22" rx="6" fill="#FFF6DC" stroke="#D8961C" stroke-width="1.5"/>
+            <text x="56" y="225.5" text-anchor="middle" font-size="10.8" font-weight="700" fill="#5C3600">Loving</text>
+          </g>
+
+          <!-- LAMP 1: I - Integrity (cx = 138) -->
+          <g id="lamp-lit-1" class="lay lamp-lit">
+            <circle cx="138" cy="154" r="52" fill="url(#lamp-halo)"/>
+            <circle cx="138" cy="156" r="28" fill="#FFE694" opacity="0.35"/>
+            <ellipse cx="138" cy="201" rx="18" ry="3.5" fill="#D99B26" stroke="#8C5A08" stroke-width="1"/>
+            <rect x="127" y="175" width="22" height="25" rx="3.5" fill="url(#candle-body-grad)" stroke="#C28B2C" stroke-width="1.2"/>
+            <ellipse cx="138" cy="175" rx="11" ry="2.5" fill="#FFFDF7" stroke="#D49E3A" stroke-width="0.9"/>
+            <line x1="138" y1="170" x2="138" y2="175" stroke="#3A2814" stroke-width="1.5" stroke-linecap="round"/>
+            <g class="flame-core">
+              <path d="M 138 146 C 130 156, 131 169, 138 171 C 145 169, 146 156, 138 146 Z" fill="#F59E0B"/>
+              <path d="M 138 152 C 133.5 159, 134 168, 138 169.5 C 142 168, 142.5 159, 138 152 Z" fill="#FFF8C9"/>
+            </g>
+            <circle cx="138" cy="127" r="14.5" fill="#FFF9E6" stroke="#D8961C" stroke-width="2"/>
+            <text x="138" y="133.5" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="19" font-weight="700" fill="#7A4700">I</text>
+            <rect x="101" y="211" width="74" height="22" rx="6" fill="#FFF6DC" stroke="#D8961C" stroke-width="1.5"/>
+            <text x="138" y="225.5" text-anchor="middle" font-size="10.8" font-weight="700" fill="#5C3600">Integrity</text>
+          </g>
+
+          <!-- LAMP 2: G - Grateful (cx = 220) -->
+          <g id="lamp-lit-2" class="lay lamp-lit">
+            <circle cx="220" cy="154" r="52" fill="url(#lamp-halo)"/>
+            <circle cx="220" cy="156" r="28" fill="#FFE694" opacity="0.35"/>
+            <ellipse cx="220" cy="201" rx="18" ry="3.5" fill="#D99B26" stroke="#8C5A08" stroke-width="1"/>
+            <rect x="209" y="175" width="22" height="25" rx="3.5" fill="url(#candle-body-grad)" stroke="#C28B2C" stroke-width="1.2"/>
+            <ellipse cx="220" cy="175" rx="11" ry="2.5" fill="#FFFDF7" stroke="#D49E3A" stroke-width="0.9"/>
+            <line x1="220" y1="170" x2="220" y2="175" stroke="#3A2814" stroke-width="1.5" stroke-linecap="round"/>
+            <g class="flame-core">
+              <path d="M 220 146 C 212 156, 213 169, 220 171 C 227 169, 228 156, 220 146 Z" fill="#F59E0B"/>
+              <path d="M 220 152 C 215.5 159, 216 168, 220 169.5 C 224 168, 224.5 159, 220 152 Z" fill="#FFF8C9"/>
+            </g>
+            <circle cx="220" cy="127" r="14.5" fill="#FFF9E6" stroke="#D8961C" stroke-width="2"/>
+            <text x="220" y="133.5" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="19" font-weight="700" fill="#7A4700">G</text>
+            <rect x="183" y="211" width="74" height="22" rx="6" fill="#FFF6DC" stroke="#D8961C" stroke-width="1.5"/>
+            <text x="220" y="225.5" text-anchor="middle" font-size="10.8" font-weight="700" fill="#5C3600">Grateful</text>
+          </g>
+
+          <!-- LAMP 3: H - Hardworking (cx = 302) -->
+          <g id="lamp-lit-3" class="lay lamp-lit">
+            <circle cx="302" cy="154" r="52" fill="url(#lamp-halo)"/>
+            <circle cx="302" cy="156" r="28" fill="#FFE694" opacity="0.35"/>
+            <ellipse cx="302" cy="201" rx="18" ry="3.5" fill="#D99B26" stroke="#8C5A08" stroke-width="1"/>
+            <rect x="291" y="175" width="22" height="25" rx="3.5" fill="url(#candle-body-grad)" stroke="#C28B2C" stroke-width="1.2"/>
+            <ellipse cx="302" cy="175" rx="11" ry="2.5" fill="#FFFDF7" stroke="#D49E3A" stroke-width="0.9"/>
+            <line x1="302" y1="170" x2="302" y2="175" stroke="#3A2814" stroke-width="1.5" stroke-linecap="round"/>
+            <g class="flame-core">
+              <path d="M 302 146 C 294 156, 295 169, 302 171 C 309 169, 310 156, 302 146 Z" fill="#F59E0B"/>
+              <path d="M 302 152 C 297.5 159, 298 168, 302 169.5 C 306 168, 306.5 159, 302 152 Z" fill="#FFF8C9"/>
+            </g>
+            <circle cx="302" cy="127" r="14.5" fill="#FFF9E6" stroke="#D8961C" stroke-width="2"/>
+            <text x="302" y="133.5" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="19" font-weight="700" fill="#7A4700">H</text>
+            <rect x="265" y="211" width="74" height="22" rx="6" fill="#FFF6DC" stroke="#D8961C" stroke-width="1.5"/>
+            <text x="302" y="225.5" text-anchor="middle" font-size="10.4" font-weight="700" fill="#5C3600">Hardworking</text>
+          </g>
+
+          <!-- LAMP 4: T - Teamwork (cx = 384) -->
+          <g id="lamp-lit-4" class="lay lamp-lit">
+            <circle cx="384" cy="154" r="52" fill="url(#lamp-halo)"/>
+            <circle cx="384" cy="156" r="28" fill="#FFE694" opacity="0.35"/>
+            <ellipse cx="384" cy="201" rx="18" ry="3.5" fill="#D99B26" stroke="#8C5A08" stroke-width="1"/>
+            <rect x="373" y="175" width="22" height="25" rx="3.5" fill="url(#candle-body-grad)" stroke="#C28B2C" stroke-width="1.2"/>
+            <ellipse cx="384" cy="175" rx="11" ry="2.5" fill="#FFFDF7" stroke="#D49E3A" stroke-width="0.9"/>
+            <line x1="384" y1="170" x2="384" y2="175" stroke="#3A2814" stroke-width="1.5" stroke-linecap="round"/>
+            <g class="flame-core">
+              <path d="M 384 146 C 376 156, 377 169, 384 171 C 391 169, 392 156, 384 146 Z" fill="#F59E0B"/>
+              <path d="M 384 152 C 379.5 159, 380 168, 384 169.5 C 388 168, 388.5 159, 384 152 Z" fill="#FFF8C9"/>
+            </g>
+            <circle cx="384" cy="127" r="14.5" fill="#FFF9E6" stroke="#D8961C" stroke-width="2"/>
+            <text x="384" y="133.5" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="19" font-weight="700" fill="#7A4700">T</text>
+            <rect x="347" y="211" width="74" height="22" rx="6" fill="#FFF6DC" stroke="#D8961C" stroke-width="1.5"/>
+            <text x="384" y="225.5" text-anchor="middle" font-size="10.8" font-weight="700" fill="#5C3600">Teamwork</text>
+          </g>
+
+          <!-- ======================================================= -->
+          <!-- ACTIVE LAMP FOCUS RINGS (#focus-0 .. #focus-4)          -->
+          <!-- ======================================================= -->
+          <g id="focus-0" class="lay">
+            <rect x="17" y="209" width="78" height="26" rx="8" fill="none" stroke="#FFE074" stroke-width="2.2"/>
+          </g>
+          <g id="focus-1" class="lay">
+            <rect x="99" y="209" width="78" height="26" rx="8" fill="none" stroke="#FFE074" stroke-width="2.2"/>
+          </g>
+          <g id="focus-2" class="lay">
+            <rect x="181" y="209" width="78" height="26" rx="8" fill="none" stroke="#FFE074" stroke-width="2.2"/>
+          </g>
+          <g id="focus-3" class="lay">
+            <rect x="263" y="209" width="78" height="26" rx="8" fill="none" stroke="#FFE074" stroke-width="2.2"/>
+          </g>
+          <g id="focus-4" class="lay">
+            <rect x="345" y="209" width="78" height="26" rx="8" fill="none" stroke="#FFE074" stroke-width="2.2"/>
+          </g>
+
+          <!-- ======================================================= -->
+          <!-- THE 5 WOVEN BASKETS COVERING THE LAMPS (#basket-0 .. 4) -->
+          <!-- ======================================================= -->
+
+          <!-- BASKET 0: Selfish (cx = 56) -->
+          <g id="basket-0" class="lay basket-cover is-on">
+            <!-- Top wicker loop handle -->
+            <path d="M 48 122 C 48 113, 64 113, 64 122" fill="none" stroke="#8C7355" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Woven bushel dome -->
+            <path d="M 31 124 Q 56 118 81 124 L 89 198 L 23 198 Z" fill="url(#basket-weave-grad)" stroke="#756048" stroke-width="1.3" stroke-linejoin="round"/>
+            <!-- Horizontal wicker weave bands -->
+            <path d="M 29 138 Q 56 134 83 138 M 27 153 Q 56 149 85 153 M 25 168 Q 56 164 87 168 M 24 183 Q 56 180 88 183" fill="none" stroke="#5E4C39" stroke-width="1.1"/>
+            <!-- Vertical stave ribs -->
+            <path d="M 39 122 L 34 197 M 50 121 L 48 197 M 62 121 L 64 197 M 73 122 L 78 197" fill="none" stroke="#524231" stroke-width="1"/>
+            <!-- Braided bottom rim -->
+            <rect x="21" y="195" width="70" height="6.5" rx="3.2" fill="#4D3E2E" stroke="#856D52" stroke-width="1.1"/>
+            <!-- Subtle chink of golden flame glow under the rim -->
+            <ellipse cx="56" cy="202" rx="16" ry="2" fill="#FFB938" opacity="0.55"/>
+            <!-- Upward pull cue chevron -->
+            <path d="M 52 132 L 56 128 L 60 132" fill="none" stroke="#C8B294" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Dark habit label plate on the basket -->
+            <rect x="24" y="147" width="64" height="30" rx="5.5" fill="#1B1815" stroke="#7A654B" stroke-width="1.1"/>
+            <text x="56" y="165.5" text-anchor="middle" font-size="10.2" font-weight="700" fill="#F0E6D8">Selfish</text>
+          </g>
+
+          <!-- BASKET 1: Cutting corners (cx = 138) -->
+          <g id="basket-1" class="lay basket-cover is-on">
+            <path d="M 130 122 C 130 113, 146 113, 146 122" fill="none" stroke="#8C7355" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M 113 124 Q 138 118 163 124 L 171 198 L 105 198 Z" fill="url(#basket-weave-grad)" stroke="#756048" stroke-width="1.3" stroke-linejoin="round"/>
+            <path d="M 111 138 Q 138 134 165 138 M 109 153 Q 138 149 167 153 M 107 168 Q 138 164 169 168 M 106 183 Q 138 180 170 183" fill="none" stroke="#5E4C39" stroke-width="1.1"/>
+            <path d="M 121 122 L 116 197 M 132 121 L 130 197 M 144 121 L 146 197 M 155 122 L 160 197" fill="none" stroke="#524231" stroke-width="1"/>
+            <rect x="103" y="195" width="70" height="6.5" rx="3.2" fill="#4D3E2E" stroke="#856D52" stroke-width="1.1"/>
+            <ellipse cx="138" cy="202" rx="16" ry="2" fill="#FFB938" opacity="0.55"/>
+            <path d="M 134 132 L 138 128 L 142 132" fill="none" stroke="#C8B294" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="106" y="147" width="64" height="30" rx="5.5" fill="#1B1815" stroke="#7A654B" stroke-width="1.1"/>
+            <text x="138" y="159.5" text-anchor="middle" font-size="9.6" font-weight="700" fill="#F0E6D8">Cutting</text>
+            <text x="138" y="171" text-anchor="middle" font-size="9.6" font-weight="700" fill="#F0E6D8">corners</text>
+          </g>
+
+          <!-- BASKET 2: Complaining (cx = 220) -->
+          <g id="basket-2" class="lay basket-cover is-on">
+            <path d="M 212 122 C 212 113, 228 113, 228 122" fill="none" stroke="#8C7355" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M 195 124 Q 220 118 245 124 L 253 198 L 187 198 Z" fill="url(#basket-weave-grad)" stroke="#756048" stroke-width="1.3" stroke-linejoin="round"/>
+            <path d="M 193 138 Q 220 134 247 138 M 191 153 Q 220 149 249 153 M 189 168 Q 220 164 251 168 M 188 183 Q 220 180 252 183" fill="none" stroke="#5E4C39" stroke-width="1.1"/>
+            <path d="M 203 122 L 198 197 M 214 121 L 212 197 M 226 121 L 228 197 M 237 122 L 242 197" fill="none" stroke="#524231" stroke-width="1"/>
+            <rect x="185" y="195" width="70" height="6.5" rx="3.2" fill="#4D3E2E" stroke="#856D52" stroke-width="1.1"/>
+            <ellipse cx="220" cy="202" rx="16" ry="2" fill="#FFB938" opacity="0.55"/>
+            <path d="M 216 132 L 220 128 L 224 132" fill="none" stroke="#C8B294" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="188" y="147" width="64" height="30" rx="5.5" fill="#1B1815" stroke="#7A654B" stroke-width="1.1"/>
+            <text x="220" y="165.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#F0E6D8">Complaining</text>
+          </g>
+
+          <!-- BASKET 3: Lazy (cx = 302) -->
+          <g id="basket-3" class="lay basket-cover is-on">
+            <path d="M 294 122 C 294 113, 310 113, 310 122" fill="none" stroke="#8C7355" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M 277 124 Q 302 118 327 124 L 335 198 L 269 198 Z" fill="url(#basket-weave-grad)" stroke="#756048" stroke-width="1.3" stroke-linejoin="round"/>
+            <path d="M 275 138 Q 302 134 329 138 M 273 153 Q 302 149 331 153 M 271 168 Q 302 164 333 168 M 270 183 Q 302 180 334 183" fill="none" stroke="#5E4C39" stroke-width="1.1"/>
+            <path d="M 285 122 L 280 197 M 296 121 L 294 197 M 308 121 L 310 197 M 319 122 L 324 197" fill="none" stroke="#524231" stroke-width="1"/>
+            <rect x="267" y="195" width="70" height="6.5" rx="3.2" fill="#4D3E2E" stroke="#856D52" stroke-width="1.1"/>
+            <ellipse cx="302" cy="202" rx="16" ry="2" fill="#FFB938" opacity="0.55"/>
+            <path d="M 298 132 L 302 128 L 306 132" fill="none" stroke="#C8B294" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="270" y="147" width="64" height="30" rx="5.5" fill="#1B1815" stroke="#7A654B" stroke-width="1.1"/>
+            <text x="302" y="165.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#F0E6D8">Lazy</text>
+          </g>
+
+          <!-- BASKET 4: Lone wolf (cx = 384) -->
+          <g id="basket-4" class="lay basket-cover is-on">
+            <path d="M 376 122 C 376 113, 392 113, 392 122" fill="none" stroke="#8C7355" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M 359 124 Q 384 118 409 124 L 417 198 L 351 198 Z" fill="url(#basket-weave-grad)" stroke="#756048" stroke-width="1.3" stroke-linejoin="round"/>
+            <path d="M 357 138 Q 384 134 411 138 M 355 153 Q 384 149 413 153 M 353 168 Q 384 164 415 168 M 352 183 Q 384 180 416 183" fill="none" stroke="#5E4C39" stroke-width="1.1"/>
+            <path d="M 367 122 L 362 197 M 378 121 L 376 197 M 390 121 L 392 197 M 401 122 L 406 197" fill="none" stroke="#524231" stroke-width="1"/>
+            <rect x="349" y="195" width="70" height="6.5" rx="3.2" fill="#4D3E2E" stroke="#856D52" stroke-width="1.1"/>
+            <ellipse cx="384" cy="202" rx="16" ry="2" fill="#FFB938" opacity="0.55"/>
+            <path d="M 380 132 L 384 128 L 388 132" fill="none" stroke="#C8B294" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="352" y="147" width="64" height="30" rx="5.5" fill="#1B1815" stroke="#7A654B" stroke-width="1.1"/>
+            <text x="384" y="165.5" text-anchor="middle" font-size="10.2" font-weight="700" fill="#F0E6D8">Lone wolf</text>
+          </g>
+
+          <!-- Darkness overlay veil (fades down step-by-step as baskets are removed) -->
+          <g id="dark-veil" class="lay is-on">
+            <rect id="dark-veil-rect" x="0" y="0" width="440" height="256" fill="#0B0F18" opacity="0.22"/>
+          </g>
+
+          <!-- Step 2 In the Dark prompt pill -->
+          <g id="focus-dark" class="lay">
+            <g transform="translate(102, 237)">
+              <rect width="236" height="16" rx="8" fill="rgba(18, 22, 31, 0.88)" stroke="#6E5B45" stroke-width="0.9"/>
+              <text x="118" y="11.2" text-anchor="middle" font-size="8.8" font-weight="600" fill="#EAD9BC" letter-spacing="0.04em">Lift any basket to let the light shine</text>
+            </g>
+          </g>
+
+          <!-- Interactive Basket / Lamp Hit Targets (Keyboard & Pointer Accessible) -->
+          <g id="win-hits">
+            <rect id="win-hit-0" class="win-hit" data-win="0" x="17" y="110" width="78" height="126" rx="8" role="button" tabindex="0" aria-label="Selfish basket over Loving lamp"/>
+            <rect id="win-hit-1" class="win-hit" data-win="1" x="99" y="110" width="78" height="126" rx="8" role="button" tabindex="0" aria-label="Cutting corners basket over Integrity lamp"/>
+            <rect id="win-hit-2" class="win-hit" data-win="2" x="181" y="110" width="78" height="126" rx="8" role="button" tabindex="0" aria-label="Complaining basket over Grateful lamp"/>
+            <rect id="win-hit-3" class="win-hit" data-win="3" x="263" y="110" width="78" height="126" rx="8" role="button" tabindex="0" aria-label="Lazy basket over Hardworking lamp"/>
+            <rect id="win-hit-4" class="win-hit" data-win="4" x="345" y="110" width="78" height="126" rx="8" role="button" tabindex="0" aria-label="Lone wolf basket over Teamwork lamp"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <section class="verse-card" aria-live="polite">
       <div class="verse-card-content" id="card-content">
-        <h2 class="card-heading" id="card-heading"></h2>
-        <p class="card-verse" id="card-verse"><span id="verse-text"></span><span class="verse-ref" id="verse-ref"></span></p>
-        <p class="card-note" id="card-note"></p>
+        <div class="step-header">
+          <h2 class="step-title" id="card-heading">Go Be a Light</h2>
+        </div>
+        <div class="verse-block" id="verse-block">
+          <p class="verse-text">
+            <span id="card-verse">"You are the light of the world. A city set on a hill cannot be hidden."</span>
+            <span class="verse-ref" id="card-ref">Matthew 5:14</span>
+          </p>
+        </div>
+        <p class="step-note" id="card-note">Your 2nd Space is waiting for your light.</p>
       </div>
-    </div>
-    <div class="nav-bar">
-      <button type="button" class="nav-btn" id="prev-btn">&larr; Back</button>
-      <span class="step-count" id="step-count"></span>
-      <button type="button" class="nav-btn primary" id="next-btn">Next &rarr;</button>
-    </div>
-  </section>
-  <p class="visually-hidden" id="status" aria-live="polite"></p>
-</main>
-<script>
-(function () {
-  'use strict';
-  var STEPS = [
-  {
-    "heading": "Go Be a Light",
-    "dotLabel": "Start: Go Be a Light",
-    "verse": "\"You are the light of the world. A city set on a hill cannot be hidden.\"",
-    "ref": "Matthew 5:14",
-    "note": "Your 2nd Space is waiting for your light.",
-    "accent": "#2C2416",
-    "accentDark": "#2C2416",
-    "on": [],
-    "desc": "An empty page."
-  },
-  {
-    "heading": "Your Three Spaces",
-    "dotLabel": "Step 1: Your Three Spaces",
-    "verse": "\"So teach us to number our days that we may get a heart of wisdom.\"",
-    "ref": "Psalm 90:12",
-    "note": "Home is your 1st Space, work or school your 2nd, and everywhere else your 3rd. Most of your waking week happens in your 2nd Space.",
-    "accent": "#1F684A",
-    "accentDark": "#164E37",
-    "on": [
-      "spaces"
-    ],
-    "desc": "Three boxes sized by waking hours: home, work or school, and everywhere else. Work or school is the largest."
-  },
-  {
-    "heading": "In the Dark",
-    "dotLabel": "Step 2: In the Dark",
-    "verse": "\"The light shines in the darkness, and the darkness has not overcome it.\"",
-    "ref": "John 1:5",
-    "note": "Every workplace and classroom has its dark habits. Touch a window to turn on a light.",
-    "accent": "#5A4E3C",
-    "accentDark": "#3F3629",
-    "on": [
-      "night",
-      "winDark0",
-      "winDark1",
-      "winDark2",
-      "winDark3",
-      "winDark4"
-    ],
-    "desc": "A building at night with five dark windows reading Selfish, Cutting corners, Complaining, Lazy, and Lone wolf."
-  },
-  {
-    "heading": "Loving",
-    "dotLabel": "Step 3: Loving",
-    "verse": "\"Let each of you look not only to his own interests, but also to the interests of others.\"",
-    "ref": "Philippians 2:4",
-    "note": "Selfish becomes loving. Love shows up as respect for everyone, from the boss to the new kid.",
-    "accent": "#A8760A",
-    "accentDark": "#7D5604",
-    "on": [
-      "night",
-      "winLit0",
-      "winDark1",
-      "winDark2",
-      "winDark3",
-      "winDark4"
-    ],
-    "desc": "The Loving window lights up gold. 1 of 5 windows are lit."
-  },
-  {
-    "heading": "Integrity",
-    "dotLabel": "Step 4: Integrity",
-    "verse": "\"Whoever walks in integrity walks securely.\"",
-    "ref": "Proverbs 10:9",
-    "note": "Cutting corners becomes integrity: the same person when no one is watching, someone others can depend on.",
-    "accent": "#A8760A",
-    "accentDark": "#7D5604",
-    "on": [
-      "night",
-      "winLit0",
-      "winLit1",
-      "winDark2",
-      "winDark3",
-      "winDark4"
-    ],
-    "desc": "The Integrity window lights up gold. 2 of 5 windows are lit."
-  },
-  {
-    "heading": "Grateful",
-    "dotLabel": "Step 5: Grateful",
-    "verse": "\"Do all things without grumbling or disputing... among whom you shine as lights in the world.\"",
-    "ref": "Philippians 2:14-15",
-    "note": "Complaining becomes grateful.",
-    "accent": "#A8760A",
-    "accentDark": "#7D5604",
-    "on": [
-      "night",
-      "winLit0",
-      "winLit1",
-      "winLit2",
-      "winDark3",
-      "winDark4"
-    ],
-    "desc": "The Grateful window lights up gold. 3 of 5 windows are lit."
-  },
-  {
-    "heading": "Hardworking",
-    "dotLabel": "Step 6: Hardworking",
-    "verse": "\"Whatever you do, work heartily, as for the Lord and not for men.\"",
-    "ref": "Colossians 3:23",
-    "note": "Lazy becomes hardworking.",
-    "accent": "#A8760A",
-    "accentDark": "#7D5604",
-    "on": [
-      "night",
-      "winLit0",
-      "winLit1",
-      "winLit2",
-      "winLit3",
-      "winDark4"
-    ],
-    "desc": "The Hardworking window lights up gold. 4 of 5 windows are lit."
-  },
-  {
-    "heading": "Teamwork",
-    "dotLabel": "Step 7: Teamwork",
-    "verse": "\"Two are better than one, because they have a good reward for their toil.\"",
-    "ref": "Ecclesiastes 4:9",
-    "note": "Lone wolf becomes teamwork: you help the people beside you succeed.",
-    "accent": "#A8760A",
-    "accentDark": "#7D5604",
-    "on": [
-      "night",
-      "winLit0",
-      "winLit1",
-      "winLit2",
-      "winLit3",
-      "winLit4"
-    ],
-    "desc": "The Teamwork window lights up gold. All five windows are lit."
-  },
-  {
-    "heading": "Go Be a Light",
-    "dotLabel": "Step 8: Go Be a Light",
-    "verse": "\"A city set on a hill cannot be hidden.\"",
-    "ref": "Matthew 5:14",
-    "note": "Loving, Integrity, Grateful, Hardworking, Teamwork. Jesus is the light, and you carry it. Go be a light.",
-    "accent": "#A8760A",
-    "accentDark": "#7D5604",
-    "on": [
-      "night",
-      "winLit0",
-      "winLit1",
-      "winLit2",
-      "winLit3",
-      "winLit4",
-      "spark"
-    ],
-    "desc": "The first letters of the five lit windows spell LIGHT, framed in gold, and windows in the city behind begin to glow."
-  }
-];
-  var LAYERS = ["spaces", "night", "winDark0", "winDark1", "winDark2", "winDark3", "winDark4", "winLit0", "winLit1", "winLit2", "winLit3", "winLit4", "spark"];
-  var current = 0;
-  var svgDesc = document.getElementById('fy-svg-desc');
-  var stripEl = document.getElementById('step-strip');
-  var cardContent = document.getElementById('card-content');
-  var headingEl = document.getElementById('card-heading');
-  var verseWrap = document.getElementById('card-verse');
-  var verseText = document.getElementById('verse-text');
-  var verseRef = document.getElementById('verse-ref');
-  var noteEl = document.getElementById('card-note');
-  var prevBtn = document.getElementById('prev-btn');
-  var nextBtn = document.getElementById('next-btn');
-  var countEl = document.getElementById('step-count');
-  var statusEl = document.getElementById('status');
-  var dots = [];
-  STEPS.forEach(function (st, idx) {
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'step-dot';
-    btn.style.setProperty('--dot-color', st.accent);
-    btn.setAttribute('aria-label', st.dotLabel);
-    btn.setAttribute('aria-pressed', 'false');
-    var fill = document.createElement('span');
-    fill.className = 'step-dot-fill';
-    btn.appendChild(fill);
-    btn.addEventListener('click', function () { goTo(idx, true); });
-    stripEl.appendChild(btn);
-    dots.push(btn);
-  });
-  function applyCard(st) {
-    headingEl.textContent = st.heading;
-    verseText.textContent = st.verse + ' ';
-    verseRef.textContent = st.ref;
-    noteEl.textContent = st.note;
-  }
-  function applyScene(st) {
-    LAYERS.forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) el.classList.toggle('is-on', st.on.indexOf(id) !== -1);
-    });
-    svgDesc.textContent = st.desc;
-  }
-  function goTo(idx, announce) {
-    current = Math.max(0, Math.min(STEPS.length - 1, idx));
-    var st = STEPS[current];
-    document.documentElement.style.setProperty('--step-color', st.accent);
-    document.documentElement.style.setProperty('--step-dark', st.accentDark);
-    applyScene(st);
-    applyCard(st);
-    dots.forEach(function (btn, i) {
-      btn.classList.toggle('active', i === current);
-      btn.classList.toggle('passed', i < current);
-      btn.setAttribute('aria-pressed', i === current ? 'true' : 'false');
-    });
-    prevBtn.disabled = current === 0;
-    nextBtn.textContent = current === 0 ? 'Begin →' : (current === STEPS.length - 1 ? '↻ Start Over' : 'Next →');
-    var label = current === 0 ? 'Start' : ('Step ' + current + ' of ' + (STEPS.length - 1));
-    countEl.textContent = label;
-    if (announce) statusEl.textContent = label + ': ' + st.heading;
-  }
-  prevBtn.addEventListener('click', function () { if (current > 0) goTo(current - 1, true); });
-  nextBtn.addEventListener('click', function () { goTo(current === STEPS.length - 1 ? 0 : current + 1, true); });
-  var lastW = window.innerWidth, measuredW = 0;
-  function fitCardHeight() {
-    var w = cardContent.clientWidth;
-    if (w > 0 && w === measuredW) return;
-    measuredW = w;
-    var tallest = 0;
-    document.documentElement.style.setProperty('--card-h', '0px');
-    STEPS.forEach(function (st) { applyCard(st); tallest = Math.max(tallest, cardContent.offsetHeight); });
-    applyCard(STEPS[current]);
-    document.documentElement.style.setProperty('--card-h', Math.max(112, tallest) + 'px');
-  }
-  var resizeTimer = null;
-  window.addEventListener('resize', function () {
-    if (window.innerWidth === lastW) return;
-    lastW = window.innerWidth;
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(fitCardHeight, 140);
-  });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCardHeight);
-  document.querySelectorAll('[data-goto]').forEach(function (el) {
-    var go = function () { goTo(parseInt(el.getAttribute('data-goto'), 10), true); };
-    el.addEventListener('click', go);
-    el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
-  });
-  goTo(0, false);
-  fitCardHeight();
-})();
-</script>
+    </section>
+
+    <nav class="controls" aria-label="Step navigation">
+      <button type="button" class="nav-btn" id="prev-btn" disabled>&larr; Back</button>
+      <div class="dots" id="dots-wrap" role="tablist" aria-label="Steps"></div>
+      <button type="button" class="nav-btn primary" id="next-btn">Begin &rarr;</button>
+    </nav>
+  </main>
+
+  <script>
+    (function () {
+      const STEPS = [
+        {
+          title: 'Go Be a Light',
+          verse: '"You are the light of the world. A city set on a hill cannot be hidden."',
+          ref: 'Matthew 5:14',
+          note: 'Your 2nd Space is waiting for your light.',
+          nextLabel: 'Begin \u2192'
+        },
+        {
+          title: 'Your Three Spaces',
+          verse: '"So teach us to number our days that we may get a heart of wisdom."',
+          ref: 'Psalm 90:12',
+          note: 'Roughly 50 waking hours a week are spent at work or school. That is not wasted time. It is your primary mission field.',
+          nextLabel: 'Next \u2192'
+        },
+        {
+          title: 'In the Dark',
+          verse: '"The light shines in the darkness, and the darkness has not overcome it."',
+          ref: 'John 1:5',
+          note: 'Selfish, cutting corners, complaining, lazy, lone wolf. This is what a workplace looks like in the dark.',
+          nextLabel: 'Next \u2192'
+        },
+        {
+          title: 'Loving',
+          verse: '"Let each of you look not only to his own interests, but also to the interests of others."',
+          ref: 'Philippians 2:4',
+          note: 'Selfish becomes loving. Love shows up as respect for everyone, from the boss to the new kid.',
+          nextLabel: 'Next \u2192'
+        },
+        {
+          title: 'Integrity',
+          verse: '"Whoever walks in integrity walks securely, but he who makes his ways crooked will be found out."',
+          ref: 'Proverbs 10:9',
+          note: 'Cutting corners becomes integrity: the same person when no one is watching, someone others can depend on.',
+          nextLabel: 'Next \u2192'
+        },
+        {
+          title: 'Grateful',
+          verse: '"Do all things without grumbling or disputing, that you may be blameless and innocent... among whom you shine as lights in the world,"',
+          ref: 'Philippians 2:14-15',
+          note: 'Complaining becomes grateful.',
+          nextLabel: 'Next \u2192'
+        },
+        {
+          title: 'Hardworking',
+          verse: '"Whatever you do, work heartily, as for the Lord and not for men,"',
+          ref: 'Colossians 3:23',
+          note: 'Lazy becomes hardworking.',
+          nextLabel: 'Next \u2192'
+        },
+        {
+          title: 'Teamwork',
+          verse: '"Two are better than one, because they have a good reward for their toil."',
+          ref: 'Ecclesiastes 4:9',
+          note: 'Lone wolf becomes teamwork: you help the people beside you succeed.',
+          nextLabel: 'Next \u2192'
+        },
+        {
+          title: 'Go Be a Light',
+          verse: '"You are the light of the world. A city set on a hill cannot be hidden."',
+          ref: 'Matthew 5:14',
+          note: 'Loving, Integrity, Grateful, Hardworking, Teamwork. Jesus is the light, and you carry it. Go be a light.',
+          nextLabel: 'Start Over \u21BA'
+        }
+      ];
+
+      let current = 0;
+      let uncovered = [false, false, false, false, false];
+      let focusedLamp = -1;
+
+      const shellEl = document.querySelector('.widget-shell');
+      const cardContent = document.getElementById('card-content');
+      const titleEl = document.getElementById('card-heading');
+      const verseBlockEl = document.getElementById('verse-block');
+      const verseEl = document.getElementById('card-verse');
+      const refEl = document.getElementById('card-ref');
+      const noteEl = document.getElementById('card-note');
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const dotsWrap = document.getElementById('dots-wrap');
+      const darkVeilRect = document.getElementById('dark-veil-rect');
+      const hillWarmOverlay = document.getElementById('hill-warm-overlay');
+      const statusPillBg = document.getElementById('status-pill-bg');
+      const statusPillText = document.getElementById('status-pill-text');
+
+      // Build step dots
+      STEPS.forEach((s, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'dot-btn';
+        btn.setAttribute('aria-label', 'Step ' + (idx + 1) + ': ' + s.title);
+        const pip = document.createElement('span');
+        pip.className = 'dot-pip';
+        btn.appendChild(pip);
+        btn.addEventListener('click', () => goToStep(idx));
+        dotsWrap.appendChild(btn);
+      });
+
+      function setLayerOn(id, isOn) {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('is-on', Boolean(isOn));
+      }
+
+      function syncSceneLayers() {
+        const isSpaces = current === 1;
+        setLayerOn('lay-spaces', isSpaces);
+        setLayerOn('lay-scene', !isSpaces);
+        setLayerOn('lay-opening-cue', current === 0 && uncovered.every(v => !v));
+
+        if (isSpaces) {
+          for (let k = 0; k < 5; k++) {
+            setLayerOn('basket-' + k, false);
+            setLayerOn('lamp-lit-' + k, false);
+            setLayerOn('city-cluster-' + k, false);
+            setLayerOn('focus-' + k, false);
+            setLayerOn('room-glow-' + (k + 1), false);
+          }
+          setLayerOn('dark-veil', false);
+          setLayerOn('focus-dark', false);
+          setLayerOn('city-finale', false);
+          return;
+        }
+
+        const litCount = uncovered.filter(Boolean).length;
+
+        // Toggle each basket and lit lamp + hilltop city cluster
+        for (let k = 0; k < 5; k++) {
+          const isLit = uncovered[k];
+          setLayerOn('basket-' + k, !isLit);
+          setLayerOn('lamp-lit-' + k, isLit);
+          setLayerOn('city-cluster-' + k, isLit);
+          setLayerOn('focus-' + k, focusedLamp === k && current !== 8);
+
+          const hit = document.getElementById('win-hit-' + k);
+          if (hit) {
+            hit.setAttribute('aria-pressed', isLit ? 'true' : 'false');
+          }
+        }
+
+        // Progressive room & sky illumination (1..5)
+        for (let g = 1; g <= 5; g++) {
+          setLayerOn('room-glow-' + g, litCount === g);
+        }
+
+        // Progressive darkness retreat based on how many baskets are removed
+        const darkOpacities = [0.28, 0.21, 0.15, 0.09, 0.04, 0];
+        if (darkVeilRect) {
+          darkVeilRect.setAttribute('opacity', String(darkOpacities[litCount]));
+        }
+        setLayerOn('dark-veil', litCount < 5);
+
+        if (hillWarmOverlay) {
+          const hillOpacities = [0.12, 0.28, 0.44, 0.62, 0.80, 0.96];
+          hillWarmOverlay.setAttribute('opacity', String(hillOpacities[litCount]));
+        }
+
+        // Status pill text & warmth
+        if (statusPillText && statusPillBg) {
+          if (litCount === 0) {
+            statusPillText.textContent = 'CITY ON A HILL \u00B7 0 OF 5 LAMPS LIT';
+            statusPillText.setAttribute('fill', '#F3E5C8');
+            statusPillBg.setAttribute('fill', 'rgba(22, 27, 38, 0.86)');
+            statusPillBg.setAttribute('stroke', '#635645');
+          } else if (litCount < 5) {
+            statusPillText.textContent = 'BASKETS LIFTED \u00B7 ' + litCount + ' OF 5 LAMPS SHINING';
+            statusPillText.setAttribute('fill', '#FFF3CE');
+            statusPillBg.setAttribute('fill', 'rgba(44, 33, 18, 0.88)');
+            statusPillBg.setAttribute('stroke', '#C9922C');
+          } else {
+            statusPillText.textContent = 'A CITY ON A HILL \u00B7 ALL 5 SHINING';
+            statusPillText.setAttribute('fill', '#523400');
+            statusPillBg.setAttribute('fill', '#FFF6DC');
+            statusPillBg.setAttribute('stroke', '#D4941C');
+          }
+        }
+
+        setLayerOn('focus-dark', current === 2 && litCount === 0);
+        setLayerOn('city-finale', current === 8);
+      }
+
+      function renderCardAndControls() {
+        const s = STEPS[current];
+        titleEl.textContent = s.title;
+        if (s.verse) {
+          verseBlockEl.style.display = '';
+          verseEl.textContent = s.verse;
+          refEl.textContent = s.ref;
+        } else {
+          verseBlockEl.style.display = 'none';
+          verseEl.textContent = '';
+          refEl.textContent = '';
+        }
+        noteEl.textContent = s.note;
+
+        prevBtn.disabled = current === 0;
+        nextBtn.textContent = s.nextLabel;
+
+        const dotBtns = dotsWrap.querySelectorAll('.dot-btn');
+        dotBtns.forEach((btn, idx) => {
+          if (idx === current) {
+            btn.setAttribute('aria-current', 'step');
+          } else {
+            btn.removeAttribute('aria-current');
+          }
+        });
+
+        const hitsWrap = document.getElementById('win-hits');
+        if (hitsWrap) {
+          hitsWrap.style.pointerEvents = current === 1 ? 'none' : 'all';
+        }
+      }
+
+      function goToStep(idx) {
+        current = Math.max(0, Math.min(STEPS.length - 1, idx));
+        if (current <= 2) {
+          uncovered = [false, false, false, false, false];
+          focusedLamp = -1;
+        } else if (current >= 3 && current <= 7) {
+          const upto = current - 3;
+          uncovered = [0, 1, 2, 3, 4].map(k => k <= upto);
+          focusedLamp = upto;
+        } else if (current === 8) {
+          uncovered = [true, true, true, true, true];
+          focusedLamp = -1;
+        }
+        renderCardAndControls();
+        syncSceneLayers();
+      }
+
+      function handleBasketClick(lampIdx) {
+        if (current === 1) return;
+        if (current === 0) {
+          // Clicking a basket directly on the opening screen starts lifting baskets immediately
+          uncovered = [false, false, false, false, false];
+        }
+        if (!uncovered[lampIdx]) {
+          // Pull this basket off the lamp while preserving any other baskets already removed
+          uncovered[lampIdx] = true;
+          focusedLamp = lampIdx;
+          current = 3 + lampIdx;
+        } else if (current !== 3 + lampIdx) {
+          // Focus this already-lit lamp's teaching card
+          focusedLamp = lampIdx;
+          current = 3 + lampIdx;
+        } else {
+          // Toggle the basket back onto this lamp so the learner can see the room dim/brighten
+          uncovered[lampIdx] = false;
+          const remainingLit = uncovered.findIndex(Boolean);
+          if (remainingLit === -1) {
+            focusedLamp = -1;
+            current = 2;
+          } else {
+            focusedLamp = remainingLit;
+          }
+        }
+        renderCardAndControls();
+        syncSceneLayers();
+      }
+
+      document.querySelectorAll('.win-hit').forEach(hit => {
+        const winIdx = parseInt(hit.getAttribute('data-win'), 10);
+        hit.addEventListener('click', () => {
+          handleBasketClick(winIdx);
+        });
+        hit.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleBasketClick(winIdx);
+          }
+        });
+      });
+
+      prevBtn.addEventListener('click', () => {
+        if (current > 0) goToStep(current - 1);
+      });
+
+      nextBtn.addEventListener('click', () => {
+        if (current < STEPS.length - 1) {
+          goToStep(current + 1);
+        } else {
+          goToStep(0);
+        }
+      });
+
+      function lockCardHeight() {
+        cardContent.style.setProperty('--card-h', 'auto');
+        const savedTitle = titleEl.textContent;
+        const savedVerseDisplay = verseBlockEl.style.display;
+        const savedVerse = verseEl.textContent;
+        const savedRef = refEl.textContent;
+        const savedNote = noteEl.textContent;
+
+        let maxH = 0;
+        for (const s of STEPS) {
+          titleEl.textContent = s.title;
+          if (s.verse) {
+            verseBlockEl.style.display = '';
+            verseEl.textContent = s.verse;
+            refEl.textContent = s.ref;
+          } else {
+            verseBlockEl.style.display = 'none';
+            verseEl.textContent = '';
+            refEl.textContent = '';
+          }
+          noteEl.textContent = s.note;
+          const h = Math.ceil(cardContent.getBoundingClientRect().height);
+          if (h > maxH) maxH = h;
+        }
+
+        titleEl.textContent = savedTitle;
+        verseBlockEl.style.display = savedVerseDisplay;
+        verseEl.textContent = savedVerse;
+        refEl.textContent = savedRef;
+        noteEl.textContent = savedNote;
+        if (maxH > 0) {
+          cardContent.style.setProperty('--card-h', maxH + 'px');
+        }
+      }
+
+      // Pause flame animation when offscreen
+      if (shellEl) {
+        shellEl.addEventListener('contentvisibilityautostatechange', (e) => {
+          shellEl.classList.toggle('is-offscreen', Boolean(e.skipped));
+        });
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+              shellEl.classList.toggle('is-offscreen', !entry.isIntersecting);
+            }
+          });
+          io.observe(shellEl);
+        }
+      }
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(lockCardHeight, 100);
+      });
+
+      lockCardHeight();
+      goToStep(0);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(lockCardHeight);
+      }
+    })();
+  </script>
 </body>
 </html>

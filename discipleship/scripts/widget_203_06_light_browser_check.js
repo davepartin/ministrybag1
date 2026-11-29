@@ -31,6 +31,28 @@ const W = [['go-be-a-light', 9, '#203-6']];
       await p.locator('#prev-btn').click(); await p.waitForTimeout(motion === 'reduce' ? 60 : 700);
       ck(`${file} ${w} back restores prior state`, await p.evaluate(() => [...document.querySelectorAll('.lay.is-on')].map(e => e.id).join(',')) === states[steps - 2]);
       if (motion === 'reduce') ck(`${file} ${w} reduced motion has no transitions`, await p.evaluate(() => [...document.querySelectorAll('.lay')].every(e => getComputedStyle(e).transitionDuration.split(',').every(d => parseFloat(d) === 0))));
+      // Test direct basket removal in custom order (Basket 2 Complaining -> Grateful, then Basket 4 Lone wolf -> Teamwork)
+      await p.goto(`${BASE}/widgets/${file}.html`, { waitUntil: 'networkidle' });
+      await p.locator('#win-hit-2').click();
+      await p.waitForTimeout(motion === 'reduce' ? 60 : 200);
+      const b1 = await p.evaluate(() => ({
+        head: document.getElementById('card-heading').textContent,
+        basketOff: !document.getElementById('basket-2').classList.contains('is-on'),
+        lampOn: document.getElementById('lamp-lit-2').classList.contains('is-on'),
+        cityOn: document.getElementById('city-cluster-2').classList.contains('is-on'),
+        glow1: document.getElementById('room-glow-1').classList.contains('is-on'),
+        pill: document.getElementById('status-pill-text').textContent
+      }));
+      ck(`${file} ${w} basket 2 lifts to reveal Grateful lamp and city cluster`, b1.head === 'Grateful' && b1.basketOff && b1.lampOn && b1.cityOn && b1.glow1 && b1.pill.includes('1 OF 5'));
+      await p.locator('#win-hit-4').click();
+      await p.waitForTimeout(motion === 'reduce' ? 60 : 200);
+      const b2 = await p.evaluate(() => ({
+        head: document.getElementById('card-heading').textContent,
+        bothLit: document.getElementById('lamp-lit-2').classList.contains('is-on') && document.getElementById('lamp-lit-4').classList.contains('is-on'),
+        glow2: document.getElementById('room-glow-2').classList.contains('is-on'),
+        pill: document.getElementById('status-pill-text').textContent
+      }));
+      ck(`${file} ${w} second basket click adds to room brightness (2 of 5)`, b2.head === 'Teamwork' && b2.bothLit && b2.glow2 && b2.pill.includes('2 OF 5'));
       ck(`${file} ${w} no errors`, errs.length === 0);
       await ctx.close();
     }
