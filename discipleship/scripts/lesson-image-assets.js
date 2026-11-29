@@ -986,6 +986,36 @@
             }
         ]
     },
+    "images/203-06-city-hill-bw.jpg": {
+        "width": 1792,
+        "height": 1008,
+        "sourceHash": "6eb240e62874a97e8e9b5b8920dd1ebdf0a4cf3d708e7aa7acab2475380aff18",
+        "variants": [
+            {
+                "src": "images/optimized/203-06-city-hill-bw-640.webp",
+                "width": 640
+            },
+            {
+                "src": "images/optimized/203-06-city-hill-bw-1280.webp",
+                "width": 1280
+            }
+        ]
+    },
+    "images/203-06-city-hill-color.jpg": {
+        "width": 1792,
+        "height": 1008,
+        "sourceHash": "2029f93f623b9d34c80a997ba5240bfd7a592ad4ba55869f1f7edd5e9bdbf599",
+        "variants": [
+            {
+                "src": "images/optimized/203-06-city-hill-color-640.webp",
+                "width": 640
+            },
+            {
+                "src": "images/optimized/203-06-city-hill-color-1280.webp",
+                "width": 1280
+            }
+        ]
+    },
     "images/203-06-daniel-window-bw.jpg": {
         "width": 1248,
         "height": 832,
