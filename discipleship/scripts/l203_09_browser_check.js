@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * L-203-09 browser check. The Church Planting, Missions, and Ministry Partners
- * lesson renders, its Your Mission Map widget loads, answers survive navigation and reload, and the
+ * lesson renders, its Hold the Rope widget loads, answers survive navigation and reload, and the
  * page fits phone and laptop widths. Synthetic answers only.
  */
 'use strict';
@@ -9,7 +9,7 @@
 var { chromium } = require('playwright');
 
 var BASE = process.env.L20309_BASE_URL || 'http://127.0.0.1:8765/index.html';
-var IDS = ['203-09-story', '203-09-city', '203-09-plant', '203-09-nations', '203-09-key', '203-09-step', '203-09-prayer'];
+var IDS = ['203-09-story', '203-09-serve', '203-09-plant', '203-09-nations', '203-09-key', '203-09-step', '203-09-prayer'];
 var failed = 0;
 var passed = 0;
 
@@ -31,15 +31,15 @@ function assert(name, condition, detail) {
         page.on('pageerror', function (err) { errors.push(String(err)); });
         await page.goto(BASE + '#203-9', { waitUntil: 'domcontentloaded' });
         await page.waitForSelector('#question-203-203-09-story', { timeout: 20000 });
-        await page.locator('iframe[src*="mission-map"]').scrollIntoViewIfNeeded();
+        await page.locator('iframe[src*="hold-the-rope"]').scrollIntoViewIfNeeded();
         await page.waitForTimeout(600);
         var info = await page.evaluate(function (ids) {
-            var frame = document.querySelector('iframe[src*="mission-map"]');
+            var frame = document.querySelector('iframe[src*="hold-the-rope"]');
             var doc = frame && frame.contentDocument;
             return {
                 present: ids.map(function (id) { return !!document.getElementById('question-203-' + id); }),
                 parable: document.body.textContent.indexOf('The Tentmakers') !== -1,
-                widgetLoaded: !!(doc && doc.querySelector('#tri') && doc.querySelector('[data-control="begin"]')),
+                widgetLoaded: !!(doc && doc.querySelector('#fy-svg') && doc.querySelector('#next-btn')),
                 widgetTitle: doc ? doc.title : '',
                 widgetFits: !!frame && frame.getBoundingClientRect().width <= window.innerWidth,
                 scrollWidth: document.documentElement.scrollWidth,
@@ -48,19 +48,19 @@ function assert(name, condition, detail) {
         }, IDS);
         assert(width + ': all seven 203-09 questions render', info.present.every(Boolean), JSON.stringify(info.present));
         assert(width + ': Priscilla and Aquila story renders', info.parable);
-        assert(width + ': Your Mission Map widget loads within page width', info.widgetLoaded && info.widgetTitle === 'Your Mission Map' && info.widgetFits);
+        assert(width + ': Hold the Rope widget loads within page width', info.widgetLoaded && info.widgetTitle === 'Hold the Rope' && info.widgetFits);
         assert(width + ': page does not scroll sideways', info.scrollWidth <= info.viewport, info.scrollWidth + ' > ' + info.viewport);
 
         if (width === 390) {
-            await page.fill('#question-203-203-09-city', 'SYN city answer\nsecond line');
+            await page.fill('#question-203-203-09-serve', 'SYN serve answer\nsecond line');
             await page.fill('#question-203-203-09-step', 'SYN step');
             await page.goto(BASE + '#203-8', { waitUntil: 'domcontentloaded' });
             await page.waitForTimeout(500);
             await page.goto(BASE + '#203-9', { waitUntil: 'domcontentloaded' });
             await page.reload({ waitUntil: 'domcontentloaded' });
-            await page.waitForSelector('#question-203-203-09-city', { timeout: 20000 });
+            await page.waitForSelector('#question-203-203-09-serve', { timeout: 20000 });
             assert('203-09 answers survive navigation and reload',
-                (await page.inputValue('#question-203-203-09-city')) === 'SYN city answer\nsecond line' &&
+                (await page.inputValue('#question-203-203-09-serve')) === 'SYN serve answer\nsecond line' &&
                 (await page.inputValue('#question-203-203-09-step')) === 'SYN step');
         }
         await page.close();

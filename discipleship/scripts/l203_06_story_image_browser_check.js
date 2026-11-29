@@ -13,7 +13,7 @@ var BASE = process.env.L20306_STORY_BASE_URL || 'http://127.0.0.1:8765/index.htm
 var QUESTION_IDS = [
     '203-06-story',
     '203-06-space',
-    '203-06-faithful',
+    '203-06-wwjd',
     '203-06-people',
     '203-06-key',
     '203-06-step',

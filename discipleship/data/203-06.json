@@ -1,7 +1,7 @@
 {
   "id": "6",
   "title": "Lesson 6: Faith at Work and School",
-  "description": "Most of your waking hours happen at work or school, your 2nd Space. Through Daniel's life in Babylon, you will see that your work matters to God, what it looks like to live faithfully there, and how to bless your one and the people beside you.",
+  "description": "Most of your waking hours happen at work or school, your 2nd Space. Through Daniel's life in Babylon and Jesus' own example, you will see that your work is worship, what Jesus would do in the moments that test you, and how to bless the people beside you.",
   "contents": [
     {
       "label": "Story",
@@ -10,19 +10,19 @@
     },
     {
       "label": "Study",
-      "title": "Your Work Matters",
+      "title": "Your Work Is Worship",
       "anchor": "study"
     },
     {
       "label": "Diagram",
-      "title": "Your Three Spaces",
+      "title": "Your 2nd Space",
       "anchor": "diagram"
     }
   ],
   "blocks": [
     {
       "type": "text",
-      "text": "In the last lesson, you learned to share your story and the story of Jesus. Back in Lesson 1, you saw love move out in circles and wrote names in each one: home, work and school, and your neighborhood. This lesson steps into the work and school circle and carries the BLESS rhythms into your job, your classroom, or whatever work fills your days. God does not wait in the parking lot when you walk through the door."
+      "text": "In the last lesson, you learned to share your story and the story of Jesus. Now you carry everything from these BLESS lessons into the place where you spend most of your waking hours: your job, your classroom, your shift, or the home where you care for kids or an aging parent. This lesson and Lesson 9 are two sides of one coin. Here you will see how to live out your faith right where you already are. In Lesson 9 you will see how God sends His people into His kingdom work around the world."
     },
     {
       "type": "image",
@@ -39,11 +39,7 @@
     },
     {
       "type": "text",
-      "text": "Daniel's story is not mainly about a brave man. It is about a faithful God who was in Babylon before Daniel ever got there. Daniel belonged to God first, and that shaped how he worked, how he spoke, and how he prayed. In Christ, you belong to Him too."
-    },
-    {
-      "type": "text",
-      "text": "You may not feel much like Daniel. Maybe his story brings to mind corners you have cut, a temper you have lost, or a faith you have kept hidden at work. Daniel's God is your God, and He is rich in mercy. Jesus was perfectly faithful in every place He ever worked, and in Him you are forgiven and fully loved. <strong>You do not work for Jesus to earn His love. You get to work for Him because you already have it.</strong>"
+      "text": "Daniel's story is not mainly about a brave man. It is about a faithful God who was in Babylon before Daniel ever got there. You may not feel much like Daniel. Maybe his story brings to mind corners you have cut, a temper you have lost, or a faith you have kept quiet at work. Daniel's God is your God, and He is rich in mercy. In Jesus you are forgiven and fully loved. <strong>You do not work for Jesus to earn His love. You get to work for Him because you already have it.</strong>"
     },
     {
       "type": "question",
@@ -57,22 +53,23 @@
     },
     {
       "type": "text",
-      "text": "Those three circles from Lesson 1 are where most of your life happens, and this lesson calls them your three spaces. Your 1st Space is home. Your 2nd Space is work and school. Your 3rd Space is everywhere else: the gym, the ball field, the coffee shop. Count the hours, and the 2nd Space is where most of your week goes, which means it is where much of your faith is lived and seen. It might be an office, a job site, a classroom, or a home where you care for kids or an aging parent."
+      "text": "Your life happens in three spaces. Your 1st Space is home. Your 2nd Space is work or school. Your 3rd Space is everywhere else: the gym, the ball field, the coffee shop. Count the hours, and after sleep, your 2nd Space is where most of your week goes. It might be an office, a job site, a classroom, or a home where you care for kids or an aging parent. That makes it one of the main places your faith is lived and seen."
     },
     {
       "type": "widget",
-      "src": "widgets/three-spaces.html",
-      "height": "580px",
+      "src": "widgets/second-space.html",
+      "title": "Your 2nd Space",
+      "height": "560px",
       "anchor": "diagram"
     },
     {
       "type": "heading",
-      "text": "Your Work Matters to God",
+      "text": "Your Work Is Worship",
       "anchor": "study"
     },
     {
       "type": "text",
-      "text": "Work did not begin as a punishment. Before anything was broken, God put the first man in the garden <em>\"to work it and keep it\"</em> (Genesis 2:15). Jesus spent most of His adult life as a carpenter (Mark 6:3) before He preached a single sermon. Work is one of the main ways God cares for His world, and one of the main ways you love your neighbor. When a nurse changes a bandage or a teacher explains fractions, God is caring for people through their hands."
+      "text": "Work did not begin as a punishment. Before anything was broken, God put the first man in the garden <em>\"to work it and keep it\"</em> (Genesis 2:15). Jesus spent most of His adult life as a carpenter (Mark 6:3) before He preached a single sermon. When a nurse changes a bandage, a mechanic finds the problem, or a student does honest work on a hard assignment, God is caring for His world through their hands."
     },
     {
       "type": "verse",
@@ -81,7 +78,7 @@
     },
     {
       "type": "text",
-      "text": "Paul wrote those words to servants who had little control over their work, and he told them every task could be done for Jesus. What makes your work count is not mainly where you work, but how and why you do it. A stocked shelf or a homework assignment can be done for the King, who watches with a Father's delight, not a critic's frown."
+      "text": "Paul wrote those words to servants who had little control over their work, and he told them every task could be done for Jesus. <strong>Every Christian is in full-time ministry.</strong> Most do it with a different job title. God has also placed you among people He loves, so His word to His people in Babylon is His word to you: <em>\"seek the welfare of the city where I have sent you\"</em> (Jeremiah 29:7)."
     },
     {
       "type": "question",
@@ -91,46 +88,45 @@
     },
     {
       "type": "heading",
-      "text": "Nothing to Find but Faith"
+      "text": "What Would Jesus Do?"
     },
     {
       "type": "text",
-      "text": "The officials summed up Daniel's life this way: <em>\"We shall not find any ground for complaint against this Daniel unless we find it in connection with the law of his God\"</em> (Daniel 6:5). Carry it in one phrase: <strong>nothing to find but faith.</strong> Daniel shows three marks."
+      "text": "Peter wrote to ordinary believers, many of them servants with hard bosses, and pointed them to Jesus."
+    },
+    {
+      "type": "verse",
+      "reference": "1 Peter 2:21",
+      "text": "For to this you have been called, because Christ also suffered for you, leaving you an example, so that you might follow in his steps."
     },
     {
       "type": "text",
-      "text": "<strong>Faithful work.</strong> Daniel was so trustworthy that the king wanted to give him more (Daniel 6:3). Show up on time. Be honest about your hours. Do good work when no one is checking. Faithful does not mean the best in the room. It means trustworthy with what is in your hands."
+      "text": "In 1896 a pastor named Charles Sheldon wrote a novel, <em>In His Steps</em>, about a church that promised to ask one question before every decision: <strong>What would Jesus do?</strong> The question is only as good as your knowledge of Jesus, which is why this series has kept you in the Gospels. You have watched Him rise early to pray, tell the truth with grace, refuse to pay back evil for evil, stop for people everyone else passed by, and kneel with a towel. Walking in His steps means bringing that same Jesus into an ordinary day at work or school."
     },
     {
-      "type": "text",
-      "text": "<strong>Clean integrity.</strong> Daniel stayed respectful without giving up what God had said. Your 2nd Space has its own pressures: a shortcut on a test, a joke at someone's expense, a report that bends the truth, a group that loves to trash the boss. You do not have to be preachy to be different. Quiet, kind honesty stands out."
-    },
-    {
-      "type": "text",
-      "text": "<strong>Steady prayer.</strong> When the pressure came, Daniel did not invent a new prayer life overnight. He kept praying <em>\"as he had done previously.\"</em> The faith that walked into the lions' den was built on ordinary days long before the crisis came. Pray on the way in, before a hard meeting, between classes, and for the people around you by name."
+      "type": "box",
+      "title": "When It Happens at Work or School",
+      "content": [
+        "<strong>Asked to bend the truth or cut a corner.</strong> <em>\"No deceit was found in his mouth\"</em> (1 Peter 2:22). You can be kind and still say no.",
+        "<strong>Someone takes the credit or talks behind your back.</strong> <em>\"When he was reviled, he did not revile in return\"</em> (1 Peter 2:23). You do not have to pay it back. Trust God with it.",
+        "<strong>The new person, or the one eating alone.</strong> Jesus stopped for Zacchaeus when everyone else passed him by (Luke 19:5). Pull up a chair.",
+        "<strong>A boss or teacher who is hard to respect.</strong> Do your work <em>\"as for the Lord\"</em> (Colossians 3:23), and pray for them by name.",
+        "<strong>The day you blow it.</strong> Jesus forgives, and Daniel's God is rich in mercy. Own it, apologize, and start again tomorrow."
+      ]
     },
     {
       "type": "question",
-      "id": "203-06-faithful",
-      "text": "6.3 - Faithful work, clean integrity, or steady prayer: where do you most need God's help this week?",
+      "id": "203-06-wwjd",
+      "text": "6.3 - Which of these moments is hardest for you, and what would Jesus do there?",
       "height": "tall"
     },
     {
       "type": "heading",
-      "text": "Your One at Work or School"
+      "text": "BLESS the People Beside You"
     },
     {
       "type": "text",
-      "text": "God gave His exiles in Babylon a surprising command. Do not hide, and do not check out. Seek the good of the city."
-    },
-    {
-      "type": "verse",
-      "reference": "Jeremiah 29:7",
-      "text": "But seek the welfare of the city where I have sent you into exile, and pray to the LORD on its behalf, for in its welfare you will find your welfare."
-    },
-    {
-      "type": "text",
-      "text": "The people you see every week are not interruptions to your mission. They may be the very people God placed around you to hear about Jesus. Your one may sit a few desks away, or God may be putting someone new on your heart. Begin with prayer for them by name. Listen when they mention a sick parent or a rough week. Eat lunch with them instead of alone at your desk. Serve when they are behind, without keeping score. And when the moment is right, share your story with gentleness and respect. Honor your employer's time and rules as you do, because faith that is lived well opens more doors than faith that is pushed."
+      "text": "The people you see every week are not interruptions to your mission. God may have placed them beside you to hear about Jesus, and your one may sit a few desks away. <strong>Begin</strong> in prayer for them by name. <strong>Listen</strong> when they mention a sick parent or a rough week. <strong>Eat</strong> lunch with them instead of alone at your desk. <strong>Serve</strong> when they are behind, without keeping score. And when the moment is right, <strong>share your story</strong> with gentleness and respect. Honor your employer's time and your school's rules as you do. Faith that is lived well opens more doors than faith that is pushed."
     },
     {
       "type": "question",
@@ -144,7 +140,7 @@
     },
     {
       "type": "text",
-      "text": "Write down two or three people in your 2nd Space, including your one if they are there, and add them to your daily prayers. Pray for them by name on the way in each day. Then pick one of the three marks to practice on purpose this week: faithful work, clean integrity, or steady prayer."
+      "text": "Each morning this week, on the way in, pray for two or three people in your 2nd Space by name, including your one if they are there. Then choose one of the moments above and ask, before it comes, what Jesus would do."
     },
     {
       "type": "heading",
@@ -152,7 +148,7 @@
     },
     {
       "type": "text",
-      "text": "Jesus is Lord of all three spaces, and your 2nd Space is where most of your week and much of your witness happen. Daniel belonged to God in a workplace he did not choose, and the people watching him could find nothing against him but his faith. You work from His love, not for it, and by His grace you can live like that through faithful work, clean integrity, and steady prayer. <strong>You are blessed to be a blessing</strong>, even on an ordinary Tuesday at work or school, so bring BLESS to your one and the people beside you."
+      "text": "Daniel belonged to God in a workplace he did not choose, and the people watching him could find nothing against him but his faith. Your 2nd Space is where most of your week goes, and your work there is worship. Jesus left you an example, so you can ask what He would do in the moments that test you, and you can bless the people beside you. <strong>Every Christian is in full-time ministry</strong>, even on an ordinary Tuesday at work or school."
     },
     {
       "type": "text",
@@ -179,6 +175,14 @@
       "id": "203-06-prayer",
       "text": "What is a prayer request for this week?",
       "height": "short"
+    }
+  ],
+  "retiredQuestions": [
+    {
+      "type": "question",
+      "id": "203-06-faithful",
+      "text": "6.3 - Faithful work, clean integrity, or steady prayer: where do you most need God's help this week?",
+      "height": "tall"
     }
   ]
 }
