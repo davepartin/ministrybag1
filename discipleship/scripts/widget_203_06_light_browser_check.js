@@ -16,7 +16,7 @@ const W = [['go-be-a-light', 9, '#203-6']];
       const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
       await p.goto(`${BASE}/widgets/${file}.html`, { waitUntil: 'networkidle' });
       const text = await p.evaluate(() => document.documentElement.outerHTML);
-      ck(`${file} ${w} no em dash`, !text.includes('—'));
+      ck(`${file} ${w} no em dash`, !text.includes('\u2014'));
       const heights = [], states = [];
       for (let i = 0; i < steps; i++) {
         await p.waitForTimeout(motion === 'reduce' ? 60 : 700);
