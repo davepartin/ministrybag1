@@ -53,11 +53,14 @@ async function setDissolveProgress(page, targetProgress) {
         var viewportHeight = window.innerHeight || document.documentElement.clientHeight || 1;
         var contentTop = topbar ? topbar.getBoundingClientRect().bottom : 0;
         var visibleHeight = Math.max(viewportHeight - contentTop, 1);
-        var fadeStartY = contentTop + (visibleHeight * 0.40);
-        var fadeEndY = contentTop + (visibleHeight * -0.22);
-        var fadeRange = Math.max(fadeStartY - fadeEndY, 1);
+        // 203-06 uses the on-entry dissolve: full color when the picture is centered.
+        if (!el.hasAttribute('data-dissolve-on-entry')) throw new Error('203-06 picture should dissolve on entry');
         var rect = el.getBoundingClientRect();
-        var desiredTop = fadeStartY - progress * fadeRange;
+        var docTop = rect.top + (window.scrollY || window.pageYOffset || 0);
+        var entryStartY = Math.min(contentTop + visibleHeight * 0.90, docTop);
+        var entryEndY = contentTop + Math.max((visibleHeight - rect.height) / 2, 0);
+        var raw = 0.20 + progress * 0.80;
+        var desiredTop = entryStartY - raw * Math.max(entryStartY - entryEndY, 1);
         window.scrollBy({ top: rect.top - desiredTop, behavior: 'instant' });
     }, targetProgress);
     await page.waitForTimeout(80);
