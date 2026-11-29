@@ -30,7 +30,8 @@
       "imageColor": "images/203-06-city-hill-color.jpg",
       "alt": "At night, Jesus sits on a dark hillside with a small crowd of ordinary people, a mother holding her child and a man leaning on a staff, looking across the valley at a town on a hilltop glowing with lamplight",
       "touchNext": true,
-      "anchor": "story"
+      "anchor": "story",
+      "imageDissolveOnEntry": true
     },
     {
       "type": "parable",
