@@ -33,6 +33,7 @@
         'great-command.html': 'The Great Command',
         'great-exchange3.html': 'The Great Exchange',
         'guide-spirit2.html': 'The GUIDE of the Holy Spirit',
+        'help-someone-up.html': 'Help Someone Up',
         'learning-circle2.html': 'The Learning Circle',
         'lords-prayer.html': "The Lord's Prayer",
         'marks-of-genuine-love.html': 'Marks of a True Christian',

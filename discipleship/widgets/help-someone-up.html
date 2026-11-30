@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Help Someone Up</title>
+<style>
+  :root {
+    --ink: #2c2416;
+    --muted: #6e6559;
+    --paper: #fff;
+    --tray: #f6f4ee;
+    --line: #ebe5d9;
+    --green: #1f684a;
+    --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f8f6f1;
+    color: var(--ink);
+    font-family: Georgia, Cambria, serif;
+  }
+
+  .widget-outer {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    background: var(--paper);
+    --accent: var(--ink);
+  }
+
+  @media (min-width: 560px) {
+    body { padding: 16px; }
+    .widget-outer {
+      max-width: 460px;
+      margin: 0 auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(44, 36, 22, 0.08);
+    }
+  }
+
+  .title-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 14px;
+    background: var(--ink);
+    color: #faf8f3;
+    font-family: var(--sans);
+  }
+
+  .title-bar h1 {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.15;
+    font-weight: 600;
+  }
+
+  .course-tag {
+    color: #e5dec9;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.9px;
+    white-space: nowrap;
+  }
+
+  .board { --climb-time: 5.8s; }
+  .board svg { display: block; }
+
+  .rung { opacity: 0; }
+  .rung.is-built { opacity: 1; }
+  .time { --color: #7d5604; --wash: #fcf2d6; }
+  .talents { --color: #164e37; --wash: #e1f1e9; }
+  .treasure { --color: #1e435c; --wash: #e2eef6; }
+
+  .tee-shape {
+    fill: var(--wash);
+    stroke: var(--color);
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+  }
+
+  .tee-stroke {
+    fill: none;
+    stroke: var(--color);
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    opacity: 0;
+  }
+
+  .tee-label {
+    fill: var(--color);
+    dominant-baseline: middle;
+    font: 700 17px var(--sans);
+    letter-spacing: 0.65px;
+  }
+
+  .person {
+    fill: none;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .person circle { fill: var(--paper); }
+  .helper { transform: translate(321px, 44px); }
+  .neighbor { transform: translate(45px, 245px); }
+  .reach { opacity: 0; transform-origin: 0 -21px; }
+  [data-stage="4"] .helper { transform: translate(338px, 44px); }
+  [data-stage="4"] .neighbor { transform: translate(310px, 44px); }
+  [data-stage="4"] .reach { opacity: 1; }
+  [data-stage="4"] .resting-arm { opacity: 0; }
+
+  .step-dots {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 3px 8px;
+    border-block: 1px solid var(--line);
+    background: var(--tray);
+  }
+
+  button { font-family: var(--sans); cursor: pointer; }
+
+  .step-dots button {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+  }
+
+  .step-dots button::before {
+    content: "";
+    width: 15px;
+    height: 15px;
+    border: 2px solid var(--color, var(--ink));
+    border-radius: 50%;
+    background: var(--paper);
+  }
+
+  .step-dots button[aria-pressed="true"]::before {
+    background: var(--color, var(--ink));
+  }
+
+  #card-area {
+    background: var(--tray);
+    padding: 8px 12px 10px;
+  }
+
+  .verse-card {
+    display: grid;
+    min-height: 116px;
+    border-top: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 9px 13px 10px;
+    background: var(--paper);
+    box-shadow: 0 2px 14px rgba(44, 36, 22, 0.06);
+  }
+
+  /* All steps reserve the same space as the longest card at this width. */
+  .step-card { grid-area: 1 / 1; visibility: hidden; }
+  .step-card.is-current { visibility: visible; }
+
+  .verse-card h2 {
+    margin: 0;
+    color: var(--accent);
+    font: 700 1rem/1.2 var(--sans);
+  }
+
+  .scripture {
+    margin: 4px 0;
+    font-size: 0.91rem;
+    line-height: 1.3;
+  }
+
+  .reference {
+    white-space: nowrap;
+    color: var(--muted);
+    font: 600 0.75rem var(--sans);
+  }
+
+  .note {
+    margin: 0;
+    font: 0.82rem/1.35 var(--sans);
+  }
+
+  .nav-bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+    margin-top: 9px;
+    font: 600 0.8rem var(--sans);
+  }
+
+  .nav-btn {
+    min-height: 44px;
+    padding: 6px 13px;
+    border: 1.5px solid #d4cfc4;
+    border-radius: 10px;
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  #back { justify-self: start; }
+  #step-count { color: var(--muted); text-align: center; }
+
+  #next {
+    justify-self: end;
+    border-color: var(--green);
+    background: var(--green);
+    color: white;
+  }
+
+  .nav-btn:disabled { opacity: 0.48; cursor: default; }
+  button:focus-visible { outline: 2px solid #2a5b7c; outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .is-drawing .tee-stroke {
+      stroke-dasharray: 1;
+    }
+
+    .is-drawing .tee-cap {
+      animation: draw 410ms linear both, fade-out 160ms 660ms ease forwards;
+    }
+
+    .is-drawing .tee-stem {
+      animation: draw 250ms 410ms linear forwards, fade-out 160ms 660ms ease forwards;
+    }
+
+    .is-drawing .tee-shape,
+    .is-drawing .tee-label {
+      animation: appear 180ms 660ms ease both;
+    }
+
+    [data-stage="4"] .helper { animation: go-down-and-lead var(--climb-time) linear both; }
+    [data-stage="4"] .neighbor { animation: climb-with-help var(--climb-time) linear both; }
+    [data-stage="4"] .reach { animation: hold-hand var(--climb-time) linear both; }
+    [data-stage="4"] .resting-arm { animation: give-hand var(--climb-time) linear both; }
+
+    @keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+    @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes draw {
+      from { stroke-dashoffset: 1; opacity: 1; }
+      to { stroke-dashoffset: 0; opacity: 1; }
+    }
+
+    /* Each stop on the descent touches a rung. The two figures pause before climbing. */
+    @keyframes go-down-and-lead {
+      0%, 4% { transform: translate(321px, 44px); }
+      14% { transform: translate(258px, 44px); }
+      21% { transform: translate(239px, 84px); }
+      28% { transform: translate(179px, 144px); }
+      35% { transform: translate(120px, 204px); }
+      43%, 55% { transform: translate(73px, 245px); }
+      64% { transform: translate(139px, 195px); }
+      73% { transform: translate(197px, 137px); }
+      82% { transform: translate(256px, 78px); }
+      92% { transform: translate(285px, 44px); }
+      100% { transform: translate(338px, 44px); }
+    }
+
+    @keyframes climb-with-help {
+      0%, 55% { transform: translate(45px, 245px); }
+      64% { transform: translate(111px, 213px); }
+      73% { transform: translate(169px, 155px); }
+      82% { transform: translate(228px, 96px); }
+      92% { transform: translate(257px, 61px); }
+      100% { transform: translate(310px, 44px); }
+    }
+
+    @keyframes hold-hand {
+      0%, 43% { opacity: 0; transform: none; }
+      47%, 55%, 100% { opacity: 1; transform: none; }
+      64%, 82% { opacity: 1; transform: rotate(-33deg) scaleX(1.19); }
+      92% { opacity: 1; transform: rotate(-31deg) scaleX(1.17); }
+    }
+
+    @keyframes give-hand {
+      0%, 43% { opacity: 1; }
+      47%, 100% { opacity: 0; }
+    }
+  }
+</style>
+</head>
+<body>
+<main class="widget-outer" data-stage="0">
+  <header class="title-bar">
+    <h1>Help Someone Up</h1>
+    <span class="course-tag">202-07</span>
+  </header>
+
+  <div class="board">
+    <svg viewBox="0 0 440 278" width="100%" role="img" aria-labelledby="drawing-title drawing-description">
+      <title id="drawing-title">Help Someone Up</title>
+      <desc id="drawing-description">Two people stand at opposite ends of a diagonal line, one above and one below.</desc>
+      <g aria-hidden="true">
+        <path d="M21 246H102M258 45H419" fill="none" stroke="#8a8274" stroke-width="2.3" stroke-linecap="round"/>
+        <!-- In ladder coordinates, x follows the slope and y runs across the rungs. -->
+        <g transform="translate(102 246) rotate(-45)">
+          <path class="right-rail" d="M0 0H252" fill="none" stroke="#6e6559" stroke-width="3.5" stroke-linecap="round"/>
+          <g class="rung time" transform="translate(0 0)">
+            <path class="tee-shape" d="M0-37H84V-29H46V0H38V-29H0Z"/>
+            <path class="tee-stroke tee-cap" pathLength="1" d="M0-33H84"/>
+            <path class="tee-stroke tee-stem" pathLength="1" d="M42-33V0"/>
+            <text class="tee-label" transform="translate(42 9) rotate(90)">IME</text>
+          </g>
+          <g class="rung talents" transform="translate(84 0)">
+            <path class="tee-shape" d="M0-37H84V-29H46V0H38V-29H0Z"/>
+            <path class="tee-stroke tee-cap" pathLength="1" d="M0-33H84"/>
+            <path class="tee-stroke tee-stem" pathLength="1" d="M42-33V0"/>
+            <text class="tee-label" transform="translate(42 9) rotate(90)">ALENTS</text>
+          </g>
+          <g class="rung treasure" transform="translate(168 0)">
+            <path class="tee-shape" d="M0-37H84V-29H46V0H38V-29H0Z"/>
+            <path class="tee-stroke tee-cap" pathLength="1" d="M0-33H84"/>
+            <path class="tee-stroke tee-stem" pathLength="1" d="M42-33V0"/>
+            <text class="tee-label" transform="translate(42 9) rotate(90)">REASURE</text>
+          </g>
+        </g>
+        <g class="person helper" stroke="#1f684a">
+          <circle cx="0" cy="-31" r="5.5"/>
+          <path d="M0-22V-10M-5 0L0-10 5 0M0-21L7-15"/>
+          <path class="resting-arm" d="M0-21L-7-15"/>
+          <path class="reach" d="M0-21H-14"/>
+        </g>
+        <g class="person neighbor" stroke="#2c2416">
+          <circle cx="0" cy="-31" r="5.5"/>
+          <path d="M0-22V-10M-5 0L0-10 5 0M0-21L-7-15"/>
+          <path class="resting-arm" d="M0-21L7-15"/>
+          <path class="reach" d="M0-21H14"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="step-dots" role="group" aria-label="Ladder steps">
+    <button type="button" aria-label="Start: God Gives First" aria-pressed="true"></button>
+    <button type="button" class="time" aria-label="Step 1: Time" aria-pressed="false"></button>
+    <button type="button" class="talents" aria-label="Step 2: Talents" aria-pressed="false"></button>
+    <button type="button" class="treasure" aria-label="Step 3: Treasure" aria-pressed="false"></button>
+    <button type="button" style="--color: #1f684a" aria-label="Step 4: Help Someone Up" aria-pressed="false"></button>
+  </div>
+
+  <div id="card-area">
+    <section class="verse-card" aria-live="polite" aria-atomic="true"></section>
+    <nav class="nav-bar" aria-label="Ladder navigation">
+      <button class="nav-btn" type="button" id="back" disabled>&larr; Back</button>
+      <span id="step-count">Ready</span>
+      <button class="nav-btn" type="button" id="next">Begin &rarr;</button>
+    </nav>
+  </div>
+</main>
+
+<template id="step-card-template">
+  <div class="step-card">
+    <h2></h2>
+    <p class="scripture"><span class="verse"></span> <span class="reference"></span></p>
+    <p class="note"></p>
+  </div>
+</template>
+
+<script>
+  const steps = [
+    {
+      title: 'God Gives First',
+      verse: '“…entrusted to them his property.”',
+      reference: 'Matthew 25:14',
+      note: 'God puts time, abilities, and resources in your hands. Those gifts can help a neighbor.',
+      drawing: 'Two people stand at opposite ends of a diagonal line, one above and one below.',
+      accent: '#2c2416'
+    },
+    {
+      title: 'Make Time to Be There',
+      verse: '“Now after a long time the master of those servants came…”',
+      reference: 'Matthew 25:19',
+      note: 'Make room in your week to sit with a neighbor who could use some company.',
+      drawing: 'The first T forms the bottom of the left rail and a rung. The letters I M E continue past the rail to spell Time.',
+      accent: '#7d5604'
+    },
+    {
+      title: 'Use What You Know',
+      verse: '“…to each according to his ability.”',
+      reference: 'Matthew 25:15',
+      note: 'Put a skill you already have to work. You could cook a meal to share on that visit.',
+      drawing: 'The second T joins the left rail and adds the middle rung. Its letters complete Talents.',
+      accent: '#164e37'
+    },
+    {
+      title: 'Share What You Have',
+      verse: '“…went at once and traded with them…”',
+      reference: 'Matthew 25:16',
+      note: 'Use what you have to buy ingredients or share food from your own kitchen.',
+      drawing: 'Treasure completes the left rail and the third rung. The original diagonal forms the right rail.',
+      accent: '#1e435c'
+    },
+    {
+      title: 'Help Someone Up',
+      verse: '“Bear one another’s burdens, and so fulfill the law of Christ.”',
+      reference: 'Galatians 6:2',
+      note: 'Go to someone who needs help. Use what God has given you to help them take the next step.',
+      drawing: 'The person at the top climbs down and takes the other person by the hand. They climb up the three rungs together.',
+      accent: '#1f684a'
+    }
+  ];
+
+  const widget = document.querySelector('.widget-outer');
+  const rungs = document.querySelectorAll('.rung');
+  const dots = document.querySelectorAll('.step-dots button');
+  const card = document.querySelector('.verse-card');
+  const template = document.getElementById('step-card-template');
+  const cards = steps.map(function (step, index) {
+    const page = template.content.firstElementChild.cloneNode(true);
+    page.querySelector('h2').textContent = step.title;
+    page.querySelector('.verse').textContent = step.verse;
+    page.querySelector('.reference').textContent = step.reference;
+    page.querySelector('.note').textContent = step.note;
+    page.classList.toggle('is-current', index === 0);
+    card.appendChild(page);
+    return page;
+  });
+  const description = document.getElementById('drawing-description');
+  const count = document.getElementById('step-count');
+  const back = document.getElementById('back');
+  const next = document.getElementById('next');
+  const lastStep = steps.length - 1;
+  let current = 0;
+
+  function showStep(index) {
+    if (index === current) return;
+
+    widget.dataset.stage = index;
+    rungs.forEach(function (rung, position) {
+      rung.classList.toggle('is-built', position < index);
+      rung.classList.toggle('is-drawing', index > current && position === index - 1);
+    });
+    dots.forEach(function (dot, position) {
+      dot.setAttribute('aria-pressed', String(position === index));
+    });
+
+    cards[current].classList.remove('is-current');
+    cards[index].classList.add('is-current');
+    current = index;
+    const step = steps[current];
+    widget.style.setProperty('--accent', step.accent);
+    description.textContent = step.drawing;
+    count.textContent = current === 0 ? 'Ready' : 'Step ' + current + ' of ' + lastStep;
+    back.disabled = current === 0;
+    next.textContent = current === 0 ? 'Begin →' : current === lastStep ? 'Start Over' : 'Next →';
+  }
+
+  dots.forEach(function (dot, index) {
+    dot.addEventListener('click', function () { showStep(index); });
+  });
+  back.addEventListener('click', function () { showStep(current - 1); });
+  next.addEventListener('click', function () { showStep(current === lastStep ? 0 : current + 1); });
+</script>
+</body>
+</html>
