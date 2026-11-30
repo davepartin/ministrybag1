@@ -1,12 +1,13 @@
 #!/usr/bin/env node
-// 203-06 Go Be a Light: 5 woven baskets in a 2-row layout inside a single room.
+// 203-06 Go Be a Light: 5 woven baskets in a 2-row layout inside a room of a house.
 // Touching each basket removes it to reveal the candle and word (Loving, Integrity, Grateful,
-// Hardworking, Teamwork) and brightens the room across 5 levels (1..5). Reset Baskets restores
-// the dark room. Card height stays constant, reduced motion disables transitions, and there are
-// no page errors, horizontal overflow, or em dashes.
+// Hardworking, Teamwork) and brightens #house-room in 20% steps (0.08 -> 0.26 -> 0.44 -> 0.63 -> 0.82 -> 1).
+// Reset Baskets restores the dark room. Card height stays constant, reduced motion disables
+// transitions, and there are no page errors, horizontal overflow, or em dashes.
 const { chromium } = require('playwright');
 const BASE = (process.argv[2] || 'http://127.0.0.1:8765').replace(/\/$/, '');
 const EXPECTED_TITLES = ['Loving', 'Integrity', 'Grateful', 'Hardworking', 'Teamwork'];
+const EXPECTED_OPACITIES = [0.08, 0.26, 0.44, 0.63, 0.82, 1];
 (async () => {
   const b = await chromium.launch({ ...(process.env.GT_CHROMIUM_PATH ? { executablePath: process.env.GT_CHROMIUM_PATH } : {}) });
   let ok = 0, fail = 0;
@@ -23,6 +24,7 @@ const EXPECTED_TITLES = ['Loving', 'Integrity', 'Grateful', 'Hardworking', 'Team
     const html = await p.evaluate(() => document.documentElement.outerHTML);
     ck(`go-be-a-light ${w} no em dash`, !html.includes('\u2014'));
     ck(`go-be-a-light ${w} no Hidden label`, !html.includes('Hidden'));
+    ck(`go-be-a-light ${w} no top score bar`, !html.includes('status-pill-text'));
 
     const heights = [];
     const init = await p.evaluate(() => ({
@@ -31,17 +33,17 @@ const EXPECTED_TITLES = ['Loving', 'Integrity', 'Grateful', 'Hardworking', 'Team
       sw: document.documentElement.scrollWidth,
       iw: innerWidth,
       head: document.getElementById('card-heading').textContent,
-      pill: document.getElementById('status-pill-text').textContent,
+      roomOp: parseFloat(document.getElementById('house-room').style.opacity || '0.08'),
       cue: document.getElementById('touch-cue').textContent,
       resetDisabled: document.getElementById('next-btn').disabled
     }));
     heights.push(init.card);
     ck(`go-be-a-light ${w} initial fits`, init.sw <= init.iw + 1);
     ck(`go-be-a-light ${w} initial 5 baskets on`, init.on === 'basket-0,basket-1,basket-2,basket-3,basket-4');
-    ck(`go-be-a-light ${w} initial dark room 0 of 5`, init.pill.includes('0 OF 5') && init.resetDisabled);
+    ck(`go-be-a-light ${w} initial room barely visible (0.08)`, Math.abs(init.roomOp - EXPECTED_OPACITIES[0]) < 0.01 && init.resetDisabled);
     ck(`go-be-a-light ${w} initial touch cue`, init.cue.includes('Touch the baskets'));
 
-    // Touch each basket 0..4 and verify room brightness steps 1..5
+    // Touch each basket 0..4 and verify room brightness steps 1..5 (+20% each time)
     let prevOn = init.on;
     for (let i = 0; i < 5; i++) {
       await p.locator(`#win-hit-${i}`).click();
@@ -55,13 +57,13 @@ const EXPECTED_TITLES = ['Loving', 'Integrity', 'Grateful', 'Hardworking', 'Team
         basketOff: !document.getElementById(`basket-${idx}`).classList.contains('is-on'),
         lampOn: document.getElementById(`lamp-lit-${idx}`).classList.contains('is-on'),
         glowOn: document.getElementById(`room-glow-${idx + 1}`).classList.contains('is-on'),
-        pill: document.getElementById('status-pill-text').textContent
+        roomOp: parseFloat(document.getElementById('house-room').style.opacity)
       }), i);
       heights.push(m.card);
       ck(`go-be-a-light ${w} basket ${i} fits`, m.sw <= m.iw + 1);
       ck(`go-be-a-light ${w} basket ${i} heading is ${EXPECTED_TITLES[i]}`, m.head === EXPECTED_TITLES[i]);
       ck(`go-be-a-light ${w} basket ${i} lifts and lights candle`, m.basketOff && m.lampOn);
-      ck(`go-be-a-light ${w} room brightness level ${i + 1} active`, m.glowOn && m.pill.includes(`${i + 1} OF 5`));
+      ck(`go-be-a-light ${w} room brightness level ${i + 1} active (+20%)`, m.glowOn && Math.abs(m.roomOp - EXPECTED_OPACITIES[i + 1]) < 0.01);
       ck(`go-be-a-light ${w} visual state changed at level ${i + 1}`, m.on !== prevOn);
       prevOn = m.on;
     }
@@ -82,12 +84,13 @@ const EXPECTED_TITLES = ['Loving', 'Integrity', 'Grateful', 'Hardworking', 'Team
     const custom = await p.evaluate(() => ({
       head: document.getElementById('card-heading').textContent,
       bothLit: document.getElementById('lamp-lit-2').classList.contains('is-on') && document.getElementById('lamp-lit-4').classList.contains('is-on'),
-      glow2: document.getElementById('room-glow-2').classList.contains('is-on')
+      glow2: document.getElementById('room-glow-2').classList.contains('is-on'),
+      roomOp: parseFloat(document.getElementById('house-room').style.opacity)
     }));
-    ck(`go-be-a-light ${w} out-of-order basket touches combine to level 2 brightness`, custom.head === 'Teamwork' && custom.bothLit && custom.glow2);
+    ck(`go-be-a-light ${w} out-of-order basket touches combine to level 2 brightness (0.44)`, custom.head === 'Teamwork' && custom.bothLit && custom.glow2 && Math.abs(custom.roomOp - 0.44) < 0.01);
 
     if (motion === 'reduce') {
-      ck(`go-be-a-light ${w} reduced motion has no transitions`, await p.evaluate(() => [...document.querySelectorAll('.lay')].every(e => getComputedStyle(e).transitionDuration.split(',').every(d => parseFloat(d) === 0))));
+      ck(`go-be-a-light ${w} reduced motion has no transitions`, await p.evaluate(() => [...document.querySelectorAll('.lay, #house-room')].every(e => getComputedStyle(e).transitionDuration.split(',').every(d => parseFloat(d) === 0))));
     }
     ck(`go-be-a-light ${w} no errors`, errs.length === 0);
     await ctx.close();

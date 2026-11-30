@@ -9,17 +9,16 @@
 
 ## Summary of Changes
 
-1. **Simplified Single-Room 2-Row Baskets & Candles (`discipleship/widgets/go-be-a-light.html`):**
-   - Focused the stage (`#fy-svg`, `viewBox="0 0 440 272"`) on one single room with a spacious 2-row (`3 + 2`) arrangement of 5 woven baskets covering 5 candles:
-     - **Top Row (`3`):** `Selfish` -> `Loving`, `Cutting corners` -> `Integrity`, `Complaining` -> `Grateful`.
-     - **Bottom Row (`2`):** `Lazy` -> `Hardworking`, `Lone wolf` -> `Teamwork`.
-   - Removed the hilltop city, removed the `"Hidden"` boxes, removed the floating `L-I-G-H-T` letter circles, and removed the 9-step `Back` / `dots` / `Next` bar.
-   - Touching any basket pulls it up and off the candle, revealing the glowing flame and word pill underneath (`Loving`, `Integrity`, `Grateful`, `Hardworking`, `Teamwork`), and steps the room brightness up through 5 distinct levels of illumination (`#room-glow-1` through `#room-glow-5` + the 5-segment brightness bar at the top).
-   - Replaced the bottom slideshow bar with a clear prompt (`"Touch the baskets to uncover each candle"`) and a `"Reset Baskets"` button (`#next-btn`).
+1. **House Room Coming Into View in 20% Brightness Increments (`discipleship/widgets/go-be-a-light.html`):**
+   - Removed the top score bar (`ROOM FULLY LIT · 5 OF 5`) so the diagram has zero scoreboards or chrome inside the canvas.
+   - Illustrated a warm room inside a house (`#house-room`, `"and it gives light to all in the house"` - Matthew 5:15) behind and around the 2-row (`3 + 2`) arrangement of 5 woven baskets covering 5 candles:
+     - **Room & People in the House:** Exposed timber ceiling rafters, a wooden bookshelf with books and a terracotta pitcher (top left), a paned house window with curtains (top center), a framed landscape picture and potted plant (top right), wooden wainscoting, oak floorboards with a woven rug, a person seated at a desk reading/working on the left, and two people conversing together on the right.
+     - **20% Progressive Illumination (`0 -> 5` candles uncovered):** At `0` candles, `#house-room` sits at `8%` opacity over `#13100D` darkness so you can barely see the faint outlines in the dark. Each basket removed reveals its glowing candle (`Loving`, `Integrity`, `Grateful`, `Hardworking`, `Teamwork`) and increases the room visibility by ~20% (`0.08 -> 0.26 -> 0.44 -> 0.63 -> 0.82 -> 1.0`), bringing the entire room and the people in the house clearly into view at `5 of 5`.
+   - Bottom bar has a simple prompt (`"Touch the baskets to uncover each candle"`) and a `"Reset Baskets"` button (`#next-btn`).
    - Preserved exact-ESV verses and teaching notes; left `discipleship/data/203-06.json` untouched.
 
 2. **Browser Verification (`discipleship/scripts/widget_203_06_light_browser_check.js`):**
-   - Verifies initial 5-basket dark-room state, touching each basket `0..4` across all 5 brightness levels (`1 OF 5` through `5 OF 5`), absence of `"Hidden"` labels and em dashes, constant card height, `"Reset Baskets"` restoration, out-of-order basket touches, reduced motion, and embedded `#203-6` rendering across `375px`, `390px`, and `1280px`.
+   - Verifies absence of the top score bar, `"Hidden"` labels, and em dashes; initial 5-basket dark-room state (`0.08` room opacity); touching each basket `0..4` across all 5 brightness levels (`0.26 -> 0.44 -> 0.63 -> 0.82 -> 1.0`); constant card height; `"Reset Baskets"` restoration; out-of-order basket touches; reduced motion; and embedded `#203-6` rendering across `375px`, `390px`, and `1280px`.
 
 ## Verification Evidence
 
@@ -28,5 +27,5 @@
 - `node scripts/test_answer_storage.js` -> **73 passed**
 - `node scripts/check_lesson_assets.js` -> **148 passed**
 - `node scripts/test_widget_iframe.js` -> **32 passed**
-- `node scripts/widget_203_06_light_browser_check.js` -> **110 passed, 0 failed**
+- `node scripts/widget_203_06_light_browser_check.js` -> **113 passed, 0 failed**
 - `node scripts/l203_06_browser_check.js` -> **17 passed, 0 failed**
