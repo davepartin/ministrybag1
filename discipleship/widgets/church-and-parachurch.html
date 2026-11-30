@@ -110,59 +110,50 @@ body {
   height: auto;
 }
 
-.svg-title-left {
-  font: 800 11.5px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+.svg-title {
+  font: 800 12px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   fill: #1E435C;
-  letter-spacing: 0.7px;
-}
-
-.svg-title-right {
-  font: 800 11.5px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  fill: #473366;
-  letter-spacing: 0.7px;
+  letter-spacing: 0.8px;
 }
 
 .svg-sub {
-  font: 600 9.2px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font: 600 9px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   fill: #6E6559;
   letter-spacing: 0.15px;
 }
 
-.svg-spoke {
-  font: 700 9.5px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  fill: #1E435C;
-}
-
-.svg-arrow-title {
-  font: 800 10.5px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  fill: #473366;
-  letter-spacing: 0.6px;
-}
-
-.svg-ex {
-  font: 600 9px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+.svg-in {
+  font: 700 9px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   fill: #473366;
 }
 
-.svg-return {
+.svg-out {
   font: 700 9px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   fill: #164E37;
 }
 
-.svg-church-mini {
-  font: 700 9px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  fill: #1E435C;
+.svg-big-title {
+  font: 800 11.5px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  fill: #473366;
+  letter-spacing: 0.75px;
 }
 
-/* Compositor-only state reveals and spotlight dims */
-.panel-group {
-  opacity: 1;
+.svg-big-sub {
+  font: 600 9.2px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  fill: #5F4684;
 }
 
-.panel-group.is-dim {
-  opacity: 0.15;
+.svg-ex {
+  font: 700 8.8px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  fill: #473366;
 }
 
+.svg-return {
+  font: 700 8.8px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  fill: #7D5604;
+}
+
+/* Compositor-only state reveals */
 .lay {
   opacity: 0;
 }
@@ -171,9 +162,21 @@ body {
   opacity: 1;
 }
 
+.pop {
+  opacity: 0;
+  transform: scale(0.93);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pop.is-on {
+  opacity: 1;
+  transform: scale(1);
+}
+
 .arrow-drive {
   opacity: 0;
-  transform: translateX(-16px);
+  transform: translateX(-18px);
 }
 
 .arrow-drive.is-on {
@@ -181,34 +184,7 @@ body {
   transform: translateX(0);
 }
 
-.spokes-pop {
-  opacity: 0;
-  transform: scale(0.92);
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.spokes-pop.is-on {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.plus-pop {
-  opacity: 0;
-  transform: scale(0.84);
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.plus-pop.is-on {
-  opacity: 1;
-  transform: scale(1);
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .panel-group {
-    transition: opacity 0.45s ease;
-  }
   .lay {
     transition: opacity 0.45s ease;
   }
@@ -216,16 +192,13 @@ body {
     transition-delay: 0.16s;
   }
   .lay.d2.is-on {
-    transition-delay: 0.3s;
+    transition-delay: 0.28s;
   }
-  .arrow-drive {
-    transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .spokes-pop {
+  .pop {
     transition: opacity 0.42s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .plus-pop {
-    transition: opacity 0.4s ease 0.12s, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+  .arrow-drive {
+    transition: opacity 0.45s ease, transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .step-dot-fill {
     transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
@@ -415,151 +388,133 @@ button:focus-visible {
   </header>
 
   <div class="stage">
-    <svg id="cp-svg" viewBox="0 0 440 264" width="100%" role="img" aria-labelledby="cp-svg-title cp-svg-desc">
+    <svg id="cp-svg" viewBox="0 0 440 272" width="100%" role="img" aria-labelledby="cp-svg-title cp-svg-desc">
       <title id="cp-svg-title">Church and Parachurch</title>
-      <desc id="cp-svg-desc">Two circles comparing the local church with many shorter all-around ministry arrows and a parachurch ministry with one large focused arrow anchored in the church and reaching far outside.</desc>
+      <desc id="cp-svg-desc">One large Local Church circle containing small purple arrows for ministries inside the church, a few small green arrows reaching just outside, and one big purple Parachurch arrow formed where aligned arrows unite and reach far outside the circle.</desc>
 
-      <!-- Subtle center divider -->
-      <line x1="208" y1="46" x2="208" y2="250" stroke="#E4DDD0" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <!-- Top title above the single Local Church circle -->
+      <text x="156" y="21" text-anchor="middle" class="svg-title">LOCAL CHURCH</text>
+      <text x="156" y="34" text-anchor="middle" class="svg-sub">All-around spiritual family</text>
 
-      <!-- LEFT SIDE: LOCAL CHURCH -->
-      <g id="panel-church" class="panel-group">
-        <text x="102" y="21" text-anchor="middle" class="svg-title-left">LOCAL CHURCH</text>
-        <text x="102" y="34" text-anchor="middle" class="svg-sub">All-around spiritual family</text>
+      <!-- ONE BIG LOCAL CHURCH CIRCLE -->
+      <circle cx="156" cy="146" r="98" fill="none" stroke="#D3E4F0" stroke-width="1.1" stroke-dasharray="3.5 3.5"/>
+      <circle cx="156" cy="146" r="91" fill="#E2EEF6" stroke="#2A5B7C" stroke-width="2.3"/>
 
-        <!-- Base church circle -->
-        <circle cx="102" cy="146" r="56" fill="none" stroke="#D3E4F0" stroke-width="1.1" stroke-dasharray="3 3"/>
-        <circle cx="102" cy="146" r="49" fill="#E2EEF6" stroke="#2A5B7C" stroke-width="2.1"/>
+      <!-- Quiet starting dots representing believers gathered in the local church -->
+      <g id="church-people" class="lay">
+        <circle cx="156" cy="146" r="4.8" fill="#2A5B7C"/>
+        <circle cx="136" cy="134" r="3.6" fill="#3B6F91" opacity="0.82"/>
+        <circle cx="136" cy="158" r="3.6" fill="#3B6F91" opacity="0.82"/>
+        <circle cx="154" cy="122" r="3.4" fill="#3B6F91" opacity="0.75"/>
+        <circle cx="154" cy="170" r="3.4" fill="#3B6F91" opacity="0.75"/>
+        <circle cx="120" cy="146" r="3.2" fill="#3B6F91" opacity="0.68"/>
+      </g>
+      <g id="church-people-right" class="lay">
+        <circle cx="176" cy="134" r="3.6" fill="#3B6F91" opacity="0.82"/>
+        <circle cx="176" cy="158" r="3.6" fill="#3B6F91" opacity="0.82"/>
+        <circle cx="192" cy="146" r="3.2" fill="#3B6F91" opacity="0.68"/>
+      </g>
 
-        <!-- People inside the local church -->
-        <g id="church-people" class="lay">
-          <circle cx="102" cy="146" r="5" fill="#2A5B7C"/>
-          <circle cx="88" cy="136" r="3.8" fill="#3B6F91"/>
-          <circle cx="116" cy="136" r="3.8" fill="#3B6F91"/>
-          <circle cx="85" cy="154" r="3.8" fill="#3B6F91"/>
-          <circle cx="119" cy="154" r="3.8" fill="#3B6F91"/>
-          <circle cx="102" cy="128" r="3.4" fill="#2A5B7C" opacity="0.82"/>
-          <circle cx="102" cy="164" r="3.4" fill="#2A5B7C" opacity="0.82"/>
-        </g>
+      <!-- Step 1: Small purple arrows STAYING INSIDE the Local Church circle -->
+      <g id="inside-arrows" class="pop">
+        <!-- Worship (pointing up inside) -->
+        <line x1="156" y1="111" x2="156" y2="85" stroke="#5F4684" stroke-width="2.4" stroke-linecap="round"/>
+        <polygon points="156,79 151.6,87 160.4,87" fill="#5F4684"/>
+        <text x="156" y="72" text-anchor="middle" class="svg-in">Worship</text>
 
-        <!-- 6 short arrows pointing outward (just past edge) + inward care ring -->
-        <g id="church-arrows" class="spokes-pop">
-          <!-- Subtle inward care arcs -->
-          <circle cx="102" cy="146" r="24" fill="none" stroke="#2A5B7C" stroke-width="1" stroke-dasharray="2.5 3.5" opacity="0.5"/>
+        <!-- Groups (pointing up-left inside) -->
+        <line x1="128" y1="124" x2="108" y2="108" stroke="#5F4684" stroke-width="2.4" stroke-linecap="round"/>
+        <polygon points="103.5,104.5 107.2,112.8 112.6,106" fill="#5F4684"/>
+        <text x="108" y="96" text-anchor="middle" class="svg-in">Groups</text>
 
-          <!-- Top: Worship (-90 deg) -->
-          <line x1="102" y1="114" x2="102" y2="87" stroke="#2A5B7C" stroke-width="2.4" stroke-linecap="round"/>
-          <polygon points="102,81 97.5,89 106.5,89" fill="#2A5B7C"/>
+        <!-- Kids (pointing left inside) -->
+        <line x1="115" y1="146" x2="88" y2="146" stroke="#5F4684" stroke-width="2.4" stroke-linecap="round"/>
+        <polygon points="82,146 90,141.6 90,150.4" fill="#5F4684"/>
+        <text x="99" y="138" text-anchor="middle" class="svg-in">Kids</text>
 
-          <!-- Top-right: Kids (-30 deg) -->
-          <line x1="129.7" y1="130" x2="152.5" y2="116.8" stroke="#2A5B7C" stroke-width="2.4" stroke-linecap="round"/>
-          <polygon points="157.8,113.8 148.8,113.8 153.3,121.6" fill="#2A5B7C"/>
+        <!-- Prayer (pointing down-left inside) -->
+        <line x1="128" y1="168" x2="108" y2="184" stroke="#5F4684" stroke-width="2.4" stroke-linecap="round"/>
+        <polygon points="103.5,187.5 112.6,186 107.2,179.2" fill="#5F4684"/>
+        <text x="108" y="200" text-anchor="middle" class="svg-in">Prayer</text>
 
-          <!-- Bottom-right: Elderly (+30 deg) -->
-          <line x1="129.7" y1="162" x2="152.5" y2="175.2" stroke="#2A5B7C" stroke-width="2.4" stroke-linecap="round"/>
-          <polygon points="157.8,178.2 153.3,170.4 148.8,178.2" fill="#2A5B7C"/>
+        <!-- Elderly Care (pointing down inside) -->
+        <line x1="156" y1="181" x2="156" y2="207" stroke="#5F4684" stroke-width="2.4" stroke-linecap="round"/>
+        <polygon points="156,213 151.6,205 160.4,205" fill="#5F4684"/>
+        <text x="156" y="226" text-anchor="middle" class="svg-in">Elderly</text>
 
-          <!-- Bottom: Schools (+90 deg) -->
-          <line x1="102" y1="178" x2="102" y2="205" stroke="#2A5B7C" stroke-width="2.4" stroke-linecap="round"/>
-          <polygon points="102,211 97.5,203 106.5,203" fill="#2A5B7C"/>
-
-          <!-- Bottom-left: Families (+150 deg) -->
-          <line x1="74.3" y1="162" x2="51.5" y2="175.2" stroke="#2A5B7C" stroke-width="2.4" stroke-linecap="round"/>
-          <polygon points="46.2,178.2 55.2,178.2 50.7,170.4" fill="#2A5B7C"/>
-
-          <!-- Top-left: Groups (+210 deg) -->
-          <line x1="74.3" y1="130" x2="51.5" y2="116.8" stroke="#2A5B7C" stroke-width="2.4" stroke-linecap="round"/>
-          <polygon points="46.2,113.8 50.7,121.6 55.2,113.8" fill="#2A5B7C"/>
-        </g>
-
-        <!-- Labels for the 6 church ministries -->
-        <g id="church-labels" class="lay d1">
-          <text x="102" y="73" text-anchor="middle" class="svg-spoke">Worship</text>
-          <text x="163" y="114" text-anchor="start" class="svg-spoke">Kids</text>
-          <text x="163" y="185" text-anchor="start" class="svg-spoke">Elderly</text>
-          <text x="102" y="226" text-anchor="middle" class="svg-spoke">Schools</text>
-          <text x="41" y="185" text-anchor="end" class="svg-spoke">Families</text>
-          <text x="41" y="114" text-anchor="end" class="svg-spoke">Groups</text>
-        </g>
-
-        <!-- Bottom caption on left -->
-        <g id="church-foot" class="lay d2">
-          <text x="102" y="246" text-anchor="middle" class="svg-sub" style="fill:#1E435C">Many arrows, broad care</text>
+        <!-- Small quiet right-side inside arrows (shown before Step 3 unites them) -->
+        <g id="right-loose-arrows" class="lay">
+          <line x1="184" y1="126" x2="210" y2="122" stroke="#5F4684" stroke-width="2.2" stroke-linecap="round" opacity="0.72"/>
+          <polygon points="216,121 207.8,118 209.1,126.6" fill="#5F4684" opacity="0.72"/>
+          <line x1="186" y1="146" x2="214" y2="146" stroke="#5F4684" stroke-width="2.2" stroke-linecap="round" opacity="0.72"/>
+          <polygon points="220,146 212,141.8 212,150.2" fill="#5F4684" opacity="0.72"/>
+          <line x1="184" y1="166" x2="210" y2="170" stroke="#5F4684" stroke-width="2.2" stroke-linecap="round" opacity="0.72"/>
+          <polygon points="216,171 209.1,165.4 207.8,174" fill="#5F4684" opacity="0.72"/>
         </g>
       </g>
 
-      <!-- RIGHT SIDE: PARACHURCH -->
-      <g id="panel-para" class="panel-group">
-        <text x="328" y="21" text-anchor="middle" class="svg-title-right">PARACHURCH</text>
-        <text x="328" y="34" text-anchor="middle" class="svg-sub">One focused mission</text>
+      <!-- Step 2: A few small arrows stepping just slightly OUTSIDE the circle -->
+      <g id="outside-small-arrows" class="pop">
+        <!-- Local Schools (upper-left edge) -->
+        <line x1="94" y1="84" x2="73" y2="63" stroke="#1F684A" stroke-width="2.4" stroke-linecap="round"/>
+        <polygon points="68.5,58.5 71.2,67.5 77.5,61.2" fill="#1F684A"/>
+        <text x="58" y="51" text-anchor="middle" class="svg-out">Local Schools</text>
 
-        <!-- Local Church circle anchoring the tail of the parachurch arrow -->
-        <circle cx="272" cy="146" r="44" fill="#E2EEF6" stroke="#2A5B7C" stroke-width="2"/>
-        <text x="256" y="205" text-anchor="middle" class="svg-church-mini">Local Church</text>
+        <!-- Neighbors (mid-left edge) -->
+        <line x1="68" y1="146" x2="43" y2="146" stroke="#1F684A" stroke-width="2.4" stroke-linecap="round"/>
+        <polygon points="37,146 45,141.6 45,150.4" fill="#1F684A"/>
+        <text x="34" y="164" text-anchor="middle" class="svg-out">Neighbors</text>
 
-        <!-- Quiet church people on the left half of the church circle -->
-        <g id="para-church-base" class="lay">
-          <circle cx="249" cy="133" r="3.4" fill="#3B6F91" opacity="0.72"/>
-          <circle cx="244" cy="148" r="3.4" fill="#3B6F91" opacity="0.72"/>
-          <circle cx="252" cy="163" r="3.4" fill="#3B6F91" opacity="0.72"/>
-          <circle cx="264" cy="121" r="3.1" fill="#3B6F91" opacity="0.65"/>
-          <circle cx="264" cy="172" r="3.1" fill="#3B6F91" opacity="0.65"/>
-        </g>
-
-        <!-- Additional church people visible before Step 2 arrow unites them -->
-        <g id="para-church-rest" class="lay">
-          <circle cx="272" cy="146" r="4.4" fill="#2A5B7C"/>
-          <circle cx="285" cy="136" r="3.4" fill="#3B6F91" opacity="0.72"/>
-          <circle cx="288" cy="154" r="3.4" fill="#3B6F91" opacity="0.72"/>
-        </g>
-
-        <!-- ONE BIG FOCUSED ARROW rooted inside the church circle, reaching far outside -->
-        <g id="para-arrow" class="arrow-drive">
-          <!-- Outer Studio Wash arrow polygon -->
-          <path d="M 268 128 L 372 128 L 372 112 L 426 146 L 372 180 L 372 164 L 268 164 Z"
-                fill="#EDE7F6" stroke="#5F4684" stroke-width="2.4" stroke-linejoin="round"/>
-          <!-- Crisp inner double-hairline accent contour -->
-          <path d="M 271.5 131.5 L 375.5 131.5 L 375.5 118.2 L 419.5 146 L 375.5 173.8 L 375.5 160.5 L 271.5 160.5 Z"
-                fill="none" stroke="#705598" stroke-width="1" opacity="0.48" stroke-linejoin="round"/>
-
-          <!-- Believers from the church united inside the tail of the big arrow -->
-          <circle cx="279" cy="139" r="3.6" fill="#5F4684"/>
-          <circle cx="279" cy="153" r="3.6" fill="#5F4684"/>
-          <circle cx="290" cy="146" r="4" fill="#473366"/>
-
-          <!-- Subtle forward motion chevrons in arrowhead -->
-          <polyline points="384,136 394,146 384,156" fill="none" stroke="#705598" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.32"/>
-          <polyline points="395,136 405,146 395,156" fill="none" stroke="#5F4684" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.58"/>
-
-          <!-- Bold arrow title -->
-          <text x="340" y="150" text-anchor="middle" class="svg-arrow-title">ONE FOCUS</text>
-        </g>
-
-        <!-- Concrete parachurch ministry examples above the big arrow -->
-        <g id="para-examples" class="lay d1">
-          <rect x="292" y="64" width="134" height="22" rx="11" fill="#EDE7F6" stroke="#C7B8DE" stroke-width="1"/>
-          <text x="359" y="78" text-anchor="middle" class="svg-ex">Students (Young Life, Cru)</text>
-          <text x="359" y="100" text-anchor="middle" class="svg-sub" style="fill:#5F4684;font-size:8.8px">Send Relief · Global Missions</text>
-        </g>
-
-        <!-- Step 3: Rooted in & strengthening the church (Sage Green) -->
-        <g id="para-alongside" class="lay">
-          <!-- Anchor ring showing tail rooted in the church -->
-          <circle cx="282" cy="146" r="19" fill="none" stroke="#1F684A" stroke-width="2" stroke-dasharray="3.5 3"/>
-          <!-- Graceful return arc back into the lower-right rim of the church, clear of Local Church label -->
-          <path d="M 378 183 Q 344 214 303 187" fill="none" stroke="#1F684A" stroke-width="2.1" stroke-dasharray="4.5 3.5" stroke-linecap="round"/>
-          <polygon points="297,183 307,183.5 302,191.5" fill="#1F684A"/>
-          <rect x="290" y="226" width="138" height="22" rx="11" fill="#E1F1E9" stroke="#A7D4BE" stroke-width="1"/>
-          <text x="359" y="240" text-anchor="middle" class="svg-return">Strengthens the church</text>
-        </g>
+        <!-- Outreach (lower-left edge) -->
+        <line x1="94" y1="208" x2="73" y2="229" stroke="#1F684A" stroke-width="2.4" stroke-linecap="round"/>
+        <polygon points="68.5,233.5 77.5,230.8 71.2,224.5" fill="#1F684A"/>
+        <text x="56" y="248" text-anchor="middle" class="svg-out">Outreach</text>
       </g>
 
-      <!-- Step 4: Gold "+" bridge in the center -->
-      <g id="both-plus" class="plus-pop">
-        <circle cx="208" cy="146" r="14" fill="#FCF2D6" stroke="#A8760A" stroke-width="2"/>
-        <circle cx="208" cy="146" r="17.5" fill="none" stroke="#C48F10" stroke-width="0.9" opacity="0.5"/>
-        <line x1="202" y1="146" x2="214" y2="146" stroke="#7D5604" stroke-width="2.4" stroke-linecap="round"/>
-        <line x1="208" y1="140" x2="208" y2="152" stroke="#7D5604" stroke-width="2.4" stroke-linecap="round"/>
+      <!-- Step 3: Aligned small purple arrows unite inside the circle into ONE BIG PARACHURCH ARROW reaching far outside -->
+      <g id="para-big-arrow" class="arrow-drive">
+        <!-- Big Studio Wash arrow rooted INSIDE the Local Church circle (x=180..247) and driving far outside (x=247..430) -->
+        <path d="M 180 116 L 358 116 L 358 94 L 428 146 L 358 198 L 358 176 L 180 176 Z"
+              fill="#EDE7F6" stroke="#5F4684" stroke-width="2.5" stroke-linejoin="round"/>
+        <!-- Crisp inner double-hairline accent contour -->
+        <path d="M 183.8 119.8 L 361.8 119.8 L 361.8 101.4 L 421.4 146 L 361.8 190.6 L 361.8 172.2 L 183.8 172.2 Z"
+              fill="none" stroke="#705598" stroke-width="1.05" opacity="0.48" stroke-linejoin="round"/>
+
+        <!-- 3 aligned small purple arrows coming together inside the tail of the big arrow -->
+        <line x1="191" y1="130" x2="223" y2="130" stroke="#5F4684" stroke-width="2.2" stroke-linecap="round"/>
+        <polygon points="229,130 221.5,126 221.5,134" fill="#5F4684"/>
+
+        <line x1="191" y1="146" x2="229" y2="146" stroke="#473366" stroke-width="2.5" stroke-linecap="round"/>
+        <polygon points="235,146 227.5,141.8 227.5,150.2" fill="#473366"/>
+
+        <line x1="191" y1="162" x2="223" y2="162" stroke="#5F4684" stroke-width="2.2" stroke-linecap="round"/>
+        <polygon points="229,162 221.5,158 221.5,166" fill="#5F4684"/>
+
+        <!-- Subtle forward chevrons inside arrowhead -->
+        <polyline points="374,135 385,146 374,157" fill="none" stroke="#705598" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.32"/>
+        <polyline points="386,135 397,146 386,157" fill="none" stroke="#5F4684" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.58"/>
+
+        <!-- Bold title right inside the big arrow -->
+        <text x="303" y="143" text-anchor="middle" class="svg-big-title">PARACHURCH</text>
+        <text x="303" y="158" text-anchor="middle" class="svg-big-sub">One specific focus</text>
+      </g>
+
+      <!-- Parachurch examples & staff focus above the big arrow -->
+      <g id="para-examples" class="lay d1">
+        <rect x="272" y="45" width="154" height="22" rx="11" fill="#EDE7F6" stroke="#C7B8DE" stroke-width="1"/>
+        <text x="349" y="59" text-anchor="middle" class="svg-ex">Young Life · Cru · Send Relief</text>
+        <text x="349" y="81" text-anchor="middle" class="svg-sub" style="fill:#5F4684">Global Missions · Focused Staff</text>
+      </g>
+
+      <!-- Step 4: Gold anchor & return arc showing it comes alongside and strengthens the church -->
+      <g id="both-alongside" class="lay">
+        <!-- Warm gold dotted anchor ring where the big arrow grows out of the church -->
+        <rect x="176" y="112" width="66" height="68" rx="10" fill="none" stroke="#A8760A" stroke-width="1.9" stroke-dasharray="4 3"/>
+        <!-- Graceful gold return arc looping from the big arrow back to the Local Church rim -->
+        <path d="M 358 202 Q 308 238 242 208" fill="none" stroke="#A8760A" stroke-width="2.2" stroke-dasharray="4.5 3.5" stroke-linecap="round"/>
+        <polygon points="236,204.5 246.2,204.2 241.8,212.8" fill="#A8760A"/>
+        <rect x="260" y="238" width="166" height="22" rx="11" fill="#FCF2D6" stroke="#E0C37A" stroke-width="1"/>
+        <text x="343" y="252" text-anchor="middle" class="svg-return">Comes alongside &amp; strengthens</text>
       </g>
     </svg>
   </div>
@@ -591,80 +546,72 @@ button:focus-visible {
 
   var STEPS = [
     {
-      heading: 'Two Ways God Calls Us to Serve',
-      dotLabel: 'Start: Two Ways God Calls Us to Serve',
+      heading: 'One Church, Many Callings',
+      dotLabel: 'Start: One Church, Many Callings',
       verse: '"And there are varieties of service, but the same Lord."',
       ref: '1 Corinthians 12:5',
-      note: 'God works through both local churches and focused parachurch teams to carry His love further.',
+      note: 'God works through the local church and through focused parachurch teams that grow right out of it.',
       accent: '#2C2416',
       accentDark: '#2C2416',
-      dim: [],
-      on: ['church-people', 'para-church-base', 'para-church-rest'],
-      desc: 'Two side-by-side local church circles introducing the contrast between local church ministry and parachurch ministry.'
+      on: ['church-people', 'church-people-right'],
+      desc: 'One large Local Church circle filled with believers, ready to show ministries inside the church, small community outreach, and a focused parachurch arrow.'
     },
     {
-      heading: 'The Local Church: Many Arrows',
-      dotLabel: 'Step 1: The Local Church',
+      heading: 'Ministries Inside the Church',
+      dotLabel: 'Step 1: Ministries Inside the Church',
       verse: '"To equip the saints for the work of ministry, for building up the body of Christ."',
       ref: 'Ephesians 4:12',
-      note: 'A local church is a whole spiritual family: worship, kids, elderly care, local schools, groups, and families all at once.',
+      note: 'Most of a local church carries many small arrows inside the circle: worship, kids, small groups, prayer, and caring for the elderly.',
       accent: '#2A5B7C',
       accentDark: '#1E435C',
-      dim: ['panel-para'],
-      on: ['church-people', 'church-arrows', 'church-labels', 'church-foot', 'para-church-base', 'para-church-rest'],
-      desc: 'The left Local Church circle shines in blue with six short arrows radiating gently outward for Worship, Kids, Elderly, Schools, Families, and Groups.'
+      on: ['church-people', 'inside-arrows', 'right-loose-arrows'],
+      desc: 'Small purple arrows appear completely inside the Local Church circle for Worship, Groups, Kids, Prayer, and Elderly care.'
     },
     {
-      heading: 'Parachurch: One Big Arrow',
-      dotLabel: 'Step 2: Parachurch Focus',
-      verse: '"Two are better than one, because they have a good reward for their toil."',
-      ref: 'Ecclesiastes 4:9',
-      note: 'Believers from local churches unite in one big focused arrow, reaching far into one specific need like students, relief, or global missions.',
-      accent: '#5F4684',
-      accentDark: '#473366',
-      dim: ['panel-church'],
-      on: ['church-people', 'church-arrows', 'church-labels', 'church-foot', 'para-church-base', 'para-arrow', 'para-examples'],
-      desc: 'The right Parachurch panel shines in purple: one large arrow starts inside the Local Church circle and reaches far outside with examples like Young Life, Cru, Send Relief, and Global Missions.'
-    },
-    {
-      heading: 'Coming Alongside the Church',
-      dotLabel: 'Step 3: Coming Alongside the Church',
-      verse: '"We ought to support people like these, that we may be fellow workers for the truth."',
-      ref: '3 John 8',
-      note: '"Para" means alongside. A healthy parachurch ministry stays rooted in local churches and sends people back to their church stronger.',
+      heading: 'Reaching Nearby Neighbors',
+      dotLabel: 'Step 2: Reaching Nearby Neighbors',
+      verse: '"Let your light shine before others, so that they may see your good works."',
+      ref: 'Matthew 5:16',
+      note: 'A healthy church also sends small arrows just outside the circle to serve local schools, neighbors, and community outreach.',
       accent: '#1F684A',
       accentDark: '#164E37',
-      dim: ['panel-church'],
-      on: ['church-people', 'church-arrows', 'church-labels', 'church-foot', 'para-church-base', 'para-arrow', 'para-examples', 'para-alongside'],
-      desc: 'A green anchor ring highlights where the big arrow starts inside the Local Church, and a green return arc loops back labeled Strengthens the church.'
+      on: ['church-people', 'inside-arrows', 'right-loose-arrows', 'outside-small-arrows'],
+      desc: 'Three short green arrows step just past the edge of the Local Church circle for Local Schools, Neighbors, and Outreach.'
+    },
+    {
+      heading: 'Parachurch: Arrows Unite in One Focus',
+      dotLabel: 'Step 3: Parachurch Focus',
+      verse: '"Two are better than one, because they have a good reward for their toil."',
+      ref: 'Ecclesiastes 4:9',
+      note: 'When believers pointing the same direction unite, often with dedicated staff to organize the work, they form one big arrow reaching far into one specific need.',
+      accent: '#5F4684',
+      accentDark: '#473366',
+      on: ['church-people', 'inside-arrows', 'outside-small-arrows', 'para-big-arrow', 'para-examples'],
+      desc: 'Aligned purple arrows inside the Local Church unite into one large purple Parachurch arrow reaching far outside the circle with examples like Young Life, Cru, Send Relief, and Global Missions.'
     },
     {
       heading: 'The Goodness of Both',
       dotLabel: 'Step 4: The Goodness of Both',
-      verse: '"Seek first the kingdom of God and his righteousness."',
-      ref: 'Matthew 6:33',
-      note: 'God may call you to serve across the many ministries of your church, or join a focused team reaching one specific need. Both serve His kingdom.',
+      verse: '"We ought to support people like these, that we may be fellow workers for the truth."',
+      ref: '3 John 8',
+      note: '"Para" means alongside. Whether God calls you inside your local church or into a focused parachurch team, both strengthen His church and serve His kingdom.',
       accent: '#A8760A',
       accentDark: '#7D5604',
-      dim: [],
-      on: ['church-people', 'church-arrows', 'church-labels', 'church-foot', 'para-church-base', 'para-arrow', 'para-examples', 'para-alongside', 'both-plus'],
-      desc: 'Both panels shine together with a gold plus emblem between them: the Local Church with many all-around arrows and the Parachurch big focused arrow rooted in and strengthening the church.'
+      on: ['church-people', 'inside-arrows', 'outside-small-arrows', 'para-big-arrow', 'para-examples', 'both-alongside'],
+      desc: 'A gold anchor highlights where the Parachurch arrow grows out of the Local Church and a gold return arc loops back labeled Comes alongside and strengthens.'
     }
   ];
 
   var LAYERS = [
     'church-people',
-    'church-arrows',
-    'church-labels',
-    'church-foot',
-    'para-church-base',
-    'para-church-rest',
-    'para-arrow',
+    'church-people-right',
+    'inside-arrows',
+    'right-loose-arrows',
+    'outside-small-arrows',
+    'para-big-arrow',
     'para-examples',
-    'para-alongside',
-    'both-plus'
+    'both-alongside'
   ];
-  var PANELS = ['panel-church', 'panel-para'];
 
   var current = 0;
   var svgDesc = document.getElementById('cp-svg-desc');
@@ -703,10 +650,6 @@ button:focus-visible {
   }
 
   function applyScene(st) {
-    PANELS.forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) el.classList.toggle('is-dim', st.dim.indexOf(id) !== -1);
-    });
     LAYERS.forEach(function (id) {
       var el = document.getElementById(id);
       if (el) el.classList.toggle('is-on', st.on.indexOf(id) !== -1);
