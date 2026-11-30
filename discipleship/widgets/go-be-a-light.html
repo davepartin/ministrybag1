@@ -82,7 +82,7 @@
     .stage-wrap {
       position: relative;
       width: 100%;
-      background: #14110E;
+      background: #12151E;
       border-bottom: 1px solid var(--hairline);
       overflow: hidden;
     }
@@ -91,7 +91,7 @@
       display: block;
       width: 100%;
       height: auto;
-      aspect-ratio: 440 / 272;
+      aspect-ratio: 440 / 276;
       user-select: none;
       -webkit-user-select: none;
     }
@@ -106,7 +106,7 @@
       opacity: 1;
     }
 
-    /* House room layer: barely visible in the dark (8%), steps up by ~20% per candle to 100% */
+    /* City on a Hill layer: barely visible in the dark (8%), steps up by ~20% per candle to 100% */
     #house-room {
       opacity: 0.08;
       transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1);
@@ -116,7 +116,7 @@
     .basket-cover {
       transform-box: fill-box;
       transform-origin: center top;
-      transform: translateY(-44px) scale(0.88) rotate(-4deg);
+      transform: translateY(-42px) scale(0.88) rotate(-4deg);
     }
     .basket-cover.is-on {
       transform: translateY(0) scale(1) rotate(0deg);
@@ -317,32 +317,29 @@
     </header>
 
     <div class="stage-wrap">
-      <svg id="fy-svg" class="stage-svg" viewBox="0 0 440 272" role="img" aria-labelledby="svg-title svg-desc">
-        <title id="svg-title">Five Candles Under Baskets Giving Light to All in the House</title>
-        <desc id="svg-desc">Five woven baskets sit in two rows covering five candles inside a dark room of a house: Selfish, Cutting corners, Complaining, Lazy, and Lone wolf. Each basket you remove reveals a glowing candle for Loving, Integrity, Grateful, Hardworking, and Teamwork, brightening the room by 20 percent each time until the whole room and the people in the house come clearly into view.</desc>
+      <svg id="fy-svg" class="stage-svg" viewBox="0 0 440 276" role="img" aria-labelledby="svg-title svg-desc">
+        <title id="svg-title">Five Candles Under Baskets and a City on a Hill</title>
+        <desc id="svg-desc">Five woven baskets sit in two rows covering five candles below a city set on a hill: Selfish, Cutting corners, Complaining, Lazy, and Lone wolf. Touching each basket removes it to reveal a glowing candle for Loving, Integrity, Grateful, Hardworking, and Teamwork, making the city on a hill 20 percent brighter each time until the whole hilltop city shines.</desc>
 
         <defs>
-          <!-- Full Lit Room Wall & Floor Gradients -->
-          <linearGradient id="lit-wall-grad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#EAD3A3"/>
-            <stop offset="55%" stop-color="#F6E6C2"/>
-            <stop offset="100%" stop-color="#E5C992"/>
+          <!-- Lit Golden Sky & Hill Gradients -->
+          <linearGradient id="lit-sky-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3E5172"/>
+            <stop offset="28%" stop-color="#C89643"/>
+            <stop offset="60%" stop-color="#F6DC9E"/>
+            <stop offset="100%" stop-color="#EAD096"/>
           </linearGradient>
 
-          <linearGradient id="lit-wainscot-grad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#C49A5C"/>
-            <stop offset="100%" stop-color="#9C743B"/>
+          <linearGradient id="lit-hill-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8A6B3F"/>
+            <stop offset="45%" stop-color="#6E522D"/>
+            <stop offset="100%" stop-color="#4F391D"/>
           </linearGradient>
 
-          <linearGradient id="lit-floor-grad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#8C6230"/>
-            <stop offset="100%" stop-color="#68451D"/>
-          </linearGradient>
-
-          <radialGradient id="room-warm-center" cx="50%" cy="48%" r="62%">
-            <stop offset="0%" stop-color="#FFF6D1" stop-opacity="0.78"/>
-            <stop offset="55%" stop-color="#F2BE54" stop-opacity="0.34"/>
-            <stop offset="100%" stop-color="#F2BE54" stop-opacity="0"/>
+          <radialGradient id="city-hill-halo" cx="50%" cy="22%" r="55%">
+            <stop offset="0%" stop-color="#FFF7CE" stop-opacity="0.98"/>
+            <stop offset="45%" stop-color="#F4BC4D" stop-opacity="0.52"/>
+            <stop offset="100%" stop-color="#F4BC4D" stop-opacity="0"/>
           </radialGradient>
 
           <radialGradient id="lamp-halo" cx="50%" cy="46%" r="50%">
@@ -365,344 +362,263 @@
         </defs>
 
         <!-- =============================================================== -->
-        <!-- 1. BASE DARKNESS & THE HOUSE ROOM THAT COMES INTO VIEW (0..100%) -->
+        <!-- 1. BASE NIGHT SKY & SIMPLE CITY ON A HILL (0% -> 100% IN 20% STEPS) -->
         <!-- =============================================================== -->
-        <rect x="0" y="0" width="440" height="272" fill="#13100D"/>
+        <rect x="0" y="0" width="440" height="276" fill="#12151E"/>
+        <!-- Base dark hill curve in the night -->
+        <path d="M -10 92 Q 220 34 450 92 L 450 276 L -10 276 Z" fill="#181A22"/>
 
-        <!-- The Detailed House Room & People ("gives light to all in the house") -->
-        <!-- Starts at 8% opacity in the dark; each candle adds ~20% brightness up to 100%! -->
+        <!-- The Simple City on a Hill (#house-room) -->
+        <!-- Barely visible at 0 candles (8% opacity); gets ~20% brighter with each basket removed! -->
         <g id="house-room">
-          <!-- Warm plaster back wall -->
-          <rect x="0" y="0" width="440" height="202" fill="url(#lit-wall-grad)"/>
-          <!-- Subtle wallpaper vertical paneling lines -->
-          <g stroke="#DEC18B" stroke-width="1" opacity="0.55">
-            <line x1="55" y1="12" x2="55" y2="184"/>
-            <line x1="110" y1="12" x2="110" y2="184"/>
-            <line x1="165" y1="12" x2="165" y2="184"/>
-            <line x1="275" y1="12" x2="275" y2="184"/>
-            <line x1="330" y1="12" x2="330" y2="184"/>
-            <line x1="385" y1="12" x2="385" y2="184"/>
+          <!-- Warm golden sky & hilltop glow -->
+          <rect x="0" y="0" width="440" height="276" fill="url(#lit-sky-grad)"/>
+          <ellipse cx="220" cy="48" rx="210" ry="90" fill="url(#city-hill-halo)"/>
+
+          <!-- Subtle light rays rising behind the hilltop city -->
+          <g stroke="#FFF2BA" stroke-linecap="round" opacity="0.55">
+            <line x1="220" y1="48" x2="116" y2="4" stroke-width="2"/>
+            <line x1="220" y1="48" x2="168" y2="2" stroke-width="2"/>
+            <line x1="220" y1="48" x2="220" y2="0" stroke-width="2.4"/>
+            <line x1="220" y1="48" x2="272" y2="2" stroke-width="2"/>
+            <line x1="220" y1="48" x2="324" y2="4" stroke-width="2"/>
           </g>
 
-          <!-- Exposed wooden ceiling beam & rafters at top -->
-          <rect x="0" y="0" width="440" height="10" fill="#755129" stroke="#593B1B" stroke-width="1"/>
-          <rect x="36" y="10" width="10" height="6" fill="#684621"/>
-          <rect x="128" y="10" width="10" height="6" fill="#684621"/>
-          <rect x="215" y="10" width="10" height="6" fill="#684621"/>
-          <rect x="302" y="10" width="10" height="6" fill="#684621"/>
-          <rect x="394" y="10" width="10" height="6" fill="#684621"/>
+          <!-- Clean, simple City on a Hill along the summit (y: 12..66) -->
+          <g stroke="#8C632A" stroke-width="1.1" stroke-linejoin="round">
+            <!-- Left hillside cottages -->
+            <rect x="116" y="42" width="24" height="22" fill="#F2DFB6"/>
+            <polygon points="114,42 128,31 142,42" fill="#C27636"/>
+            <rect x="140" y="34" width="26" height="28" fill="#F7E8C6"/>
+            <polygon points="138,34 153,23 168,34" fill="#B5682B"/>
 
-          <!-- Wooden wainscoting chair rail & lower wall panel (y: 184..216) -->
-          <rect x="0" y="182" width="440" height="5" fill="#8C6232"/>
-          <rect x="0" y="187" width="440" height="29" fill="url(#lit-wainscot-grad)"/>
-          <g stroke="#825A2C" stroke-width="1" opacity="0.6">
-            <rect x="14" y="191" width="56" height="20" rx="2" fill="none"/>
-            <rect x="82" y="191" width="56" height="20" rx="2" fill="none"/>
-            <rect x="150" y="191" width="62" height="20" rx="2" fill="none"/>
-            <rect x="228" y="191" width="62" height="20" rx="2" fill="none"/>
-            <rect x="302" y="191" width="56" height="20" rx="2" fill="none"/>
-            <rect x="370" y="191" width="56" height="20" rx="2" fill="none"/>
+            <!-- Left-center house -->
+            <rect x="166" y="28" width="28" height="32" fill="#FBF0D6"/>
+            <polygon points="164,28 180,17 196,28" fill="#C98038"/>
+
+            <!-- Central summit tower & hall -->
+            <rect x="194" y="24" width="52" height="36" fill="#FFF7E2"/>
+            <rect x="207" y="14" width="26" height="46" fill="#FFF9EA"/>
+            <path d="M 205 14 Q 220 4 235 14 Z" fill="#D89834"/>
+
+            <!-- Right-center house -->
+            <rect x="246" y="28" width="28" height="32" fill="#FBF0D6"/>
+            <polygon points="244,28 260,17 276,28" fill="#C98038"/>
+
+            <!-- Right hillside cottages -->
+            <rect x="274" y="34" width="26" height="28" fill="#F7E8C6"/>
+            <polygon points="272,34 287,23 302,34" fill="#B5682B"/>
+            <rect x="300" y="42" width="24" height="22" fill="#F2DFB6"/>
+            <polygon points="298,42 312,31 326,42" fill="#C27636"/>
           </g>
 
-          <!-- Warm oak plank floor (y: 216..272) -->
-          <rect x="0" y="216" width="440" height="56" fill="url(#lit-floor-grad)"/>
-          <line x1="0" y1="216" x2="440" y2="216" stroke="#4F3314" stroke-width="1.5"/>
-          <g stroke="#573917" stroke-width="1" opacity="0.55">
-            <line x1="0" y1="232" x2="440" y2="232"/>
-            <line x1="0" y1="250" x2="440" y2="250"/>
-            <line x1="70" y1="216" x2="48" y2="272"/>
-            <line x1="160" y1="216" x2="146" y2="272"/>
-            <line x1="280" y1="216" x2="294" y2="272"/>
-            <line x1="370" y1="216" x2="392" y2="272"/>
-          </g>
-          <!-- Warm woven rug on the center floor -->
-          <ellipse cx="220" cy="256" rx="126" ry="12" fill="#A64B2A" stroke="#D99B3C" stroke-width="1.5" opacity="0.82"/>
-          <ellipse cx="220" cy="256" rx="108" ry="8" fill="none" stroke="#F2D184" stroke-width="1" stroke-dasharray="4 3" opacity="0.85"/>
-
-          <!-- UPPER LEFT ROOM DETAIL: Wooden Bookshelf with Books & Clay Pitcher (x: 16..118, y: 18..48) -->
-          <g transform="translate(18, 18)">
-            <!-- Shelf plank & brackets -->
-            <rect x="0" y="24" width="96" height="4.5" rx="2" fill="#7D5427" stroke="#593A18" stroke-width="0.9"/>
-            <path d="M 10 28.5 L 10 34 L 16 28.5 Z M 86 28.5 L 86 34 L 80 28.5 Z" fill="#593A18"/>
-            <!-- Row of books -->
-            <rect x="6" y="7" width="8" height="17" rx="1" fill="#8F2D24" stroke="#5C1A14" stroke-width="0.8"/>
-            <rect x="15" y="5" width="9" height="19" rx="1" fill="#2A5C43" stroke="#183B29" stroke-width="0.8"/>
-            <rect x="25" y="8" width="7" height="16" rx="1" fill="#C88A22" stroke="#85580D" stroke-width="0.8"/>
-            <rect x="33" y="6" width="9" height="18" rx="1" fill="#2B4C6F" stroke="#192F47" stroke-width="0.8"/>
-            <rect x="44" y="8" width="7" height="16" rx="1" transform="rotate(-10 44 24)" fill="#A15C28" stroke="#693914" stroke-width="0.8"/>
-            <!-- Terracotta pitcher/vase on right of shelf -->
-            <path d="M 70 24 C 66 24, 65 15, 69 11 L 68 7 L 78 7 L 77 11 C 81 15, 80 24, 76 24 Z" fill="#C46D3B" stroke="#7D3F1B" stroke-width="0.9"/>
-            <path d="M 77 9 C 82 9, 82 16, 78 17" fill="none" stroke="#7D3F1B" stroke-width="1.1"/>
+          <!-- Warm glowing windows across the City on a Hill -->
+          <g fill="#FFE27A" stroke="#C48518" stroke-width="0.8">
+            <rect x="125" y="47" width="6" height="8" rx="3"/>
+            <rect x="146" y="40" width="6" height="8" rx="3"/>
+            <rect x="155" y="40" width="6" height="8" rx="3"/>
+            <rect x="173" y="34" width="6" height="9" rx="3"/>
+            <rect x="182" y="34" width="6" height="9" rx="3"/>
+            <rect x="198" y="33" width="5.5" height="9" rx="2.7"/>
+            <rect x="213" y="21" width="6" height="9" rx="3"/>
+            <rect x="221" y="21" width="6" height="9" rx="3"/>
+            <rect x="216" y="35" width="8" height="12" rx="4"/>
+            <rect x="236.5" y="33" width="5.5" height="9" rx="2.7"/>
+            <rect x="252" y="34" width="6" height="9" rx="3"/>
+            <rect x="261" y="34" width="6" height="9" rx="3"/>
+            <rect x="279" y="40" width="6" height="8" rx="3"/>
+            <rect x="288" y="40" width="6" height="8" rx="3"/>
+            <rect x="309" y="47" width="6" height="8" rx="3"/>
           </g>
 
-          <!-- UPPER CENTER ROOM DETAIL: Arched House Window with Warm Curtains (x: 174..266, y: 16..64) -->
-          <g transform="translate(176, 16)">
-            <rect x="6" y="2" width="76" height="42" rx="6" fill="#FCE8B2" stroke="#7D5427" stroke-width="2"/>
-            <!-- Window panes -->
-            <line x1="44" y1="2" x2="44" y2="44" stroke="#7D5427" stroke-width="1.6"/>
-            <line x1="6" y1="23" x2="82" y2="23" stroke="#7D5427" stroke-width="1.6"/>
-            <!-- Curtains on left & right -->
-            <path d="M 2 0 L 18 0 C 16 16, 13 30, 6 45 L 2 45 Z" fill="#B85D3B" stroke="#7D3920" stroke-width="0.9"/>
-            <path d="M 86 0 L 70 0 C 72 16, 75 30, 82 45 L 86 45 Z" fill="#B85D3B" stroke="#7D3920" stroke-width="0.9"/>
-            <!-- Curtain rod -->
-            <line x1="-2" y1="1" x2="90" y2="1" stroke="#593A18" stroke-width="2" stroke-linecap="round"/>
-          </g>
-
-          <!-- UPPER RIGHT ROOM DETAIL: Framed Landscape Picture & Shelf Plant (x: 322..422, y: 18..48) -->
-          <g transform="translate(324, 18)">
-            <!-- Framed picture on wall -->
-            <rect x="4" y="1" width="48" height="30" rx="2.5" fill="#7D5427" stroke="#4F3314" stroke-width="1"/>
-            <rect x="8" y="5" width="40" height="22" fill="#F9E8C0"/>
-            <!-- Sun & hills inside picture -->
-            <circle cx="36" cy="12" r="4" fill="#E89D25"/>
-            <path d="M 8 27 Q 20 17 31 23 Q 40 16 48 27 Z" fill="#5B7A4A"/>
-            <!-- Small wall sconce / potted ivy on right -->
-            <rect x="62" y="24" width="32" height="4" rx="2" fill="#7D5427"/>
-            <polygon points="71,24 85,24 83,13 73,13" fill="#B56337" stroke="#783D1C" stroke-width="0.8"/>
-            <circle cx="74" cy="10" r="4.5" fill="#3B6E4C"/>
-            <circle cx="81" cy="9" r="5" fill="#4C855E"/>
-            <circle cx="78" cy="6" r="4" fill="#5D9970"/>
-            <path d="M 71 14 Q 65 19 67 27" fill="none" stroke="#3B6E4C" stroke-width="1.4" stroke-linecap="round"/>
-          </g>
-
-          <!-- =============================================================== -->
-          <!-- PEOPLE IN THE HOUSE ("gives light to all in the house")         -->
-          <!-- Flanking the bottom row on the left (x: 16..96) & right (344..424) -->
-          <!-- =============================================================== -->
-
-          <!-- LEFT SIDE OF THE ROOM: Person at a Worktable Reading/Studying (x: 14..98, y: 148..258) -->
-          <g transform="translate(14, 146)">
-            <!-- Wooden chair back -->
-            <path d="M 16 56 L 16 104 M 28 56 L 28 104 M 14 62 H 30 M 14 74 H 30" stroke="#6B441E" stroke-width="2.4" stroke-linecap="round"/>
-            <!-- Person seated at table -->
-            <!-- Torso / sweater -->
-            <path d="M 20 56 C 20 44, 42 44, 44 58 L 48 78 L 18 78 Z" fill="#2B5B78" stroke="#1A3B4F" stroke-width="1.2" stroke-linejoin="round"/>
-            <!-- Head & hair -->
-            <circle cx="34" cy="34" r="10.5" fill="#F0C79C" stroke="#8C5D34" stroke-width="1.1"/>
-            <path d="M 24 33 C 24 23, 43 22, 44 31 C 41 28, 30 28, 25 34 Z" fill="#4A3222"/>
-            <!-- Warm smile looking toward the table/candles -->
-            <circle cx="38" cy="34" r="1.1" fill="#2C1E14"/>
-            <path d="M 36 39 Q 39 41 41 38.5" fill="none" stroke="#7A4824" stroke-width="1.1" stroke-linecap="round"/>
-            <!-- Arm reaching to open book on desk -->
-            <path d="M 36 56 L 54 66" stroke="#2B5B78" stroke-width="5.5" stroke-linecap="round"/>
-            <circle cx="56" cy="66" r="3" fill="#F0C79C"/>
-            <!-- Small wooden side desk / worktable -->
-            <rect x="38" y="70" width="48" height="5" rx="2" fill="#7D5226" stroke="#4F3113" stroke-width="1"/>
-            <line x1="44" y1="75" x2="41" y2="108" stroke="#68431D" stroke-width="2.6" stroke-linecap="round"/>
-            <line x1="78" y1="75" x2="81" y2="108" stroke="#68431D" stroke-width="2.6" stroke-linecap="round"/>
-            <!-- Open book & warm mug on the desk -->
-            <path d="M 46 70 L 58 67 L 70 70 Z" fill="#FFF9E8" stroke="#8C6D46" stroke-width="0.9"/>
-            <rect x="73" y="61" width="7" height="9" rx="1.5" fill="#C96A3B" stroke="#7D3B1A" stroke-width="0.8"/>
-          </g>
-
-          <!-- RIGHT SIDE OF THE ROOM: Two People in the House Talking Together (x: 342..428, y: 146..258) -->
-          <g transform="translate(342, 144)">
-            <!-- Person A (left of pair, facing right) -->
-            <path d="M 12 62 C 12 48, 32 48, 34 62 L 36 106 L 10 106 Z" fill="#3B6E4C" stroke="#21452D" stroke-width="1.2" stroke-linejoin="round"/>
-            <circle cx="23" cy="36" r="10" fill="#E6B88A" stroke="#7D512B" stroke-width="1.1"/>
-            <path d="M 13 35 C 14 24, 31 24, 33 33 C 29 29, 19 29, 14 35 Z" fill="#2E221A"/>
-            <circle cx="27" cy="36" r="1.1" fill="#2C1E14"/>
-            <path d="M 25 40.5 Q 28 42.5 30 40" fill="none" stroke="#6E3F1D" stroke-width="1.1" stroke-linecap="round"/>
-            <!-- Welcoming hand gesture -->
-            <path d="M 29 58 L 41 64" stroke="#3B6E4C" stroke-width="5" stroke-linecap="round"/>
-            <circle cx="43" cy="64" r="2.8" fill="#E6B88A"/>
-
-            <!-- Person B (right of pair, facing left) -->
-            <path d="M 50 64 C 50 50, 70 50, 72 64 L 74 106 L 48 106 Z" fill="#B55A32" stroke="#6E3218" stroke-width="1.2" stroke-linejoin="round"/>
-            <circle cx="61" cy="38" r="10" fill="#F2CAA0" stroke="#8C5D34" stroke-width="1.1"/>
-            <path d="M 52 33 C 54 25, 71 26, 72 39 C 72 44, 69 47, 67 45 C 67 37, 58 34, 52 36 Z" fill="#633D22"/>
-            <circle cx="57" cy="38" r="1.1" fill="#2C1E14"/>
-            <path d="M 54 42 Q 56.5 44 59 42" fill="none" stroke="#7A4824" stroke-width="1.1" stroke-linecap="round"/>
-            <path d="M 54 60 L 44 65" stroke="#B55A32" stroke-width="5" stroke-linecap="round"/>
-            <circle cx="43" cy="65" r="2.8" fill="#F2CAA0"/>
-          </g>
-
-          <!-- Ambient golden warmth across the whole room -->
-          <ellipse cx="220" cy="136" rx="235" ry="135" fill="url(#room-warm-center)"/>
+          <!-- Simple, sweeping Hill Crest below the City -->
+          <path d="M -10 92 Q 220 34 450 92 L 450 276 L -10 276 Z" fill="url(#lit-hill-grad)" stroke="#A6824B" stroke-width="1.2"/>
+          <!-- Simple winding path up to the City on a Hill -->
+          <path d="M 196 90 Q 212 69 220 56 Q 228 69 244 90 Z" fill="#C8A26A" opacity="0.45"/>
         </g>
 
-        <!-- 5 Progressive Room Brightness State Layers (#room-glow-1 .. #room-glow-5) -->
-        <g id="room-glow-1" class="lay"><ellipse cx="220" cy="136" rx="150" ry="85" fill="url(#room-warm-center)" opacity="0.20"/></g>
-        <g id="room-glow-2" class="lay"><ellipse cx="220" cy="136" rx="175" ry="98" fill="url(#room-warm-center)" opacity="0.35"/></g>
-        <g id="room-glow-3" class="lay"><ellipse cx="220" cy="136" rx="195" ry="110" fill="url(#room-warm-center)" opacity="0.50"/></g>
-        <g id="room-glow-4" class="lay"><ellipse cx="220" cy="136" rx="215" ry="122" fill="url(#room-warm-center)" opacity="0.68"/></g>
-        <g id="room-glow-5" class="lay"><ellipse cx="220" cy="136" rx="235" ry="134" fill="url(#room-warm-center)" opacity="0.88"/></g>
+        <!-- 5 Progressive Hilltop Glow Layers (#room-glow-1 .. #room-glow-5) -->
+        <g id="room-glow-1" class="lay"><ellipse cx="220" cy="48" rx="140" ry="60" fill="url(#city-hill-halo)" opacity="0.22"/></g>
+        <g id="room-glow-2" class="lay"><ellipse cx="220" cy="48" rx="165" ry="70" fill="url(#city-hill-halo)" opacity="0.38"/></g>
+        <g id="room-glow-3" class="lay"><ellipse cx="220" cy="48" rx="185" ry="80" fill="url(#city-hill-halo)" opacity="0.54"/></g>
+        <g id="room-glow-4" class="lay"><ellipse cx="220" cy="48" rx="205" ry="90" fill="url(#city-hill-halo)" opacity="0.72"/></g>
+        <g id="room-glow-5" class="lay"><ellipse cx="220" cy="48" rx="225" ry="100" fill="url(#city-hill-halo)" opacity="0.92"/></g>
 
-        <!-- Two Wooden Candle Stands / Shelves in the Foreground -->
+        <!-- Two Simple Candle Stand Ledges on the Hill -->
         <g id="room-shelves">
-          <!-- Upper row table shelf (under Row 1 candles at y = 115) -->
-          <rect x="34" y="115" width="372" height="5.5" rx="2.7" fill="#5E4020" stroke="#3D2812" stroke-width="0.8"/>
-          <line x1="36" y1="115" x2="404" y2="115" stroke="rgba(245, 208, 138, 0.45)" stroke-width="1"/>
-          <!-- Lower row table shelf (under Row 2 candles at y = 230) -->
-          <rect x="96" y="230" width="248" height="5.5" rx="2.7" fill="#5E4020" stroke="#3D2812" stroke-width="0.8"/>
-          <line x1="98" y1="230" x2="342" y2="230" stroke="rgba(245, 208, 138, 0.45)" stroke-width="1"/>
+          <!-- Row 1 stand ledge (y = 136) -->
+          <rect x="34" y="136" width="372" height="5" rx="2.5" fill="#4D361C" stroke="#2E1F0F" stroke-width="0.8"/>
+          <line x1="36" y1="136" x2="404" y2="136" stroke="rgba(245, 208, 138, 0.42)" stroke-width="1"/>
+          <!-- Row 2 stand ledge (y = 240) -->
+          <rect x="96" y="240" width="248" height="5" rx="2.5" fill="#4D361C" stroke="#2E1F0F" stroke-width="0.8"/>
+          <line x1="98" y1="240" x2="342" y2="240" stroke="rgba(245, 208, 138, 0.42)" stroke-width="1"/>
         </g>
 
         <!-- ======================================================= -->
         <!-- 2. TWO-ROW CANDLE & BASKET LAYOUT (3 TOP, 2 BOTTOM)     -->
-        <!-- Row 1 (y base = 115): cx = 92, 220, 348                 -->
-        <!-- Row 2 (y base = 230): cx = 156, 284                     -->
+        <!-- Row 1 (y base = 136): cx = 92, 220, 348                 -->
+        <!-- Row 2 (y base = 240): cx = 156, 284                     -->
         <!-- ======================================================= -->
 
-        <!-- ================= ROW 1, SPOT 0: Selfish -> Loving (cx = 92, y = 115) ================= -->
+        <!-- ================= ROW 1, SPOT 0: Selfish -> Loving (cx = 92, y = 136) ================= -->
         <g id="lamp-lit-0" class="lay lamp-lit">
-          <circle cx="92" cy="80" r="54" fill="url(#lamp-halo)"/>
-          <circle cx="92" cy="82" r="28" fill="#FFE694" opacity="0.38"/>
-          <ellipse cx="92" cy="115" rx="22" ry="4" fill="#D99B26" stroke="#8C5A08" stroke-width="1"/>
-          <rect x="79" y="86" width="26" height="28" rx="4" fill="url(#candle-body-grad)" stroke="#C28B2C" stroke-width="1.2"/>
-          <ellipse cx="92" cy="86" rx="13" ry="2.6" fill="#FFFDF7" stroke="#D49E3A" stroke-width="0.9"/>
-          <line x1="92" y1="80" x2="92" y2="86" stroke="#3A2814" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="92" cy="102" r="50" fill="url(#lamp-halo)"/>
+          <circle cx="92" cy="104" r="25" fill="#FFE694" opacity="0.38"/>
+          <ellipse cx="92" cy="136" rx="21" ry="3.8" fill="#D99B26" stroke="#8C5A08" stroke-width="1"/>
+          <rect x="79.5" y="109" width="25" height="26" rx="4" fill="url(#candle-body-grad)" stroke="#C28B2C" stroke-width="1.2"/>
+          <ellipse cx="92" cy="109" rx="12.5" ry="2.5" fill="#FFFDF7" stroke="#D49E3A" stroke-width="0.9"/>
+          <line x1="92" y1="103" x2="92" y2="109" stroke="#3A2814" stroke-width="1.6" stroke-linecap="round"/>
           <g class="flame-core">
-            <path d="M 92 55 C 83 66, 84 79, 92 81 C 100 79, 101 66, 92 55 Z" fill="#F59E0B"/>
-            <path d="M 92 62 C 87 69, 87.5 78, 92 79.5 C 96.5 78, 97 69, 92 62 Z" fill="#FFF9CF"/>
+            <path d="M 92 79 C 83.5 89, 84.5 102, 92 104 C 99.5 102, 100.5 89, 92 79 Z" fill="#F59E0B"/>
+            <path d="M 92 85.5 C 87.5 92, 88 101, 92 102.5 C 96 101, 96.5 92, 92 85.5 Z" fill="#FFF9CF"/>
           </g>
-          <rect x="44" y="122" width="96" height="20" rx="6.5" fill="#FFF8E3" stroke="#D8961C" stroke-width="1.5"/>
-          <text x="92" y="135.8" text-anchor="middle" font-size="11.2" font-weight="700" fill="#5C3600">Loving</text>
+          <rect x="44" y="142" width="96" height="20" rx="6.5" fill="#FFF8E3" stroke="#D8961C" stroke-width="1.5"/>
+          <text x="92" y="155.8" text-anchor="middle" font-size="11.2" font-weight="700" fill="#5C3600">Loving</text>
         </g>
 
         <g id="basket-0" class="lay basket-cover is-on">
-          <path d="M 82 47 C 82 39, 102 39, 102 47" fill="none" stroke="#8C7355" stroke-width="2.3" stroke-linecap="round"/>
-          <path d="M 55 49 Q 92 43 129 49 L 139 114 L 45 114 Z" fill="url(#basket-weave-grad)" stroke="#7A644B" stroke-width="1.4" stroke-linejoin="round"/>
-          <path d="M 52 64 Q 92 59 132 64 M 49 79 Q 92 74 135 79 M 47 95 Q 92 90 137 95" fill="none" stroke="#5E4C39" stroke-width="1.2"/>
-          <path d="M 68 47 L 60 113 M 84 46 L 80 113 M 100 46 L 104 113 M 116 47 L 124 113" fill="none" stroke="#524231" stroke-width="1.1"/>
-          <rect x="42" y="111" width="100" height="6.5" rx="3.2" fill="#4D3E2E" stroke="#8A7155" stroke-width="1.1"/>
-          <ellipse cx="92" cy="118" rx="22" ry="2.2" fill="#FFB938" opacity="0.5"/>
-          <rect x="48" y="69" width="88" height="26" rx="6" fill="#1B1815" stroke="#856E53" stroke-width="1.2"/>
-          <text x="92" y="86" text-anchor="middle" font-size="11.2" font-weight="700" fill="#F3E9DA">Selfish</text>
+          <path d="M 82 72 C 82 64, 102 64, 102 72" fill="none" stroke="#8C7355" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M 56 74 Q 92 68 128 74 L 138 135 L 46 135 Z" fill="url(#basket-weave-grad)" stroke="#7A644B" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M 53 88 Q 92 83 131 88 M 50 102 Q 92 97 134 102 M 48 117 Q 92 112 136 117" fill="none" stroke="#5E4C39" stroke-width="1.2"/>
+          <path d="M 68 72 L 60 134 M 84 71 L 80 134 M 100 71 L 104 134 M 116 72 L 124 134" fill="none" stroke="#524231" stroke-width="1.1"/>
+          <rect x="43" y="132" width="98" height="6" rx="3" fill="#4D3E2E" stroke="#8A7155" stroke-width="1.1"/>
+          <ellipse cx="92" cy="138.5" rx="21" ry="2" fill="#FFB938" opacity="0.5"/>
+          <rect x="48" y="92" width="88" height="25" rx="6" fill="#1B1815" stroke="#856E53" stroke-width="1.2"/>
+          <text x="92" y="108.5" text-anchor="middle" font-size="11.2" font-weight="700" fill="#F3E9DA">Selfish</text>
         </g>
 
-        <!-- ================= ROW 1, SPOT 1: Cutting corners -> Integrity (cx = 220, y = 115) ================= -->
+        <!-- ================= ROW 1, SPOT 1: Cutting corners -> Integrity (cx = 220, y = 136) ================= -->
         <g id="lamp-lit-1" class="lay lamp-lit">
-          <circle cx="220" cy="80" r="54" fill="url(#lamp-halo)"/>
-          <circle cx="220" cy="82" r="28" fill="#FFE694" opacity="0.38"/>
-          <ellipse cx="220" cy="115" rx="22" ry="4" fill="#D99B26" stroke="#8C5A08" stroke-width="1"/>
-          <rect x="207" y="86" width="26" height="28" rx="4" fill="url(#candle-body-grad)" stroke="#C28B2C" stroke-width="1.2"/>
-          <ellipse cx="220" cy="86" rx="13" ry="2.6" fill="#FFFDF7" stroke="#D49E3A" stroke-width="0.9"/>
-          <line x1="220" y1="80" x2="220" y2="86" stroke="#3A2814" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="220" cy="102" r="50" fill="url(#lamp-halo)"/>
+          <circle cx="220" cy="104" r="25" fill="#FFE694" opacity="0.38"/>
+          <ellipse cx="220" cy="136" rx="21" ry="3.8" fill="#D99B26" stroke="#8C5A08" stroke-width="1"/>
+          <rect x="207.5" y="109" width="25" height="26" rx="4" fill="url(#candle-body-grad)" stroke="#C28B2C" stroke-width="1.2"/>
+          <ellipse cx="220" cy="109" rx="12.5" ry="2.5" fill="#FFFDF7" stroke="#D49E3A" stroke-width="0.9"/>
+          <line x1="220" y1="103" x2="220" y2="109" stroke="#3A2814" stroke-width="1.6" stroke-linecap="round"/>
           <g class="flame-core">
-            <path d="M 220 55 C 211 66, 212 79, 220 81 C 228 79, 229 66, 220 55 Z" fill="#F59E0B"/>
-            <path d="M 220 62 C 215 69, 215.5 78, 220 79.5 C 224.5 78, 225 69, 220 62 Z" fill="#FFF9CF"/>
+            <path d="M 220 79 C 211.5 89, 212.5 102, 220 104 C 227.5 102, 228.5 89, 220 79 Z" fill="#F59E0B"/>
+            <path d="M 220 85.5 C 215.5 92, 216 101, 220 102.5 C 224 101, 224.5 92, 220 85.5 Z" fill="#FFF9CF"/>
           </g>
-          <rect x="172" y="122" width="96" height="20" rx="6.5" fill="#FFF8E3" stroke="#D8961C" stroke-width="1.5"/>
-          <text x="220" y="135.8" text-anchor="middle" font-size="11.2" font-weight="700" fill="#5C3600">Integrity</text>
+          <rect x="172" y="142" width="96" height="20" rx="6.5" fill="#FFF8E3" stroke="#D8961C" stroke-width="1.5"/>
+          <text x="220" y="155.8" text-anchor="middle" font-size="11.2" font-weight="700" fill="#5C3600">Integrity</text>
         </g>
 
         <g id="basket-1" class="lay basket-cover is-on">
-          <path d="M 210 47 C 210 39, 230 39, 230 47" fill="none" stroke="#8C7355" stroke-width="2.3" stroke-linecap="round"/>
-          <path d="M 183 49 Q 220 43 257 49 L 267 114 L 173 114 Z" fill="url(#basket-weave-grad)" stroke="#7A644B" stroke-width="1.4" stroke-linejoin="round"/>
-          <path d="M 180 64 Q 220 59 260 64 M 177 79 Q 220 74 263 79 M 175 95 Q 220 90 265 95" fill="none" stroke="#5E4C39" stroke-width="1.2"/>
-          <path d="M 196 47 L 188 113 M 212 46 L 208 113 M 228 46 L 232 113 M 244 47 L 252 113" fill="none" stroke="#524231" stroke-width="1.1"/>
-          <rect x="170" y="111" width="100" height="6.5" rx="3.2" fill="#4D3E2E" stroke="#8A7155" stroke-width="1.1"/>
-          <ellipse cx="220" cy="118" rx="22" ry="2.2" fill="#FFB938" opacity="0.5"/>
-          <rect x="176" y="69" width="88" height="26" rx="6" fill="#1B1815" stroke="#856E53" stroke-width="1.2"/>
-          <text x="220" y="86" text-anchor="middle" font-size="10.6" font-weight="700" fill="#F3E9DA">Cutting corners</text>
+          <path d="M 210 72 C 210 64, 230 64, 230 72" fill="none" stroke="#8C7355" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M 184 74 Q 220 68 256 74 L 266 135 L 174 135 Z" fill="url(#basket-weave-grad)" stroke="#7A644B" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M 181 88 Q 220 83 259 88 M 178 102 Q 220 97 262 102 M 176 117 Q 220 112 264 117" fill="none" stroke="#5E4C39" stroke-width="1.2"/>
+          <path d="M 196 72 L 188 134 M 212 71 L 208 134 M 228 71 L 232 134 M 244 72 L 252 134" fill="none" stroke="#524231" stroke-width="1.1"/>
+          <rect x="171" y="132" width="98" height="6" rx="3" fill="#4D3E2E" stroke="#8A7155" stroke-width="1.1"/>
+          <ellipse cx="220" cy="138.5" rx="21" ry="2" fill="#FFB938" opacity="0.5"/>
+          <rect x="176" y="92" width="88" height="25" rx="6" fill="#1B1815" stroke="#856E53" stroke-width="1.2"/>
+          <text x="220" y="108.5" text-anchor="middle" font-size="10.6" font-weight="700" fill="#F3E9DA">Cutting corners</text>
         </g>
 
-        <!-- ================= ROW 1, SPOT 2: Complaining -> Grateful (cx = 348, y = 115) ================= -->
+        <!-- ================= ROW 1, SPOT 2: Complaining -> Grateful (cx = 348, y = 136) ================= -->
         <g id="lamp-lit-2" class="lay lamp-lit">
-          <circle cx="348" cy="80" r="54" fill="url(#lamp-halo)"/>
-          <circle cx="348" cy="82" r="28" fill="#FFE694" opacity="0.38"/>
-          <ellipse cx="348" cy="115" rx="22" ry="4" fill="#D99B26" stroke="#8C5A08" stroke-width="1"/>
-          <rect x="335" y="86" width="26" height="28" rx="4" fill="url(#candle-body-grad)" stroke="#C28B2C" stroke-width="1.2"/>
-          <ellipse cx="348" cy="86" rx="13" ry="2.6" fill="#FFFDF7" stroke="#D49E3A" stroke-width="0.9"/>
-          <line x1="348" y1="80" x2="348" y2="86" stroke="#3A2814" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="348" cy="102" r="50" fill="url(#lamp-halo)"/>
+          <circle cx="348" cy="104" r="25" fill="#FFE694" opacity="0.38"/>
+          <ellipse cx="348" cy="136" rx="21" ry="3.8" fill="#D99B26" stroke="#8C5A08" stroke-width="1"/>
+          <rect x="335.5" y="109" width="25" height="26" rx="4" fill="url(#candle-body-grad)" stroke="#C28B2C" stroke-width="1.2"/>
+          <ellipse cx="348" cy="109" rx="12.5" ry="2.5" fill="#FFFDF7" stroke="#D49E3A" stroke-width="0.9"/>
+          <line x1="348" y1="103" x2="348" y2="109" stroke="#3A2814" stroke-width="1.6" stroke-linecap="round"/>
           <g class="flame-core">
-            <path d="M 348 55 C 339 66, 340 79, 348 81 C 356 79, 357 66, 348 55 Z" fill="#F59E0B"/>
-            <path d="M 348 62 C 343 69, 343.5 78, 348 79.5 C 352.5 78, 353 69, 348 62 Z" fill="#FFF9CF"/>
+            <path d="M 348 79 C 339.5 89, 340.5 102, 348 104 C 355.5 102, 356.5 89, 348 79 Z" fill="#F59E0B"/>
+            <path d="M 348 85.5 C 343.5 92, 344 101, 348 102.5 C 352 101, 352.5 92, 348 85.5 Z" fill="#FFF9CF"/>
           </g>
-          <rect x="300" y="122" width="96" height="20" rx="6.5" fill="#FFF8E3" stroke="#D8961C" stroke-width="1.5"/>
-          <text x="348" y="135.8" text-anchor="middle" font-size="11.2" font-weight="700" fill="#5C3600">Grateful</text>
+          <rect x="300" y="142" width="96" height="20" rx="6.5" fill="#FFF8E3" stroke="#D8961C" stroke-width="1.5"/>
+          <text x="348" y="155.8" text-anchor="middle" font-size="11.2" font-weight="700" fill="#5C3600">Grateful</text>
         </g>
 
         <g id="basket-2" class="lay basket-cover is-on">
-          <path d="M 338 47 C 338 39, 358 39, 358 47" fill="none" stroke="#8C7355" stroke-width="2.3" stroke-linecap="round"/>
-          <path d="M 311 49 Q 348 43 385 49 L 395 114 L 301 114 Z" fill="url(#basket-weave-grad)" stroke="#7A644B" stroke-width="1.4" stroke-linejoin="round"/>
-          <path d="M 308 64 Q 348 59 388 64 M 305 79 Q 348 74 391 79 M 303 95 Q 348 90 393 95" fill="none" stroke="#5E4C39" stroke-width="1.2"/>
-          <path d="M 324 47 L 316 113 M 340 46 L 336 113 M 356 46 L 360 113 M 372 47 L 380 113" fill="none" stroke="#524231" stroke-width="1.1"/>
-          <rect x="298" y="111" width="100" height="6.5" rx="3.2" fill="#4D3E2E" stroke="#8A7155" stroke-width="1.1"/>
-          <ellipse cx="348" cy="118" rx="22" ry="2.2" fill="#FFB938" opacity="0.5"/>
-          <rect x="304" y="69" width="88" height="26" rx="6" fill="#1B1815" stroke="#856E53" stroke-width="1.2"/>
-          <text x="348" y="86" text-anchor="middle" font-size="10.8" font-weight="700" fill="#F3E9DA">Complaining</text>
+          <path d="M 338 72 C 338 64, 358 64, 358 72" fill="none" stroke="#8C7355" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M 312 74 Q 348 68 384 74 L 394 135 L 302 135 Z" fill="url(#basket-weave-grad)" stroke="#7A644B" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M 309 88 Q 348 83 387 88 M 306 102 Q 348 97 390 102 M 304 117 Q 348 112 392 117" fill="none" stroke="#5E4C39" stroke-width="1.2"/>
+          <path d="M 324 72 L 316 134 M 340 71 L 336 134 M 356 71 L 360 134 M 372 72 L 380 134" fill="none" stroke="#524231" stroke-width="1.1"/>
+          <rect x="299" y="132" width="98" height="6" rx="3" fill="#4D3E2E" stroke="#8A7155" stroke-width="1.1"/>
+          <ellipse cx="348" cy="138.5" rx="21" ry="2" fill="#FFB938" opacity="0.5"/>
+          <rect x="304" y="92" width="88" height="25" rx="6" fill="#1B1815" stroke="#856E53" stroke-width="1.2"/>
+          <text x="348" y="108.5" text-anchor="middle" font-size="10.8" font-weight="700" fill="#F3E9DA">Complaining</text>
         </g>
 
-        <!-- ================= ROW 2, SPOT 3: Lazy -> Hardworking (cx = 156, y = 230) ================= -->
+        <!-- ================= ROW 2, SPOT 3: Lazy -> Hardworking (cx = 156, y = 240) ================= -->
         <g id="lamp-lit-3" class="lay lamp-lit">
-          <circle cx="156" cy="195" r="54" fill="url(#lamp-halo)"/>
-          <circle cx="156" cy="197" r="28" fill="#FFE694" opacity="0.38"/>
-          <ellipse cx="156" cy="230" rx="22" ry="4" fill="#D99B26" stroke="#8C5A08" stroke-width="1"/>
-          <rect x="143" y="201" width="26" height="28" rx="4" fill="url(#candle-body-grad)" stroke="#C28B2C" stroke-width="1.2"/>
-          <ellipse cx="156" cy="201" rx="13" ry="2.6" fill="#FFFDF7" stroke="#D49E3A" stroke-width="0.9"/>
-          <line x1="156" y1="195" x2="156" y2="201" stroke="#3A2814" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="156" cy="206" r="50" fill="url(#lamp-halo)"/>
+          <circle cx="156" cy="208" r="25" fill="#FFE694" opacity="0.38"/>
+          <ellipse cx="156" cy="240" rx="21" ry="3.8" fill="#D99B26" stroke="#8C5A08" stroke-width="1"/>
+          <rect x="143.5" y="213" width="25" height="26" rx="4" fill="url(#candle-body-grad)" stroke="#C28B2C" stroke-width="1.2"/>
+          <ellipse cx="156" cy="213" rx="12.5" ry="2.5" fill="#FFFDF7" stroke="#D49E3A" stroke-width="0.9"/>
+          <line x1="156" y1="207" x2="156" y2="213" stroke="#3A2814" stroke-width="1.6" stroke-linecap="round"/>
           <g class="flame-core">
-            <path d="M 156 170 C 147 181, 148 194, 156 196 C 164 194, 165 181, 156 170 Z" fill="#F59E0B"/>
-            <path d="M 156 177 C 151 184, 151.5 193, 156 194.5 C 160.5 193, 161 184, 156 177 Z" fill="#FFF9CF"/>
+            <path d="M 156 183 C 147.5 193, 148.5 206, 156 208 C 163.5 206, 164.5 193, 156 183 Z" fill="#F59E0B"/>
+            <path d="M 156 189.5 C 151.5 196, 152 205, 156 206.5 C 160 205, 160.5 196, 156 189.5 Z" fill="#FFF9CF"/>
           </g>
-          <rect x="108" y="237" width="96" height="20" rx="6.5" fill="#FFF8E3" stroke="#D8961C" stroke-width="1.5"/>
-          <text x="156" y="250.8" text-anchor="middle" font-size="11.2" font-weight="700" fill="#5C3600">Hardworking</text>
+          <rect x="108" y="246" width="96" height="20" rx="6.5" fill="#FFF8E3" stroke="#D8961C" stroke-width="1.5"/>
+          <text x="156" y="259.8" text-anchor="middle" font-size="11.2" font-weight="700" fill="#5C3600">Hardworking</text>
         </g>
 
         <g id="basket-3" class="lay basket-cover is-on">
-          <path d="M 146 162 C 146 154, 166 154, 166 162" fill="none" stroke="#8C7355" stroke-width="2.3" stroke-linecap="round"/>
-          <path d="M 119 164 Q 156 158 193 164 L 203 229 L 109 229 Z" fill="url(#basket-weave-grad)" stroke="#7A644B" stroke-width="1.4" stroke-linejoin="round"/>
-          <path d="M 116 179 Q 156 174 196 179 M 113 194 Q 156 189 199 194 M 111 210 Q 156 205 201 210" fill="none" stroke="#5E4C39" stroke-width="1.2"/>
-          <path d="M 132 162 L 124 228 M 148 161 L 144 228 M 164 161 L 168 228 M 180 162 L 188 228" fill="none" stroke="#524231" stroke-width="1.1"/>
-          <rect x="106" y="226" width="100" height="6.5" rx="3.2" fill="#4D3E2E" stroke="#8A7155" stroke-width="1.1"/>
-          <ellipse cx="156" cy="233" rx="22" ry="2.2" fill="#FFB938" opacity="0.5"/>
-          <rect x="112" y="184" width="88" height="26" rx="6" fill="#1B1815" stroke="#856E53" stroke-width="1.2"/>
-          <text x="156" y="201" text-anchor="middle" font-size="11.2" font-weight="700" fill="#F3E9DA">Lazy</text>
+          <path d="M 146 176 C 146 168, 166 168, 166 176" fill="none" stroke="#8C7355" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M 120 178 Q 156 172 192 178 L 202 239 L 110 239 Z" fill="url(#basket-weave-grad)" stroke="#7A644B" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M 117 192 Q 156 187 195 192 M 114 206 Q 156 201 198 206 M 112 221 Q 156 216 200 221" fill="none" stroke="#5E4C39" stroke-width="1.2"/>
+          <path d="M 132 176 L 124 238 M 148 175 L 144 238 M 164 175 L 168 238 M 180 176 L 188 238" fill="none" stroke="#524231" stroke-width="1.1"/>
+          <rect x="107" y="236" width="98" height="6" rx="3" fill="#4D3E2E" stroke="#8A7155" stroke-width="1.1"/>
+          <ellipse cx="156" cy="242.5" rx="21" ry="2" fill="#FFB938" opacity="0.5"/>
+          <rect x="112" y="196" width="88" height="25" rx="6" fill="#1B1815" stroke="#856E53" stroke-width="1.2"/>
+          <text x="156" y="212.5" text-anchor="middle" font-size="11.2" font-weight="700" fill="#F3E9DA">Lazy</text>
         </g>
 
-        <!-- ================= ROW 2, SPOT 4: Lone wolf -> Teamwork (cx = 284, y = 230) ================= -->
+        <!-- ================= ROW 2, SPOT 4: Lone wolf -> Teamwork (cx = 284, y = 240) ================= -->
         <g id="lamp-lit-4" class="lay lamp-lit">
-          <circle cx="284" cy="195" r="54" fill="url(#lamp-halo)"/>
-          <circle cx="284" cy="197" r="28" fill="#FFE694" opacity="0.38"/>
-          <ellipse cx="284" cy="230" rx="22" ry="4" fill="#D99B26" stroke="#8C5A08" stroke-width="1"/>
-          <rect x="271" y="201" width="26" height="28" rx="4" fill="url(#candle-body-grad)" stroke="#C28B2C" stroke-width="1.2"/>
-          <ellipse cx="284" cy="201" rx="13" ry="2.6" fill="#FFFDF7" stroke="#D49E3A" stroke-width="0.9"/>
-          <line x1="284" y1="195" x2="284" y2="201" stroke="#3A2814" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="284" cy="206" r="50" fill="url(#lamp-halo)"/>
+          <circle cx="284" cy="208" r="25" fill="#FFE694" opacity="0.38"/>
+          <ellipse cx="284" cy="240" rx="21" ry="3.8" fill="#D99B26" stroke="#8C5A08" stroke-width="1"/>
+          <rect x="271.5" y="213" width="25" height="26" rx="4" fill="url(#candle-body-grad)" stroke="#C28B2C" stroke-width="1.2"/>
+          <ellipse cx="284" cy="213" rx="12.5" ry="2.5" fill="#FFFDF7" stroke="#D49E3A" stroke-width="0.9"/>
+          <line x1="284" y1="207" x2="284" y2="213" stroke="#3A2814" stroke-width="1.6" stroke-linecap="round"/>
           <g class="flame-core">
-            <path d="M 284 170 C 275 181, 276 194, 284 196 C 292 194, 293 181, 284 170 Z" fill="#F59E0B"/>
-            <path d="M 284 177 C 279 184, 279.5 193, 284 194.5 C 288.5 193, 289 184, 284 177 Z" fill="#FFF9CF"/>
+            <path d="M 284 183 C 275.5 193, 276.5 206, 284 208 C 291.5 206, 292.5 193, 284 183 Z" fill="#F59E0B"/>
+            <path d="M 284 189.5 C 279.5 196, 280 205, 284 206.5 C 288 205, 288.5 196, 284 189.5 Z" fill="#FFF9CF"/>
           </g>
-          <rect x="236" y="237" width="96" height="20" rx="6.5" fill="#FFF8E3" stroke="#D8961C" stroke-width="1.5"/>
-          <text x="284" y="250.8" text-anchor="middle" font-size="11.2" font-weight="700" fill="#5C3600">Teamwork</text>
+          <rect x="236" y="246" width="96" height="20" rx="6.5" fill="#FFF8E3" stroke="#D8961C" stroke-width="1.5"/>
+          <text x="284" y="259.8" text-anchor="middle" font-size="11.2" font-weight="700" fill="#5C3600">Teamwork</text>
         </g>
 
         <g id="basket-4" class="lay basket-cover is-on">
-          <path d="M 274 162 C 274 154, 294 154, 294 162" fill="none" stroke="#8C7355" stroke-width="2.3" stroke-linecap="round"/>
-          <path d="M 247 164 Q 284 158 321 164 L 331 229 L 237 229 Z" fill="url(#basket-weave-grad)" stroke="#7A644B" stroke-width="1.4" stroke-linejoin="round"/>
-          <path d="M 244 179 Q 284 174 324 179 M 241 194 Q 284 189 327 194 M 239 210 Q 284 205 329 210" fill="none" stroke="#5E4C39" stroke-width="1.2"/>
-          <path d="M 260 162 L 252 228 M 276 161 L 272 228 M 292 161 L 296 228 M 308 162 L 316 228" fill="none" stroke="#524231" stroke-width="1.1"/>
-          <rect x="234" y="226" width="100" height="6.5" rx="3.2" fill="#4D3E2E" stroke="#8A7155" stroke-width="1.1"/>
-          <ellipse cx="284" cy="233" rx="22" ry="2.2" fill="#FFB938" opacity="0.5"/>
-          <rect x="240" y="184" width="88" height="26" rx="6" fill="#1B1815" stroke="#856E53" stroke-width="1.2"/>
-          <text x="284" y="201" text-anchor="middle" font-size="11.2" font-weight="700" fill="#F3E9DA">Lone wolf</text>
+          <path d="M 274 176 C 274 168, 294 168, 294 176" fill="none" stroke="#8C7355" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M 248 178 Q 284 172 320 178 L 330 239 L 238 239 Z" fill="url(#basket-weave-grad)" stroke="#7A644B" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M 245 192 Q 284 187 323 192 M 242 206 Q 284 201 326 206 M 240 221 Q 284 216 328 221" fill="none" stroke="#5E4C39" stroke-width="1.2"/>
+          <path d="M 260 176 L 252 238 M 276 175 L 272 238 M 292 175 L 296 238 M 308 176 L 316 238" fill="none" stroke="#524231" stroke-width="1.1"/>
+          <rect x="235" y="236" width="98" height="6" rx="3" fill="#4D3E2E" stroke="#8A7155" stroke-width="1.1"/>
+          <ellipse cx="284" cy="242.5" rx="21" ry="2" fill="#FFB938" opacity="0.5"/>
+          <rect x="240" y="196" width="88" height="25" rx="6" fill="#1B1815" stroke="#856E53" stroke-width="1.2"/>
+          <text x="284" y="212.5" text-anchor="middle" font-size="11.2" font-weight="700" fill="#F3E9DA">Lone wolf</text>
         </g>
 
         <!-- Active candle highlight rings (#focus-0 .. #focus-4) -->
         <g id="focus-0" class="lay">
-          <rect x="42" y="120" width="100" height="24" rx="8" fill="none" stroke="#FFE074" stroke-width="2.2"/>
+          <rect x="42" y="140" width="100" height="24" rx="8" fill="none" stroke="#FFE074" stroke-width="2.2"/>
         </g>
         <g id="focus-1" class="lay">
-          <rect x="170" y="120" width="100" height="24" rx="8" fill="none" stroke="#FFE074" stroke-width="2.2"/>
+          <rect x="170" y="140" width="100" height="24" rx="8" fill="none" stroke="#FFE074" stroke-width="2.2"/>
         </g>
         <g id="focus-2" class="lay">
-          <rect x="298" y="120" width="100" height="24" rx="8" fill="none" stroke="#FFE074" stroke-width="2.2"/>
+          <rect x="298" y="140" width="100" height="24" rx="8" fill="none" stroke="#FFE074" stroke-width="2.2"/>
         </g>
         <g id="focus-3" class="lay">
-          <rect x="106" y="235" width="100" height="24" rx="8" fill="none" stroke="#FFE074" stroke-width="2.2"/>
+          <rect x="106" y="244" width="100" height="24" rx="8" fill="none" stroke="#FFE074" stroke-width="2.2"/>
         </g>
         <g id="focus-4" class="lay">
-          <rect x="234" y="235" width="100" height="24" rx="8" fill="none" stroke="#FFE074" stroke-width="2.2"/>
+          <rect x="234" y="244" width="100" height="24" rx="8" fill="none" stroke="#FFE074" stroke-width="2.2"/>
         </g>
 
         <!-- Interactive Basket / Candle Hit Targets -->
         <g id="win-hits">
-          <rect id="win-hit-0" class="win-hit" data-win="0" x="40" y="38" width="104" height="108" rx="10" role="button" tabindex="0" aria-pressed="false" aria-label="Selfish basket over Loving candle"/>
-          <rect id="win-hit-1" class="win-hit" data-win="1" x="168" y="38" width="104" height="108" rx="10" role="button" tabindex="0" aria-pressed="false" aria-label="Cutting corners basket over Integrity candle"/>
-          <rect id="win-hit-2" class="win-hit" data-win="2" x="296" y="38" width="104" height="108" rx="10" role="button" tabindex="0" aria-pressed="false" aria-label="Complaining basket over Grateful candle"/>
-          <rect id="win-hit-3" class="win-hit" data-win="3" x="104" y="152" width="104" height="108" rx="10" role="button" tabindex="0" aria-pressed="false" aria-label="Lazy basket over Hardworking candle"/>
-          <rect id="win-hit-4" class="win-hit" data-win="4" x="232" y="152" width="104" height="108" rx="10" role="button" tabindex="0" aria-pressed="false" aria-label="Lone wolf basket over Teamwork candle"/>
+          <rect id="win-hit-0" class="win-hit" data-win="0" x="40" y="62" width="104" height="102" rx="10" role="button" tabindex="0" aria-pressed="false" aria-label="Selfish basket over Loving candle"/>
+          <rect id="win-hit-1" class="win-hit" data-win="1" x="168" y="62" width="104" height="102" rx="10" role="button" tabindex="0" aria-pressed="false" aria-label="Cutting corners basket over Integrity candle"/>
+          <rect id="win-hit-2" class="win-hit" data-win="2" x="296" y="62" width="104" height="102" rx="10" role="button" tabindex="0" aria-pressed="false" aria-label="Complaining basket over Grateful candle"/>
+          <rect id="win-hit-3" class="win-hit" data-win="3" x="104" y="166" width="104" height="102" rx="10" role="button" tabindex="0" aria-pressed="false" aria-label="Lazy basket over Hardworking candle"/>
+          <rect id="win-hit-4" class="win-hit" data-win="4" x="232" y="166" width="104" height="102" rx="10" role="button" tabindex="0" aria-pressed="false" aria-label="Lone wolf basket over Teamwork candle"/>
         </g>
       </svg>
     </div>
@@ -714,8 +630,8 @@
         </div>
         <div class="verse-block" id="verse-block">
           <p class="verse-text">
-            <span id="card-verse">"Nor do people light a lamp and put it under a basket, but on a stand, and it gives light to all in the house."</span>
-            <span class="verse-ref" id="card-ref">Matthew 5:15</span>
+            <span id="card-verse">"You are the light of the world. A city set on a hill cannot be hidden."</span>
+            <span class="verse-ref" id="card-ref">Matthew 5:14</span>
           </p>
         </div>
         <p class="step-note" id="card-note">Your 2nd Space is waiting for your light. Touch any basket above to uncover the candle.</p>
@@ -732,8 +648,8 @@
     (function () {
       const INTRO_CARD = {
         title: 'Go Be a Light',
-        verse: '"Nor do people light a lamp and put it under a basket, but on a stand, and it gives light to all in the house."',
-        ref: 'Matthew 5:15',
+        verse: '"You are the light of the world. A city set on a hill cannot be hidden."',
+        ref: 'Matthew 5:14',
         note: 'Your 2nd Space is waiting for your light. Touch any basket above to uncover the candle.'
       };
 
@@ -770,7 +686,7 @@
         }
       ];
 
-      // Room visibility levels: barely visible (8%) at 0 candles, then +~20% per candle up to 100%
+      // City on a Hill visibility levels: barely visible (8%) at 0 candles, then +~20% per candle up to 100%
       const ROOM_OPACITIES = [0.08, 0.26, 0.44, 0.63, 0.82, 1.0];
 
       let uncovered = [false, false, false, false, false];
@@ -807,7 +723,7 @@
           }
         }
 
-        // 2. Update the 5 room brightness levels (+20% visibility per uncovered candle)
+        // 2. Update the 5 City on a Hill brightness levels (+20% visibility per uncovered candle)
         if (houseRoomEl) {
           houseRoomEl.style.opacity = String(ROOM_OPACITIES[litCount]);
         }
@@ -833,7 +749,7 @@
           } else if (litCount < 5) {
             touchCueEl.textContent = (5 - litCount) + (5 - litCount === 1 ? ' basket left to uncover' : ' baskets left to uncover');
           } else {
-            touchCueEl.textContent = 'All 5 candles giving light to the house';
+            touchCueEl.textContent = 'A city set on a hill cannot be hidden';
           }
         }
       }
