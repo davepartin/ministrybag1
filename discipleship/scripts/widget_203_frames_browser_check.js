@@ -3,11 +3,13 @@
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const BASE=process.env.GT_BASE_URL||'http://127.0.0.1:8854/discipleship/index.html';
-const widgets=['three-circles','go-be-a-light','armor-of-god','spaces-tables','one-body'];
+// 203-06 has no widget while Dave and Gemini build the new LIT one (null = skip).
+const widgets=['three-circles',null,'armor-of-god','spaces-tables','one-body'];
 (async()=>{
  const browser=await chromium.launch({headless:true,...(process.env.GT_CHROMIUM_PATH?{executablePath:process.env.GT_CHROMIUM_PATH}:{})});let checks=0;
  const ck=(ok,label)=>{assert(ok,label);checks++;};
  for(const [width,motion] of [[320,'reduce'],[375,'reduce'],[390,'reduce'],[1280,'reduce'],[390,'no-preference']])for(const [i,file] of widgets.entries()){
+  if(!file)continue;
   const lesson=i+5,code='203-'+String(lesson).padStart(2,'0');
   const context=await browser.newContext({viewport:{width,height:844},reducedMotion:motion});
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));

@@ -9,7 +9,7 @@
 var { chromium } = require('playwright');
 
 var BASE = process.env.L20306_BASE_URL || 'http://127.0.0.1:8765/index.html';
-var IDS = ['203-06-story', '203-06-space', '203-06-light', '203-06-people', '203-06-key', '203-06-step', '203-06-prayer'];
+var IDS = ['203-06-space', '203-06-light', '203-06-shine', '203-06-people', '203-06-key', '203-06-step', '203-06-prayer'];
 var failed = 0;
 var passed = 0;
 
@@ -30,27 +30,32 @@ function assert(name, condition, detail) {
         var page = await browser.newPage({ viewport: { width: width, height: 844 } });
         page.on('pageerror', function (err) { errors.push(String(err)); });
         await page.goto(BASE + '#203-6', { waitUntil: 'domcontentloaded' });
-        await page.waitForSelector('#question-203-203-06-story', { timeout: 20000 });
-        await page.locator('iframe[src*="go-be-a-light"]').scrollIntoViewIfNeeded();
+        await page.waitForSelector('#question-203-203-06-space', { timeout: 20000 });
         await page.waitForTimeout(600);
         var info = await page.evaluate(function (ids) {
-            var frame = document.querySelector('iframe[src*="go-be-a-light"]');
-            var doc = frame && frame.contentDocument;
+            var session = document.querySelector('#session-6.active');
+            var text = session ? session.textContent : '';
             return {
                 present: ids.map(function (id) { return !!document.getElementById('question-203-' + id); }),
-                retired: ['203-06-devos', '203-7-1', '203-07-bless'].some(function (id) { return !!document.getElementById('question-203-' + id); }),
+                retired: ['203-06-devos', '203-06-story', '203-06-faithful', '203-7-1', '203-07-bless'].some(function (id) { return !!document.getElementById('question-203-' + id); }),
                 parable: document.body.textContent.indexOf('A City on a Hill') !== -1,
-                widgetLoaded: !!(doc && doc.querySelector('#fy-svg') && doc.querySelector('#next-btn')),
-                widgetTitle: doc ? doc.title : '',
-                widgetFits: !!frame && frame.getBoundingClientRect().width <= window.innerWidth,
+                litBox: text.indexOf('LIT: Love, Integrity, Teamwork') !== -1 && text.indexOf('Your care for others leads to kindness.') !== -1 && text.indexOf('boasting is removed because you know you need God') !== -1,
+                memory: text.indexOf("four M's and four P's") !== -1,
+                grace: text.indexOf('Jesus lit you. Now let it shine.') !== -1,
+                noLight: text.indexOf('Grateful') === -1 && text.indexOf('full-time ministry') === -1 && !session.querySelector('iframe[src*="go-be-a-light"]'),
+                personal: text.indexOf('not a break from your personal ministry') !== -1,
                 scrollWidth: document.documentElement.scrollWidth,
                 viewport: window.innerWidth
             };
         }, IDS);
-        assert(width + ': all seven 203-06 questions render', info.present.every(Boolean), JSON.stringify(info.present));
+        assert(width + ': all seven current 203-06 questions render', info.present.every(Boolean), JSON.stringify(info.present));
         assert(width + ': retired 203-06 IDs are not rendered', info.retired === false);
         assert(width + ': City on a Hill parable renders', info.parable);
-        assert(width + ': Go Be a Light widget loads within page width', info.widgetLoaded && info.widgetTitle === 'Go Be a Light' && info.widgetFits);
+        assert(width + ': LIT box shows Love, Integrity, Teamwork with the Beatitudes', info.litBox);
+        assert(width + ': four M\'s and four P\'s memory line renders', info.memory);
+        assert(width + ': grace line renders', info.grace);
+        assert(width + ': old LIGHT widget, Grateful and full-time ministry are gone', info.noLight);
+        assert(width + ': personal ministry line renders', info.personal);
         assert(width + ': page does not scroll sideways', info.scrollWidth <= info.viewport, info.scrollWidth + ' > ' + info.viewport);
 
         if (width === 390) {
