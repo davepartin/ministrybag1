@@ -27,3 +27,27 @@ Dave asked for a review of merged PR #394 (Gemini's Help Someone Up, Option 2). 
 
 - Height steady through all five steps: 457 px at 320 wide, 500 px at 390 wide (was 517). All three labels sit inside the drawing. No page errors, no sideways scroll, no em dashes.
 - Foundation QA passed; lesson export 212; answer storage 73; lesson assets 149; widget iframe 32; widget check 81 (was 75); 202-07 story image 69; lesson navigation 964; remove-tap-begin 389.
+
+## Second pass: the Parable of the Talents (same day)
+
+Dave: a central parable with a diagram teaches better than a run of proof texts. Use the Parable of the Talents (Matthew 25:14-30), which the lesson already teaches under "What Is a Steward?", and keep reminding readers they are stewards: His time, His talents, His treasure, not "your money" or "your talents". A verse about carrying one another's burdens fits the last step.
+
+The lesson already maps the parable onto the three words: "The servants had the master's treasure in their care, the ability to put it to work, and time to do it." The widget now tells that story.
+
+| Step | Title | Verse (ESV) | Note |
+|---|---|---|---|
+| Start | Entrusted to You | "...called his servants and entrusted to them his property." Matthew 25:14 | Everything you have belongs to God. Like the servants in Jesus' story, you are a steward of what He has put in your hands. |
+| 1 | His Time | "He who had received the five talents went at once and traded with them." Matthew 25:16 | The faithful servants went to work right away. Every hour is His gift. Make room in a full week for one more person. |
+| 2 | His Talents | "To each according to his ability." Matthew 25:15 | God gives each person different abilities. Put the ones He gave you to work, and do not hide them. |
+| 3 | His Treasure | "...dug in the ground and hid his master's money." Matthew 25:18 | It was never the servant's money. What you hold belongs to God, so share it gladly for His kingdom. |
+| 4 | Help Someone Up | "Bear one another's burdens." Galatians 6:2 | Use His time, talents, and treasure to lift someone up. Faithful stewards long to hear, "Well done, good and faithful servant." |
+
+Lesson paragraphs around the widget (`data/202-07.json`, text blocks only, no question changes):
+
+- Block 18: "God owns your time, your talents, and your treasure." becomes "Time, talents, and treasure all belong to God. Like the servants in Jesus' story, you care for what is His. Put to work together, His gifts can help someone take the next step."
+- Block 20: opens "Time is the life God gives you to spend. The faithful servants went to work at once." (was "Your time is the life you have to spend.")
+- Block 21: opens "Talents are abilities God has given you to put to use. The master gave "to each according to his ability" (Matthew 25:15)." (was "Your talents are abilities you can put to use.")
+- Block 22: opens "Treasure is the money and possessions God has placed in your care. The servant who was afraid hid "his master's money" (Matthew 25:18). It was never his." and now says gifts put "God's resources to work"; last line "Giving money matters, and so does how you care for the rest."
+- Block 23: last line "The time, abilities, and resources God has given you work together when you come alongside someone." (was "Your time, abilities, and resources...")
+
+Verification: height steady through all five steps (474 px at 320, 508 at 375, 517 at 390, the same as the original widget); no page errors; no em dashes. Foundation QA passed; export 212; answer storage 73; assets 149; widget iframe 32; widget check 87; 202-07 story image 69; lesson navigation 964; remove-tap-begin 389.

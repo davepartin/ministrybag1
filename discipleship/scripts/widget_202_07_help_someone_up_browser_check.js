@@ -104,6 +104,8 @@ function createServer() {
     assert('direct ' + width + 'px rungs spell TIME, TALENTS, TREASURE in full', words.join(',') === 'TIME,TALENTS,TREASURE', words.join(','));
     const cardText = await page.evaluate(() => Array.from(document.querySelectorAll('.step-card')).map((c) => c.textContent).join(' '));
     assert('direct ' + width + 'px card copy avoids "down to" phrasing', !/\bdown to\b|\bwalk down\b|\bcame down\b/i.test(cardText));
+    assert('direct ' + width + 'px card copy keeps steward language (no "your money", "your talents", "your treasure")', !/\byour (money|talents|treasure)\b/i.test(cardText));
+    assert('direct ' + width + 'px Start, Time, Talents and Treasure cards quote the Parable of the Talents', (cardText.match(/Matthew 25:1[4-8]/g) || []).length === 4);
 
     for (let i = 0; i < 4; i++) {
       await page.locator('#next-btn').click();
@@ -124,10 +126,10 @@ function createServer() {
 
   // 2. Embedded in #202-7 across all 6 width/motion cases
   const expectedTitles = [
-    'Jesus Gave First',
-    'Give Your Time',
-    'Use Your Talents',
-    'Share Your Treasure',
+    'Entrusted to You',
+    'His Time',
+    'His Talents',
+    'His Treasure',
     'Help Someone Up'
   ];
 
