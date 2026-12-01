@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 /**
- * L-203-09 browser check. The Church Planting, Missions, and Ministry Partners
- * lesson renders, its One Body widget loads, answers survive navigation and reload, and the
- * page fits phone and laptop widths. Synthetic answers only.
+ * L-203-09 browser check. Church and Parachurch is the lesson's sole widget.
+ * Answers survive navigation and reload. Synthetic answers only.
  */
 'use strict';
 
@@ -31,24 +30,35 @@ function assert(name, condition, detail) {
         page.on('pageerror', function (err) { errors.push(String(err)); });
         await page.goto(BASE + '#203-9', { waitUntil: 'domcontentloaded' });
         await page.waitForSelector('#question-203-203-09-story', { timeout: 20000 });
-        await page.locator('iframe[src*="one-body"]').scrollIntoViewIfNeeded();
-        await page.waitForTimeout(600);
+        var widgetSelector = '#session-9.active iframe[src*="church-and-parachurch.html"]';
+        await page.locator(widgetSelector).scrollIntoViewIfNeeded();
+        await page.frameLocator(widgetSelector).locator('#next-btn').waitFor();
         var info = await page.evaluate(function (ids) {
-            var frame = document.querySelector('iframe[src*="one-body"]');
+            var lesson = document.querySelector('#session-9.active');
+            var frame = lesson.querySelector('iframe[src*="church-and-parachurch.html"]');
             var doc = frame && frame.contentDocument;
             return {
                 present: ids.map(function (id) { return !!document.getElementById('question-203-' + id); }),
                 parable: document.body.textContent.indexOf('The Tentmakers') !== -1,
-                widgetLoaded: !!(doc && doc.querySelector('#fy-svg') && doc.querySelector('#next-btn')),
+                widgetCount: lesson.querySelectorAll('iframe.gt-widget-frame').length,
+                widgetLoaded: !!(doc && doc.querySelector('#cp-svg') && doc.querySelector('#next-btn')),
                 widgetTitle: doc ? doc.title : '',
                 widgetFits: !!frame && frame.getBoundingClientRect().width <= window.innerWidth,
+                diagramTitle: lesson.querySelector('a[href="#jump-diagram"]')?.textContent,
+                diagramTarget: lesson.querySelector('[data-jump="diagram"]') === frame?.parentElement,
+                missionText: [...lesson.querySelectorAll('.block-text')].some(function (block) {
+                    return block.textContent.includes('fellow workers for the truth') &&
+                        block.textContent.includes('pray, give, serve, or go');
+                }),
                 scrollWidth: document.documentElement.scrollWidth,
                 viewport: window.innerWidth
             };
         }, IDS);
         assert(width + ': all seven 203-09 questions render', info.present.every(Boolean), JSON.stringify(info.present));
         assert(width + ': Priscilla and Aquila story renders', info.parable);
-        assert(width + ': One Body widget loads within page width', info.widgetLoaded && info.widgetTitle === 'One Body, Many Parts' && info.widgetFits);
+        assert(width + ': Church and Parachurch is the only widget and fits', info.widgetCount === 1 && info.widgetLoaded && info.widgetTitle === 'Church and Parachurch' && info.widgetFits);
+        assert(width + ': diagram jump points to Church and Parachurch', info.diagramTarget && info.diagramTitle?.includes('Church and Parachurch'));
+        assert(width + ': prayer, giving, serving, and going remain in the lesson', info.missionText);
         assert(width + ': page does not scroll sideways', info.scrollWidth <= info.viewport, info.scrollWidth + ' > ' + info.viewport);
 
         if (width === 390) {

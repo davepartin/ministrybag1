@@ -15,7 +15,7 @@
     },
     {
       "label": "Diagram",
-      "title": "One Body, Many Parts",
+      "title": "Church and Parachurch",
       "anchor": "diagram"
     }
   ],
@@ -81,7 +81,8 @@
       "type": "widget",
       "src": "widgets/church-and-parachurch.html",
       "title": "Church and Parachurch",
-      "height": "520px"
+      "height": "520px",
+      "anchor": "diagram"
     },
     {
       "type": "question",
@@ -116,14 +117,7 @@
     },
     {
       "type": "text",
-      "text": "In the body of Christ, every part has work to do. Some are sent to go, and everyone else holds them up. John wrote about the traveling missionaries of his day, <em>\"we ought to support people like these, that we may be fellow workers for the truth\"</em> (3 John 8). There are four ways to take part: <strong>pray, give, serve, and go.</strong> And every part answers to one Head."
-    },
-    {
-      "type": "widget",
-      "src": "widgets/one-body.html",
-      "title": "One Body, Many Parts",
-      "height": "540px",
-      "anchor": "diagram"
+      "text": "John urged believers to support those who went out with the gospel so they could be <em>\"fellow workers for the truth\"</em> (3 John 8). You can <strong>pray, give, serve, or go</strong> as your church works alongside other ministries to share the gospel."
     },
     {
       "type": "question",

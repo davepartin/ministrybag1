@@ -1,15 +1,15 @@
 #!/usr/bin/env node
-// 203-09 One Body, Many Parts: every step draws, Back restores the prior state,
+// Standalone One Body, Many Parts: every step draws, Back restores the prior state,
 // reduced motion shows finished drawings, the card height stays constant, and there are no page
 // errors, horizontal overflow, or em dashes. Serve discipleship/ on 8765 or pass a base URL.
 const { chromium } = require('playwright');
 const BASE = (process.argv[2] || 'http://127.0.0.1:8765').replace(/\/$/, '');
-const W = [['one-body', 6, '#203-9']];
+const W = [['one-body', 6]];
 (async () => {
   const b = await chromium.launch({ ...(process.env.GT_CHROMIUM_PATH ? { executablePath: process.env.GT_CHROMIUM_PATH } : {}) });
   let ok = 0, fail = 0;
   const ck = (l, c) => { c ? ok++ : fail++; if (!c) console.log('FAIL', l); };
-  for (const [file, steps, hash] of W) {
+  for (const [file, steps] of W) {
     for (const [w, motion] of [[375, 'reduce'], [390, 'no-preference'], [1280, 'reduce']]) {
       const ctx = await b.newContext({ viewport: { width: w, height: 844 }, reducedMotion: motion });
       await ctx.route('**/favicon.ico', r => r.fulfill({ status: 204, body: '' }));
@@ -34,16 +34,6 @@ const W = [['one-body', 6, '#203-9']];
       ck(`${file} ${w} no errors`, errs.length === 0);
       await ctx.close();
     }
-    const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
-    const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
-    await p.goto(`${BASE}/index.html${hash}`, { waitUntil: 'networkidle' });
-    const ifr = p.locator(`.session.active iframe[src*="${file}"]`);
-    ck(`${file} embedded in lesson`, await ifr.count() === 1);
-    const f = await (await ifr.elementHandle()).contentFrame();
-    const inner = await f.evaluate(() => ({ sh: document.documentElement.scrollHeight, ih: innerHeight }));
-    ck(`${file} embedded without inner scroll`, inner.sh <= inner.ih + 2);
-    ck(`${file} lesson no errors`, errs.length === 0);
-    await ctx.close();
   }
   await b.close(); console.log(ok + ' passed, ' + fail + ' failed'); process.exitCode = fail ? 1 : 0;
 })();
