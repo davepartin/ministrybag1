@@ -1,7 +1,7 @@
 # FIX-HEADERS-CHECK-CRASH: renderer crashes in the widget headers check
 Date: 2026-12-01
 Agent: Claude
-Status: REVIEW (PR #417)
+Status: DONE (Dave approved merge of PR #417, 2026-12-01)
 Branch: claude/tender-lovelace-vy7wdl
 
 Dave asked Claude to make `scripts/widget_headers_browser_check.js` reliable. On the cloud test machine the 202-05 case (`trust-the-artist.html`, 390 wide, motion on) often failed with "Page crashed", sometimes with 202-06 (`reflect-glory-202.html`) alongside, on main and on branches. Run one at a time, both pass.
