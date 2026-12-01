@@ -1,7 +1,7 @@
 # PERSONAL-MINISTRY-203-09: personal ministry language in 203-09, and the 203 widget frames check
 Date: 2026-12-01
 Agent: Claude
-Status: REVIEW (Dave asked for these fixes in chat: "fix the two 203-09 lines and the check")
+Status: DONE (Dave asked for these fixes in chat and approved merge of PR #404, 2026-12-01)
 Branch: claude/203-09-personal-ministry
 
 Follows Dave's standing rule (DAVE.md, 2026-12-01): every Christian has a personal ministry; keep "full-time ministry" for those called and sent.
