@@ -100,6 +100,13 @@ function createServer() {
     }));
     assert('direct ' + width + 'px header & 5 dots', d0.h1 === 'Help Someone Up' && d0.tag === '202-07' && d0.dots === 5);
     assert('direct ' + width + 'px no overflow & no Tap Begin', !d0.overflow && !/tap begin/i.test(d0.text));
+    const words = await page.evaluate(() => Array.from(document.querySelectorAll('.word-rest')).map((w) => w.textContent.trim()));
+    assert('direct ' + width + 'px rungs spell TIME, TALENTS, TREASURE in full', words.join(',') === 'TIME,TALENTS,TREASURE', words.join(','));
+    const cardText = await page.evaluate(() => Array.from(document.querySelectorAll('.step-card')).map((c) => c.textContent).join(' '));
+    assert('direct ' + width + 'px card copy avoids "down to" phrasing', !/\bdown to\b|\bwalk down\b|\bcame down\b/i.test(cardText));
+    assert('direct ' + width + 'px card copy keeps steward language (no "your money", "your talents", "your treasure")', !/\byour (money|talents|treasure)\b/i.test(cardText));
+    const refs = await page.evaluate(() => Array.from(document.querySelectorAll('.step-card .verse-ref')).map((r) => r.textContent.trim()));
+    assert('direct ' + width + 'px cards walk through the Parable of the Talents in order (25:14, 16, 17, 20, 21)', refs.join('|') === 'Matthew 25:14|Matthew 25:16|Matthew 25:17|Matthew 25:20|Matthew 25:21', refs.join('|'));
 
     for (let i = 0; i < 4; i++) {
       await page.locator('#next-btn').click();
@@ -120,10 +127,10 @@ function createServer() {
 
   // 2. Embedded in #202-7 across all 6 width/motion cases
   const expectedTitles = [
-    'Jesus Came Down First',
-    'Give Your Time',
-    'Use Your Talents',
-    'Share Your Treasure',
+    'Entrusted to You',
+    'His Time',
+    'His Talents',
+    'His Treasure',
     'Help Someone Up'
   ];
 
