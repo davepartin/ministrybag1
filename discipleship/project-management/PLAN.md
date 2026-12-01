@@ -72,13 +72,13 @@ Writing and pilot work may overlap without multiple agents editing the same file
 
 ## Dave's final pass (December 2026)
 
-Dave is doing a final, part-by-part pass on all 37 lessons in 101, 201, 202 and 203. He gives each change as a before line and an after line; agents apply his wording exactly, flag anything unclear instead of guessing, keep question IDs, and record each finished lesson here and in that lesson's Dave field on the lesson board.
+Dave is doing a final, part-by-part pass on all 37 lessons in 101, 201, 202 and 203. He gives each change as a before line and an after line; agents apply his wording exactly, flag anything unclear instead of guessing, keep question IDs, and record each finished lesson here. When Dave approves a lesson, its Dave field on the lesson board reads `approved YYYY-MM-DD`.
 
-| Lesson | Final pass with Dave | Evidence |
-|---|---|---|
-| 201-01 | 2026-12-01 | logs/2026-12-01-PARTS-201-01-03-claude.md |
-| 201-02 | 2026-12-01 | logs/2026-12-01-PARTS-201-01-03-claude.md |
-| 201-03 | 2026-12-01 | logs/2026-12-01-PARTS-201-01-03-claude.md |
+| Lesson | Final pass with Dave | Dave field | Evidence |
+|---|---|---|---|
+| 201-01 | 2026-12-01 | approved 2026-12-01 | logs/2026-12-01-PARTS-201-01-03-claude.md |
+| 201-02 | 2026-12-01 | approved 2026-12-01 | logs/2026-12-01-PARTS-201-01-03-claude.md |
+| 201-03 | 2026-12-01 | approved 2026-12-01 | logs/2026-12-01-PARTS-201-01-03-claude.md |
 
 ## GitHub workflow
 
