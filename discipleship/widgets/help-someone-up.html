@@ -113,28 +113,33 @@ body {
 .rung-time {
   --rung-color: #A8760A;
   --rung-dark: #7D5604;
+  --rung-wash: #FCF2D6;
 }
 
 .rung-talents {
   --rung-color: #1F684A;
   --rung-dark: #164E37;
+  --rung-wash: #E1F1E9;
 }
 
 .rung-treasure {
   --rung-color: #2A5B7C;
   --rung-dark: #1E435C;
+  --rung-wash: #E2EEF6;
 }
 
 .tee-solid {
-  fill: var(--rung-color);
-  stroke: none;
+  fill: var(--rung-wash);
+  stroke: var(--rung-dark);
+  stroke-width: 1.7;
+  stroke-linejoin: round;
 }
 
 .tee-draw {
   fill: none;
-  stroke: var(--rung-color);
-  stroke-width: 7.5;
-  stroke-linecap: butt;
+  stroke: var(--rung-dark);
+  stroke-width: 2.4;
+  stroke-linecap: round;
   opacity: 0;
 }
 
@@ -480,37 +485,39 @@ button:focus-visible {
       <desc id="hsu-desc">Two people stand on lower and upper ledges connected by a steep diagonal line before Time, Talents, and Treasure form a ladder.</desc>
 
       <g aria-hidden="true">
-        <!-- Lower ground, original 45-degree ramp (right rail), and upper ground all match the exact 7.5px thickness of the T strokes.
-             Top surface of lower beam sits at y=242 (centerline y=245.75); top surface of upper beam sits at y=64 (centerline y=67.75). -->
-        <path class="right-rail" d="M 18 245.75 L 144 245.75 L 322 67.75 L 422 67.75" fill="none" stroke="#6E6559" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <line x1="271.1" y1="67.75" x2="322" y2="67.75" stroke="#6E6559" stroke-width="7.5" stroke-linecap="round"/>
+        <!-- Lower ground, original 45-degree ramp (right rail), and upper ground drawn as an airy Studio Wash beam
+             matching the exact 7.5px thickness and 1.7px crisp outline of the three T's. -->
+        <g class="right-rail" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 18 245.75 L 144 245.75 L 322 67.75 L 422 67.75 M 271.1 67.75 L 322 67.75" stroke="#6E6559" stroke-width="9.1"/>
+          <path d="M 18 245.75 L 144 245.75 L 322 67.75 L 422 67.75 M 271.1 67.75 L 322 67.75" stroke="#EFECE6" stroke-width="5.7"/>
+        </g>
 
         <!-- Ladder coordinate frame: origin at lower-left rail join (93.1, 245.75), rotated -45 deg.
-             Left rail (y=0, 7.5px thick): x=0..251.7 -> world (93.1,245.75) to (271.1,67.75), flush with both beams.
-             Right rail centerline (y=36, 7.5px thick): inner edge y=32.25, outer edge y=39.75. -->
+             Left rail (y=0, 7.5px thick + 1.7px outline): x=0..251.7 -> world (93.1,245.75) to (271.1,67.75).
+             Right rail inner edge sits at y=31.45; T stems meet flush at y=31.5. -->
         <g transform="translate(93.1 245.75) rotate(-45)">
-          <!-- Rung 1: TIME (Gold, 7.5px bar & stem) -->
+          <!-- Rung 1: TIME (Soft Gold wash + crisp border) -->
           <g class="rung rung-time" transform="translate(0 0)">
-            <path class="tee-solid" d="M 0 -3.75 H 84 V 3.75 H 45.75 V 34 H 38.25 V 3.75 H 0 Z"/>
+            <path class="tee-solid" d="M 0 -3.75 H 84 V 3.75 H 45.75 V 31.5 H 38.25 V 3.75 H 0 Z"/>
             <path class="tee-draw tee-cap" pathLength="1" d="M 0 0 H 84"/>
-            <path class="tee-draw tee-stem" pathLength="1" d="M 42 0 V 34"/>
-            <text class="word-rest" transform="translate(42 40) rotate(90)" x="6" y="0">IME</text>
+            <path class="tee-draw tee-stem" pathLength="1" d="M 42 0 V 31.5"/>
+            <text class="word-rest" transform="translate(42 40) rotate(90)" x="7" y="0">IME</text>
           </g>
 
-          <!-- Rung 2: TALENTS (Forest Sage, 7.5px bar & stem) -->
+          <!-- Rung 2: TALENTS (Soft Sage wash + crisp border) -->
           <g class="rung rung-talents" transform="translate(84 0)">
-            <path class="tee-solid" d="M 0 -3.75 H 84 V 3.75 H 45.75 V 34 H 38.25 V 3.75 H 0 Z"/>
+            <path class="tee-solid" d="M 0 -3.75 H 84 V 3.75 H 45.75 V 31.5 H 38.25 V 3.75 H 0 Z"/>
             <path class="tee-draw tee-cap" pathLength="1" d="M 0 0 H 84"/>
-            <path class="tee-draw tee-stem" pathLength="1" d="M 42 0 V 34"/>
-            <text class="word-rest" transform="translate(42 40) rotate(90)" x="6" y="0">ALENTS</text>
+            <path class="tee-draw tee-stem" pathLength="1" d="M 42 0 V 31.5"/>
+            <text class="word-rest" transform="translate(42 40) rotate(90)" x="7" y="0">ALENTS</text>
           </g>
 
-          <!-- Rung 3: TREASURE (Studio Blue, 7.5px bar & stem) -->
+          <!-- Rung 3: TREASURE (Soft Blue wash + crisp border) -->
           <g class="rung rung-treasure" transform="translate(168 0)">
-            <path class="tee-solid" d="M 0 -3.75 H 83.8 V 3.75 H 45.75 V 34 H 38.25 V 3.75 H 0 Z"/>
+            <path class="tee-solid" d="M 0 -3.75 H 83.8 V 3.75 H 45.75 V 31.5 H 38.25 V 3.75 H 0 Z"/>
             <path class="tee-draw tee-cap" pathLength="1" d="M 0 0 H 83.8"/>
-            <path class="tee-draw tee-stem" pathLength="1" d="M 42 0 V 34"/>
-            <text class="word-rest" transform="translate(42 40) rotate(90)" x="6" y="0">REASURE</text>
+            <path class="tee-draw tee-stem" pathLength="1" d="M 42 0 V 31.5"/>
+            <text class="word-rest" transform="translate(42 40) rotate(90)" x="7" y="0">REASURE</text>
           </g>
         </g>
 

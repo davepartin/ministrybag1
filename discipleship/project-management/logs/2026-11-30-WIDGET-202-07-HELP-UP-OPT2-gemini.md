@@ -39,3 +39,8 @@ At Dave's direction:
 - Matched the lower ground line, original 45-degree diagonal ramp (right rail), and upper ground line to the exact `7.5px` stroke thickness of the three `T` bars (`stroke-width="7.5"`, `#6E6559`, with top surfaces at `y=242` and `y=64` so figures stand cleanly on top of the beams) and removed the pale ground wash rectangles underneath so the completed geometry reads unmistakably as one solid ladder.
 - Adjusted `IME` / `ALENTS` / `REASURE` spacing (`y_local=40, x=6`) cleanly clear of the `7.5px` right rail and expanded `viewBox` slightly (`0 10 440 272`, `517px` tall at `390px` wide).
 - Re-verified all local checks (`qa_foundation.sh`, export 212, storage 73, assets 148, iframe 32, widget browser 75, L-202-07 story-image browser 69) all pass.
+
+## Revision 3: Lighter Studio Wash Pastel Beams & T's (2026-11-30)
+At Dave's direction:
+- Switched the three `T` blocks to airy Studio Wash pastel washes with crisp `1.7px` colored borders (`#FCF2D6`/`#7D5604` gold, `#E1F1E9`/`#164E37` sage, `#E2EEF6`/`#1E435C` blue) and matched the lower ground, original 45-degree ramp (right rail), and upper ground to the exact same light dual-stroke Studio Wash beam style (`#EFECE6` fill + `1.7px` `#6E6559` outline at matching `7.5px` thickness) so the entire drawing stays airy and still locks together into one unified ladder.
+- Re-verified all local checks (`qa_foundation.sh`, export 212, storage 73, assets 148, iframe 32, widget browser 75, L-202-07 story-image browser 69) all pass.
