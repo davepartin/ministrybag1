@@ -105,7 +105,12 @@ const JOBS = [
       }
 
       for (let s = 0; s < stepCount; s++) {
-        if (s > 0) await page.locator('#next-btn').click();
+        if (s > 0) {
+          await page.locator('#next-btn').click();
+          // Leaving the start screen first fades the opening line (about 340 ms) before the
+          // widget moves to step 1, so wait for the step to change before reading its timing.
+          await page.waitForFunction(n => document.getElementById('widget').getAttribute('data-step') === String(n), s, { timeout: 5000 });
+        }
         const dur = Number(await page.locator('#widget').getAttribute('data-step-dur')) || 0;
         if (job.reducedMotion === 'reduce') {
           check(`${tag}: reduced motion instant step ${s}`,
