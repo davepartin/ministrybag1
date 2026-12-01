@@ -805,6 +805,7 @@
             dot.className = 'dot' + (interactive && idx <= step ? ' available' : '') + (idx === step ? ' current' : '');
             if (interactive) {
                 dot.type = 'button';
+                dot.setAttribute('aria-label', 'Step ' + (idx + 1) + ' of ' + stops.length);
                 dot.style.background = idx === step ? stop.color
                                      : idx < step  ? rgba(stop.color, 0.45)
                                      : '#D4CFC4';

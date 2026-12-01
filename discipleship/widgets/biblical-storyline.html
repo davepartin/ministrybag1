@@ -574,6 +574,8 @@
             scenarios.forEach((_, index) => {
                 const dot = document.createElement("button");
                 dot.className = "dot";
+                dot.type = "button";
+                dot.setAttribute("aria-label", "Step " + (index + 1) + " of " + scenarios.length);
                 if (index < currentStep) {
                     dot.classList.add("visited");
                 }
