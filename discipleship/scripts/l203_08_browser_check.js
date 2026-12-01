@@ -19,7 +19,7 @@ var SLIDE_TITLES = [
     'Appropriate Challenge',
     'Encourage',
     'Send',
-    'Teach Others about Growing Together',
+    'Teach Others Also',
     'Growing Worship'
 ];
 var failed = 0;
