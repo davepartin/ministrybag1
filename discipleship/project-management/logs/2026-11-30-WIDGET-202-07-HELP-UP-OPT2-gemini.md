@@ -2,7 +2,7 @@
 
 - **Date:** 2026-11-30
 - **Branch:** `gemini/widget-202-07-help-someone-up-v2` (branched from `origin/main` `337dc11`)
-- **Status:** `REVIEW` (Option 2 built for side-by-side comparison with PR #393; do not merge without Dave's selection)
+- **Status:** `DONE` (Dave approved Option 2 commit `339a3a0` on PR #394 and requested merge into `main` and closing PR #393 on 2026-11-30)
 
 ## What Option 2 Improves Over PR #393
 1. **Unified `TIME` / `TALENTS` / `TREASURE` readability:** Solid color-filled block `T` shapes (`#A8760A` gold, `#1F684A` sage, `#2A5B7C` blue) match the bold weight and color of `IME`, `ALENTS`, and `REASURE` so every word reads cleanly as one word instead of splitting visually at the right rail.
@@ -44,3 +44,6 @@ At Dave's direction:
 At Dave's direction:
 - Switched the three `T` blocks to airy Studio Wash pastel washes with crisp `1.7px` colored borders (`#FCF2D6`/`#7D5604` gold, `#E1F1E9`/`#164E37` sage, `#E2EEF6`/`#1E435C` blue) and matched the lower ground, original 45-degree ramp (right rail), and upper ground to the exact same light dual-stroke Studio Wash beam style (`#EFECE6` fill + `1.7px` `#6E6559` outline at matching `7.5px` thickness) so the entire drawing stays airy and still locks together into one unified ladder.
 - Re-verified all local checks (`qa_foundation.sh`, export 212, storage 73, assets 148, iframe 32, widget browser 75, L-202-07 story-image browser 69) all pass.
+
+## Approval & Merge (2026-11-30)
+- Dave approved exact `help-someone-up.html` bytes (`sha256: dfc0ff215d9dd47276622f722678b3740b78bf11c9ce981498360b5dccaa4557`, commit `339a3a0`) on PR #394 and directed merging PR #394 to `main` and closing PR #393 without merging.
