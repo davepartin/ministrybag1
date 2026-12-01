@@ -67,3 +67,9 @@ Dave: Step 3 needs a positive verse from the parable (he pointed to verses 20 an
 Dave quoted the CSB ("you gave me five talents. See, I've earned five more"); the series quotes the ESV, which reads "you delivered to me five talents; here, I have made five talents more." Galatians 6:2 moved from the verse line into the Step 4 note as "carry one another's burdens". The widget check now asserts the five references in this order.
 
 Verification: height steady through all five steps (491 px at 320, 508 at 375, 517 at 390); no page errors; no em dashes. Foundation QA passed; export 212; widget iframe 32; widget check 87; lesson navigation 964; remove-tap-begin 389.
+
+## Fourth pass: the Treasure paragraph (same day)
+
+Dave: "switch the lesson paragraph to the faithful servant too, then merge." Block 22 in `data/202-07.json` now reads: "Treasure is the money and possessions God has placed in your care. The faithful servant knew whose money he held. He came back and said, "Master, you delivered to me five talents; here, I have made five talents more" (Matthew 25:20). A gift to your church, help with a meal, or a tool lent to a neighbor puts God's resources to work for someone else's good. Giving money matters, and so does how you care for the rest." The fearful servant (Matthew 25:18) still appears in the earlier parable summary (block 13), where the lesson retells the whole story.
+
+Dave asked to merge on 2026-12-01.
