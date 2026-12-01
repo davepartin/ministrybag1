@@ -20,6 +20,7 @@
         'bible-bookshelf.html': 'Bible Bookshelf Widget',
         'biblical-storyline.html': 'The Biblical Storyline',
         'biblical-timeline.html': 'The Biblical Timeline',
+        'church-and-parachurch.html': 'Church and Parachurch',
         'climb-down-lift-up.html': 'Title or Towel',
         'cornerstone.html': 'Five Stones of a Life of Faith',
         'cross-the-road.html': 'Cross the Road',
