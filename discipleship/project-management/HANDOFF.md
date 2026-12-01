@@ -1,6 +1,6 @@
 # Resume here
 
-ART-203-04-WASH ACTIVE, December 1: Dave approved two charcoal frames for the 203-04 story dissolve. Both are black and white; frame 2 raises Jesus's hands so the existing pair plays as a wash. Originals and 640/1152 WebP copies replaced. Lesson JSON, wording, and question IDs unchanged. Branch `cursor/art-203-04-washing-d1b4`. Evidence: [task log](logs/2026-12-01-ART-203-04-WASH-cursor.md).
+ART-203-04-WASH DONE, December 1: Dave approved two charcoal frames for the 203-04 story dissolve. Both are black and white; frame 2 raises Jesus's hands so the existing pair plays as a wash. Originals and 640/1152 WebP copies replaced. Lesson JSON, wording, and question IDs unchanged. PR #406 preview at 390x844 confirmed. Evidence: [task log](logs/2026-12-01-ART-203-04-WASH-cursor.md).
 
 ART-202-03-TABLE REVIEW, November 20: Replaced the 202-03 four-frame early-church sequence with three B&W shared-table frames (`202-03-shared-table-seq-1.jpg` .. `3.jpg`) immediately before The Early Church. Stops `[0, 0.3, 0.6]`, `touchNext` kept. Alt names early believers and the empty chair. Old early-church files stay on disk unused. Lesson JSON, Scripture, question/answer IDs, and saved-answer behavior unchanged except the image block. Merged current main, keeping both TASKS/HANDOFF/TEAM-BOARD histories. Stop at REVIEW. Evidence: [task log](logs/2026-11-20-ART-202-03-TABLE-cursor.md).
 
