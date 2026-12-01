@@ -419,7 +419,7 @@
             color: '#1E6FA0',
             cardTitle: 'God’s Design',
             cardSubtitle: 'Where the story begins',
-            cardText: 'God made the world good and made us for a close relationship with Him. Every part of life is meant to work the way He designed it. <b>Genesis 1:31</b> God saw all He had made, and it was very good.'
+            cardText: 'God made the world good and made us for a close relationship with Him. Every part of life is meant to work the way He designed it. <b>Genesis 1:31</b> "And God saw everything that he had made, and behold, it was very good."'
         },
         {
             key: 'sin',
@@ -435,7 +435,7 @@
             color: '#8A4A3F',
             cardTitle: 'Brokenness',
             cardSubtitle: 'Why life feels cracked',
-            cardText: 'Sin broke the world. We feel it in pain, sickness, and broken homes. We chase escape, but it snaps us back. <b>Romans 6:23</b> The wages of sin is death, but the gift of God is eternal life.'
+            cardText: 'Sin broke the world. We feel it in pain, sickness, and broken homes. We chase escape, but it snaps us back. <b>Romans 6:23</b> "For the wages of sin is death, but the free gift of God is eternal life in Christ Jesus our Lord."'
         },
         {
             key: 'gospel',
@@ -443,7 +443,7 @@
             color: '#1E6FA0',
             cardTitle: 'The Gospel',
             cardSubtitle: 'Jesus came, the cross, He rose',
-            cardText: 'God did not leave us stuck. Jesus came down, lived sinless, died for our sin, and rose on the third day. <b>1 Cor. 15:3-4</b> Christ died for our sins, was buried, and was raised again.'
+            cardText: 'God did not leave us stuck. Jesus came down, lived sinless, died for our sin, and rose on the third day. <b>1 Corinthians 15:3-4</b> "Christ died for our sins in accordance with the Scriptures, that he was buried, that he was raised on the third day."'
         },
         {
             key: 'repent',
@@ -459,7 +459,7 @@
             color: '#1A6B55',
             cardTitle: 'Recover & Pursue',
             cardSubtitle: 'New life, restored to God',
-            cardText: 'Turn to Jesus, and God forgives you, makes you new, and restores you to His design. His Spirit walks with you every day. <b>2 Cor. 5:17</b> If anyone is in Christ, he is a new creation.'
+            cardText: 'Turn to Jesus, and God forgives you, makes you new, and restores you to His design. His Spirit walks with you every day. <b>2 Corinthians 5:17</b> If anyone is in Christ, he is a new creation.'
         },
         {
             key: 'invite',
@@ -847,7 +847,7 @@
         var nextBtn = document.createElement('button');
         nextBtn.className = 'nav-btn primary';
         nextBtn.style.background = current.color;
-        nextBtn.textContent = (step === stops.length - 1) ? '↻ Restart' : 'Next →';
+        nextBtn.textContent = (step === stops.length - 1) ? '↻ Start Over' : 'Next →';
         nextBtn.addEventListener('click', function () {
             if (step === stops.length - 1) { step = -1; }
             else { step += 1; }
