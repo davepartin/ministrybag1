@@ -49,8 +49,8 @@
     },
     {
       "type": "question",
-      "id": "201-05-found",
-      "text": "5.1 - What tends to keep the Bible on the shelf for you?",
+      "id": "201-05-meaning",
+      "text": "5.1 - How would you describe what the Bible means to you in this season of life?",
       "height": "tall"
     },
     {
@@ -69,11 +69,7 @@
     },
     {
       "type": "text",
-      "text": "When you open the Bible, you are not reading someone's best guesses about life but words the living God intended for you to have."
-    },
-    {
-      "type": "text",
-      "text": "Can a book copied by hand for centuries still be trusted? The psalmist sang, <em>\"Forever, O LORD, your word is firmly fixed in the heavens\"</em> (Psalm 119:89), and God has kept His Word on earth too. <strong>You are opening a Word God has carried faithfully through time.</strong>"
+      "text": "When you open the Bible, you are not reading a person's opinions about life but the very words the living God has written for you."
     },
     {
       "type": "heading",
@@ -82,10 +78,6 @@
     {
       "type": "text",
       "text": "The library has two main parts. The word \"testament\" means covenant, a binding promise between God and His people. The 39 books of the Old Testament tell how God created the world, chose a people, gave them His law, and promised that a Savior would come. The 27 books of the New Testament tell of that Savior arriving in Jesus, the birth of the church, and the hope of all things being made new."
-    },
-    {
-      "type": "text",
-      "text": "The Old Testament can feel distant, but it is not a different story with a different God. It is the first half of the same story, and Jesus Himself treated every word of it as the Word of God."
     },
     {
       "type": "text",
@@ -105,16 +97,16 @@
     {
       "type": "question",
       "id": "201-05-2",
-      "text": "5.2 - Which shelf of the library would you most like to explore, and why?",
+      "text": "5.2 - Which books of the Bible would you most like to explore, and why?",
       "height": "tall"
     },
     {
       "type": "heading",
-      "text": "Every Shelf Points to Jesus"
+      "text": "Every Book Points to Jesus"
     },
     {
       "type": "text",
-      "text": "The library has many shelves, but it has one main subject. Jesus said this to some very careful Bible readers:"
+      "text": "The library has many sections of books, but it has one main subject. Jesus said this to some very careful Bible readers:"
     },
     {
       "type": "verse",
@@ -127,15 +119,15 @@
     },
     {
       "type": "text",
-      "text": "The writer of Psalm 119 knew that longing. After 175 verses of loving God's Word, his song ends with a confession: <em>\"I have gone astray like a lost sheep; seek your servant, for I do not forget your commandments\"</em> (Psalm 119:176). Loving the Bible did not make him perfect, but it taught him to ask God to come and find him. Jesus is the answer to that prayer: <em>\"For the Son of Man came to seek and to save the lost\"</em> (Luke 19:10). The Bible is not a test you must pass. It is the voice of the Shepherd who comes looking for you."
+      "text": "The writer of Psalm 119 knew that longing. After 175 verses of loving God's Word, his song ends with a confession: <em>\"I have gone astray like a lost sheep; seek your servant, for I do not forget your commandments\"</em> (Psalm 119:176). Loving the Bible did not make him perfect, but it taught him to ask God to come and find him. The Bible is not a test you must pass. It is the voice of the Shepherd who comes looking for you."
     },
     {
       "type": "heading",
-      "text": "Sweeter Than Honey"
+      "text": "Live by the Word"
     },
     {
       "type": "text",
-      "text": "The psalmist's line about honey describes food, not homework. Jesus said the same thing when He was hungry in the wilderness: man shall not live by bread alone, but by every word that comes from the mouth of God (Matthew 4:4). <strong>God's Word is meant to be tasted, not just studied.</strong>"
+      "text": "Jesus said that when He was hungry in the wilderness: man shall not live by bread alone, but by every word that comes from the mouth of God (Matthew 4:4). <strong>God's Word is meant to be tasted, consumed, and enjoyed.</strong>"
     },
     {
       "type": "text",
@@ -143,8 +135,8 @@
     },
     {
       "type": "question",
-      "id": "201-05-3",
-      "text": "5.3 - What would it look like for God's Word to be written on your heart, not just read?",
+      "id": "201-05-taste",
+      "text": "5.3 - Have you ever tasted, consumed, and enjoyed the Word of God like in Psalm 119? What do you think that would be like?",
       "height": "tall"
     },
     {
@@ -162,7 +154,7 @@
     },
     {
       "type": "text",
-      "text": "This course quotes the ESV unless a lesson notes another translation. The best translation is the one you will actually open."
+      "text": "This course quotes the ESV unless a lesson notes another translation. The best translation is the one you will read and enjoy."
     },
     {
       "type": "heading",
@@ -212,6 +204,20 @@
       "id": "201-05-prayer",
       "text": "What is a prayer request for this week?",
       "height": "short"
+    }
+  ],
+  "retiredQuestions": [
+    {
+      "type": "question",
+      "id": "201-05-found",
+      "text": "5.1 - What tends to keep the Bible on the shelf for you?",
+      "height": "tall"
+    },
+    {
+      "type": "question",
+      "id": "201-05-3",
+      "text": "5.3 - What would it look like for God's Word to be written on your heart, not just read?",
+      "height": "tall"
     }
   ]
 }
