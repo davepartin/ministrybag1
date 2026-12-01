@@ -8,8 +8,11 @@ const base = process.env.GT_BASE_URL || 'http://127.0.0.1:8804/index.html';
 const screenshots = process.env.GT_SCREENSHOT_DIR;
 if (screenshots) fs.mkdirSync(screenshots, { recursive: true });
 const entries = [
-  ...['201', '202', '203'].map(c => ({ course: c, n: 1, file: 'great-command-v5-' + c + '.html', title: 'The Greatest Commandment' })),
-  ...[['cross-the-road', 'Cross the Road'], ['cornerstone', 'Building From the Cornerstone'], ['one-another', 'One Another'], ['five-gardeners', 'Five Farmers, One Field'], ['trust-the-artist', 'Trust the Creator'], ['mirror-angles', "Reflecting God's Worth"], ['stewardship-three-ts', 'Time, Talents, Treasure'], ['covenant-triangle', 'The Closer to God Triangle'], ['starting-gun', 'RUN from Sin'], ['two-ordinances', 'The Doorway and the Table']].map(([f, title], i) => ({ course: '202', n: i + 1, file: f + '.html', title }))
+  ...['201', '202'].map(c => ({ course: c, n: 1, file: 'great-command-v5-' + c + '.html', title: 'The Greatest Commandment' })),
+  // 203-01 now opens with the Great Commission circles.
+  { course: '203', n: 1, file: 'great-commission-203.html', title: 'The Great Commission' },
+  // 202-02 to 202-10: the widget each lesson embeds today (202-01 uses the Greatest Commandment above).
+  ...[['cornerstone', 'Building From the Cornerstone', 2], ['one-another', 'One Another', 3], ['five-gardeners', 'Five Farmers, One Field', 4], ['trust-the-artist', 'Trust the Creator', 5], ['reflect-glory-202', 'Reflect His Glory', 6], ['help-someone-up', 'Help Someone Up', 7], ['covenant-triangle', 'The Closer to God Triangle', 8], ['starting-gun', 'RUN from Sin', 9], ['baptism-picture', 'Baptism', 10]].map(([f, title, n]) => ({ course: '202', n, file: f + '.html', title }))
 ];
 const jobs = entries.flatMap(entry => [375, 390, 1280].flatMap(width => ['no-preference', 'reduce'].map(motion => ({ ...entry, width, motion }))));
 let checks = 0;
@@ -65,7 +68,7 @@ function ck(label, value) { checks++; assert.ok(value, label); }
       }
       async function tap(locator) {
         await locator.click();
-        const duration = file.startsWith('great-command-v5-') ? Number(await frame.locator('#widget').getAttribute('data-step-dur')) || 0 : 0;
+        const duration = /^great-comm(and-v5-|ission-)/.test(file) ? Number(await frame.locator('#widget').getAttribute('data-step-dur')) || 0 : 0;
         await page.waitForTimeout(motion === 'reduce' ? 40 : Math.max(250, duration + 350));
         await inspect();
       }
@@ -73,14 +76,6 @@ function ck(label, value) { checks++; assert.ok(value, label); }
       if (file === 'one-another.html') {
         const cards = frame.locator('.ocard'); for (let i = 0; i < await cards.count(); i++) await tap(cards.nth(i));
         await tap(frame.locator('[data-control="pick"]')); await tap(frame.locator('[data-control="clear"]'));
-      } else if (file === 'mirror-angles.html') {
-        const angles = frame.locator('.angle-btn'); for (let i = 0; i < await angles.count(); i++) await tap(angles.nth(i));
-        ck(tag + ' mirror final angle', await frame.locator('#app').evaluate(e => e.classList.contains('is-45')));
-      } else if (file === 'stewardship-three-ts.html') {
-        const tabs = frame.locator('.step-tab'); for (let i = 0; i < await tabs.count(); i++) await tap(tabs.nth(i));
-        ck(tag + ' whole picture reached', await frame.locator('#widget').evaluate(e => e.classList.contains('is-whole')));
-      } else if (file === 'two-ordinances.html') {
-        const facets = frame.locator('.facet'); for (let i = 0; i < await facets.count(); i++) { await tap(facets.nth(i)); ck(tag + ' facet active ' + i, await facets.nth(i).getAttribute('aria-pressed') === 'true'); }
       } else {
         let finished = false;
         for (let i = 0; i < 16; i++) {
