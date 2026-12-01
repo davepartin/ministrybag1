@@ -216,6 +216,7 @@ DAVE-001's former request to review the initial 202-08/09 drafts is superseded b
 | 2026-12-02 | The 201 widgets use the series title bar (dark bar, title left, lesson code right) like every other widget. Only the frame changes, not the drawings. | Dave in chat on the series grade: "change this". |
 | 2026-12-01 | Dave's final pass on all 37 lessons (101, 201, 202, 203) began. He gives before/after lines; agents apply his wording exactly. 201-01, 201-02 and 201-03 are approved 2026-12-01 after his final pass (PR #419). | logs/2026-12-01-PARTS-201-01-03-claude.md; PLAN.md, Dave's final pass |
 | 2026-12-01 | 201-04 approved 2026-12-01 after Dave's final pass (PR #421). | logs/2026-12-01-PARTS-201-04-claude.md; PLAN.md, Dave's final pass |
+| 2026-12-01 | 201-05 approved 2026-12-01 after Dave's final pass (replaces the 2026-11-14 approval). New 5.1 and 5.3 use new IDs; the old two are retired so earlier answers are kept. Description, review and practice still use the bookshelf ("shelf") picture; Dave did not change them. | logs/2026-12-01-PARTS-201-05-claude.md; PLAN.md, Dave's final pass |
 
 Agreement to direction authorizes the work. It does not record theological approval of text Dave has not yet seen. Agents should not ask again for permission to perform the ordinary tasks already listed in the plan.
 

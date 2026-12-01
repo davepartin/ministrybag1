@@ -80,6 +80,7 @@ Dave is doing a final, part-by-part pass on all 37 lessons in 101, 201, 202 and 
 | 201-02 | 2026-12-01 | approved 2026-12-01 | logs/2026-12-01-PARTS-201-01-03-claude.md |
 | 201-03 | 2026-12-01 | approved 2026-12-01 | logs/2026-12-01-PARTS-201-01-03-claude.md |
 | 201-04 | 2026-12-01 | approved 2026-12-01 | logs/2026-12-01-PARTS-201-04-claude.md |
+| 201-05 | 2026-12-01 | approved 2026-12-01 | logs/2026-12-01-PARTS-201-05-claude.md |
 
 ## GitHub workflow
 
