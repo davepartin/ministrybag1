@@ -19,7 +19,7 @@ var SLIDE_TITLES = [
     'Appropriate Challenge',
     'Encourage',
     'Send',
-    'Teach Others about Growing Together',
+    'Teach Others Also',
     'Growing Worship'
 ];
 var failed = 0;
@@ -58,6 +58,8 @@ function assert(name, condition, detail) {
                 review: bodyText.indexOf('Lesson 8 Review') !== -1,
                 closing: bodyText.indexOf('Closing Reflections') !== -1,
                 sendHeading: bodyText.indexOf('Send') !== -1,
+                partsPass: bodyText.indexOf('What you receive, you give away.') !== -1 && bodyText.indexOf("Let's practice telling your story.") !== -1 && bodyText.indexOf('You never learn something as well as when you help someone else learn it.') !== -1 && bodyText.indexOf('only God can make it grow') !== -1,
+                coachingGone: !/Watch what happens|Did you see the word|look across the table|Think of an orchard|Dream for a moment|tasted the food|chewing it up|testimony/.test(bodyText),
                 staleAcronym: /\bSPACE\b/.test(bodyText.replace(/SPACES/g, '')),
                 staleWheel: /wheel/i.test(bodyText) && bodyText.indexOf('The Wheel') !== -1,
                 staleLoop: foot.indexOf('loop') !== -1 || widgetText.indexOf('Cycle Continues') !== -1,
@@ -73,6 +75,8 @@ function assert(name, condition, detail) {
         }, IDS);
         assert(width + ': all seven 203-08 questions render', info.present.every(Boolean), JSON.stringify(info.present));
         assert(width + ': Four Generations parable renders', info.parable);
+        assert(width + ': part-by-part wording renders (theme line, your story, God gives the growth)', info.partsPass);
+        assert(width + ': coaching lines, food picture and "testimony" are gone', info.coachingGone);
         assert(width + ': SPACES line, Send, Review, and closing render', info.spacesLine && info.sendHeading && info.review && info.closing);
         assert(width + ': stale SPACE-only / Wheel wording is gone', info.staleAcronym === false && info.staleWheel === false, JSON.stringify({ staleAcronym: info.staleAcronym, staleWheel: info.staleWheel }));
         assert(width + ': SPACES widget loads within page width', info.widgetLoaded && info.widgetTitle === 'Make Space' && info.widgetFits);
