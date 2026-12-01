@@ -47,7 +47,7 @@ var LESSONS = [
         ],
         stops: [0, 0.4],
         samples: [0, 0.15, 0.28, 0.4, 0.48, 0.65],
-        questionIds: ['201-05-found', '201-05-2', '201-05-3', '201-05-key', '201-05-step', '201-05-prayer']
+        questionIds: ['201-05-meaning', '201-05-2', '201-05-taste', '201-05-key', '201-05-step', '201-05-prayer']
     },
     {
         hash: '#203-7',
