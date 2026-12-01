@@ -105,7 +105,8 @@ function createServer() {
     const cardText = await page.evaluate(() => Array.from(document.querySelectorAll('.step-card')).map((c) => c.textContent).join(' '));
     assert('direct ' + width + 'px card copy avoids "down to" phrasing', !/\bdown to\b|\bwalk down\b|\bcame down\b/i.test(cardText));
     assert('direct ' + width + 'px card copy keeps steward language (no "your money", "your talents", "your treasure")', !/\byour (money|talents|treasure)\b/i.test(cardText));
-    assert('direct ' + width + 'px Start, Time, Talents and Treasure cards quote the Parable of the Talents', (cardText.match(/Matthew 25:1[4-8]/g) || []).length === 4);
+    const refs = await page.evaluate(() => Array.from(document.querySelectorAll('.step-card .verse-ref')).map((r) => r.textContent.trim()));
+    assert('direct ' + width + 'px cards walk through the Parable of the Talents in order (25:14, 16, 17, 20, 21)', refs.join('|') === 'Matthew 25:14|Matthew 25:16|Matthew 25:17|Matthew 25:20|Matthew 25:21', refs.join('|'));
 
     for (let i = 0; i < 4; i++) {
       await page.locator('#next-btn').click();

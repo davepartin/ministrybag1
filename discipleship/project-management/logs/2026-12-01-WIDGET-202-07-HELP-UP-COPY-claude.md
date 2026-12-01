@@ -51,3 +51,19 @@ Lesson paragraphs around the widget (`data/202-07.json`, text blocks only, no qu
 - Block 23: last line "The time, abilities, and resources God has given you work together when you come alongside someone." (was "Your time, abilities, and resources...")
 
 Verification: height steady through all five steps (474 px at 320, 508 at 375, 517 at 390, the same as the original widget); no page errors; no em dashes. Foundation QA passed; export 212; answer storage 73; assets 149; widget iframe 32; widget check 87; 202-07 story image 69; lesson navigation 964; remove-tap-begin 389.
+
+## Third pass: a positive Treasure verse and an in-order progression (same day)
+
+Dave: Step 3 needs a positive verse from the parable (he pointed to verses 20 and 21), and drawing out a progression through a Bible passage has the most impact. The cards now walk through Matthew 25 in order, 14, 16, 17, 20, 21:
+
+| Step | Verse (ESV) | Note |
+|---|---|---|
+| Start, Entrusted to You | "...called his servants and entrusted to them his property." Matthew 25:14 | unchanged |
+| 1, His Time | "He who had received the five talents went at once and traded with them." Matthew 25:16 | unchanged |
+| 2, His Talents | "So also he who had the two talents made two talents more." Matthew 25:17 | God gives different abilities to different people. The servant with two was as faithful as the one with five. Put the abilities He gave you to work. |
+| 3, His Treasure | "Master, you delivered to me five talents; here, I have made five talents more." Matthew 25:20 | The faithful servant put his master's money to work and brought back more. What you hold belongs to God. Share it gladly for His kingdom. |
+| 4, Help Someone Up | "His master said to him, 'Well done, good and faithful servant.'" Matthew 25:21 | Faithful stewards use His time, talents, and treasure to carry one another's burdens and lift others up. |
+
+Dave quoted the CSB ("you gave me five talents. See, I've earned five more"); the series quotes the ESV, which reads "you delivered to me five talents; here, I have made five talents more." Galatians 6:2 moved from the verse line into the Step 4 note as "carry one another's burdens". The widget check now asserts the five references in this order.
+
+Verification: height steady through all five steps (491 px at 320, 508 at 375, 517 at 390); no page errors; no em dashes. Foundation QA passed; export 212; widget iframe 32; widget check 87; lesson navigation 964; remove-tap-begin 389.
