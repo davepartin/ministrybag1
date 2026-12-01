@@ -42,7 +42,7 @@ function assert(name, condition, detail) {
                 parable: document.body.textContent.indexOf('A City on a Hill') !== -1,
                 litBox: text.indexOf('LIT: Love, Integrity, Teamwork') !== -1 && text.indexOf('Your care for others leads to kindness.') !== -1 && text.indexOf('boasting is removed because you know you need God') !== -1,
                 memory: text.indexOf("four M's and four P's") !== -1,
-                grace: text.indexOf('Let your light shine bright.') !== -1 && text.indexOf('teachers and bosses hope for') === -1 && !/lit you|light yourself/i.test(text),
+                grace: text.indexOf('Let your light shine bright.') !== -1 && text.indexOf('three words: love, integrity, and teamwork. That is what teachers and bosses hope for: someone who cares, someone they can trust, and someone who is good to work with.') !== -1 && !/lit you|light yourself/i.test(text),
                 noLight: text.indexOf('Grateful') === -1 && text.indexOf('full-time ministry') === -1,
                 widget: (function () { var f = session.querySelector('iframe[src*="go-be-a-light"]'); var doc = f && f.contentDocument; return !!(doc && doc.querySelector('#pill-2') && doc.querySelector('#next-btn') && doc.title === 'Go Be a Light' && f.getBoundingClientRect().width <= window.innerWidth); })(),
                 widgetAfterLit: (function () { var all = [].slice.call(session.querySelectorAll('*')); var f = session.querySelector('iframe[src*="go-be-a-light"]'); var box = [].filter.call(session.querySelectorAll('*'), function (e) { return e.children.length === 0 && e.textContent.trim() === 'LIT: Love, Integrity, Teamwork'; })[0]; return !!(f && box && (box.compareDocumentPosition(f) & Node.DOCUMENT_POSITION_FOLLOWING)); })(),
@@ -56,7 +56,7 @@ function assert(name, condition, detail) {
         assert(width + ': City on a Hill parable renders', info.parable);
         assert(width + ': LIT box shows Love, Integrity, Teamwork with the Beatitudes', info.litBox);
         assert(width + ': four M\'s and four P\'s memory line renders', info.memory);
-        assert(width + ': review says Let your light shine bright; no paragraph after the LIT box; no lit-you wording', info.grace);
+        assert(width + ': review says Let your light shine bright; teachers-and-bosses line closes the intro; no lit-you wording', info.grace);
         assert(width + ': Grateful and full-time ministry are gone', info.noLight);
         assert(width + ': LIT city widget loads within page width', info.widget);
         assert(width + ': LIT city widget comes after the LIT box', info.widgetAfterLit);
