@@ -2060,7 +2060,7 @@
     "images/jesus-washing-feet-bw.png": {
         "width": 1152,
         "height": 864,
-        "sourceHash": "be3c023fcfcbdd3e3208c6814d16932f359acb9fa24e40a16dd1e7d599346b20",
+        "sourceHash": "7f59f3ed1c45302df56f09429d2ac193e25b3ddc96b6cddc937d69602cfc0951",
         "variants": [
             {
                 "src": "images/optimized/jesus-washing-feet-bw-640.webp",
@@ -2075,7 +2075,7 @@
     "images/jesus-washing-feet-color.png": {
         "width": 1152,
         "height": 864,
-        "sourceHash": "d665d2979249f2b273709d0b8dd68dc150835f85682de112dcb70521cb40ec26",
+        "sourceHash": "72f48fbe64073b2942107b55215e33212430c2b0d0dbbb03db5ca0832683cbdc",
         "variants": [
             {
                 "src": "images/optimized/jesus-washing-feet-color-640.webp",
