@@ -50,12 +50,14 @@ function assert(name, condition, detail) {
                     return block.textContent.includes('fellow workers for the truth') &&
                         block.textContent.includes('pray, give, serve, or go');
                 }),
+                personalMinistry: lesson.textContent.includes('Every Christian has a personal ministry.') && !/full-time ministry/i.test(lesson.textContent),
                 scrollWidth: document.documentElement.scrollWidth,
                 viewport: window.innerWidth
             };
         }, IDS);
         assert(width + ': all seven 203-09 questions render', info.present.every(Boolean), JSON.stringify(info.present));
         assert(width + ': Priscilla and Aquila story renders', info.parable);
+        assert(width + ': personal ministry, not full-time ministry, for every Christian', info.personalMinistry);
         assert(width + ': Church and Parachurch is the only widget and fits', info.widgetCount === 1 && info.widgetLoaded && info.widgetTitle === 'Church and Parachurch' && info.widgetFits);
         assert(width + ': diagram jump points to Church and Parachurch', info.diagramTarget && info.diagramTitle?.includes('Church and Parachurch'));
         assert(width + ': prayer, giving, serving, and going remain in the lesson', info.missionText);
