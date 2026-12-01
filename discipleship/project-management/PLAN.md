@@ -70,6 +70,16 @@ Course/release gates also require cross-device handoff, accessible controls, rec
 
 Writing and pilot work may overlap without multiple agents editing the same files. Update dates when actual throughput changes. Split large engineering rows into child tasks before starting them; prefer one reviewable commit or small PR per packet.
 
+## Dave's final pass (December 2026)
+
+Dave is doing a final, part-by-part pass on all 37 lessons in 101, 201, 202 and 203. He gives each change as a before line and an after line; agents apply his wording exactly, flag anything unclear instead of guessing, keep question IDs, and record each finished lesson here and in that lesson's Dave field on the lesson board.
+
+| Lesson | Final pass with Dave | Evidence |
+|---|---|---|
+| 201-01 | 2026-12-01 | logs/2026-12-01-PARTS-201-01-03-claude.md |
+| 201-02 | 2026-12-01 | logs/2026-12-01-PARTS-201-01-03-claude.md |
+| 201-03 | 2026-12-01 | logs/2026-12-01-PARTS-201-01-03-claude.md |
+
 ## GitHub workflow
 
 Repository: `https://github.com/davepartin/ministrybag1`, project subfolder `discipleship/`. Main is the shared integrated state. The remote named `icloud` is not the GitHub sync target.
