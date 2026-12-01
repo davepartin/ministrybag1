@@ -106,10 +106,18 @@
         #measure { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; }
         .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     </style>
+
+    <style>
+        /* Series title bar: dark bar, title left, lesson code right (matches every other Growing Together widget). */
+        .title-bar { background: #2C2416; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
+        .title-bar h1 { font: 600 17px/1.15 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #FAF8F3; margin: 0; letter-spacing: 0.2px; text-align: left; }
+        .title-bar .course-tag { font: 600 11px/1 system-ui, -apple-system, sans-serif; letter-spacing: 0.9px; text-transform: uppercase; color: #E5DEC9; white-space: nowrap; flex-shrink: 0; }
+    </style>
 </head>
 <body>
 <div class="widget-outer">
-    <div class="title-bar"><h1>Observe, Interpret, Apply</h1></div>
+    <div class="title-bar"><h1>Observe, Interpret, Apply</h1>
+        <span class="course-tag lesson-code">201-07</span></div>
     <div class="diagram-wrapper" id="diagram">
         <svg id="track" viewBox="0 0 360 92" role="img" aria-labelledby="track-desc">
             <desc id="track-desc">Three steps in a row: Observe, Interpret, Apply.</desc>
