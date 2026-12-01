@@ -337,6 +337,11 @@
         #measure { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; }
         .verse-ref-inline { font-size: 13px; font-weight: 400; color: #6B6358; }
     </style>
+
+<style>
+/* Series text shade: deeper shades so text passes WCAG AA contrast (4.5 to 1). Browsers without color-mix keep the colors above. */
+.verse-title, .verse-text b { color: color-mix(in srgb, var(--card-color) 85%, #000); }
+</style>
 </head>
 <body>
 <main class="widget" aria-label="A side view of a brick wall being built one category at a time, starting with the cornerstone Jesus at the bottom-left and extending up and to the right through family, church, community, and world">

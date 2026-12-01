@@ -593,6 +593,7 @@
     '  cursor: pointer;',
     '}',
     '.nav-btn.primary { background: var(--step-color); border-color: var(--step-color); color: #FFFFFF; }',
+    '.nav-btn.primary { background: color-mix(in srgb, var(--step-color) 80%, #000); border-color: color-mix(in srgb, var(--step-color) 80%, #000); }',
     '.nav-btn:disabled { opacity: 0.36; cursor: default; }',
     '.step-count { font: 600 12px system-ui, -apple-system, sans-serif; color: var(--muted); }',
     'button:focus-visible { outline: 3px solid #E0A526; outline-offset: 2px; }',

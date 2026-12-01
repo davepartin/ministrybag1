@@ -598,6 +598,11 @@ button:focus-visible {
   }
 }
 </style>
+
+<style>
+/* Series button shade: deeper shades so text passes WCAG AA contrast (4.5 to 1). Browsers without color-mix keep the colors above. */
+.nav-btn.primary { background: color-mix(in srgb, var(--step-color) 80%, #000); border-color: color-mix(in srgb, var(--step-color) 80%, #000); }
+</style>
 </head>
 <body>
 <main class="widget-outer" id="widget" aria-label="The Romans Road: forward gravel road into a Nevada sunset over thin rolling hills, with three roadside signs A Admit Sin, B Believe in Jesus as Savior, C Confess Jesus as Lord, and a fourth stop D Disciple revealing the wooden cross">

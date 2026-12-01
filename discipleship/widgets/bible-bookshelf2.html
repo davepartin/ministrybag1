@@ -293,6 +293,11 @@ button:focus-visible {
   }
 }
 </style>
+
+<style>
+/* Series button shade: deeper shades so text passes WCAG AA contrast (4.5 to 1). Browsers without color-mix keep the colors above. */
+.nav-btn.primary { background: color-mix(in srgb, var(--step-color) 80%, #000); border-color: color-mix(in srgb, var(--step-color) 80%, #000); }
+</style>
 </head>
 <body>
 <main class="widget-outer" id="widget" data-step="0" aria-label="Bible Bookshelf: 66 books across Old and New Testaments">
