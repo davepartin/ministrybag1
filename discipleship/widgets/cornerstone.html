@@ -771,10 +771,10 @@
         if (step === -1) {
             var title = document.createElement('h2');
             title.className = 'verse-title';
-            title.innerHTML = 'Building a Life From the Cornerstone <span class="verse-ref-inline">· Ephesians 2:21</span>';
+            title.innerHTML = 'Building a Life From the Cornerstone <span class="verse-ref-inline">· Ephesians 2:22</span>';
             var text = document.createElement('p');
             text.className = 'verse-text';
-            text.innerHTML = '"In Jesus, you also are being built together into a dwelling place for God by the Spirit."<span class="card-note">Jesus is the cornerstone. His love builds outward from your closest relationships to the ends of the earth.</span>';
+            text.innerHTML = '"In him you also are being built together into a dwelling place for God by the Spirit."<span class="card-note">Jesus is the cornerstone. His love builds outward from your closest relationships to the ends of the earth.</span>';
             content.appendChild(title);
             content.appendChild(text);
         } else {
@@ -846,7 +846,7 @@
         if (step === -1) {
             next.innerHTML = 'Begin &rarr;';
         } else if (step === stages.length - 1) {
-            next.innerHTML = '&#8635; Restart';
+            next.innerHTML = '&#8635; Start Over';
         } else {
             next.innerHTML = 'Next &rarr;';
         }
@@ -872,7 +872,7 @@
     }
 
     render();
-    window.gtCards = [{ title: 'Building a Life From the Cornerstone <span class="verse-ref-inline">· Ephesians 2:21</span>', text: '"In Jesus, you also are being built together into a dwelling place for God by the Spirit."<span class="card-note">Jesus is the cornerstone. His love builds outward from your closest relationships to the ends of the earth.</span>' }].concat(stages.map(function (s) { return { title: s.title + ' <span class="verse-ref-inline">\u00b7 ' + s.ref + '</span>', text: s.verse + '<span class="card-note">' + s.note + '</span>' }; }));
+    window.gtCards = [{ title: 'Building a Life From the Cornerstone <span class="verse-ref-inline">· Ephesians 2:22</span>', text: '"In him you also are being built together into a dwelling place for God by the Spirit."<span class="card-note">Jesus is the cornerstone. His love builds outward from your closest relationships to the ends of the earth.</span>' }].concat(stages.map(function (s) { return { title: s.title + ' <span class="verse-ref-inline">\u00b7 ' + s.ref + '</span>', text: s.verse + '<span class="card-note">' + s.note + '</span>' }; }));
 }());
 
 // Size every card to the tallest step so the buttons never move (A-standard pattern).

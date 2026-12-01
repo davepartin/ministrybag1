@@ -19,6 +19,7 @@ const SCREENSHOT_DIR = process.env.REFLECT_SCREENSHOT_DIR || '';
 if (SCREENSHOT_DIR) fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
 
 const EXPECTED_HEADINGS = [
+  'Made to Reflect',
   'Turn Toward His Glory',
   'Changed by His Presence',
   'His Light Reaches Others',
@@ -105,7 +106,7 @@ const JOBS = [
 
         check(`${tag}: title bar reads Reflect His Glory`, chrome.title === 'Reflect His Glory');
         check(`${tag}: lesson tag reads 202-06`, chrome.courseTag === '202-06');
-        check(`${tag}: four step dots present`, chrome.dotCount === 4);
+        check(`${tag}: five step dots present (opening screen plus four steps)`, chrome.dotCount === 5);
         check(`${tag}: all step dots >= 28x28`, chrome.dotsMinSize);
         check(`${tag}: all nav buttons >= 44px tall`, chrome.btnsMinHeight);
         check(`${tag}: card has aria-live polite`, chrome.ariaLive === 'polite');
@@ -115,7 +116,7 @@ const JOBS = [
 
         const baseCardH = chrome.cardHeight;
 
-        for (let s = 0; s < 4; s++) {
+        for (let s = 0; s < 5; s++) {
           if (s > 0) await page.locator('#next-btn').click();
           const dur = Number(await page.locator('#scene-root').getAttribute('data-step-dur')) || 0;
           if (job.reducedMotion === 'reduce') {
@@ -166,16 +167,27 @@ const JOBS = [
           check(`${tag}: step ${s} zero localStorage writes`, state.storageWrites === 0);
 
           if (s === 0) {
-            check(`${tag}: slide 1 shows horizon light reaching over hills toward dim moon`,
-              state.horizonGlowVis && !state.moonLitVis && !state.valleyLitVis && !state.dawnHorizonVis);
+            const opening = await page.evaluate(() => ({
+              count: document.querySelector('.step-count').textContent.trim(),
+              next: document.getElementById('next-btn').textContent.trim(),
+              backDisabled: document.getElementById('prev-btn').disabled
+            }));
+            check(`${tag}: opening screen shows the night village with no light yet`,
+              !state.horizonGlowVis && !state.moonLitVis && !state.valleyLitVis && !state.dawnHorizonVis);
+            check(`${tag}: opening screen reads Ready with Begin`,
+              opening.count === 'Ready' && /^Begin/.test(opening.next) && opening.backDisabled);
           } else if (s === 1) {
-            check(`${tag}: slide 2 brightens moon softly while horizon source stays visible`,
-              state.horizonGlowVis && state.moonLitVis && !state.valleyLitVis && !state.dawnHorizonVis);
+            check(`${tag}: step 1 shows horizon light reaching over hills toward dim moon`,
+              state.horizonGlowVis && !state.moonLitVis && !state.valleyLitVis && !state.dawnHorizonVis);
+            check(`${tag}: step 1 labels the CSB quote`, /2 Corinthians 3:18 CSB/.test(state.cardText));
           } else if (s === 2) {
-            check(`${tag}: slide 3 reveals road, rooftops, and warm windows`,
-              state.horizonGlowVis && state.moonLitVis && state.valleyLitVis && !state.dawnHorizonVis);
+            check(`${tag}: step 2 brightens moon softly while horizon source stays visible`,
+              state.horizonGlowVis && state.moonLitVis && !state.valleyLitVis && !state.dawnHorizonVis);
           } else if (s === 3) {
-            check(`${tag}: slide 4 reveals upper edge of rising sun and soft dawn with no yellow outer border`,
+            check(`${tag}: step 3 reveals road, rooftops, and warm windows`,
+              state.horizonGlowVis && state.moonLitVis && state.valleyLitVis && !state.dawnHorizonVis);
+          } else if (s === 4) {
+            check(`${tag}: step 4 reveals upper edge of rising sun and soft dawn with no yellow outer border`,
               state.horizonGlowVis && state.moonLitVis && state.valleyLitVis && state.dawnHorizonVis &&
               state.sunEdgeTransform === 'translate(0, 0)' && !state.hasBorderFrame);
           }
@@ -196,8 +208,8 @@ const JOBS = [
           dawnVis: document.getElementById('layer-dawn-horizon').classList.contains('is-visible'),
           valleyLitVis: document.getElementById('layer-landscape-moonlit').classList.contains('is-visible')
         }));
-        check(`${tag}: Back from slide 4 restores slide 3 instantly`,
-          afterBack2.step === '2' && afterBack2.instant && !afterBack2.dawnVis && afterBack2.valleyLitVis);
+        check(`${tag}: Back from step 4 restores step 3 instantly`,
+          afterBack2.step === '3' && afterBack2.instant && !afterBack2.dawnVis && afterBack2.valleyLitVis);
 
         await page.locator('#prev-btn').click();
         await page.waitForTimeout(80);
@@ -206,15 +218,15 @@ const JOBS = [
           valleyLitVis: document.getElementById('layer-landscape-moonlit').classList.contains('is-visible'),
           moonLitVis: document.getElementById('layer-moon-lit').classList.contains('is-visible')
         }));
-        check(`${tag}: Back from slide 3 restores slide 2 cleanly`,
-          afterBack1.step === '1' && !afterBack1.valleyLitVis && afterBack1.moonLitVis);
+        check(`${tag}: Back from step 3 restores step 2 cleanly`,
+          afterBack1.step === '2' && !afterBack1.valleyLitVis && afterBack1.moonLitVis);
 
-        // Start Over returns to slide 1 (step 0) cleanly
-        await page.locator('.step-dot[data-step="3"]').click();
+        // Start Over returns to the opening screen (step 0) cleanly
+        await page.locator('.step-dot[data-step="4"]').click();
         await page.waitForTimeout(80);
         await page.locator('#next-btn').click();
         await page.waitForTimeout(80);
-        check(`${tag}: Start Over returns to slide 1`,
+        check(`${tag}: Start Over returns to the opening screen`,
           await page.locator('#scene-root').getAttribute('data-step') === '0');
 
         check(`${tag}: zero page or console errors`, errors.length === 0);

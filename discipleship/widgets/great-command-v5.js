@@ -194,8 +194,8 @@
         },
         {
           id: 'cross',
-          pillLabel: 'Step 3: The Cross is our Example',
-          heading: 'The Cross is our Example',
+          pillLabel: 'Step 3: The Cross Is Our Example',
+          heading: 'The Cross Is Our Example',
           verse: '"Walk in love, as Christ loved us and gave himself up for us."',
           verseRuns: ['"', { bold: 'Walk in love' }, ', as ', { bold: 'Christ loved us' }, ' and gave himself up for us."'],
           ref: 'Ephesians 5:2',
@@ -280,8 +280,8 @@
         },
         {
           id: 'cross',
-          pillLabel: 'Step 3: The Cross is our Example',
-          heading: 'The Cross is our Example',
+          pillLabel: 'Step 3: The Cross Is Our Example',
+          heading: 'The Cross Is Our Example',
           verse: '"Walk in love, as Christ loved us and gave himself up for us."',
           verseRuns: ['"', { bold: 'Walk in love' }, ', as ', { bold: 'Christ loved us' }, ' and gave himself up for us."'],
           ref: 'Ephesians 5:2',
