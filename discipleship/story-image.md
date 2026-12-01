@@ -37,6 +37,8 @@ Naming for new files so they can be found: `LLL-NN-story-bw.jpg` and `LLL-NN-sto
 
 ## Two Scroll-Animation Patterns
 
+Use one story illustration per lesson. Its dissolve pair or scroll sequence counts as one illustration.
+
 Every lesson opens with a story or parable near the top. Above that `parable` block sits a standalone `image` block with `"touchNext": true` so the artwork and story card fuse into one card without a gap.
 
 The app engine (`index.html`, in `initParableDissolves()`) supports **two scroll-driven patterns**:
@@ -161,7 +163,7 @@ Optional field: `"frame": true` adds a 1px border (`.block-image-dissolve-framed
 
 ### Earlier completion for an approved pair
 
-Optional `imageDissolveOnEntry: true` on a two-layer image starts at 100% B&W when the image enters 90% down the visible area below the fixed lesson header (or at its initial `scrollY = 0` position if it is already visible on load), holds 100% B&W for the first 20% of scroll travel so the learner sees the monochrome/dark state first, and completes the color reveal when centered in that area before scrolling off the top. A taller-than-viewport image completes at the header edge. Reduced motion still shows the static lighter layer. Per Dave's direction, this opt-in is enabled on the `101-03`, `101-04`, `101-05`, `101-06`, `202-09`, `203-02`, and `203-10` two-layer dissolves; all other pair and sequence timings remain unchanged. Do not apply it broadly to approved artwork without direction.
+Optional `imageDissolveOnEntry: true` on a two-layer image starts at 100% B&W when the image enters 90% down the visible area below the fixed lesson header (or at its initial `scrollY = 0` position if it is already visible on load), holds 100% B&W for the first 20% of scroll travel so the learner sees the monochrome/dark state first, and completes the color reveal when centered in that area before scrolling off the top. A taller-than-viewport image completes at the header edge. Reduced motion still shows the static lighter layer. Per Dave's direction, this opt-in is enabled on the `101-03`, `101-04`, `101-05`, `101-06`, `201-07`, `201-08`, `202-09`, `203-02`, and `203-10` two-layer dissolves; all other pair and sequence timings remain unchanged. Do not apply it broadly to approved artwork without direction.
 
 ### Art Prompts for Charcoal Pairs or Sequences
 
@@ -188,8 +190,8 @@ Optional `imageDissolveOnEntry: true` on a two-layer image starts at 100% B&W wh
 | 201-04 | The Sower and the Soil | B&W -> Color | `soils-bw.jpeg` -> `soils-color.jpg` | Live (`touchNext: true`) |
 | 201-05 | The Longest Song | **2-Frame Sequence** | `201-05-story-seq-1.jpg`, `201-05-story-seq-2.jpg` (stops `[0, 0.4]`) | Live (`touchNext: true`) |
 | 201-06 | The Road to Emmaus | **4-Frame Sequence** | `creation1.jpg` .. `creation4.jpg` (stops `[0, 0.25, 0.4, 0.65]`) | Live sequence |
-| 201-07 | Philip and the Ethiopian | B&W -> Color | `philip-eunich-bw2.png` -> `philip-eunich-color2.png` | Live (`touchNext: true`) |
-| 201-08 | The Unmerciful Servant | B&W -> Color | `kings-mercy.jpg` -> `kings-mercy-color.jpg` | Live (`touchNext: true`, `frame: true`) |
+| 201-07 | Philip and the Ethiopian | B&W -> Color | `philip-eunich-bw2.png` -> `philip-eunich-color2.png` | `touchNext: true`, `imageDissolveOnEntry: true` |
+| 201-08 | The Unmerciful Servant | B&W -> Color | `kings-mercy.jpg` -> `kings-mercy-color.jpg` | `touchNext: true`, `frame: true`, `imageDissolveOnEntry: true` |
 | 201-09 | The Vine and the Branches | **4-Frame Sequence** | `vine-branches-seq-1.jpg` .. `4.jpg` (stops `[0, 0.18, 0.34, 0.5]`) | Live (`touchNext: true`) |
 | 201-10 | Coming to His Senses | B&W -> Color | `prodigal-son-two-brothers-bw.jpg` -> `prodigal-son-two-brothers-color.jpg` | Live (`touchNext: true`) |
 | 202-01 | The Good Samaritan | **7-Stop Sequence** | `202-01-good-samaritan-seq-1.jpg` .. `4.jpg` (stops `[0, 0.08, 0.16, 0.24, 0.32, 0.40, 0.64]`; `good-samaritan-story.jpg` kept unused) | Live (`touchNext: true`) |
