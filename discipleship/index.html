@@ -1224,14 +1224,18 @@
             }
         }
         .block-widget {
-            margin: 24px -20px;
+            margin: 24px -20px 20px;
         }
         .block-widget iframe {
+            display: block;
             border-radius: 0;
+        }
+        .block-widget + :is(.block-heading, .block-subheading, .block-subheading2, .block-question) {
+            margin-top: 20px;
         }
         @media (min-width: 560px) {
             .block-widget {
-                margin: 24px 0;
+                margin-inline: 0;
             }
             .block-widget iframe {
                 border-radius: 12px;
