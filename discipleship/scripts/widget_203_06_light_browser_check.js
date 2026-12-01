@@ -8,7 +8,7 @@ const { chromium } = require('playwright');
 const BASE = (process.argv[2] || 'http://127.0.0.1:8765').replace(/\/$/, '');
 const HEADINGS = ['Go Be a Light', 'L: Love', 'I: Integrity', 'T: Teamwork', 'Let It Shine'];
 const REFS = ['Matthew 5:14', 'Matthew 5:7', 'Matthew 5:8', 'Matthew 5:9', 'Matthew 5:16'];
-const NOTE_BITS = ['LIT', 'Your care for others leads to kindness.', 'You do right even when it is hard.', 'You put the team ahead of yourself.', 'Jesus lit you. Now let it shine.'];
+const NOTE_BITS = ['what your light looks like at work and at school.', 'Your care for others leads to kindness.', 'You do right even when it is hard.', 'You put the team ahead of yourself.', 'Let your light shine bright. Go be a light.'];
 const REGION = [0, 0.3, 0.62, 1, 1];
 (async () => {
   const b = await chromium.launch({ ...(process.env.GT_CHROMIUM_PATH ? { executablePath: process.env.GT_CHROMIUM_PATH } : {}) });
@@ -63,6 +63,7 @@ const REGION = [0, 0.3, 0.62, 1, 1];
       ck(n + ' Back left of Next', s.backLeft && /Back/.test(s.prevLabel));
       ck(n + ' no sideways scroll', !s.overflow);
       ck(n + ' no em dash or banned words', !/—|\btap\b|\bclick\b|widget|diagram/i.test(s.text));
+      ck(n + ' LIT only as the acronym', !/lit you|light yourself/i.test(s.text));
       heights.push(Math.round(s.cardH));
       await p.click('#next-btn');
       await p.waitForTimeout(motion === 'reduce' ? 60 : 700);
