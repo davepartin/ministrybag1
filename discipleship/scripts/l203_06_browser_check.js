@@ -31,7 +31,8 @@ function assert(name, condition, detail) {
         page.on('pageerror', function (err) { errors.push(String(err)); });
         await page.goto(BASE + '#203-6', { waitUntil: 'domcontentloaded' });
         await page.waitForSelector('#question-203-203-06-space', { timeout: 20000 });
-        await page.waitForTimeout(600);
+        await page.locator('iframe[src*="go-be-a-light"]').scrollIntoViewIfNeeded();
+        await page.waitForTimeout(800);
         var info = await page.evaluate(function (ids) {
             var session = document.querySelector('#session-6.active');
             var text = session ? session.textContent : '';
@@ -42,7 +43,9 @@ function assert(name, condition, detail) {
                 litBox: text.indexOf('LIT: Love, Integrity, Teamwork') !== -1 && text.indexOf('Your care for others leads to kindness.') !== -1 && text.indexOf('boasting is removed because you know you need God') !== -1,
                 memory: text.indexOf("four M's and four P's") !== -1,
                 grace: text.indexOf('Jesus lit you. Now let it shine.') !== -1,
-                noLight: text.indexOf('Grateful') === -1 && text.indexOf('full-time ministry') === -1 && !session.querySelector('iframe[src*="go-be-a-light"]'),
+                noLight: text.indexOf('Grateful') === -1 && text.indexOf('full-time ministry') === -1,
+                widget: (function () { var f = session.querySelector('iframe[src*="go-be-a-light"]'); var doc = f && f.contentDocument; return !!(doc && doc.querySelector('#pill-2') && doc.querySelector('#next-btn') && doc.title === 'Go Be a Light' && f.getBoundingClientRect().width <= window.innerWidth); })(),
+                widgetAfterLit: (function () { var all = [].slice.call(session.querySelectorAll('*')); var f = session.querySelector('iframe[src*="go-be-a-light"]'); var box = [].filter.call(session.querySelectorAll('*'), function (e) { return e.children.length === 0 && e.textContent.trim() === 'LIT: Love, Integrity, Teamwork'; })[0]; return !!(f && box && (box.compareDocumentPosition(f) & Node.DOCUMENT_POSITION_FOLLOWING)); })(),
                 personal: text.indexOf('not a break from your personal ministry') !== -1,
                 scrollWidth: document.documentElement.scrollWidth,
                 viewport: window.innerWidth
@@ -54,7 +57,9 @@ function assert(name, condition, detail) {
         assert(width + ': LIT box shows Love, Integrity, Teamwork with the Beatitudes', info.litBox);
         assert(width + ': four M\'s and four P\'s memory line renders', info.memory);
         assert(width + ': grace line renders', info.grace);
-        assert(width + ': old LIGHT widget, Grateful and full-time ministry are gone', info.noLight);
+        assert(width + ': Grateful and full-time ministry are gone', info.noLight);
+        assert(width + ': LIT city widget loads within page width', info.widget);
+        assert(width + ': LIT city widget comes after the LIT box', info.widgetAfterLit);
         assert(width + ': personal ministry line renders', info.personal);
         assert(width + ': page does not scroll sideways', info.scrollWidth <= info.viewport, info.scrollWidth + ' > ' + info.viewport);
 

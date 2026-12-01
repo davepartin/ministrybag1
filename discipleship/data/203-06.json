@@ -14,9 +14,9 @@
       "anchor": "study"
     },
     {
-      "label": "Study",
-      "title": "Go Be a Light: LIT",
-      "anchor": "light"
+      "label": "Diagram",
+      "title": "Go Be a Light",
+      "anchor": "diagram"
     }
   ],
   "blocks": [
@@ -72,8 +72,7 @@
     },
     {
       "type": "heading",
-      "text": "Go Be a Light",
-      "anchor": "light"
+      "text": "Go Be a Light"
     },
     {
       "type": "text",
@@ -95,6 +94,13 @@
     {
       "type": "text",
       "text": "This is what teachers and bosses hope for: someone who cares, someone they can trust, and someone who is good to work with. But LIT is not a list to perform. <strong>You do not light yourself. Jesus lit you. Now let it shine.</strong>"
+    },
+    {
+      "type": "widget",
+      "src": "widgets/go-be-a-light.html",
+      "title": "Go Be a Light",
+      "height": "560px",
+      "anchor": "diagram"
     },
     {
       "type": "question",

@@ -1,116 +1,78 @@
 #!/usr/bin/env node
-// 203-06 Go Be a Light: 5 woven baskets in a 2-row layout inside a room of a house.
-// Touching each basket removes it to reveal the candle and word (Loving, Integrity, Grateful,
-// Hardworking, Teamwork) and brightens #house-room in 20% steps (0.08 -> 0.26 -> 0.44 -> 0.63 -> 0.82 -> 1).
-// Reset Baskets restores the dark room. Card height stays constant, reduced motion disables
-// transitions, and there are no page errors, horizontal overflow, or em dashes.
+// 203-06 Go Be a Light (LIT): a dark city on a hill lights up from within, one part at a time:
+// L Love (left), I Integrity (middle), T Teamwork (right), then light streams out (Let It Shine).
+// The card follows the series widget shell: no italics, verse in quotes with its reference,
+// Back on the left, Next on the right, stable card height, no page errors, no sideways scroll,
+// no em dashes, and wording that matches the 203-06 lesson.
 const { chromium } = require('playwright');
 const BASE = (process.argv[2] || 'http://127.0.0.1:8765').replace(/\/$/, '');
-const EXPECTED_TITLES = ['Loving', 'Integrity', 'Grateful', 'Hardworking', 'Teamwork'];
-const EXPECTED_OPACITIES = [0.08, 0.26, 0.44, 0.63, 0.82, 1];
+const HEADINGS = ['Go Be a Light', 'L: Love', 'I: Integrity', 'T: Teamwork', 'Let It Shine'];
+const REFS = ['Matthew 5:14', 'Matthew 5:7', 'Matthew 5:8', 'Matthew 5:9', 'Matthew 5:16'];
+const NOTE_BITS = ['LIT', 'Your care for others leads to kindness.', 'You do right even when it is hard.', 'You put the team ahead of yourself.', 'Jesus lit you. Now let it shine.'];
+const REGION = [0, 0.3, 0.62, 1, 1];
 (async () => {
   const b = await chromium.launch({ ...(process.env.GT_CHROMIUM_PATH ? { executablePath: process.env.GT_CHROMIUM_PATH } : {}) });
   let ok = 0, fail = 0;
   const ck = (l, c) => { c ? ok++ : fail++; if (!c) console.log('FAIL', l); };
-
-  for (const [w, motion] of [[375, 'reduce'], [390, 'no-preference'], [1280, 'reduce']]) {
+  for (const [w, motion] of [[320, 'reduce'], [375, 'reduce'], [390, 'no-preference'], [1280, 'reduce']]) {
     const ctx = await b.newContext({ viewport: { width: w, height: 844 }, reducedMotion: motion });
     await ctx.route('**/favicon.ico', r => r.fulfill({ status: 204, body: '' }));
     const p = await ctx.newPage();
     const errs = [];
-    p.on('pageerror', e => errs.push(e.message));
-    await p.goto(`${BASE}/widgets/go-be-a-light.html`, { waitUntil: 'networkidle' });
-
-    const html = await p.evaluate(() => document.documentElement.outerHTML);
-    ck(`go-be-a-light ${w} no em dash`, !html.includes('\u2014'));
-    ck(`go-be-a-light ${w} no Hidden label`, !html.includes('Hidden'));
-    ck(`go-be-a-light ${w} no top score bar`, !html.includes('status-pill-text'));
-
-    const heights = [];
-    const init = await p.evaluate(() => ({
-      card: document.querySelector('.verse-card-content').offsetHeight,
-      on: [...document.querySelectorAll('.lay.is-on')].map(e => e.id).join(','),
-      sw: document.documentElement.scrollWidth,
-      iw: innerWidth,
-      head: document.getElementById('card-heading').textContent,
-      roomOp: parseFloat(document.getElementById('house-room').style.opacity || '0.08'),
-      cue: document.getElementById('touch-cue').textContent,
-      resetDisabled: document.getElementById('next-btn').disabled
-    }));
-    heights.push(init.card);
-    ck(`go-be-a-light ${w} initial fits`, init.sw <= init.iw + 1);
-    ck(`go-be-a-light ${w} initial 5 baskets on`, init.on === 'basket-0,basket-1,basket-2,basket-3,basket-4');
-    ck(`go-be-a-light ${w} initial room barely visible (0.08)`, Math.abs(init.roomOp - EXPECTED_OPACITIES[0]) < 0.01 && init.resetDisabled);
-    ck(`go-be-a-light ${w} initial touch cue`, init.cue.includes('Touch the baskets'));
-
-    // Touch each basket 0..4 and verify room brightness steps 1..5 (+20% each time)
-    let prevOn = init.on;
+    p.on('pageerror', e => errs.push(String(e)));
+    await p.goto(BASE + '/widgets/go-be-a-light.html', { waitUntil: 'networkidle' });
+    await p.waitForTimeout(200);
+    const t = w + '/' + motion;
+    ck(t + ' title', (await p.title()) === 'Go Be a Light');
+    ck(t + ' lesson code', (await p.textContent('.lesson-code')).trim() === '203-06');
+    ck(t + ' five step dots', (await p.locator('.step-dot').count()) === 5);
+    let heights = [];
     for (let i = 0; i < 5; i++) {
-      await p.locator(`#win-hit-${i}`).click();
-      await p.waitForTimeout(motion === 'reduce' ? 60 : 250);
-      const m = await p.evaluate((idx) => ({
-        card: document.querySelector('.verse-card-content').offsetHeight,
-        on: [...document.querySelectorAll('.lay.is-on')].map(e => e.id).join(','),
-        sw: document.documentElement.scrollWidth,
-        iw: innerWidth,
-        head: document.getElementById('card-heading').textContent,
-        basketOff: !document.getElementById(`basket-${idx}`).classList.contains('is-on'),
-        lampOn: document.getElementById(`lamp-lit-${idx}`).classList.contains('is-on'),
-        glowOn: document.getElementById(`room-glow-${idx + 1}`).classList.contains('is-on'),
-        roomOp: parseFloat(document.getElementById('house-room').style.opacity)
-      }), i);
-      heights.push(m.card);
-      ck(`go-be-a-light ${w} basket ${i} fits`, m.sw <= m.iw + 1);
-      ck(`go-be-a-light ${w} basket ${i} heading is ${EXPECTED_TITLES[i]}`, m.head === EXPECTED_TITLES[i]);
-      ck(`go-be-a-light ${w} basket ${i} lifts and lights candle`, m.basketOff && m.lampOn);
-      ck(`go-be-a-light ${w} room brightness level ${i + 1} active (+20%)`, m.glowOn && Math.abs(m.roomOp - EXPECTED_OPACITIES[i + 1]) < 0.01);
-      ck(`go-be-a-light ${w} visual state changed at level ${i + 1}`, m.on !== prevOn);
-      prevOn = m.on;
+      const s = await p.evaluate(() => {
+        const cs = el => getComputedStyle(el);
+        const on = id => document.getElementById(id).classList.contains('is-on');
+        const card = document.getElementById('card-content');
+        const italic = [...card.querySelectorAll('*')].some(el => cs(el).fontStyle === 'italic' && el.textContent.trim());
+        const prev = document.getElementById('prev-btn').getBoundingClientRect();
+        const next = document.getElementById('next-btn').getBoundingClientRect();
+        return {
+          heading: document.getElementById('card-heading').textContent,
+          ref: document.getElementById('verse-ref').textContent,
+          verse: document.getElementById('verse-text').textContent,
+          note: document.getElementById('card-note').textContent,
+          region: +document.getElementById('region-warm').style.opacity,
+          on: ['district-0', 'district-1', 'district-2', 'city-rays', 'pill-0', 'pill-1', 'pill-2'].map(on),
+          cardH: card.getBoundingClientRect().height,
+          italic,
+          backLeft: prev.right <= next.left,
+          prevLabel: document.getElementById('prev-btn').textContent,
+          nextLabel: document.getElementById('next-btn').textContent,
+          overflow: document.documentElement.scrollWidth > window.innerWidth,
+          text: document.body.innerText
+        };
+      });
+      const n = t + ' step ' + i;
+      ck(n + ' heading', s.heading === HEADINGS[i]);
+      ck(n + ' reference', s.ref === REFS[i]);
+      ck(n + ' verse is quoted', /^"/.test(s.verse.trim()) && /"$/.test(s.verse.trim()));
+      ck(n + ' note matches the lesson', s.note.indexOf(NOTE_BITS[i]) !== -1);
+      ck(n + ' city glow level', Math.abs(s.region - REGION[i]) < 0.01);
+      ck(n + ' city lights from within, part by part', s.on[0] === (i >= 1) && s.on[1] === (i >= 2) && s.on[2] === (i >= 3) && s.on[4] === (i >= 1) && s.on[5] === (i >= 2) && s.on[6] === (i >= 3));
+      ck(n + ' light streams out only at the end', s.on[3] === (i === 4));
+      ck(n + ' no italics on the card', !s.italic);
+      ck(n + ' Back left of Next', s.backLeft && /Back/.test(s.prevLabel));
+      ck(n + ' no sideways scroll', !s.overflow);
+      ck(n + ' no em dash or banned words', !/—|\btap\b|\bclick\b|widget|diagram/i.test(s.text));
+      heights.push(Math.round(s.cardH));
+      await p.click('#next-btn');
+      await p.waitForTimeout(motion === 'reduce' ? 60 : 700);
     }
-
-    ck(`go-be-a-light ${w} card height stable across all states`, new Set(heights).size === 1);
-
-    // Reset Baskets button restores all 5 baskets and dark room
-    await p.locator('#next-btn').click();
-    await p.waitForTimeout(motion === 'reduce' ? 60 : 250);
-    const afterReset = await p.evaluate(() => [...document.querySelectorAll('.lay.is-on')].map(e => e.id).join(','));
-    ck(`go-be-a-light ${w} Reset Baskets restores all 5 baskets`, afterReset === init.on);
-
-    // Out-of-order basket touch: touch basket 2 (Complaining -> Grateful), then basket 4 (Lone wolf -> Teamwork)
-    await p.locator('#win-hit-2').click();
-    await p.waitForTimeout(motion === 'reduce' ? 60 : 180);
-    await p.locator('#win-hit-4').click();
-    await p.waitForTimeout(motion === 'reduce' ? 60 : 180);
-    const custom = await p.evaluate(() => ({
-      head: document.getElementById('card-heading').textContent,
-      bothLit: document.getElementById('lamp-lit-2').classList.contains('is-on') && document.getElementById('lamp-lit-4').classList.contains('is-on'),
-      glow2: document.getElementById('room-glow-2').classList.contains('is-on'),
-      roomOp: parseFloat(document.getElementById('house-room').style.opacity)
-    }));
-    ck(`go-be-a-light ${w} out-of-order basket touches combine to level 2 brightness (0.44)`, custom.head === 'Teamwork' && custom.bothLit && custom.glow2 && Math.abs(custom.roomOp - 0.44) < 0.01);
-
-    if (motion === 'reduce') {
-      ck(`go-be-a-light ${w} reduced motion has no transitions`, await p.evaluate(() => [...document.querySelectorAll('.lay, #house-room')].every(e => getComputedStyle(e).transitionDuration.split(',').every(d => parseFloat(d) === 0))));
-    }
-    ck(`go-be-a-light ${w} no errors`, errs.length === 0);
+    ck(t + ' card height stays the same', Math.max(...heights) - Math.min(...heights) <= 1);
+    ck(t + ' Start Over returns to the dark city', (await p.textContent('#card-heading')) === 'Go Be a Light' && !(await p.evaluate(() => document.getElementById('district-0').classList.contains('is-on'))));
+    ck(t + ' no page errors', errs.length === 0);
     await ctx.close();
   }
-
-  // Embedded lesson check
-  const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
-  const p = await ctx.newPage();
-  const errs = [];
-  p.on('pageerror', e => errs.push(e.message));
-  await p.goto(`${BASE}/index.html#203-6`, { waitUntil: 'networkidle' });
-  const ifr = p.locator('.session.active iframe[src*="go-be-a-light"]');
-  ck('go-be-a-light embedded in lesson', await ifr.count() === 1);
-  const f = await (await ifr.elementHandle()).contentFrame();
-  const inner = await f.evaluate(() => ({ sh: document.documentElement.scrollHeight, ih: innerHeight }));
-  ck('go-be-a-light embedded without inner scroll', inner.sh <= inner.ih + 2);
-  ck('go-be-a-light lesson no errors', errs.length === 0);
-  await ctx.close();
-
   await b.close();
   console.log(ok + ' passed, ' + fail + ' failed');
-  process.exitCode = fail ? 1 : 0;
-})();
+  process.exit(fail ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });
