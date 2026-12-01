@@ -1,7 +1,7 @@
 # WEEK1-TEXT-FIXES: text and question fixes from the series grade
 Date: 2026-12-02
 Agent: Claude
-Status: REVIEW
+Status: DONE (Dave approved merge of PR #414, 2026-12-02)
 Branch: claude/week1-text-fixes
 
 Dave approved all ten items from section 1 of the series final grade ("ok, build them all"). Question 2.3 in 101-02 stays by Dave's decision. Every question keeps its ID.
