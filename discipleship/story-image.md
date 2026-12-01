@@ -205,7 +205,7 @@ Optional `imageDissolveOnEntry: true` on a two-layer image starts at 100% B&W wh
 | 203-01 | Four Friends and a Roof | **3-Stop Sequence** | `203-01-roof-drop-seq-1.jpg`, `203-01-roof-drop-seq-2.jpg` (stops `[0, 0.3, 0.45]`; seq-1 and seq-2 listed twice) | Live (`touchNext: true`) |
 | 203-02 | Blessed to Be a Blessing | Darker -> Brighter Stars | `203-02-abraham-bw.jpg` -> `203-02-abraham-color.jpg` (`1280x720`, 16:9; Gemini PR #318) | Live (`touchNext: true`, `imageDissolveOnEntry: true`); Dave chose it 2026-11-20 |
 | 203-03 | Stay with Us | **4-Frame Sequence** | `emmaus-bread-seq-1.jpg` .. `4.jpg` (stops `[0, 0.18, 0.34, 0.5]`) | Live (`touchNext: true`); old dissolve pair stays unused |
-| 203-04 | The Towel and the Basin | B&W -> Color | `jesus-washing-feet-bw.png` -> `jesus-washing-feet-color.png` | Live (`touchNext: true`) |
+| 203-04 | The Towel and the Basin | B&W -> B&W wash | `jesus-washing-feet-bw.png` -> `jesus-washing-feet-color.png` (`1152x864`, 4:3; Dave's charcoal pair 2026-12-01, both grayscale, frame 2 raises Jesus's hands on the foot) | Live (`touchNext: true`) |
 | 203-05 | I Was Blind, Now I See | **2-Frame Sequence** | `blind-1-closedeyes.jpg`, `blind-2-openeyes.jpg` (stops `[0, 0.4]`) | Live sequence |
 | 203-06 | A City on a Hill | B&W -> Color | `203-06-city-hill-bw.jpg` -> `203-06-city-hill-color.jpg` (`1792x1008`, 16:9; Dave's pair 2026-11-29) | Live (`touchNext: true`); the Daniel pair stays unused |
 | 203-07 | Jesus Sends the 72 | **4-Frame Sequence** | `203-07-story-seq-1.jpg` .. `4.jpg` (stops `[0, 0.18, 0.34, 0.5]`; built from `jesus-sends-72.jpg`) | Live (`touchNext: true`) |
