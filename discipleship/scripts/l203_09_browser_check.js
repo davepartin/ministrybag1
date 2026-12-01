@@ -48,9 +48,9 @@ function assert(name, condition, detail) {
                 diagramTarget: lesson.querySelector('[data-jump="diagram"]') === frame?.parentElement,
                 missionText: [...lesson.querySelectorAll('.block-text')].some(function (block) {
                     return block.textContent.includes('fellow workers for the truth') &&
-                        block.textContent.includes('pray, give, serve, or go');
+                        block.textContent.includes('That is how you partner in the kingdom.') && block.textContent.includes('across town or across the world');
                 }),
-                personalMinistry: lesson.textContent.includes('Every Christian has a personal ministry.') && !/full-time ministry/i.test(lesson.textContent),
+                personalMinistry: lesson.textContent.includes('Every Christian has a personal ministry, and some are also called and sent.') && !/full-time ministry/i.test(lesson.textContent),
                 scrollWidth: document.documentElement.scrollWidth,
                 viewport: window.innerWidth
             };
