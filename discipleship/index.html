@@ -96,12 +96,12 @@
             position: relative;
         }
 
-        /* Top-right sign-in pill (home page only; shown by scripts/account.js when signed out) */
+        /* The home account pill uses the sign-in state set by scripts/account.js. */
         .home-signin-top {
             position: absolute;
             top: -2px;
             right: 0;
-            background: #c5dff8; /* the "Starting in Discipleship" blue as the logo's left circle renders on the page */
+            background: #C85A56; /* 301 course coral */
             color: #111;
             border: none;
             border-radius: 999px;
@@ -113,12 +113,21 @@
             font-weight: 600;
             letter-spacing: 0.02em;
             cursor: pointer;
-            box-shadow: 0 1px 5px rgba(40, 90, 150, 0.18);
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.14);
             transition: background var(--transition), transform var(--transition);
         }
 
         .home-signin-top:hover {
-            background: #b2d3f4;
+            background: #D36F6B;
+        }
+
+        .home-signin-top[data-state="in"] {
+            background: #1D6B3F; /* 202 course green */
+            color: #fff;
+        }
+
+        .home-signin-top[data-state="in"]:hover {
+            background: #1A5C38;
         }
 
         .home-signin-top:active {
