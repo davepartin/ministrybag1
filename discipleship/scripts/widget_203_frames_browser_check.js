@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const BASE=process.env.GT_BASE_URL||'http://127.0.0.1:8854/discipleship/index.html';
-const widgets=['three-circles','go-be-a-light','armor-of-god','spaces-tables','one-body'];
+const widgets=['three-circles','go-be-a-light','armor-of-god','spaces-tables','church-and-parachurch'];
 (async()=>{
  const browser=await chromium.launch({headless:true,...(process.env.GT_CHROMIUM_PATH?{executablePath:process.env.GT_CHROMIUM_PATH}:{})});let checks=0;
  const ck=(ok,label)=>{assert(ok,label);checks++;};
