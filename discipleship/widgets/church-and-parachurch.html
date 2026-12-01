@@ -117,13 +117,15 @@ body {
 }
 
 .svg-in {
-  font: 700 10px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font: 800 9.5px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   fill: #1E435C;
+  letter-spacing: 0.55px;
 }
 
 .svg-out {
-  font: 700 10.5px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font: 800 9.5px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   fill: #473366;
+  letter-spacing: 0.5px;
 }
 
 .svg-big-title {
@@ -410,11 +412,27 @@ button:focus-visible {
                 fill="#FFFFFF" stroke="#2A5B7C" stroke-width="1.3"/>
         </g>
 
+        <!-- Thick inward blue block arrow for Step 1 -->
+        <g id="in-arrow">
+          <path d="M 0 -11 L 74 -11 L 74 -16.5 L 98 0 L 74 16.5 L 74 11 L 0 11 Z"
+                fill="#FFFFFF" stroke="#2A5B7C" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M 2.5 -8.5 L 76.5 -8.5 L 76.5 -12.6 L 93.5 0 L 76.5 12.6 L 76.5 8.5 L 2.5 8.5 Z"
+                fill="none" stroke="#2A5B7C" stroke-width="0.8" opacity="0.32" stroke-linejoin="round"/>
+        </g>
+
+        <!-- Thick outward purple block arrow for Step 1 (matches Parachurch arrow style) -->
+        <g id="out-arrow">
+          <path d="M 0 -12 L 90 -12 L 90 -18 L 118 0 L 90 18 L 90 12 L 0 12 Z"
+                fill="#EDE7F6" stroke="#5F4684" stroke-width="2.1" stroke-linejoin="round"/>
+          <path d="M 2.5 -9.4 L 92.5 -9.4 L 92.5 -14 L 113 0 L 92.5 14 L 92.5 9.4 L 2.5 9.4 Z"
+                fill="none" stroke="#705598" stroke-width="0.85" opacity="0.45" stroke-linejoin="round"/>
+        </g>
+
         <!-- Clean Parachurch Arrow for wide view -->
         <g id="para-arrow-med">
-          <path d="M 0 -16 L 98 -16 L 98 -25 L 138 0 L 98 25 L 98 16 L 0 16 Z"
+          <path d="M 0 -16 L 96 -16 L 96 -24.5 L 136 0 L 96 24.5 L 96 16 L 0 16 Z"
                 fill="#EDE7F6" stroke="#5F4684" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M 3 -13 L 101 -13 L 101 -19.8 L 132 0 L 101 19.8 L 101 13 L 3 13 Z"
+          <path d="M 3 -13 L 99 -13 L 99 -19.5 L 130 0 L 99 19.5 L 99 13 L 3 13 Z"
                 fill="none" stroke="#705598" stroke-width="0.95" opacity="0.45" stroke-linejoin="round"/>
         </g>
       </defs>
@@ -422,35 +440,40 @@ button:focus-visible {
       <!-- SCENE 1 (Start & Step 1): ONE LOCAL CHURCH -->
       <g id="scene-closeup" class="scene is-active">
         <!-- Hero Church House with Cross on Top -->
-        <line x1="220" y1="22" x2="220" y2="48" stroke="#1E435C" stroke-width="3.4" stroke-linecap="round"/>
-        <line x1="209" y1="32" x2="231" y2="32" stroke="#1E435C" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 122 108 L 220 46 L 318 108 L 306 108 L 306 218 L 134 218 L 134 108 Z"
+        <line x1="220" y1="14" x2="220" y2="40" stroke="#1E435C" stroke-width="3.4" stroke-linecap="round"/>
+        <line x1="209" y1="24" x2="231" y2="24" stroke="#1E435C" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 118 102 L 220 38 L 322 102 L 308 102 L 308 226 L 132 226 L 132 102 Z"
               fill="#E2EEF6" stroke="#2A5B7C" stroke-width="2.5" stroke-linejoin="round"/>
-        <text x="220" y="206" text-anchor="middle" class="svg-church-label">LOCAL CHURCH</text>
+        <text x="220" y="214" text-anchor="middle" class="svg-church-label">LOCAL CHURCH</text>
 
-        <!-- Step 1: Just a few clean inward + outward arrows (outward arrows match Parachurch purple) -->
+        <!-- Step 1: Thick block arrows with purpose titles written inside -->
         <g id="closeup-arrows" class="pop">
-          <!-- 2 clean inward arrows (care inside) -->
-          <text x="220" y="86" text-anchor="middle" class="svg-in">Worship</text>
-          <line x1="220" y1="94" x2="220" y2="124" stroke="#2A5B7C" stroke-width="2.6" stroke-linecap="round"/>
-          <polygon points="220,132 215,122 225,122" fill="#2A5B7C"/>
+          <!-- 2 thick inward blue block arrows inside the church -->
+          <g transform="translate(172, 100)">
+            <use href="#in-arrow"/>
+            <text x="41" y="3.5" text-anchor="middle" class="svg-in">WORSHIP</text>
+          </g>
 
-          <line x1="220" y1="172" x2="220" y2="149" stroke="#2A5B7C" stroke-width="2.6" stroke-linecap="round"/>
-          <polygon points="220,141 215,151 225,151" fill="#2A5B7C"/>
-          <text x="220" y="184" text-anchor="middle" class="svg-in">Care</text>
+          <g transform="translate(268, 162) rotate(180)">
+            <use href="#in-arrow"/>
+            <text transform="translate(41, 0) rotate(180)" x="0" y="3.5" text-anchor="middle" class="svg-in">CARE</text>
+          </g>
 
-          <!-- 3 clean outward arrows overlapping the walls (same purple as Parachurch) -->
-          <line x1="158" y1="126" x2="106" y2="106" stroke="#5F4684" stroke-width="3.6" stroke-linecap="round"/>
-          <polygon points="94,101 106,113 110.5,101.5" fill="#5F4684"/>
-          <text x="58" y="103" text-anchor="middle" class="svg-out">Schools</text>
+          <!-- 3 thick outward purple block arrows crossing the walls -->
+          <g transform="translate(150, 126) rotate(192)">
+            <use href="#out-arrow"/>
+            <text transform="translate(49, 0) rotate(180)" x="0" y="3.5" text-anchor="middle" class="svg-out">SCHOOLS</text>
+          </g>
 
-          <line x1="156" y1="172" x2="106" y2="188" stroke="#5F4684" stroke-width="3.6" stroke-linecap="round"/>
-          <polygon points="94,192 110,193.5 106.5,182" fill="#5F4684"/>
-          <text x="54" y="195" text-anchor="middle" class="svg-out">Neighbors</text>
+          <g transform="translate(150, 184) rotate(168)">
+            <use href="#out-arrow"/>
+            <text transform="translate(49, 0) rotate(180)" x="0" y="3.5" text-anchor="middle" class="svg-out">NEIGHBORS</text>
+          </g>
 
-          <line x1="282" y1="146" x2="334" y2="146" stroke="#5F4684" stroke-width="3.6" stroke-linecap="round"/>
-          <polygon points="346,146 333,140 333,152" fill="#5F4684"/>
-          <text x="384" y="150" text-anchor="middle" class="svg-out">Outreach</text>
+          <g transform="translate(290, 146)">
+            <use href="#out-arrow"/>
+            <text x="49" y="3.5" text-anchor="middle" class="svg-out">OUTREACH</text>
+          </g>
         </g>
       </g>
 
@@ -479,50 +502,53 @@ button:focus-visible {
         </g>
       </g>
 
-      <!-- SCENE 3 (Step 3 & Step 4): ZOOM OUT MORE - MANY CHURCHES + MULTIPLE PARACHURCH ARROWS -->
+      <!-- SCENE 3 (Step 3 & Step 4): ZOOM OUT MORE - MANY CHURCHES + ARROWS GOING DIFFERENT DIRECTIONS -->
       <g id="scene-zoom2" class="scene is-zoomed-in">
-        <!-- Simple clean feeder lines from churches to the 3 Parachurch arrows -->
+        <!-- Simple clean feeder lines connecting all 5 churches to the 3 arrows -->
         <g id="zoom2-feeders">
-          <path d="M 82 58 Q 168 44 252 54" fill="none" stroke="#9B86B8" stroke-width="1.7" stroke-dasharray="4 3.5"/>
-          <path d="M 176 80 Q 214 68 252 60" fill="none" stroke="#9B86B8" stroke-width="1.7" stroke-dasharray="4 3.5"/>
-          <path d="M 180 94 Q 222 114 274 120" fill="none" stroke="#9B86B8" stroke-width="1.7" stroke-dasharray="4 3.5"/>
-          <path d="M 74 134 Q 174 128 274 126" fill="none" stroke="#9B86B8" stroke-width="1.7" stroke-dasharray="4 3.5"/>
-          <path d="M 184 166 Q 228 144 274 132" fill="none" stroke="#9B86B8" stroke-width="1.7" stroke-dasharray="4 3.5"/>
-          <path d="M 182 176 Q 218 184 252 190" fill="none" stroke="#9B86B8" stroke-width="1.7" stroke-dasharray="4 3.5"/>
-          <path d="M 94 198 Q 172 204 252 198" fill="none" stroke="#9B86B8" stroke-width="1.7" stroke-dasharray="4 3.5"/>
+          <path d="M 214 54 Q 192 60 172 78" fill="none" stroke="#9B86B8" stroke-width="1.7" stroke-dasharray="4 3.5"/>
+          <path d="M 244 60 Q 268 78 282 110" fill="none" stroke="#9B86B8" stroke-width="1.7" stroke-dasharray="4 3.5"/>
+          <path d="M 167 115 Q 164 100 167 89" fill="none" stroke="#9B86B8" stroke-width="1.7" stroke-dasharray="4 3.5"/>
+          <path d="M 176 142 Q 174 156 174 168" fill="none" stroke="#9B86B8" stroke-width="1.7" stroke-dasharray="4 3.5"/>
+          <path d="M 250 124 Q 266 122 280 120" fill="none" stroke="#9B86B8" stroke-width="1.7" stroke-dasharray="4 3.5"/>
+          <path d="M 224 196 Q 200 192 178 180" fill="none" stroke="#9B86B8" stroke-width="1.7" stroke-dasharray="4 3.5"/>
+          <path d="M 314 176 Q 296 154 286 130" fill="none" stroke="#9B86B8" stroke-width="1.7" stroke-dasharray="4 3.5"/>
         </g>
 
         <!-- Step 4 Gold glow on all feeder lines -->
         <g id="zoom2-gold" class="lay">
-          <path d="M 82 58 Q 168 44 252 54" fill="none" stroke="#C48F10" stroke-width="2.2" stroke-dasharray="4 3.5"/>
-          <path d="M 176 80 Q 214 68 252 60" fill="none" stroke="#C48F10" stroke-width="2.2" stroke-dasharray="4 3.5"/>
-          <path d="M 180 94 Q 222 114 274 120" fill="none" stroke="#C48F10" stroke-width="2.2" stroke-dasharray="4 3.5"/>
-          <path d="M 74 134 Q 174 128 274 126" fill="none" stroke="#C48F10" stroke-width="2.2" stroke-dasharray="4 3.5"/>
-          <path d="M 184 166 Q 228 144 274 132" fill="none" stroke="#C48F10" stroke-width="2.2" stroke-dasharray="4 3.5"/>
-          <path d="M 182 176 Q 218 184 252 190" fill="none" stroke="#C48F10" stroke-width="2.2" stroke-dasharray="4 3.5"/>
-          <path d="M 94 198 Q 172 204 252 198" fill="none" stroke="#C48F10" stroke-width="2.2" stroke-dasharray="4 3.5"/>
+          <path d="M 214 54 Q 192 60 172 78" fill="none" stroke="#C48F10" stroke-width="2.2" stroke-dasharray="4 3.5"/>
+          <path d="M 244 60 Q 268 78 282 110" fill="none" stroke="#C48F10" stroke-width="2.2" stroke-dasharray="4 3.5"/>
+          <path d="M 167 115 Q 164 100 167 89" fill="none" stroke="#C48F10" stroke-width="2.2" stroke-dasharray="4 3.5"/>
+          <path d="M 176 142 Q 174 156 174 168" fill="none" stroke="#C48F10" stroke-width="2.2" stroke-dasharray="4 3.5"/>
+          <path d="M 250 124 Q 266 122 280 120" fill="none" stroke="#C48F10" stroke-width="2.2" stroke-dasharray="4 3.5"/>
+          <path d="M 224 196 Q 200 192 178 180" fill="none" stroke="#C48F10" stroke-width="2.2" stroke-dasharray="4 3.5"/>
+          <path d="M 314 176 Q 296 154 286 130" fill="none" stroke="#C48F10" stroke-width="2.2" stroke-dasharray="4 3.5"/>
         </g>
 
-        <!-- 5 Spacious Local Church Houses -->
-        <g transform="translate(64, 62) scale(0.9)"><use href="#church-icon"/></g>
-        <g transform="translate(158, 86) scale(0.92)"><use href="#church-icon"/></g>
-        <g transform="translate(56, 134) scale(0.88)"><use href="#church-icon"/></g>
-        <g transform="translate(164, 170) scale(0.92)"><use href="#church-icon"/></g>
-        <g transform="translate(76, 200) scale(0.9)"><use href="#church-icon"/></g>
+        <!-- 5 Local Church Houses scattered across the center -->
+        <g transform="translate(228, 54) scale(0.86)"><use href="#church-icon"/></g>
+        <g transform="translate(178, 126) scale(0.88)"><use href="#church-icon"/></g>
+        <g transform="translate(236, 124) scale(0.86)"><use href="#church-icon"/></g>
+        <g transform="translate(238, 198) scale(0.86)"><use href="#church-icon"/></g>
+        <g transform="translate(324, 186) scale(0.88)"><use href="#church-icon"/></g>
 
-        <!-- 3 Clean Focused Parachurch Arrows -->
-        <g id="zoom2-arrows" class="drive">
-          <g transform="translate(256, 56)">
+        <!-- 3 Big Parachurch Arrows going different directions around the screen -->
+        <g id="zoom2-arrows" class="pop">
+          <!-- STUDENTS pointing up-left -->
+          <g transform="translate(168, 82) rotate(200)">
             <use href="#para-arrow-med"/>
-            <text x="54" y="4" text-anchor="middle" class="svg-mini-arrow">STUDENTS</text>
+            <text transform="translate(52, 0) rotate(180)" x="0" y="4" text-anchor="middle" class="svg-mini-arrow">STUDENTS</text>
           </g>
-          <g transform="translate(278, 126)">
+          <!-- MISSIONS pointing up-right -->
+          <g transform="translate(284, 118) rotate(-15)">
             <use href="#para-arrow-med"/>
-            <text x="54" y="4" text-anchor="middle" class="svg-mini-arrow">MISSIONS</text>
+            <text x="52" y="4" text-anchor="middle" class="svg-mini-arrow">MISSIONS</text>
           </g>
-          <g transform="translate(256, 194)">
+          <!-- RELIEF pointing down-left -->
+          <g transform="translate(172, 174) rotate(162)">
             <use href="#para-arrow-med"/>
-            <text x="54" y="4" text-anchor="middle" class="svg-mini-arrow">RELIEF</text>
+            <text transform="translate(52, 0) rotate(180)" x="0" y="4" text-anchor="middle" class="svg-mini-arrow">RELIEF</text>
           </g>
         </g>
       </g>
@@ -577,7 +603,7 @@ button:focus-visible {
       accentDark: '#1E435C',
       scene: 'scene-closeup',
       on: ['closeup-arrows'],
-      desc: 'The Local Church house with inward arrows for Worship and Care, and three purple outward arrows for Schools, Neighbors, and Outreach.'
+      desc: 'The Local Church house with thick blue inward arrows labeled Worship and Care, and three thick purple outward arrows labeled Schools, Neighbors, and Outreach.'
     },
     {
       heading: 'Zoom Out: One Parachurch Arrow',
@@ -601,7 +627,7 @@ button:focus-visible {
       accentDark: '#164E37',
       scene: 'scene-zoom2',
       on: ['zoom2-arrows'],
-      desc: 'Five local church houses connected to three purple Parachurch arrows labeled Students, Missions, and Relief.'
+      desc: 'Five local church houses connected to three big purple Parachurch arrows pointing in different directions across the screen for Students, Missions, and Relief.'
     },
     {
       heading: 'The Goodness of Both',
