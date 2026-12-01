@@ -9,12 +9,12 @@ let checks=0;function ck(label,ok){assert.ok(ok,label);checks++;}
  const browser=await chromium.launch({headless:true,executablePath:process.env.GT_CHROMIUM_PATH||'/usr/bin/chromium'});
  try{
  for(const [width,height,motion]of [[375,667,'no-preference'],[390,844,'no-preference'],[1280,800,'no-preference'],[390,844,'reduce']]){
-  for(const lesson of [3,4,5,6]){
+  for(const [course,lesson] of [[101,3],[101,4],[101,5],[101,6],[201,7],[201,8]]){
    const ctx=await browser.newContext({viewport:{width,height},reducedMotion:motion});
    try{
     await ctx.route('**/scripts/account.js',r=>r.fulfill({body:'',contentType:'text/javascript'}));
     const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.url().includes('/images/')&&r.status()>=400)errors.push(r.status()+' '+r.url());});
-    const response=await p.goto(base+'#101-'+lesson,{waitUntil:'domcontentloaded'});ck('HTTP 200',response.status()===200);
+    const response=await p.goto(base+'#'+course+'-'+lesson,{waitUntil:'domcontentloaded'});ck('HTTP 200',response.status()===200);
     const root=p.locator('#session-'+lesson+'.active [data-dissolve-on-entry]');await root.waitFor();await root.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())));await p.waitForTimeout(150);
     const measure=()=>root.evaluate(el=>{
      const r=el.getBoundingClientRect(),header=document.querySelector('.lesson-topbar')?.getBoundingClientRect().bottom||0,h=Math.max(innerHeight-header,1),docTop=r.top+scrollY,start=Math.max(0,docTop-(header+h*.9)),end=docTop-(header+Math.max((h-r.height)/2,0));
@@ -33,7 +33,7 @@ let checks=0;function ck(label,ok){assert.ok(ok,label);checks++;}
      await p.setViewportSize({width,height:568});await p.waitForTimeout(150);const resized=await measure();ck('resize at top keeps B&W',resized.opacity>=.999);const done=await scroll(Math.ceil(resized.end));ck('shorter viewport still completes fully visible',done.opacity<=.001&&done.top>=done.header-1&&done.bottom<=done.viewport+1);
     }
     ck('no horizontal overflow',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));ck('no page/image errors',errors.length===0);
-    console.log('PASS entry hold 101-0'+lesson+' '+width+'x'+height+'/'+motion);
+    console.log('PASS entry hold '+course+'-0'+lesson+' '+width+'x'+height+'/'+motion);
    }finally{await ctx.close();}
   }
  }

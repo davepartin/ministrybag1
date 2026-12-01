@@ -33,8 +33,9 @@
       "type": "image",
       "imageBw": "images/philip-eunich-bw2.png",
       "imageColor": "images/philip-eunich-color2.png",
-      "alt": "Philip running alongside the Ethiopian's chariot to explain the Scriptures",
+      "alt": "Philip and the Ethiopian official read a scroll together in a chariot",
       "touchNext": true,
+      "imageDissolveOnEntry": true,
       "anchor": "story"
     },
     {
@@ -115,8 +116,8 @@
     },
     {
       "type": "image",
-      "src": "images/201.07-shepherd-sheep.jpg",
-      "alt": "A sheep in a field looking toward the camera, with the rest of the flock behind it"
+      "src": "images/201-07-psalm-23-sheep.jpg",
+      "alt": "Ink sketch of a sheep looking forward while the rest of the flock grazes on a hillside behind it"
     },
     {
       "type": "verse",

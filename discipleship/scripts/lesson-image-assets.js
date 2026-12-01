@@ -199,6 +199,21 @@
             }
         ]
     },
+    "images/201-07-psalm-23-sheep.jpg": {
+        "width": 1672,
+        "height": 941,
+        "sourceHash": "76fb1b0e86870c10e851aa351856d75d84f68a1f05c028a3ac63bebef168d3f4",
+        "variants": [
+            {
+                "src": "images/optimized/201-07-psalm-23-sheep-640.webp",
+                "width": 640
+            },
+            {
+                "src": "images/optimized/201-07-psalm-23-sheep-1280.webp",
+                "width": 1280
+            }
+        ]
+    },
     "images/201-3circles-logo.png": {
         "width": 1216,
         "height": 458,
