@@ -37,6 +37,8 @@ Naming for new files so they can be found: `LLL-NN-story-bw.jpg` and `LLL-NN-sto
 
 ## Two Scroll-Animation Patterns
 
+Use one story illustration per lesson. Its dissolve pair or scroll sequence counts as one illustration.
+
 Every lesson opens with a story or parable near the top. Above that `parable` block sits a standalone `image` block with `"touchNext": true` so the artwork and story card fuse into one card without a gap.
 
 The app engine (`index.html`, in `initParableDissolves()`) supports **two scroll-driven patterns**:
@@ -188,7 +190,7 @@ Optional `imageDissolveOnEntry: true` on a two-layer image starts at 100% B&W wh
 | 201-04 | The Sower and the Soil | B&W -> Color | `soils-bw.jpeg` -> `soils-color.jpg` | Live (`touchNext: true`) |
 | 201-05 | The Longest Song | **2-Frame Sequence** | `201-05-story-seq-1.jpg`, `201-05-story-seq-2.jpg` (stops `[0, 0.4]`) | Live (`touchNext: true`) |
 | 201-06 | The Road to Emmaus | **4-Frame Sequence** | `creation1.jpg` .. `creation4.jpg` (stops `[0, 0.25, 0.4, 0.65]`) | Live sequence |
-| 201-07 | Philip and the Ethiopian | B&W -> Color | `philip-eunich-bw2.png` -> `philip-eunich-color2.png` | `touchNext: true`, `imageDissolveOnEntry: true`. Static `201-07-psalm-23-sheep.jpg` illustrates the Psalm 23 practice. |
+| 201-07 | Philip and the Ethiopian | B&W -> Color | `philip-eunich-bw2.png` -> `philip-eunich-color2.png` | `touchNext: true`, `imageDissolveOnEntry: true` |
 | 201-08 | The Unmerciful Servant | B&W -> Color | `kings-mercy.jpg` -> `kings-mercy-color.jpg` | `touchNext: true`, `frame: true`, `imageDissolveOnEntry: true` |
 | 201-09 | The Vine and the Branches | **4-Frame Sequence** | `vine-branches-seq-1.jpg` .. `4.jpg` (stops `[0, 0.18, 0.34, 0.5]`) | Live (`touchNext: true`) |
 | 201-10 | Coming to His Senses | B&W -> Color | `prodigal-son-two-brothers-bw.jpg` -> `prodigal-son-two-brothers-color.jpg` | Live (`touchNext: true`) |
