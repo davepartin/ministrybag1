@@ -1,7 +1,7 @@
 # FIX-203-01-WIDGET-CHECK: Great Commission widget check race
 Date: 2026-12-02
 Agent: Claude
-Status: REVIEW
+Status: DONE (Dave approved merge of PR #408, 2026-12-02)
 Branch: claude/fix-203-01-widget-check
 
 Dave asked Claude to fix the 203-01 widget check that failed on the live site ("active dot step 1" at 375 wide with motion on).
