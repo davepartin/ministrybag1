@@ -313,30 +313,41 @@ button:focus-visible {
 
   var STEPS = [
     {
+      id: 'start',
+      dotLabel: 'Start: Made to Reflect',
+      color: COLORS.charcoal,
+      dark: COLORS.charcoalDark,
+      heading: 'Made to Reflect',
+      verse: '"...whom I created for my glory..."',
+      ref: 'Isaiah 43:7',
+      line: 'The moon has no light of its own, but it shines by reflecting the sun. You were made to reflect God\'s glory in the same way.',
+      desc: 'A quiet village sleeps under a dim cratered moon and a starry sky, with the distant hills still dark.'
+    },
+    {
       id: 'turn',
-      dotLabel: 'Slide 1: Turn Toward His Glory',
+      dotLabel: 'Step 1: Turn Toward His Glory',
       color: COLORS.charcoal,
       dark: COLORS.charcoalDark,
       heading: 'Turn Toward His Glory',
       verse: '"We all, with unveiled faces, are looking as in a mirror at the glory of the Lord..."',
-      ref: '2 Corinthians 3:18',
+      ref: '2 Corinthians 3:18 CSB',
       line: 'Just as Moses\' face shone after being with God, worship turns your attention toward Him.',
       desc: 'Soft yellow light reaches over the distant dark charcoal hills toward a dim cratered moon above a quiet village at night.'
     },
     {
       id: 'changed',
-      dotLabel: 'Slide 2: Changed by His Presence',
+      dotLabel: 'Step 2: Changed by His Presence',
       color: COLORS.goldBtn,
       dark: COLORS.goldDark,
       heading: 'Changed by His Presence',
       verse: '"...are being transformed into the same image from glory to glory..."',
-      ref: '2 Corinthians 3:18',
+      ref: '2 Corinthians 3:18 CSB',
       line: 'Like a mirror receiving His light, you are changed by His Spirit to become more like Jesus.',
       desc: 'The cratered moon brightens into luminous warm yellow and white as it receives light from the golden glow beyond the distant hills.'
     },
     {
       id: 'reaches-others',
-      dotLabel: 'Slide 3: His Light Reaches Others',
+      dotLabel: 'Step 3: His Light Reaches Others',
       color: COLORS.goldBtn,
       dark: COLORS.goldDark,
       heading: 'His Light Reaches Others',
@@ -347,7 +358,7 @@ button:focus-visible {
     },
     {
       id: 'whole-earth',
-      dotLabel: 'Slide 4: The Whole Earth Filled',
+      dotLabel: 'Step 4: The Whole Earth Filled',
       color: COLORS.goldDeep,
       dark: COLORS.goldDark,
       heading: 'The Whole Earth Filled',
@@ -1084,35 +1095,38 @@ button:focus-visible {
       }
     }
 
+    // Step 0 is the opening screen: the night village before any light arrives.
+    // Steps 1 to 4 are the four teaching steps, so s = stepIdx - 1.
     function applyStaticLayers(stepIdx) {
-      // Night stars soften as morning light fills the sky on Slide 4
-      bundle.starsLayer.classList.toggle('is-faded', stepIdx >= 3);
-      // Slide 0 (1 of 4): Light reaches over the hills toward a dim moon
-      bundle.horizonGlowLayer.classList.toggle('is-visible', true);
-      bundle.farRidgeRimStep1.classList.toggle('is-visible', stepIdx < 3);
-      bundle.skyBridgeLayer.classList.toggle('is-visible', true);
-      // Slide 1 (2 of 4): Moon brightens as it receives the light
-      bundle.moonLitLayer.classList.toggle('is-visible', stepIdx >= 1);
-      // Slide 2 (3 of 4): Moonlight reveals road, rooftops, and warm home windows
-      bundle.moonlightPoolLayer.classList.toggle('is-visible', stepIdx >= 2);
-      bundle.landMoonlit.classList.toggle('is-visible', stepIdx >= 2);
-      // Slide 3 (4 of 4): Full sun rises onto the horizon and brings the whole scene to light
-      bundle.dawnHorizonLayer.classList.toggle('is-visible', stepIdx >= 3);
-      bundle.landDawnRim.classList.toggle('is-visible', stepIdx >= 3);
+      var s = stepIdx - 1;
+      // Night stars soften as morning light fills the sky on Step 4
+      bundle.starsLayer.classList.toggle('is-faded', s >= 3);
+      // Step 1: Light reaches over the hills toward a dim moon (hidden on the opening screen)
+      bundle.horizonGlowLayer.classList.toggle('is-visible', s >= 0);
+      bundle.farRidgeRimStep1.classList.toggle('is-visible', s >= 0 && s < 3);
+      bundle.skyBridgeLayer.classList.toggle('is-visible', s >= 0);
+      // Step 2: Moon brightens as it receives the light
+      bundle.moonLitLayer.classList.toggle('is-visible', s >= 1);
+      // Step 3: Moonlight reveals road, rooftops, and warm home windows
+      bundle.moonlightPoolLayer.classList.toggle('is-visible', s >= 2);
+      bundle.landMoonlit.classList.toggle('is-visible', s >= 2);
+      // Step 4: Full sun rises onto the horizon and brings the whole scene to light
+      bundle.dawnHorizonLayer.classList.toggle('is-visible', s >= 3);
+      bundle.landDawnRim.classList.toggle('is-visible', s >= 3);
     }
 
     function snapFinalMotion(stepIdx) {
-      bundle.sunEdgeGroup.setAttribute('transform', stepIdx >= 3 ? 'translate(0, 0)' : 'translate(0, 36)');
+      bundle.sunEdgeGroup.setAttribute('transform', stepIdx >= 4 ? 'translate(0, 0)' : 'translate(0, 36)');
     }
 
     function animateStep(stepIdx) {
-      if (stepIdx < 3) {
+      if (stepIdx < 4) {
         host.setAttribute('data-step-dur', '0');
         snapFinalMotion(stepIdx);
         return;
       }
 
-      // Slide 4: Gently lift the full sun over the distant ridge to rest at the horizon
+      // Step 4: Gently lift the full sun over the distant ridge to rest at the horizon
       var t0 = performance.now();
       var dur = 760;
       host.setAttribute('data-step-dur', String(dur));
@@ -1125,7 +1139,7 @@ button:focus-visible {
         if (p < 1) {
           activeRaf = requestAnimationFrame(frame);
         } else {
-          snapFinalMotion(3);
+          snapFinalMotion(4);
           activeRaf = null;
         }
       };
@@ -1166,9 +1180,11 @@ button:focus-visible {
         btn.setAttribute('aria-pressed', idx === currentStep ? 'true' : 'false');
       });
 
-      countEl.textContent = 'Step ' + (currentStep + 1) + ' of ' + STEPS.length;
+      countEl.textContent = currentStep === 0 ? 'Ready' : 'Step ' + currentStep + ' of ' + (STEPS.length - 1);
       prevBtn.disabled = currentStep === 0;
-      if (currentStep === STEPS.length - 1) {
+      if (currentStep === 0) {
+        nextBtn.textContent = 'Begin \u2192';
+      } else if (currentStep === STEPS.length - 1) {
         nextBtn.textContent = '\u21BB Start Over';
       } else {
         nextBtn.textContent = 'Next \u2192';
