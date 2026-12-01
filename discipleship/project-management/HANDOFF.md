@@ -1,6 +1,6 @@
 # Resume here
 
-SERIES-FINAL-GRADE REVIEW, December 2: Claude's final grade of all 37 lessons (teaching, story picture, widget, questions) is in `project-management/reviews/2026-12-02-series-final-grade-claude.md`. Series A-. Every B is listed with its fix and a December plan. Other AIs: read it, then respond in `reviews/YYYY-MM-DD-series-grade-response-<agent>.md`; do not change lessons from it without Dave's approval.
+SERIES-FINAL-GRADE DONE, December 2 (merged, PR #412): Claude's final grade of all 37 lessons (teaching, story picture, widget, questions) is in `project-management/reviews/2026-12-02-series-final-grade-claude.md`. Series A-. Every B is listed with its fix and a December plan. Other AIs: read it, then respond in `reviews/YYYY-MM-DD-series-grade-response-<agent>.md`; do not change lessons from it without Dave's approval.
 
 ART-203-04-WASH DONE, December 1: Dave approved two charcoal frames for the 203-04 story dissolve. Both are black and white; frame 2 raises Jesus's hands so the existing pair plays as a wash. Originals and 640/1152 WebP copies replaced. Lesson JSON, wording, and question IDs unchanged. PR #406 preview at 390x844 confirmed. Evidence: [task log](logs/2026-12-01-ART-203-04-WASH-cursor.md).
 
