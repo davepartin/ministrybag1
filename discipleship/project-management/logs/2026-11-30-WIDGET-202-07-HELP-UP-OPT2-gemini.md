@@ -33,3 +33,9 @@
 - `node scripts/test_widget_iframe.js`: 32 passed (exit 0)
 - `node scripts/widget_202_07_help_someone_up_browser_check.js`: 75 passed, 0 failed (exit 0)
 - `node scripts/l202_07_story_image_browser_check.js`: 69 passed (exit 0)
+
+## Revision 2: Matching 7.5px Ladder Rail & Ground Thickness (2026-11-30)
+At Dave's direction:
+- Matched the lower ground line, original 45-degree diagonal ramp (right rail), and upper ground line to the exact `7.5px` stroke thickness of the three `T` bars (`stroke-width="7.5"`, `#6E6559`, with top surfaces at `y=242` and `y=64` so figures stand cleanly on top of the beams) and removed the pale ground wash rectangles underneath so the completed geometry reads unmistakably as one solid ladder.
+- Adjusted `IME` / `ALENTS` / `REASURE` spacing (`y_local=40, x=6`) cleanly clear of the `7.5px` right rail and expanded `viewBox` slightly (`0 10 440 272`, `517px` tall at `390px` wide).
+- Re-verified all local checks (`qa_foundation.sh`, export 212, storage 73, assets 148, iframe 32, widget browser 75, L-202-07 story-image browser 69) all pass.
