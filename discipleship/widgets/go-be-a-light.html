@@ -82,7 +82,7 @@
     .stage-wrap {
       position: relative;
       width: 100%;
-      background: #12151E;
+      background: #101624;
       border-bottom: 1px solid var(--hairline);
       overflow: hidden;
     }
@@ -98,65 +98,28 @@
 
     .lay {
       opacity: 0;
-      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
     }
     .lay.is-on {
       opacity: 1;
     }
 
-    /* City on a Hill layer: barely visible in the dark (8%), steps up by ~20% per candle to 100% */
-    #house-room {
-      opacity: 0.08;
-      transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    /* Surrounding mountains & valley regional glow: 0% -> 30% -> 60% -> 100% */
+    #region-warm {
+      opacity: 0;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Woven basket lifting animation */
-    .basket-cover {
-      transform-box: fill-box;
-      transform-origin: center top;
-      transform: translateY(-48px) scale(0.88) rotate(-4deg);
-    }
-    .basket-cover.is-on {
-      transform: translateY(0) scale(1) rotate(0deg);
-    }
-
-    /* Revealed candle & LIGHT letter bloom */
-    .lamp-lit {
+    /* L / I / T pills slide softly upward into place */
+    .lit-pill {
       transform-box: fill-box;
       transform-origin: center bottom;
-      transform: translateY(4px) scale(0.95);
+      transform: translateY(6px);
     }
-    .lamp-lit.is-on {
-      transform: translateY(0) scale(1);
-    }
-
-    @keyframes flamePulse {
-      0%, 100% { transform: scaleY(1) scaleX(1); }
-      50% { transform: scaleY(1.06) scaleX(0.96); }
-    }
-    .flame-core {
-      transform-box: fill-box;
-      transform-origin: center bottom;
-      animation: flamePulse 2.4s ease-in-out infinite;
-    }
-    .widget-shell.is-offscreen .flame-core {
-      animation-play-state: paused;
-    }
-
-    /* Interactive basket/candle hit targets */
-    .win-hit {
-      cursor: pointer;
-      pointer-events: all;
-      fill: transparent;
-      outline: none;
-    }
-    .win-hit:focus-visible {
-      stroke: #FFD66B;
-      stroke-width: 2;
-      stroke-dasharray: 4 2;
-      fill: rgba(255, 224, 140, 0.08);
+    .lit-pill.is-on {
+      transform: translateY(0);
     }
 
     .verse-card {
@@ -224,16 +187,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 9px 14px;
+      gap: 8px;
+      padding: 10px 14px;
       background: var(--paper);
-    }
-
-    .touch-cue {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--muted);
-      line-height: 1.3;
     }
 
     .nav-btn {
@@ -242,11 +198,11 @@
       background: var(--card);
       color: var(--ink);
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
-      padding: 7px 12px;
-      min-height: 36px;
-      border-radius: 8px;
+      padding: 8px 13px;
+      min-height: 40px;
+      border-radius: 9px;
       white-space: nowrap;
       flex-shrink: 0;
       cursor: pointer;
@@ -263,9 +219,51 @@
       cursor: default;
     }
 
-    .nav-btn:focus-visible {
+    .nav-btn.primary {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #FFFFFF;
+    }
+
+    .nav-btn.primary:hover:not(:disabled) {
+      background: #8E6307;
+      border-color: #8E6307;
+    }
+
+    .nav-btn:focus-visible,
+    .dot-btn:focus-visible {
       outline: 2px solid var(--gold);
       outline-offset: 2px;
+    }
+
+    .dots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 5px 3px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dot-pip {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #CFC7B8;
+      transition: width 0.22s ease, background 0.22s ease;
+    }
+
+    .dot-btn[aria-current="step"] .dot-pip {
+      width: 20px;
+      background: var(--gold);
     }
 
     @media (max-width: 640px) {
@@ -290,20 +288,16 @@
       .verse-text { font-size: 13px; }
       .step-note { font-size: 12.2px; }
       .controls { padding: 8px 11px; }
-      .touch-cue { font-size: 11.8px; }
-      .nav-btn { padding: 6px 10px; font-size: 12px; }
+      .nav-btn { padding: 7px 11px; font-size: 12.5px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .lay,
-      #house-room,
-      .basket-cover,
-      .lamp-lit,
+      #region-warm,
+      .lit-pill,
+      .dot-pip,
       .nav-btn {
         transition: none !important;
-        animation: none !important;
-      }
-      .flame-core {
         animation: none !important;
       }
     }
@@ -318,327 +312,322 @@
 
     <div class="stage-wrap">
       <svg id="fy-svg" class="stage-svg" viewBox="0 0 440 252" role="img" aria-labelledby="svg-title svg-desc">
-        <title id="svg-title">Five Candles Under Baskets Spelling LIGHT Below a City on a Hill</title>
-        <desc id="svg-desc">Five woven baskets sit in a row from left to right covering five candles below a city set on a hill: Selfish, Dishonest, Complaining, Lazy, and Isolated. Touching each basket removes it to reveal a glowing candle and the letters L-I-G-H-T for Loving, Integrity, Grateful, Hardworking, and Teamwork, making the city on a hill 20 percent brighter each time.</desc>
+        <title id="svg-title">A City Set on a Hill Lighting Up with L-I-T: Love, Integrity, and Teamwork</title>
+        <desc id="svg-desc">A dark city sits on a hill surrounded by distant mountains and valleys. Stepping through L (Love), I (Integrity), and T (Teamwork) lights up the left, middle, and right parts of the city as the surrounding landscape brightens from 30 percent to 60 percent to 100 percent.</desc>
 
         <defs>
-          <!-- Lit Golden Sky & Hill Gradients -->
-          <linearGradient id="lit-sky-grad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#3E5172"/>
-            <stop offset="32%" stop-color="#C89643"/>
-            <stop offset="65%" stop-color="#F6DC9E"/>
-            <stop offset="100%" stop-color="#EAD096"/>
+          <!-- Night Sky Gradient (0% dark intro) -->
+          <linearGradient id="night-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0E1420"/>
+            <stop offset="60%" stop-color="#172033"/>
+            <stop offset="100%" stop-color="#1E283D"/>
           </linearGradient>
 
-          <linearGradient id="lit-hill-grad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#8A6B3F"/>
-            <stop offset="48%" stop-color="#6B4F2B"/>
-            <stop offset="100%" stop-color="#4A351B"/>
+          <!-- Illuminated Golden Sky & Mountain Horizon Gradient -->
+          <linearGradient id="warm-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#283854"/>
+            <stop offset="35%" stop-color="#786342"/>
+            <stop offset="72%" stop-color="#D9A344"/>
+            <stop offset="100%" stop-color="#F7DC94"/>
           </linearGradient>
 
-          <radialGradient id="city-hill-halo" cx="50%" cy="26%" r="55%">
-            <stop offset="0%" stop-color="#FFF7CE" stop-opacity="0.98"/>
-            <stop offset="45%" stop-color="#F4BC4D" stop-opacity="0.52"/>
-            <stop offset="100%" stop-color="#F4BC4D" stop-opacity="0"/>
+          <!-- Warm Mountain & Hilltop Landscape Gradients -->
+          <linearGradient id="warm-far-mtns" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#5E5242"/>
+            <stop offset="100%" stop-color="#3D342A"/>
+          </linearGradient>
+
+          <linearGradient id="warm-mid-hills" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#755D3C"/>
+            <stop offset="100%" stop-color="#4A3822"/>
+          </linearGradient>
+
+          <linearGradient id="warm-main-hill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#9E7C48"/>
+            <stop offset="48%" stop-color="#785A30"/>
+            <stop offset="100%" stop-color="#4E381B"/>
+          </linearGradient>
+
+          <!-- Localized District Glows (Left, Middle, Right) -->
+          <radialGradient id="glow-left-rad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF5C2" stop-opacity="0.95"/>
+            <stop offset="45%" stop-color="#F5B83D" stop-opacity="0.48"/>
+            <stop offset="100%" stop-color="#F5B83D" stop-opacity="0"/>
           </radialGradient>
 
-          <radialGradient id="lamp-halo" cx="50%" cy="48%" r="50%">
-            <stop offset="0%" stop-color="#FFF5C0" stop-opacity="0.96"/>
-            <stop offset="45%" stop-color="#F7BD45" stop-opacity="0.46"/>
-            <stop offset="100%" stop-color="#F7BD45" stop-opacity="0"/>
+          <radialGradient id="glow-mid-rad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF7CC" stop-opacity="0.98"/>
+            <stop offset="45%" stop-color="#F5BD45" stop-opacity="0.54"/>
+            <stop offset="100%" stop-color="#F5BD45" stop-opacity="0"/>
           </radialGradient>
 
-          <linearGradient id="basket-weave-grad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#4A3E31"/>
-            <stop offset="55%" stop-color="#342B22"/>
-            <stop offset="100%" stop-color="#241D17"/>
-          </linearGradient>
+          <radialGradient id="glow-right-rad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF5C2" stop-opacity="0.95"/>
+            <stop offset="45%" stop-color="#F5B83D" stop-opacity="0.48"/>
+            <stop offset="100%" stop-color="#F5B83D" stop-opacity="0"/>
+          </radialGradient>
 
-          <linearGradient id="candle-body-grad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#F4E3BE"/>
-            <stop offset="48%" stop-color="#FFFDF8"/>
-            <stop offset="100%" stop-color="#DFC696"/>
+          <!-- Broad Expanding Regional City Glow -->
+          <radialGradient id="city-region-halo" cx="50%" cy="46%" r="58%">
+            <stop offset="0%" stop-color="#FFF4BE" stop-opacity="0.88"/>
+            <stop offset="45%" stop-color="#E8A935" stop-opacity="0.42"/>
+            <stop offset="100%" stop-color="#E8A935" stop-opacity="0"/>
+          </radialGradient>
+
+          <!-- Soft Tapered Golden Rays Gradient -->
+          <linearGradient id="soft-ray-grad" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#FFF5C4" stop-opacity="0.42"/>
+            <stop offset="55%" stop-color="#FFE699" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#FFE699" stop-opacity="0"/>
           </linearGradient>
         </defs>
 
         <!-- =============================================================== -->
-        <!-- 1. BASE NIGHT SKY & SIMPLE CITY ON A HILL (0% -> 100% IN 20% STEPS) -->
+        <!-- 1. BASE NIGHT SKY, SURROUNDING MOUNTAINS & DARK CENTRAL HILL    -->
         <!-- =============================================================== -->
-        <rect x="0" y="0" width="440" height="252" fill="#12151E"/>
-        <!-- Base dark hill curve in the night -->
-        <path d="M -10 108 Q 220 42 450 108 L 450 252 L -10 252 Z" fill="#181A22"/>
+        <rect x="0" y="0" width="440" height="252" fill="url(#night-sky)"/>
 
-        <!-- The Simple City on a Hill (#house-room) -->
-        <!-- Barely visible at 0 candles (8% opacity); gets ~20% brighter with each basket removed! -->
-        <g id="house-room">
-          <!-- Warm golden sky & hilltop glow -->
-          <rect x="0" y="0" width="440" height="252" fill="url(#lit-sky-grad)"/>
-          <ellipse cx="220" cy="56" rx="215" ry="96" fill="url(#city-hill-halo)"/>
+        <!-- Quiet night stars -->
+        <g fill="#F8E7BA" opacity="0.55">
+          <circle cx="32" cy="24" r="1.1"/>
+          <circle cx="76" cy="14" r="0.9"/>
+          <circle cx="132" cy="28" r="1"/>
+          <circle cx="182" cy="16" r="1.1"/>
+          <circle cx="264" cy="18" r="1"/>
+          <circle cx="318" cy="26" r="1.1"/>
+          <circle cx="376" cy="14" r="0.9"/>
+          <circle cx="412" cy="30" r="1.1"/>
+        </g>
 
-          <!-- Subtle light rays rising behind the hilltop city -->
-          <g stroke="#FFF2BA" stroke-linecap="round" opacity="0.58">
-            <line x1="220" y1="56" x2="108" y2="6" stroke-width="2.2"/>
-            <line x1="220" y1="56" x2="164" y2="3" stroke-width="2"/>
-            <line x1="220" y1="56" x2="220" y2="1" stroke-width="2.5"/>
-            <line x1="220" y1="56" x2="276" y2="3" stroke-width="2"/>
-            <line x1="220" y1="56" x2="332" y2="6" stroke-width="2.2"/>
+        <!-- Dark Surrounding Mountains (far range framing left & right) -->
+        <path d="M -8 156 L 44 82 L 96 128 L 146 98 L 220 124 L 294 98 L 344 128 L 396 82 L 448 156 L 448 252 L -8 252 Z"
+              fill="#151D2D" stroke="#243047" stroke-width="1"/>
+        <!-- Dark Mid Foothills -->
+        <path d="M -8 176 Q 66 128 134 156 Q 220 132 306 156 Q 374 128 448 176 L 448 252 L -8 252 Z"
+              fill="#1A2232" stroke="#28334A" stroke-width="1"/>
+        <!-- Dark Central Hill -->
+        <path d="M -10 218 Q 108 124 220 116 Q 332 124 450 218 L 450 252 L -10 252 Z"
+              fill="#1E2533" stroke="#2D384D" stroke-width="1.2"/>
+
+        <!-- =============================================================== -->
+        <!-- 2. PROGRESSIVE REGIONAL GLOW (0% -> 30% -> 60% -> 100%)         -->
+        <!-- Illuminates the surrounding sky, mountains, valleys & hill      -->
+        <!-- =============================================================== -->
+        <g id="region-warm">
+          <rect x="0" y="0" width="440" height="252" fill="url(#warm-sky)"/>
+          <ellipse cx="220" cy="108" rx="230" ry="118" fill="url(#city-region-halo)"/>
+          <!-- Lit Surrounding Far Mountains -->
+          <path d="M -8 156 L 44 82 L 96 128 L 146 98 L 220 124 L 294 98 L 344 128 L 396 82 L 448 156 L 448 252 L -8 252 Z"
+                fill="url(#warm-far-mtns)" stroke="#9C7B4C" stroke-width="1"/>
+          <!-- Lit Mid Foothills -->
+          <path d="M -8 176 Q 66 128 134 156 Q 220 132 306 156 Q 374 128 448 176 L 448 252 L -8 252 Z"
+                fill="url(#warm-mid-hills)" stroke="#B08A52" stroke-width="1"/>
+          <!-- Lit Central Hill -->
+          <path d="M -10 218 Q 108 124 220 116 Q 332 124 450 218 L 450 252 L -10 252 Z"
+                fill="url(#warm-main-hill)" stroke="#C9A263" stroke-width="1.2"/>
+          <!-- Soft golden path climbing up the hill -->
+          <path d="M 192 252 Q 208 188 220 144 Q 232 188 248 252 Z" fill="#D9B472" opacity="0.28"/>
+        </g>
+
+        <!-- Step-specific radial glows spreading from Left (30%), Middle (60%), and Right (100%) -->
+        <g id="glow-30" class="lay">
+          <ellipse cx="118" cy="122" rx="115" ry="72" fill="url(#glow-left-rad)" opacity="0.52"/>
+        </g>
+        <g id="glow-60" class="lay">
+          <ellipse cx="220" cy="106" rx="145" ry="86" fill="url(#glow-mid-rad)" opacity="0.68"/>
+        </g>
+        <g id="glow-100" class="lay">
+          <ellipse cx="322" cy="122" rx="115" ry="72" fill="url(#glow-right-rad)" opacity="0.58"/>
+          <ellipse cx="220" cy="108" rx="215" ry="110" fill="url(#city-region-halo)" opacity="0.65"/>
+        </g>
+
+        <!-- Closing Step 4: Soft Golden Light Beams Radiating Outward Over the Mountains -->
+        <g id="city-rays" class="lay">
+          <g fill="url(#soft-ray-grad)">
+            <polygon points="210,98 34,0 82,0"/>
+            <polygon points="214,96 112,0 156,0"/>
+            <polygon points="218,94 196,0 244,0"/>
+            <polygon points="226,96 284,0 328,0"/>
+            <polygon points="230,98 358,0 406,0"/>
           </g>
+        </g>
 
-          <!-- Clean, simple City on a Hill along the summit (y: 16..78) -->
-          <g stroke="#8C632A" stroke-width="1.1" stroke-linejoin="round">
-            <!-- Left hillside cottages -->
-            <rect x="96" y="54" width="26" height="24" fill="#F2DFB6"/>
-            <polygon points="94,54 109,42 124,54" fill="#C27636"/>
-            <rect x="122" y="44" width="28" height="30" fill="#F7E8C6"/>
-            <polygon points="120,44 136,32 152,44" fill="#B5682B"/>
+        <!-- =============================================================== -->
+        <!-- 3. BASE DARK SILHOUETTE OF THE CITY ON A HILL (3 DISTRICTS)     -->
+        <!-- =============================================================== -->
+        <g id="city-dark-base" fill="#232B3A" stroke="#364257" stroke-width="1.1" stroke-linejoin="round">
+          <!-- LEFT DISTRICT BASE (x: 68..170) -->
+          <rect x="70" y="132" width="26" height="34"/>
+          <polygon points="67,132 83,117 99,132"/>
+          <rect x="96" y="114" width="34" height="46"/>
+          <polygon points="93,114 113,98 133,114"/>
+          <rect x="130" y="102" width="38" height="52"/>
+          <path d="M 130 102 Q 149 88 168 102 Z"/>
 
-            <!-- Left-center house -->
-            <rect x="150" y="36" width="32" height="36" fill="#FBF0D6"/>
-            <polygon points="148,36 166,23 184,36" fill="#C98038"/>
+          <!-- MIDDLE SUMMIT DISTRICT BASE (x: 168..272) -->
+          <rect x="170" y="88" width="30" height="58"/>
+          <polygon points="168,88 185,74 202,88"/>
+          <rect x="200" y="64" width="40" height="82"/>
+          <path d="M 197 64 Q 220 46 243 64 Z"/>
+          <rect x="240" y="88" width="30" height="58"/>
+          <polygon points="238,88 255,74 272,88"/>
 
-            <!-- Central summit tower & hall -->
-            <rect x="182" y="32" width="76" height="40" fill="#FFF7E2"/>
-            <rect x="204" y="18" width="32" height="54" fill="#FFF9EA"/>
-            <path d="M 202 18 Q 220 6 238 18 Z" fill="#D89834"/>
+          <!-- RIGHT DISTRICT BASE (x: 270..372) -->
+          <rect x="272" y="102" width="38" height="52"/>
+          <path d="M 272 102 Q 291 88 310 102 Z"/>
+          <rect x="310" y="114" width="34" height="46"/>
+          <polygon points="307,114 327,98 347,114"/>
+          <rect x="344" y="132" width="26" height="34"/>
+          <polygon points="341,132 357,117 373,132"/>
 
-            <!-- Right-center house -->
-            <rect x="258" y="36" width="32" height="36" fill="#FBF0D6"/>
-            <polygon points="256,36 274,23 292,36" fill="#C98038"/>
+          <!-- Subtle low city stone wall hugging the hillside -->
+          <path d="M 64 166 Q 140 144 220 142 Q 300 144 376 166 L 376 174 Q 300 152 220 150 Q 140 152 64 174 Z" fill="#1C2330" stroke="#313C50"/>
+        </g>
 
-            <!-- Right hillside cottages -->
-            <rect x="290" y="44" width="28" height="30" fill="#F7E8C6"/>
-            <polygon points="288,44 304,32 320,44" fill="#B5682B"/>
-            <rect x="318" y="54" width="26" height="24" fill="#F2DFB6"/>
-            <polygon points="316,54 331,42 346,54" fill="#C27636"/>
+        <!-- Dark unlit windows on the base silhouette -->
+        <g fill="#141A24" opacity="0.85">
+          <!-- Left dark windows -->
+          <rect x="79" y="140" width="7" height="10" rx="3.5"/>
+          <rect x="103" y="123" width="7" height="10" rx="3.5"/>
+          <rect x="115" y="123" width="7" height="10" rx="3.5"/>
+          <rect x="139" y="112" width="7" height="11" rx="3.5"/>
+          <rect x="152" y="112" width="7" height="11" rx="3.5"/>
+          <!-- Middle dark windows -->
+          <rect x="180" y="98" width="8" height="12" rx="4"/>
+          <rect x="208" y="76" width="9" height="13" rx="4.5"/>
+          <rect x="223" y="76" width="9" height="13" rx="4.5"/>
+          <rect x="214" y="102" width="12" height="18" rx="6"/>
+          <rect x="252" y="98" width="8" height="12" rx="4"/>
+          <!-- Right dark windows -->
+          <rect x="281" y="112" width="7" height="11" rx="3.5"/>
+          <rect x="294" y="112" width="7" height="11" rx="3.5"/>
+          <rect x="318" y="123" width="7" height="10" rx="3.5"/>
+          <rect x="330" y="123" width="7" height="10" rx="3.5"/>
+          <rect x="354" y="140" width="7" height="10" rx="3.5"/>
+        </g>
+
+        <!-- =============================================================== -->
+        <!-- 4. THREE LIT CITY DISTRICTS: L (LEFT), I (MIDDLE), T (RIGHT)    -->
+        <!-- =============================================================== -->
+
+        <!-- DISTRICT 0: LEFT SIDE OF THE CITY (L - Love) -->
+        <g id="district-0" class="lay">
+          <!-- Local halo around left buildings -->
+          <circle cx="118" cy="128" r="56" fill="url(#glow-left-rad)" opacity="0.72"/>
+          <!-- Warm illuminated left buildings -->
+          <g stroke="#8F652A" stroke-width="1.1" stroke-linejoin="round">
+            <rect x="70" y="132" width="26" height="34" fill="#F0DDB3"/>
+            <polygon points="67,132 83,117 99,132" fill="#C47837"/>
+            <rect x="96" y="114" width="34" height="46" fill="#F7E8C5"/>
+            <polygon points="93,114 113,98 133,114" fill="#B5682B"/>
+            <rect x="130" y="102" width="38" height="52" fill="#FBF1D9"/>
+            <path d="M 130 102 Q 149 88 168 102 Z" fill="#D49236"/>
           </g>
-
-          <!-- Warm glowing windows across the City on a Hill -->
-          <g fill="#FFE27A" stroke="#C48518" stroke-width="0.8">
-            <rect x="106" y="60" width="6.5" height="9" rx="3.2"/>
-            <rect x="128" y="51" width="6.5" height="9" rx="3.2"/>
-            <rect x="138" y="51" width="6.5" height="9" rx="3.2"/>
-            <rect x="158" y="43" width="6.5" height="10" rx="3.2"/>
-            <rect x="168" y="43" width="6.5" height="10" rx="3.2"/>
-            <rect x="190" y="42" width="6.5" height="10" rx="3.2"/>
-            <rect x="211" y="26" width="7" height="10" rx="3.5"/>
-            <rect x="222" y="26" width="7" height="10" rx="3.5"/>
-            <rect x="215.5" y="43" width="9" height="13" rx="4.5"/>
-            <rect x="243.5" y="42" width="6.5" height="10" rx="3.2"/>
-            <rect x="265" y="43" width="6.5" height="10" rx="3.2"/>
-            <rect x="275" y="43" width="6.5" height="10" rx="3.2"/>
-            <rect x="295" y="51" width="6.5" height="9" rx="3.2"/>
-            <rect x="305" y="51" width="6.5" height="9" rx="3.2"/>
-            <rect x="328" y="60" width="6.5" height="9" rx="3.2"/>
+          <!-- Glowing golden windows on left buildings -->
+          <g fill="#FFE680" stroke="#C88818" stroke-width="0.9">
+            <rect x="79" y="140" width="7" height="10" rx="3.5"/>
+            <rect x="103" y="123" width="7" height="10" rx="3.5"/>
+            <rect x="115" y="123" width="7" height="10" rx="3.5"/>
+            <rect x="108" y="140" width="8" height="11" rx="4"/>
+            <rect x="139" y="112" width="7" height="11" rx="3.5"/>
+            <rect x="152" y="112" width="7" height="11" rx="3.5"/>
+            <rect x="145" y="131" width="8" height="12" rx="4"/>
           </g>
-
-          <!-- Simple, sweeping Hill Crest below the City -->
-          <path d="M -10 108 Q 220 42 450 108 L 450 252 L -10 252 Z" fill="url(#lit-hill-grad)" stroke="#A6824B" stroke-width="1.2"/>
-          <!-- Winding path up to the City on a Hill -->
-          <path d="M 196 105 Q 212 80 220 66 Q 228 80 244 105 Z" fill="#C8A26A" opacity="0.45"/>
         </g>
 
-        <!-- 5 Progressive Hilltop Glow Layers (#room-glow-1 .. #room-glow-5) -->
-        <g id="room-glow-1" class="lay"><ellipse cx="220" cy="56" rx="140" ry="62" fill="url(#city-hill-halo)" opacity="0.22"/></g>
-        <g id="room-glow-2" class="lay"><ellipse cx="220" cy="56" rx="165" ry="72" fill="url(#city-hill-halo)" opacity="0.38"/></g>
-        <g id="room-glow-3" class="lay"><ellipse cx="220" cy="56" rx="185" ry="82" fill="url(#city-hill-halo)" opacity="0.54"/></g>
-        <g id="room-glow-4" class="lay"><ellipse cx="220" cy="56" rx="205" ry="92" fill="url(#city-hill-halo)" opacity="0.72"/></g>
-        <g id="room-glow-5" class="lay"><ellipse cx="220" cy="56" rx="225" ry="102" fill="url(#city-hill-halo)" opacity="0.92"/></g>
-
-        <!-- Foreground Candle Stand Shelf (y = 205) -->
-        <g id="room-shelves">
-          <rect x="10" y="205" width="420" height="5.5" rx="2.7" fill="#4D361C" stroke="#2E1F0F" stroke-width="0.8"/>
-          <line x1="12" y1="205" x2="428" y2="205" stroke="rgba(245, 208, 138, 0.45)" stroke-width="1"/>
-        </g>
-
-        <!-- ======================================================================= -->
-        <!-- 2. FIVE BASKETS / CANDLES LEFT-TO-RIGHT SPELLING L - I - G - H - T      -->
-        <!-- Centers: 54, 137, 220, 303, 386 (y base = 205)                          -->
-        <!-- ======================================================================= -->
-
-        <!-- ================= SPOT 0: Selfish -> L · Loving (cx = 54) ================= -->
-        <g id="lamp-lit-0" class="lay lamp-lit">
-          <circle cx="54" cy="162" r="52" fill="url(#lamp-halo)"/>
-          <circle cx="54" cy="164" r="27" fill="#FFE694" opacity="0.38"/>
-          <!-- Bold L Acronym Medallion above flame -->
-          <circle cx="54" cy="127" r="15.5" fill="#FFF9E6" stroke="#D8961C" stroke-width="2.2"/>
-          <text x="54" y="133.8" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="20" font-weight="700" fill="#7A4700">L</text>
-          <!-- Candle & Flame -->
-          <ellipse cx="54" cy="205" rx="19" ry="3.6" fill="#D99B26" stroke="#8C5A08" stroke-width="1"/>
-          <rect x="42.5" y="178" width="23" height="26" rx="3.5" fill="url(#candle-body-grad)" stroke="#C28B2C" stroke-width="1.2"/>
-          <ellipse cx="54" cy="178" rx="11.5" ry="2.4" fill="#FFFDF7" stroke="#D49E3A" stroke-width="0.9"/>
-          <line x1="54" y1="172.5" x2="54" y2="178" stroke="#3A2814" stroke-width="1.5" stroke-linecap="round"/>
-          <g class="flame-core">
-            <path d="M 54 148 C 46 158, 47 171, 54 173 C 61 171, 62 158, 54 148 Z" fill="#F59E0B"/>
-            <path d="M 54 154.5 C 49.5 161, 50 170, 54 171.5 C 58 170, 58.5 161, 54 154.5 Z" fill="#FFF9CF"/>
+        <!-- DISTRICT 1: MIDDLE SUMMIT OF THE CITY (I - Integrity) -->
+        <g id="district-1" class="lay">
+          <!-- Local halo around central summit -->
+          <circle cx="220" cy="100" r="68" fill="url(#glow-mid-rad)" opacity="0.82"/>
+          <!-- Warm illuminated central buildings & watchtower -->
+          <g stroke="#8F652A" stroke-width="1.15" stroke-linejoin="round">
+            <rect x="170" y="88" width="30" height="58" fill="#F8E9C8"/>
+            <polygon points="168,88 185,74 202,88" fill="#C27636"/>
+            <rect x="200" y="64" width="40" height="82" fill="#FFF8E6"/>
+            <path d="M 197 64 Q 220 46 243 64 Z" fill="#E09E32"/>
+            <rect x="240" y="88" width="30" height="58" fill="#F8E9C8"/>
+            <polygon points="238,88 255,74 272,88" fill="#C27636"/>
           </g>
-          <!-- Glowing Word Pill below candle -->
-          <rect x="16" y="214" width="76" height="22" rx="6.5" fill="#FFF8E3" stroke="#D8961C" stroke-width="1.5"/>
-          <text x="54" y="228.8" text-anchor="middle" font-size="11" font-weight="700" fill="#5C3600">Loving</text>
-        </g>
-
-        <g id="basket-0" class="lay basket-cover is-on">
-          <path d="M 45 129 C 45 120, 63 120, 63 129" fill="none" stroke="#8C7355" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M 27 131 Q 54 125 81 131 L 89 204 L 19 204 Z" fill="url(#basket-weave-grad)" stroke="#7A644B" stroke-width="1.3" stroke-linejoin="round"/>
-          <path d="M 25 146 Q 54 142 83 146 M 23 162 Q 54 158 85 162 M 21 178 Q 54 174 87 178 M 20 192 Q 54 189 88 192" fill="none" stroke="#5E4C39" stroke-width="1.1"/>
-          <path d="M 36 129 L 30 203 M 48 128 L 45 203 M 60 128 L 63 203 M 72 129 L 78 203" fill="none" stroke="#524231" stroke-width="1"/>
-          <rect x="17" y="201" width="74" height="6" rx="3" fill="#4D3E2E" stroke="#8A7155" stroke-width="1.1"/>
-          <ellipse cx="54" cy="207.5" rx="17" ry="2" fill="#FFB938" opacity="0.52"/>
-          <rect x="20" y="154" width="68" height="26" rx="5.5" fill="#1B1815" stroke="#856E53" stroke-width="1.1"/>
-          <text x="54" y="170.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#F3E9DA">Selfish</text>
-        </g>
-
-        <!-- ================= SPOT 1: Dishonest -> I · Integrity (cx = 137) ================= -->
-        <g id="lamp-lit-1" class="lay lamp-lit">
-          <circle cx="137" cy="162" r="52" fill="url(#lamp-halo)"/>
-          <circle cx="137" cy="164" r="27" fill="#FFE694" opacity="0.38"/>
-          <!-- Bold I Acronym Medallion above flame -->
-          <circle cx="137" cy="127" r="15.5" fill="#FFF9E6" stroke="#D8961C" stroke-width="2.2"/>
-          <text x="137" y="133.8" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="20" font-weight="700" fill="#7A4700">I</text>
-          <!-- Candle & Flame -->
-          <ellipse cx="137" cy="205" rx="19" ry="3.6" fill="#D99B26" stroke="#8C5A08" stroke-width="1"/>
-          <rect x="125.5" y="178" width="23" height="26" rx="3.5" fill="url(#candle-body-grad)" stroke="#C28B2C" stroke-width="1.2"/>
-          <ellipse cx="137" cy="178" rx="11.5" ry="2.4" fill="#FFFDF7" stroke="#D49E3A" stroke-width="0.9"/>
-          <line x1="137" y1="172.5" x2="137" y2="178" stroke="#3A2814" stroke-width="1.5" stroke-linecap="round"/>
-          <g class="flame-core">
-            <path d="M 137 148 C 129 158, 130 171, 137 173 C 144 171, 145 158, 137 148 Z" fill="#F59E0B"/>
-            <path d="M 137 154.5 C 132.5 161, 133 170, 137 171.5 C 141 170, 141.5 161, 137 154.5 Z" fill="#FFF9CF"/>
+          <!-- Glowing golden windows on middle summit -->
+          <g fill="#FFEC8F" stroke="#C88818" stroke-width="0.9">
+            <rect x="180" y="98" width="8" height="12" rx="4"/>
+            <rect x="180" y="118" width="8" height="12" rx="4"/>
+            <rect x="208" y="76" width="9" height="13" rx="4.5"/>
+            <rect x="223" y="76" width="9" height="13" rx="4.5"/>
+            <rect x="214" y="102" width="12" height="18" rx="6"/>
+            <rect x="252" y="98" width="8" height="12" rx="4"/>
+            <rect x="252" y="118" width="8" height="12" rx="4"/>
           </g>
-          <!-- Glowing Word Pill below candle -->
-          <rect x="99" y="214" width="76" height="22" rx="6.5" fill="#FFF8E3" stroke="#D8961C" stroke-width="1.5"/>
-          <text x="137" y="228.8" text-anchor="middle" font-size="11" font-weight="700" fill="#5C3600">Integrity</text>
         </g>
 
-        <g id="basket-1" class="lay basket-cover is-on">
-          <path d="M 128 129 C 128 120, 146 120, 146 129" fill="none" stroke="#8C7355" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M 110 131 Q 137 125 164 131 L 172 204 L 102 204 Z" fill="url(#basket-weave-grad)" stroke="#7A644B" stroke-width="1.3" stroke-linejoin="round"/>
-          <path d="M 108 146 Q 137 142 166 146 M 106 162 Q 137 158 168 162 M 104 178 Q 137 174 170 178 M 103 192 Q 137 189 171 192" fill="none" stroke="#5E4C39" stroke-width="1.1"/>
-          <path d="M 119 129 L 113 203 M 131 128 L 128 203 M 143 128 L 146 203 M 155 129 L 161 203" fill="none" stroke="#524231" stroke-width="1"/>
-          <rect x="100" y="201" width="74" height="6" rx="3" fill="#4D3E2E" stroke="#8A7155" stroke-width="1.1"/>
-          <ellipse cx="137" cy="207.5" rx="17" ry="2" fill="#FFB938" opacity="0.52"/>
-          <rect x="103" y="154" width="68" height="26" rx="5.5" fill="#1B1815" stroke="#856E53" stroke-width="1.1"/>
-          <text x="137" y="170.8" text-anchor="middle" font-size="10.2" font-weight="700" fill="#F3E9DA">Dishonest</text>
-        </g>
-
-        <!-- ================= SPOT 2: Complaining -> G · Grateful (cx = 220) ================= -->
-        <g id="lamp-lit-2" class="lay lamp-lit">
-          <circle cx="220" cy="162" r="52" fill="url(#lamp-halo)"/>
-          <circle cx="220" cy="164" r="27" fill="#FFE694" opacity="0.38"/>
-          <!-- Bold G Acronym Medallion above flame -->
-          <circle cx="220" cy="127" r="15.5" fill="#FFF9E6" stroke="#D8961C" stroke-width="2.2"/>
-          <text x="220" y="133.8" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="20" font-weight="700" fill="#7A4700">G</text>
-          <!-- Candle & Flame -->
-          <ellipse cx="220" cy="205" rx="19" ry="3.6" fill="#D99B26" stroke="#8C5A08" stroke-width="1"/>
-          <rect x="208.5" y="178" width="23" height="26" rx="3.5" fill="url(#candle-body-grad)" stroke="#C28B2C" stroke-width="1.2"/>
-          <ellipse cx="220" cy="178" rx="11.5" ry="2.4" fill="#FFFDF7" stroke="#D49E3A" stroke-width="0.9"/>
-          <line x1="220" y1="172.5" x2="220" y2="178" stroke="#3A2814" stroke-width="1.5" stroke-linecap="round"/>
-          <g class="flame-core">
-            <path d="M 220 148 C 212 158, 213 171, 220 173 C 227 171, 228 158, 220 148 Z" fill="#F59E0B"/>
-            <path d="M 220 154.5 C 215.5 161, 216 170, 220 171.5 C 224 170, 224.5 161, 220 154.5 Z" fill="#FFF9CF"/>
+        <!-- DISTRICT 2: RIGHT SIDE OF THE CITY (T - Teamwork) -->
+        <g id="district-2" class="lay">
+          <!-- Local halo around right buildings -->
+          <circle cx="322" cy="128" r="56" fill="url(#glow-right-rad)" opacity="0.72"/>
+          <!-- Warm illuminated right buildings -->
+          <g stroke="#8F652A" stroke-width="1.1" stroke-linejoin="round">
+            <rect x="272" y="102" width="38" height="52" fill="#FBF1D9"/>
+            <path d="M 272 102 Q 291 88 310 102 Z" fill="#D49236"/>
+            <rect x="310" y="114" width="34" height="46" fill="#F7E8C5"/>
+            <polygon points="307,114 327,98 347,114" fill="#B5682B"/>
+            <rect x="344" y="132" width="26" height="34" fill="#F0DDB3"/>
+            <polygon points="341,132 357,117 373,132" fill="#C47837"/>
           </g>
-          <!-- Glowing Word Pill below candle -->
-          <rect x="182" y="214" width="76" height="22" rx="6.5" fill="#FFF8E3" stroke="#D8961C" stroke-width="1.5"/>
-          <text x="220" y="228.8" text-anchor="middle" font-size="11" font-weight="700" fill="#5C3600">Grateful</text>
-        </g>
-
-        <g id="basket-2" class="lay basket-cover is-on">
-          <path d="M 211 129 C 211 120, 229 120, 229 129" fill="none" stroke="#8C7355" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M 193 131 Q 220 125 247 131 L 255 204 L 185 204 Z" fill="url(#basket-weave-grad)" stroke="#7A644B" stroke-width="1.3" stroke-linejoin="round"/>
-          <path d="M 191 146 Q 220 142 249 146 M 189 162 Q 220 158 251 162 M 187 178 Q 220 174 253 178 M 186 192 Q 220 189 254 192" fill="none" stroke="#5E4C39" stroke-width="1.1"/>
-          <path d="M 202 129 L 196 203 M 214 128 L 211 203 M 226 128 L 229 203 M 238 129 L 244 203" fill="none" stroke="#524231" stroke-width="1"/>
-          <rect x="183" y="201" width="74" height="6" rx="3" fill="#4D3E2E" stroke="#8A7155" stroke-width="1.1"/>
-          <ellipse cx="220" cy="207.5" rx="17" ry="2" fill="#FFB938" opacity="0.52"/>
-          <rect x="186" y="154" width="68" height="26" rx="5.5" fill="#1B1815" stroke="#856E53" stroke-width="1.1"/>
-          <text x="220" y="170.8" text-anchor="middle" font-size="9.6" font-weight="700" fill="#F3E9DA">Complaining</text>
-        </g>
-
-        <!-- ================= SPOT 3: Lazy -> H · Hardworking (cx = 303) ================= -->
-        <g id="lamp-lit-3" class="lay lamp-lit">
-          <circle cx="303" cy="162" r="52" fill="url(#lamp-halo)"/>
-          <circle cx="303" cy="164" r="27" fill="#FFE694" opacity="0.38"/>
-          <!-- Bold H Acronym Medallion above flame -->
-          <circle cx="303" cy="127" r="15.5" fill="#FFF9E6" stroke="#D8961C" stroke-width="2.2"/>
-          <text x="303" y="133.8" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="20" font-weight="700" fill="#7A4700">H</text>
-          <!-- Candle & Flame -->
-          <ellipse cx="303" cy="205" rx="19" ry="3.6" fill="#D99B26" stroke="#8C5A08" stroke-width="1"/>
-          <rect x="291.5" y="178" width="23" height="26" rx="3.5" fill="url(#candle-body-grad)" stroke="#C28B2C" stroke-width="1.2"/>
-          <ellipse cx="303" cy="178" rx="11.5" ry="2.4" fill="#FFFDF7" stroke="#D49E3A" stroke-width="0.9"/>
-          <line x1="303" y1="172.5" x2="303" y2="178" stroke="#3A2814" stroke-width="1.5" stroke-linecap="round"/>
-          <g class="flame-core">
-            <path d="M 303 148 C 295 158, 296 171, 303 173 C 310 171, 311 158, 303 148 Z" fill="#F59E0B"/>
-            <path d="M 303 154.5 C 298.5 161, 299 170, 303 171.5 C 307 170, 307.5 161, 303 154.5 Z" fill="#FFF9CF"/>
+          <!-- Glowing golden windows on right buildings -->
+          <g fill="#FFE680" stroke="#C88818" stroke-width="0.9">
+            <rect x="281" y="112" width="7" height="11" rx="3.5"/>
+            <rect x="294" y="112" width="7" height="11" rx="3.5"/>
+            <rect x="287" y="131" width="8" height="12" rx="4"/>
+            <rect x="318" y="123" width="7" height="10" rx="3.5"/>
+            <rect x="330" y="123" width="7" height="10" rx="3.5"/>
+            <rect x="323" y="140" width="8" height="11" rx="4"/>
+            <rect x="354" y="140" width="7" height="10" rx="3.5"/>
           </g>
-          <!-- Glowing Word Pill below candle -->
-          <rect x="265" y="214" width="76" height="22" rx="6.5" fill="#FFF8E3" stroke="#D8961C" stroke-width="1.5"/>
-          <text x="303" y="228.8" text-anchor="middle" font-size="10.4" font-weight="700" fill="#5C3600">Hardworking</text>
         </g>
 
-        <g id="basket-3" class="lay basket-cover is-on">
-          <path d="M 294 129 C 294 120, 312 120, 312 129" fill="none" stroke="#8C7355" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M 276 131 Q 303 125 330 131 L 338 204 L 268 204 Z" fill="url(#basket-weave-grad)" stroke="#7A644B" stroke-width="1.3" stroke-linejoin="round"/>
-          <path d="M 274 146 Q 303 142 332 146 M 272 162 Q 303 158 334 162 M 270 178 Q 303 174 336 178 M 269 192 Q 303 189 337 192" fill="none" stroke="#5E4C39" stroke-width="1.1"/>
-          <path d="M 285 129 L 279 203 M 297 128 L 294 203 M 309 128 L 312 203 M 321 129 L 327 203" fill="none" stroke="#524231" stroke-width="1"/>
-          <rect x="266" y="201" width="74" height="6" rx="3" fill="#4D3E2E" stroke="#8A7155" stroke-width="1.1"/>
-          <ellipse cx="303" cy="207.5" rx="17" ry="2" fill="#FFB938" opacity="0.52"/>
-          <rect x="269" y="154" width="68" height="26" rx="5.5" fill="#1B1815" stroke="#856E53" stroke-width="1.1"/>
-          <text x="303" y="170.8" text-anchor="middle" font-size="10.8" font-weight="700" fill="#F3E9DA">Lazy</text>
+        <!-- Illuminated city terrace wall once all 3 districts light up -->
+        <g id="wall-lit" class="lay">
+          <path d="M 64 166 Q 140 144 220 142 Q 300 144 376 166 L 376 174 Q 300 152 220 150 Q 140 152 64 174 Z"
+                fill="#C79F5E" stroke="#8F672C" stroke-width="1"/>
         </g>
 
-        <!-- ================= SPOT 4: Isolated -> T · Teamwork (cx = 386) ================= -->
-        <g id="lamp-lit-4" class="lay lamp-lit">
-          <circle cx="386" cy="162" r="52" fill="url(#lamp-halo)"/>
-          <circle cx="386" cy="164" r="27" fill="#FFE694" opacity="0.38"/>
-          <!-- Bold T Acronym Medallion above flame -->
-          <circle cx="386" cy="127" r="15.5" fill="#FFF9E6" stroke="#D8961C" stroke-width="2.2"/>
-          <text x="386" y="133.8" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="20" font-weight="700" fill="#7A4700">T</text>
-          <!-- Candle & Flame -->
-          <ellipse cx="386" cy="205" rx="19" ry="3.6" fill="#D99B26" stroke="#8C5A08" stroke-width="1"/>
-          <rect x="374.5" y="178" width="23" height="26" rx="3.5" fill="url(#candle-body-grad)" stroke="#C28B2C" stroke-width="1.2"/>
-          <ellipse cx="386" cy="178" rx="11.5" ry="2.4" fill="#FFFDF7" stroke="#D49E3A" stroke-width="0.9"/>
-          <line x1="386" y1="172.5" x2="386" y2="178" stroke="#3A2814" stroke-width="1.5" stroke-linecap="round"/>
-          <g class="flame-core">
-            <path d="M 386 148 C 378 158, 379 171, 386 173 C 393 171, 394 158, 386 148 Z" fill="#F59E0B"/>
-            <path d="M 386 154.5 C 381.5 161, 382 170, 386 171.5 C 390 170, 390.5 161, 386 154.5 Z" fill="#FFF9CF"/>
-          </g>
-          <!-- Glowing Word Pill below candle -->
-          <rect x="348" y="214" width="76" height="22" rx="6.5" fill="#FFF8E3" stroke="#D8961C" stroke-width="1.5"/>
-          <text x="386" y="228.8" text-anchor="middle" font-size="11" font-weight="700" fill="#5C3600">Teamwork</text>
+        <!-- =============================================================== -->
+        <!-- 5. L · I · T PILLS BELOW LEFT, MIDDLE, AND RIGHT DISTRICTS      -->
+        <!-- =============================================================== -->
+
+        <!-- L · Love (under Left District: x = 24..148) -->
+        <g id="pill-0" class="lay lit-pill">
+          <rect x="24" y="198" width="124" height="34" rx="17" fill="#FFF9E8" stroke="#D8961C" stroke-width="1.8"/>
+          <circle cx="42" cy="215" r="13" fill="#A8760A"/>
+          <text x="42" y="220.5" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="16.5" font-weight="700" fill="#FFFFFF">L</text>
+          <text x="98" y="219.8" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4D2E00">Love</text>
         </g>
 
-        <g id="basket-4" class="lay basket-cover is-on">
-          <path d="M 377 129 C 377 120, 395 120, 395 129" fill="none" stroke="#8C7355" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M 359 131 Q 386 125 413 131 L 421 204 L 351 204 Z" fill="url(#basket-weave-grad)" stroke="#7A644B" stroke-width="1.3" stroke-linejoin="round"/>
-          <path d="M 357 146 Q 386 142 415 146 M 355 162 Q 386 158 417 162 M 353 178 Q 386 174 419 178 M 352 192 Q 386 189 420 192" fill="none" stroke="#5E4C39" stroke-width="1.1"/>
-          <path d="M 368 129 L 362 203 M 380 128 L 377 203 M 392 128 L 395 203 M 404 129 L 410 203" fill="none" stroke="#524231" stroke-width="1"/>
-          <rect x="349" y="201" width="74" height="6" rx="3" fill="#4D3E2E" stroke="#8A7155" stroke-width="1.1"/>
-          <ellipse cx="386" cy="207.5" rx="17" ry="2" fill="#FFB938" opacity="0.52"/>
-          <rect x="352" y="154" width="68" height="26" rx="5.5" fill="#1B1815" stroke="#856E53" stroke-width="1.1"/>
-          <text x="386" y="170.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#F3E9DA">Isolated</text>
+        <!-- I · Integrity (under Middle District: x = 158..282) -->
+        <g id="pill-1" class="lay lit-pill">
+          <rect x="158" y="198" width="124" height="34" rx="17" fill="#FFF9E8" stroke="#D8961C" stroke-width="1.8"/>
+          <circle cx="176" cy="215" r="13" fill="#A8760A"/>
+          <text x="176" y="220.5" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="16.5" font-weight="700" fill="#FFFFFF">I</text>
+          <text x="234" y="219.8" text-anchor="middle" font-size="13.2" font-weight="700" fill="#4D2E00">Integrity</text>
         </g>
 
-        <!-- Active candle highlight rings (#focus-0 .. #focus-4) -->
+        <!-- T · Teamwork (under Right District: x = 292..416) -->
+        <g id="pill-2" class="lay lit-pill">
+          <rect x="292" y="198" width="124" height="34" rx="17" fill="#FFF9E8" stroke="#D8961C" stroke-width="1.8"/>
+          <circle cx="310" cy="215" r="13" fill="#A8760A"/>
+          <text x="310" y="220.5" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="16.5" font-weight="700" fill="#FFFFFF">T</text>
+          <text x="368" y="219.8" text-anchor="middle" font-size="12.8" font-weight="700" fill="#4D2E00">Teamwork</text>
+        </g>
+
+        <!-- Active pill highlight halos -->
         <g id="focus-0" class="lay">
-          <rect x="14" y="212" width="80" height="26" rx="8" fill="none" stroke="#FFE074" stroke-width="2.2"/>
+          <rect x="21" y="195" width="130" height="40" rx="20" fill="none" stroke="#FFE584" stroke-width="2.4"/>
         </g>
         <g id="focus-1" class="lay">
-          <rect x="97" y="212" width="80" height="26" rx="8" fill="none" stroke="#FFE074" stroke-width="2.2"/>
+          <rect x="155" y="195" width="130" height="40" rx="20" fill="none" stroke="#FFE584" stroke-width="2.4"/>
         </g>
         <g id="focus-2" class="lay">
-          <rect x="180" y="212" width="80" height="26" rx="8" fill="none" stroke="#FFE074" stroke-width="2.2"/>
-        </g>
-        <g id="focus-3" class="lay">
-          <rect x="263" y="212" width="80" height="26" rx="8" fill="none" stroke="#FFE074" stroke-width="2.2"/>
-        </g>
-        <g id="focus-4" class="lay">
-          <rect x="346" y="212" width="80" height="26" rx="8" fill="none" stroke="#FFE074" stroke-width="2.2"/>
-        </g>
-
-        <!-- Interactive Basket / Candle Hit Targets -->
-        <g id="win-hits">
-          <rect id="win-hit-0" class="win-hit" data-win="0" x="14" y="108" width="80" height="132" rx="8" role="button" tabindex="0" aria-pressed="false" aria-label="Selfish basket over L Loving candle"/>
-          <rect id="win-hit-1" class="win-hit" data-win="1" x="97" y="108" width="80" height="132" rx="8" role="button" tabindex="0" aria-pressed="false" aria-label="Dishonest basket over I Integrity candle"/>
-          <rect id="win-hit-2" class="win-hit" data-win="2" x="180" y="108" width="80" height="132" rx="8" role="button" tabindex="0" aria-pressed="false" aria-label="Complaining basket over G Grateful candle"/>
-          <rect id="win-hit-3" class="win-hit" data-win="3" x="263" y="108" width="80" height="132" rx="8" role="button" tabindex="0" aria-pressed="false" aria-label="Lazy basket over H Hardworking candle"/>
-          <rect id="win-hit-4" class="win-hit" data-win="4" x="346" y="108" width="80" height="132" rx="8" role="button" tabindex="0" aria-pressed="false" aria-label="Isolated basket over T Teamwork candle"/>
+          <rect x="289" y="195" width="130" height="40" rx="20" fill="none" stroke="#FFE584" stroke-width="2.4"/>
         </g>
       </svg>
     </div>
@@ -654,171 +643,148 @@
             <span class="verse-ref" id="card-ref">Matthew 5:14</span>
           </p>
         </div>
-        <p class="step-note" id="card-note">Your 2nd Space is waiting for your LIGHT. Touch any basket above to uncover the candle.</p>
+        <p class="step-note" id="card-note">Love, integrity, and teamwork are what a lit life looks like at work and school.</p>
       </div>
     </section>
 
-    <nav class="controls" aria-label="Basket controls">
-      <span class="touch-cue" id="touch-cue">Touch the baskets to spell LIGHT</span>
-      <button type="button" class="nav-btn" id="next-btn" disabled>Reset Baskets</button>
+    <nav class="controls" aria-label="Step navigation">
+      <button type="button" class="nav-btn" id="prev-btn" disabled>&larr; Back</button>
+      <div class="dots" id="dots-wrap" role="tablist" aria-label="Steps"></div>
+      <button type="button" class="nav-btn primary" id="next-btn">Begin &rarr;</button>
     </nav>
   </main>
 
   <script>
     (function () {
-      const INTRO_CARD = {
-        title: 'Go Be a Light',
-        verse: '"You are the light of the world. A city set on a hill cannot be hidden."',
-        ref: 'Matthew 5:14',
-        note: 'Your 2nd Space is waiting for your LIGHT. Touch any basket above to uncover the candle.'
-      };
-
-      const CANDLE_CARDS = [
+      const STEPS = [
         {
-          title: 'L - Loving',
-          verse: '"Let each of you look not only to his own interests, but also to the interests of others."',
-          ref: 'Philippians 2:4',
-          note: 'Selfish becomes loving. Love shows up as respect for everyone, from the boss to the new kid.'
+          title: 'Go Be a Light',
+          verse: '"You are the light of the world. A city set on a hill cannot be hidden."',
+          ref: 'Matthew 5:14',
+          note: 'Love, integrity, and teamwork are what a lit life looks like at work and school.',
+          nextLabel: 'Begin \u2192',
+          regionOpacity: 0,
+          on: []
+        },
+        {
+          title: 'L - Love',
+          verse: '"Blessed are the merciful, for they shall receive mercy."',
+          ref: 'Matthew 5:7',
+          note: 'You care for people who hurt: feeling what is broken around you (mourn), and staying patient, respectful, and quick to forgive (merciful).',
+          nextLabel: 'Next \u2192',
+          regionOpacity: 0.30,
+          on: ['glow-30', 'district-0', 'pill-0', 'focus-0']
         },
         {
           title: 'I - Integrity',
-          verse: '"Whoever walks in integrity walks securely, but he who makes his ways crooked will be found out."',
-          ref: 'Proverbs 10:9',
-          note: 'Dishonest becomes integrity: the same person when no one is watching, someone others can depend on.'
-        },
-        {
-          title: 'G - Grateful',
-          verse: '"Do all things without grumbling or disputing, that you may be blameless and innocent... among whom you shine as lights in the world,"',
-          ref: 'Philippians 2:14-15',
-          note: 'Complaining becomes grateful.'
-        },
-        {
-          title: 'H - Hardworking',
-          verse: '"Whatever you do, work heartily, as for the Lord and not for men,"',
-          ref: 'Colossians 3:23',
-          note: 'Lazy becomes hardworking.'
+          verse: '"Blessed are the pure in heart, for they shall see God."',
+          ref: 'Matthew 5:8',
+          note: 'You do right when it is hard: hungering for what is right, staying the same when no one is watching, and standing firm when it costs you.',
+          nextLabel: 'Next \u2192',
+          regionOpacity: 0.62,
+          on: ['glow-30', 'glow-60', 'district-0', 'district-1', 'pill-0', 'pill-1', 'focus-1']
         },
         {
           title: 'T - Teamwork',
-          verse: '"Two are better than one, because they have a good reward for their toil."',
-          ref: 'Ecclesiastes 4:9',
-          note: 'Isolated becomes teamwork: you help the people beside you succeed.'
+          verse: '"Blessed are the peacemakers, for they shall be called sons of God."',
+          ref: 'Matthew 5:9',
+          note: 'You have the humility that makes peace: knowing you need God (poor in spirit), using your strength for others (meek), and building the team up.',
+          nextLabel: 'Next \u2192',
+          regionOpacity: 1.0,
+          on: ['glow-30', 'glow-60', 'glow-100', 'district-0', 'district-1', 'district-2', 'wall-lit', 'pill-0', 'pill-1', 'pill-2', 'focus-2']
+        },
+        {
+          title: 'Let It Shine',
+          verse: '"In the same way, let your light shine before others, so that they may see your good works and give glory to your Father who is in heaven."',
+          ref: 'Matthew 5:16',
+          note: 'You do not light yourself. Jesus lit you. Now let it shine.',
+          nextLabel: 'Start Over \u21BA',
+          regionOpacity: 1.0,
+          on: ['glow-30', 'glow-60', 'glow-100', 'city-rays', 'district-0', 'district-1', 'district-2', 'wall-lit', 'pill-0', 'pill-1', 'pill-2']
         }
       ];
 
-      // City on a Hill visibility levels: barely visible (8%) at 0 candles, then +~20% per candle up to 100%
-      const ROOM_OPACITIES = [0.08, 0.26, 0.44, 0.63, 0.82, 1.0];
+      let current = 0;
 
-      let uncovered = [false, false, false, false, false];
-      let activeCandle = -1;
-
-      const shellEl = document.querySelector('.widget-shell');
       const cardContent = document.getElementById('card-content');
       const titleEl = document.getElementById('card-heading');
       const verseEl = document.getElementById('card-verse');
       const refEl = document.getElementById('card-ref');
       const noteEl = document.getElementById('card-note');
-      const resetBtn = document.getElementById('next-btn');
-      const touchCueEl = document.getElementById('touch-cue');
-      const houseRoomEl = document.getElementById('house-room');
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const dotsWrap = document.getElementById('dots-wrap');
+      const regionWarmEl = document.getElementById('region-warm');
+      const allLayers = [...document.querySelectorAll('.lay')];
 
-      function setLayerOn(id, isOn) {
-        const el = document.getElementById(id);
-        if (el) el.classList.toggle('is-on', Boolean(isOn));
-      }
-
-      function render() {
-        const litCount = uncovered.filter(Boolean).length;
-
-        // 1. Update baskets, candles, and active focus ring
-        for (let k = 0; k < 5; k++) {
-          const isLit = uncovered[k];
-          setLayerOn('basket-' + k, !isLit);
-          setLayerOn('lamp-lit-' + k, isLit);
-          setLayerOn('focus-' + k, isLit && activeCandle === k);
-
-          const hit = document.getElementById('win-hit-' + k);
-          if (hit) {
-            hit.setAttribute('aria-pressed', isLit ? 'true' : 'false');
-          }
-        }
-
-        // 2. Update the 5 City on a Hill brightness levels (+20% visibility per uncovered candle)
-        if (houseRoomEl) {
-          houseRoomEl.style.opacity = String(ROOM_OPACITIES[litCount]);
-        }
-        for (let g = 1; g <= 5; g++) {
-          setLayerOn('room-glow-' + g, litCount === g);
-        }
-
-        // 3. Update the teaching card
-        const card = activeCandle >= 0 && uncovered[activeCandle]
-          ? CANDLE_CARDS[activeCandle]
-          : INTRO_CARD;
-
-        titleEl.textContent = card.title;
-        verseEl.textContent = card.verse;
-        refEl.textContent = card.ref;
-        noteEl.textContent = card.note;
-
-        // 4. Update bottom cue & Reset Baskets button
-        resetBtn.disabled = litCount === 0;
-        if (touchCueEl) {
-          if (litCount === 0) {
-            touchCueEl.textContent = 'Touch the baskets to spell LIGHT';
-          } else if (litCount < 5) {
-            touchCueEl.textContent = (5 - litCount) + (5 - litCount === 1 ? ' basket left to uncover' : ' baskets left to uncover');
-          } else {
-            touchCueEl.textContent = 'LIGHT shining on the hill';
-          }
-        }
-      }
-
-      function handleBasketTouch(idx) {
-        if (!uncovered[idx]) {
-          uncovered[idx] = true;
-          activeCandle = idx;
-        } else if (activeCandle !== idx) {
-          activeCandle = idx;
-        } else {
-          uncovered[idx] = false;
-          const remaining = uncovered.findIndex(Boolean);
-          activeCandle = remaining;
-        }
-        render();
-      }
-
-      document.querySelectorAll('.win-hit').forEach(hit => {
-        const idx = parseInt(hit.getAttribute('data-win'), 10);
-        hit.addEventListener('click', () => handleBasketTouch(idx));
-        hit.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            handleBasketTouch(idx);
-          }
-        });
+      STEPS.forEach((s, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'dot-btn';
+        btn.setAttribute('aria-label', 'Step ' + (idx + 1) + ': ' + s.title);
+        const pip = document.createElement('span');
+        pip.className = 'dot-pip';
+        btn.appendChild(pip);
+        btn.addEventListener('click', () => goToStep(idx));
+        dotsWrap.appendChild(btn);
       });
 
-      resetBtn.addEventListener('click', () => {
-        uncovered = [false, false, false, false, false];
-        activeCandle = -1;
-        render();
+      function goToStep(idx) {
+        current = Math.max(0, Math.min(STEPS.length - 1, idx));
+        const s = STEPS[current];
+        const onSet = new Set(s.on);
+
+        allLayers.forEach(el => {
+          el.classList.toggle('is-on', onSet.has(el.id));
+        });
+
+        if (regionWarmEl) {
+          regionWarmEl.style.opacity = String(s.regionOpacity);
+        }
+
+        titleEl.textContent = s.title;
+        verseEl.textContent = s.verse;
+        refEl.textContent = s.ref;
+        noteEl.textContent = s.note;
+
+        prevBtn.disabled = current === 0;
+        nextBtn.textContent = s.nextLabel;
+
+        const dotBtns = dotsWrap.querySelectorAll('.dot-btn');
+        dotBtns.forEach((btn, i) => {
+          if (i === current) {
+            btn.setAttribute('aria-current', 'step');
+          } else {
+            btn.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      prevBtn.addEventListener('click', () => {
+        if (current > 0) goToStep(current - 1);
+      });
+
+      nextBtn.addEventListener('click', () => {
+        if (current < STEPS.length - 1) {
+          goToStep(current + 1);
+        } else {
+          goToStep(0);
+        }
       });
 
       function lockCardHeight() {
         cardContent.style.setProperty('--card-h', 'auto');
-        const allCards = [INTRO_CARD, ...CANDLE_CARDS];
         const savedTitle = titleEl.textContent;
         const savedVerse = verseEl.textContent;
         const savedRef = refEl.textContent;
         const savedNote = noteEl.textContent;
 
         let maxH = 0;
-        for (const c of allCards) {
-          titleEl.textContent = c.title;
-          verseEl.textContent = c.verse;
-          refEl.textContent = c.ref;
-          noteEl.textContent = c.note;
+        for (const s of STEPS) {
+          titleEl.textContent = s.title;
+          verseEl.textContent = s.verse;
+          refEl.textContent = s.ref;
+          noteEl.textContent = s.note;
           const h = Math.ceil(cardContent.getBoundingClientRect().height);
           if (h > maxH) maxH = h;
         }
@@ -832,20 +798,6 @@
         }
       }
 
-      if (shellEl) {
-        shellEl.addEventListener('contentvisibilityautostatechange', (e) => {
-          shellEl.classList.toggle('is-offscreen', Boolean(e.skipped));
-        });
-        if ('IntersectionObserver' in window) {
-          const io = new IntersectionObserver((entries) => {
-            for (const entry of entries) {
-              shellEl.classList.toggle('is-offscreen', !entry.isIntersecting);
-            }
-          });
-          io.observe(shellEl);
-        }
-      }
-
       let resizeTimer = null;
       window.addEventListener('resize', () => {
         clearTimeout(resizeTimer);
@@ -853,7 +805,7 @@
       });
 
       lockCardHeight();
-      render();
+      goToStep(0);
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(lockCardHeight);
       }
