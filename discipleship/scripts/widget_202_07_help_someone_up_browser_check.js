@@ -100,6 +100,10 @@ function createServer() {
     }));
     assert('direct ' + width + 'px header & 5 dots', d0.h1 === 'Help Someone Up' && d0.tag === '202-07' && d0.dots === 5);
     assert('direct ' + width + 'px no overflow & no Tap Begin', !d0.overflow && !/tap begin/i.test(d0.text));
+    const words = await page.evaluate(() => Array.from(document.querySelectorAll('.word-rest')).map((w) => w.textContent.trim()));
+    assert('direct ' + width + 'px rungs spell TIME, TALENTS, TREASURE in full', words.join(',') === 'TIME,TALENTS,TREASURE', words.join(','));
+    const cardText = await page.evaluate(() => Array.from(document.querySelectorAll('.step-card')).map((c) => c.textContent).join(' '));
+    assert('direct ' + width + 'px card copy avoids "down to" phrasing', !/\bdown to\b|\bwalk down\b|\bcame down\b/i.test(cardText));
 
     for (let i = 0; i < 4; i++) {
       await page.locator('#next-btn').click();
@@ -120,7 +124,7 @@ function createServer() {
 
   // 2. Embedded in #202-7 across all 6 width/motion cases
   const expectedTitles = [
-    'Jesus Came Down First',
+    'Jesus Gave First',
     'Give Your Time',
     'Use Your Talents',
     'Share Your Treasure',
