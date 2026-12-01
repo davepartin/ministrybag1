@@ -330,7 +330,7 @@
           heading: 'The Greatest Commandment',
           verse: '"On these two commandments depend all the Law and the Prophets."',
           ref: 'Matthew 22:40',
-          note: 'Growing Together began with this picture. Watch it come together one last time.',
+          note: 'Growing Together began with this picture. It comes together one last time.',
           accent: COLORS.ink,
           accentDark: COLORS.ink,
           draw: {},

@@ -304,10 +304,10 @@ svg .person.thumb .arm-rest{display:none}
     stage.setAttribute('aria-label', s[5]);
     document.getElementById('title').textContent = s[0];
     document.getElementById('description').innerHTML = s[1];
-    document.getElementById('count').textContent = (current + 1) + ' / ' + slides.length;
+    document.getElementById('count').textContent = current === 0 ? 'Start' : ('Step ' + current + ' of ' + (slides.length - 1));
     Array.prototype.forEach.call(progress.children, function (d, j) { d.classList.toggle('on', j <= current); });
     document.getElementById('prev').disabled = current === 0;
-    document.getElementById('next').textContent = current === slides.length - 1 ? 'See it again' : 'Next →';
+    document.getElementById('next').textContent = current === 0 ? 'Begin →' : (current === slides.length - 1 ? '↻ Start Over' : 'Next →');
   }
 
   // Keep the widget the same height on every slide, so the lesson below never shifts.

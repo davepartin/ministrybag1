@@ -105,11 +105,13 @@ function assert(name, condition, detail) {
             var encourageIndex = seen.indexOf('Encourage');
             assert('390: Send comes after Encourage', sendIndex === encourageIndex + 1, JSON.stringify({ encourageIndex: encourageIndex, sendIndex: sendIndex }));
             var nextLabel = await iframe.locator('#next').textContent();
-            assert('390: last frame offers See it again', nextLabel.indexOf('See it again') !== -1, nextLabel);
+            var countLabel = await iframe.locator('#count').textContent();
+            assert('390: last frame offers Start Over and counts Step 7 of 7', nextLabel.indexOf('Start Over') !== -1 && countLabel === 'Step 7 of 7', nextLabel + ' | ' + countLabel);
             await iframe.locator('#next').click();
             await page.waitForTimeout(200);
             var restarted = await iframe.locator('#title').textContent();
-            assert('390: See it again returns to Making Space', restarted === 'Making Space', restarted);
+            assert('390: Start Over returns to Making Space', restarted === 'Making Space', restarted);
+            assert('390: first frame offers Begin and reads Start', (await iframe.locator('#next').textContent()).indexOf('Begin') !== -1 && (await iframe.locator('#count').textContent()) === 'Start');
 
             await page.fill('#question-203-203-08-spoke', 'SYN SPACES plan\nsecond line');
             await page.fill('#question-203-203-08-step', 'SYN step');
