@@ -4,6 +4,8 @@ This file maps every lesson in the 200 and 301 series to its primary research so
 Each lesson has its own `[lesson-id]_research.md` file in this folder.
 Add quotes, notes, book excerpts, and BFM references directly to those files.
 
+Start with [301 leadership research and practice designs](301/README.md) when preparing a new 301 lesson. The earlier research notes remain linked from each design.
+
 Growing Together Lesson Arc
 
 
