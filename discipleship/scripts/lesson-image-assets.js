@@ -1580,7 +1580,7 @@
     "images/creation1.jpg": {
         "width": 1360,
         "height": 768,
-        "sourceHash": "45933821ffbc39ec0d6eaeede543fc2043c5b0d7c98a85c55eb8bb1cfd25dc52",
+        "sourceHash": "7e885ba9415173c1a313c779778009d907bc696dc3f7d3590c9fce48beb864ed",
         "variants": [
             {
                 "src": "images/optimized/creation1-640.webp",

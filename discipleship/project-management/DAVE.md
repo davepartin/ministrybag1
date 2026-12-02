@@ -217,6 +217,7 @@ DAVE-001's former request to review the initial 202-08/09 drafts is superseded b
 | 2026-12-01 | Dave's final pass on all 37 lessons (101, 201, 202, 203) began. He gives before/after lines; agents apply his wording exactly. 201-01, 201-02 and 201-03 are approved 2026-12-01 after his final pass (PR #419). | logs/2026-12-01-PARTS-201-01-03-claude.md; PLAN.md, Dave's final pass |
 | 2026-12-01 | 201-04 approved 2026-12-01 after Dave's final pass (PR #421). | logs/2026-12-01-PARTS-201-04-claude.md; PLAN.md, Dave's final pass |
 | 2026-12-01 | 201-05 approved 2026-12-01 after Dave's final pass (PR #422; replaces the 2026-11-14 approval). New 5.1 and 5.3 use new IDs; the old two are retired so earlier answers are kept. Description, review and practice still use the bookshelf ("shelf") picture; Dave did not change them. | logs/2026-12-01-PARTS-201-05-claude.md; PLAN.md, Dave's final pass |
+| 2026-12-02 | 201-06 approved 2026-12-02 after Claude's rework and Dave's final pass. Creation story first; Emmaus in two verses; the four movements; the prodigal son; a four-sentence personal story. Dave approved the first picture frame with the empty tomb painted out (creation1.jpg); the tomb stays in the Restoration frame. | logs/2026-12-01-REWORK-201-06-claude.md; PLAN.md, Dave's final pass |
 
 Agreement to direction authorizes the work. It does not record theological approval of text Dave has not yet seen. Agents should not ask again for permission to perform the ordinary tasks already listed in the plan.
 

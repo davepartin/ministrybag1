@@ -189,7 +189,7 @@ Optional `imageDissolveOnEntry: true` on a two-layer image starts at 100% B&W wh
 | 201-03 | The Pillar in the Wilderness | B&W -> Color | `pillar-fire-bw.png` -> `pillar-fire-color.png` | Live (`touchNext: true`) |
 | 201-04 | The Sower and the Soil | B&W -> Color | `soils-bw.jpeg` -> `soils-color.jpg` | Live (`touchNext: true`) |
 | 201-05 | The Longest Song | **2-Frame Sequence** | `201-05-story-seq-1.jpg`, `201-05-story-seq-2.jpg` (stops `[0, 0.4]`) | Live (`touchNext: true`) |
-| 201-06 | The Road to Emmaus | **4-Frame Sequence** | `creation1.jpg` .. `creation4.jpg` (stops `[0, 0.25, 0.4, 0.65]`) | Live sequence |
+| 201-06 | In the Beginning (four movements) | **4-Frame Sequence** | `creation1.jpg` .. `creation4.jpg` (stops `[0, 0.25, 0.4, 0.65]`); 2026-12-01 empty tomb painted out of frame 1 (Creation) at Dave's request, the tomb now appears only in frame 4 (Restoration) | Live sequence |
 | 201-07 | Philip and the Ethiopian | B&W -> Color | `philip-eunich-bw2.png` -> `philip-eunich-color2.png` | `touchNext: true`, `imageDissolveOnEntry: true` |
 | 201-08 | The Unmerciful Servant | B&W -> Color | `kings-mercy.jpg` -> `kings-mercy-color.jpg` | `touchNext: true`, `frame: true`, `imageDissolveOnEntry: true` |
 | 201-09 | The Vine and the Branches | **4-Frame Sequence** | `vine-branches-seq-1.jpg` .. `4.jpg` (stops `[0, 0.18, 0.34, 0.5]`) | Live (`touchNext: true`) |
