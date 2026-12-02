@@ -2,7 +2,7 @@
   "id": "7",
   "version": "v03",
   "title": "Lesson 7: How to Study the Bible",
-  "description": "You have the framework and you know the story. Now it is time to learn the skill. This lesson teaches the OIA method, Observe, Interpret, Apply, and then puts you to work with your Bible open to Psalm 23.",
+  "description": "You have the framework and you know the story. Now comes the skill: Observe, Interpret, Apply. You will practice it on Psalm 23 and learn to sit beside someone else, the way Philip did, and help them read it too.",
   "contents": [
     {
       "label": "Story",
@@ -23,11 +23,7 @@
   "blocks": [
     {
       "type": "text",
-      "text": "In Lesson 5 you got the <strong>framework</strong> of the Bible's library. In Lesson 6 you followed its one <strong>story</strong>, with Jesus at the center. This lesson hands you the <strong>skill</strong> to dig into any passage on your own."
-    },
-    {
-      "type": "text",
-      "text": "Back in the Starting course, you learned the Three Discovery Questions: What does this passage tell me about God? What does it tell me about people? What is it calling me to do or believe? Keep using them every day. Today you will add a deeper tool to go with them."
+      "text": "The last two lessons gave you the <strong>framework</strong> of the Bible's library and its one <strong>story</strong>, with Jesus at the center. This lesson gives you the <strong>skill</strong> to dig into any passage on your own."
     },
     {
       "type": "image",
@@ -41,11 +37,11 @@
     {
       "type": "parable",
       "title": "Philip and the Ethiopian",
-      "text": "In Acts 8, an Ethiopian official was riding home from Jerusalem. He was an important man, a court treasurer, and he had traveled a long way to worship God. Now on the dusty road home he had the scroll of Isaiah unrolled in front of him, reading aloud, hungry for truth but unable to make sense of what he saw. God sent Philip running to the side of the chariot with one simple question:<br><br><em>\"So Philip ran to him and heard him reading Isaiah the prophet and asked, 'Do you understand what you are reading?' And he said, 'How can I, unless someone guides me?'\" (Acts 8:30-31)</em><br><br>Philip climbed in, sat beside him, and helped him see what was already on the page. He did not add to Scripture. He showed the man how to read it. The passage was about a lamb led to the slaughter, and <em>\"beginning with this Scripture he told him the good news about Jesus\" (Acts 8:35).</em><br><br>That is what Bible study is. It is not reading faster or reading more. It is learning to see what is there, understand what it means, and let it shape how you live."
+      "text": "In Acts 8, an official from Ethiopia was riding home from Jerusalem, where he had gone to worship God. On the road he was reading the prophet Isaiah aloud, hungry for truth but unable to make sense of it. God sent Philip running to the side of the chariot.<br><br><em>\"So Philip ran to him and heard him reading Isaiah the prophet and asked, 'Do you understand what you are reading?' And he said, 'How can I, unless someone guides me?'\" (Acts 8:30-31)</em><br><br>Philip climbed in, sat beside him, and helped him see what was already on the page. The passage was about a lamb led to the slaughter, and <em>\"beginning with this Scripture he told him the good news about Jesus\" (Acts 8:35).</em>"
     },
     {
       "type": "text",
-      "text": "God started that conversation. He sent Philip running to a man who wanted to understand. God is not hiding His Word from you, and Bible study is not a test you pass to earn His approval. It is how you hear the voice of the One who already came looking for you. And if you belong to Jesus, the Holy Spirit who inspired Scripture lives in you to help you understand it (1 Corinthians 2:12)."
+      "text": "God started that conversation, and He is not hiding His Word from you. Bible study is not a test you pass. It is how you hear the voice of the One who came looking for you, and if you belong to Jesus, the Holy Spirit lives in you to help you understand it (1 Corinthians 2:12). <strong>Bible study is learning to see what is there, understand what it means, and let it shape how you live.</strong>"
     },
     {
       "type": "heading",
@@ -54,7 +50,47 @@
     },
     {
       "type": "text",
-      "text": "Faithful Bible students have used this method for generations. It is called OIA, and it is three questions asked in order. What does the text say? What did it mean? How should it shape my life? The order matters. Most people jump straight to application, but the richest application comes after the honest work of observing and interpreting."
+      "text": "You already know the Three Discovery Questions from the Starting course. OIA takes you one step deeper with three questions, asked in order. Most people jump straight to the last one, but the best application comes after you have looked closely and understood."
+    },
+    {
+      "type": "text",
+      "text": "<strong>Observe: What does it say?</strong> Start with what is on the page. Who is speaking? What is happening? What words repeat? Do not explain it yet. Just look."
+    },
+    {
+      "type": "text",
+      "text": "<strong>Interpret: What did it mean?</strong> Ask what the author meant to the first readers, because a passage cannot mean today what it never meant then. Read what comes right before and right after. Let the Bible interpret the Bible, because the clearest explanation of a passage is often somewhere else in Scripture."
+    },
+    {
+      "type": "text",
+      "text": "<strong>Apply: How should it shape my life?</strong> Start with what to believe before what to do. Look for a promise to trust, a sin to confess, a command to obey, or an example to follow. Obedience is your response to God's grace, never a way to earn it."
+    },
+    {
+      "type": "verse",
+      "reference": "2 Timothy 2:15",
+      "text": "Do your best to present yourself to God as one approved, a worker who has no need to be ashamed, rightly handling the word of truth."
+    },
+    {
+      "type": "text",
+      "text": "Good Bible study takes effort, but it is the effort of a child who wants to know a Father, not a hired hand working for a wage."
+    },
+    {
+      "type": "question",
+      "id": "201-07-1",
+      "text": "7.1 - Which of the three steps do you tend to skip?",
+      "height": "tall"
+    },
+    {
+      "type": "heading",
+      "text": "Practice: Psalm 23"
+    },
+    {
+      "type": "text",
+      "text": "Now it is your turn. Here is the whole psalm."
+    },
+    {
+      "type": "verse",
+      "reference": "Psalm 23",
+      "text": "The LORD is my shepherd; I shall not want. He makes me lie down in green pastures. He leads me beside still waters. He restores my soul. He leads me in paths of righteousness for his name's sake. Even though I walk through the valley of the shadow of death, I will fear no evil, for you are with me; your rod and your staff, they comfort me. You prepare a table before me in the presence of my enemies; you anoint my head with oil; my cup overflows. Surely goodness and mercy shall follow me all the days of my life, and I shall dwell in the house of the LORD forever."
     },
     {
       "type": "text",
@@ -69,63 +105,7 @@
     },
     {
       "type": "subheading",
-      "text": "Observe: What Does It Say?"
-    },
-    {
-      "type": "text",
-      "text": "Start with what is on the page. Who is speaking? What is happening? What words repeat? What surprises you? Do not interpret yet. The last two lessons help here: know what kind of book you are reading, and where the passage sits in the Bible's story."
-    },
-    {
-      "type": "subheading",
-      "text": "Interpret: What Did It Mean?"
-    },
-    {
-      "type": "text",
-      "text": "A passage cannot mean today what it never meant to its first readers. So ask what the author was saying to them, and how the passage fits its chapter, its book, and the story that leads to Jesus. One simple rule helps more than any other: read what comes right before and right after the verse. Let the Bible interpret the Bible. Often the clearest explanation of a passage is somewhere else in Scripture."
-    },
-    {
-      "type": "subheading",
-      "text": "Apply: How Should It Shape My Life?"
-    },
-    {
-      "type": "text",
-      "text": "Now ask how this truth reshapes the way you live. Start with what to believe before what to do. Is there a promise to trust, a sin to confess, a command to obey, or an example to follow? Obedience is your response to God's grace, never your way of earning it."
-    },
-    {
-      "type": "verse",
-      "reference": "2 Timothy 2:15",
-      "text": "Do your best to present yourself to God as one approved, a worker who has no need to be ashamed, rightly handling the word of truth."
-    },
-    {
-      "type": "text",
-      "text": "Paul uses the word \"worker.\" Good Bible study takes effort, but it is the effort of a child who wants to know a Father, not a hired hand working for a wage. When you rightly handle the Word of truth, the Bible stops being a confusing book you feel guilty about and becomes a living conversation with the God who loves you."
-    },
-    {
-      "type": "question",
-      "id": "201-07-1",
-      "text": "7.1 - Which of the three steps do you tend to skip?",
-      "height": "tall"
-    },
-    {
-      "type": "heading",
-      "text": "Practice: Psalm 23"
-    },
-    {
-      "type": "text",
-      "text": "Now it is your turn. Here is the whole psalm. Walk through it with OIA."
-    },
-    {
-      "type": "verse",
-      "reference": "Psalm 23",
-      "text": "The LORD is my shepherd; I shall not want. He makes me lie down in green pastures. He leads me beside still waters. He restores my soul. He leads me in paths of righteousness for his name's sake. Even though I walk through the valley of the shadow of death, I will fear no evil, for you are with me; your rod and your staff, they comfort me. You prepare a table before me in the presence of my enemies; you anoint my head with oil; my cup overflows. Surely goodness and mercy shall follow me all the days of my life, and I shall dwell in the house of the LORD forever."
-    },
-    {
-      "type": "subheading",
       "text": "Observe"
-    },
-    {
-      "type": "text",
-      "text": "David wrote this psalm around 1000 BC. Before he was king, he was a shepherd who led his sheep to food and water and fought off a lion and a bear to protect them (1 Samuel 17:34-35). He knew what sheep need, and how helpless they are on their own."
     },
     {
       "type": "question",
@@ -148,7 +128,7 @@
     },
     {
       "type": "text",
-      "text": "David's shepherd risked his life for the sheep. Jesus went further and gave His life for them. Remember the Ethiopian, reading about a lamb led to the slaughter? Philip told him that Lamb was Jesus. The Good Shepherd became the Lamb, for you."
+      "text": "David's shepherd risked his life for the sheep. Jesus gave His life for them. Remember the Ethiopian, reading about a lamb led to the slaughter? Philip told him that Lamb was Jesus. <strong>The Good Shepherd became the Lamb, for you.</strong>"
     },
     {
       "type": "question",
@@ -168,7 +148,7 @@
     },
     {
       "type": "text",
-      "text": "You just studied the Bible. You observed what was on the page, interpreted what it meant, and applied it to your life. That is not something only pastors and scholars can do. It is a skill you now have for any passage, any day, for the rest of your life."
+      "text": "You just studied the Bible. That is not only for pastors and scholars. It is a skill you now have for any passage, for the rest of your life."
     },
     {
       "type": "heading",
@@ -176,7 +156,7 @@
     },
     {
       "type": "text",
-      "text": "Everything in these three lessons is transferable: the framework, the story, and the skill. Remember the Ethiopian? He needed a Philip, someone willing to sit beside him and say, \"Let me show you what I have learned about reading this book.\" Someday soon, someone in your life will need that from you. And when that day comes, you will be ready."
+      "text": "The framework, the story, and the skill are all meant to be passed on. The Ethiopian needed a Philip, someone willing to sit beside him and help him read. Someday soon, someone in your life will need that from you. <strong>What you receive, you give away.</strong>"
     },
     {
       "type": "heading",
@@ -184,7 +164,7 @@
     },
     {
       "type": "text",
-      "text": "Pick a short passage this week and walk through it with OIA on your own. A few verses are enough. Try Luke 15:1-7, where Jesus tells of a shepherd who leaves the ninety-nine to find one lost sheep, or choose your own. Open your Bible and see what God shows you."
+      "text": "Walk a short passage through OIA on your own this week. Try Luke 15:1-7, where Jesus tells of a shepherd who leaves the ninety-nine to find one lost sheep. If you can, do it beside a friend, the way Philip did."
     },
     {
       "type": "heading",
@@ -192,11 +172,11 @@
     },
     {
       "type": "text",
-      "text": "You now have the framework, the story, and the skill. Like the Ethiopian, you do not read alone. God sends guides, gives His Spirit, and points every page to Jesus. <strong>Bible study is learning to see what is there, understand what it means, and let it shape how you live.</strong>"
+      "text": "Like the Ethiopian, you do not read alone. God gives His Spirit and points every page to Jesus. <strong>Bible study is learning to see what is there, understand what it means, and let it shape how you live.</strong>"
     },
     {
       "type": "text",
-      "text": "You also have two tools that work together. The Three Discovery Questions from the Starting course are your daily bread, simple enough to use every time you read. OIA is your weekly feast, for when you want to dig into a passage with care. Use both, and the Word of God will come alive in your hands."
+      "text": "You now have two tools that work together. The Three Discovery Questions are your daily bread, simple enough to use every time you read. OIA is for when you want to dig into a passage with care."
     },
     {
       "type": "text",
