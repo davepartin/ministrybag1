@@ -49,20 +49,29 @@ const seed = {
         await page.evaluate(() => document.fonts.ready);
         const appsLink = page.locator('#home-growing-apps-link');
         check(await page.locator('#home-view').isVisible(), 'home opens normally');
-        check((await appsLink.textContent()).trim() === 'Your Growing Apps', 'home apps button label');
+        check((await appsLink.textContent()).trim() === 'Growing Apps', 'home apps tile label');
         const layout = await appsLink.evaluate(el => {
-            const a = el.getBoundingClientRect(), prior = el.previousElementSibling, b = prior.getBoundingClientRect();
-            return { title: prior.textContent.trim(), width: Math.abs(a.width - b.width), height: Math.abs(a.height - b.height), gap: a.top - b.bottom, minimum: a.height };
+            const b = el.getBoundingClientRect();
+            const prev = el.previousElementSibling.getBoundingClientRect();
+            const next = el.nextElementSibling.getBoundingClientRect();
+            return {
+                prevTitle: el.previousElementSibling.textContent.trim(),
+                nextTitle: el.nextElementSibling.textContent.trim(),
+                sameRow: Math.abs(prev.top - b.top) < 2 && Math.abs(b.top - next.top) < 2,
+                equalWidth: Math.abs(prev.width - b.width) < 2 && Math.abs(b.width - next.width) < 2,
+                gap: b.left - prev.right,
+                minimum: Math.min(prev.height, b.height, next.height)
+            };
         });
-        check(layout.title === 'Browse All Lessons', 'renamed browse button immediately precedes apps');
-        check(layout.width < 1 && layout.height < 1 && layout.gap >= 8 && layout.minimum >= 44, 'two matching full-width accessible buttons');
+        check(layout.prevTitle === 'All Lessons' && layout.nextTitle === 'About', 'three-up home utility dock labels');
+        check(layout.sameRow && layout.equalWidth && layout.gap >= 6 && layout.minimum >= 44, 'three equal accessible tiles on one row');
         check(await appsLink.evaluate(el => el.href) === hub.href, 'home apps button links to standalone same-site hub');
         check(await page.locator('#home-view #daily-prayers-app-link').count() === 0, 'app list removed from home');
         await intact(page);
         await appsLink.scrollIntoViewIfNeeded();
         if (SHOTS) await page.screenshot({ path: `${SHOTS}/home-controls-${job.width}-${job.reducedMotion || 'normal'}.png` });
         await appsLink.focus(); await appsLink.press('Enter');
-        await page.locator('.apps-hub h1').waitFor();
+        await page.locator('.hub-header h1').waitFor();
         await page.evaluate(() => document.fonts.ready);
         check((await page.locator('h1').textContent()).trim() === 'Your Growing Apps', 'dedicated apps-page heading');
         check(new URL(page.url()).pathname === hub.pathname, 'hub is a separate page');
@@ -71,21 +80,32 @@ const seed = {
         const appLink = page.locator('#daily-prayers-app-link');
         check((await appLink.textContent()).trim().startsWith('Your Daily Prayers'), 'personal app button label');
         check(await appLink.evaluate(el => el.href) === app.href, 'app opens on this site');
-        check(await appLink.evaluate(el => Math.abs(el.getBoundingClientRect().width - el.parentElement.clientWidth) < 1 && el.getBoundingClientRect().height >= 44), 'app button fills page width and keeps a large touch target');
+        const tileLayout = await page.evaluate(() => {
+            const tiles = Array.from(document.querySelectorAll('.app-button')).map(el => ({
+                rect: el.getBoundingClientRect(),
+                img: el.querySelector('img')
+            }));
+            const imgsLoaded = tiles.every(t => t.img && t.img.complete && t.img.naturalWidth === 300 && t.img.naturalHeight === 450);
+            const sameRow = tiles.every(t => Math.abs(t.rect.top - tiles[0].rect.top) < 2);
+            const equalWidth = tiles.every(t => Math.abs(t.rect.width - tiles[0].rect.width) < 2);
+            const minSize = Math.min(...tiles.map(t => Math.min(t.rect.width, t.rect.height)));
+            return { imgsLoaded, sameRow, equalWidth, minSize };
+        });
+        check(tileLayout.imgsLoaded && tileLayout.sameRow && tileLayout.equalWidth && tileLayout.minSize >= 44, 'three matching 2:3 MinistryBag app buttons load in one row');
         check(await page.locator('.ministry-link img').evaluate(el => el.complete && el.naturalWidth > 0), 'shared MinistryBag logo loads');
         check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'hub has no horizontal overflow');
         if (SHOTS) await page.screenshot({ path: `${SHOTS}/apps-page-${job.width}-${job.reducedMotion || 'normal'}.png` });
-        // Test six rows without adding fake apps to the shipped page.
+        // Test six tiles (two rows of 3) fit on one screen without adding fake apps to the shipped page.
         const fit = await page.evaluate(() => {
             const original = document.querySelector('.app-button');
             for (let i = original.parentElement.children.length + 1; i <= 6; i++) {
-                const row = original.cloneNode(true); row.removeAttribute('id'); row.dataset.fitSample = 'true'; row.querySelector('span').textContent = 'Example App ' + i; original.parentElement.appendChild(row);
+                const tile = original.cloneNode(true); tile.removeAttribute('id'); tile.dataset.fitSample = 'true'; original.parentElement.appendChild(tile);
             }
             const fits = document.documentElement.scrollHeight <= innerHeight + 1;
             document.querySelectorAll('[data-fit-sample]').forEach(el => el.remove());
             return fits;
         });
-        check(fit, 'six compact app buttons fit on one screen');
+        check(fit, 'six app tiles fit cleanly on one screen');
         await appLink.click();
         await page.locator('#read-view').waitFor({ state: 'visible' });
         check(new URL(page.url()).origin === main.origin && new URL(page.url()).pathname === app.pathname, 'hub opens local companion');
@@ -94,8 +114,7 @@ const seed = {
         check(await page.locator('#lesson-link').evaluate(el => el.href) === main.href + '#101-3', 'related lesson stays on this site');
         check(await page.locator('#growing-apps-link').evaluate(el => el.href) === hub.href, 'app returns to standalone hub');
         await intact(page);
-        await page.locator('#copy-tools summary').click();
-        check(await page.locator('#ministrybag-move').isVisible(), 'migration instructions remain available');
+        check(await page.locator('#copy-tools,#save-status,#restore-dialog').count() === 0, 'legacy backup disclosure removed from Daily Prayers');
         await page.locator('#lesson-link').click();
         await page.locator('#session-3.active').waitFor();
         for (const q of questions) check(await page.locator('#question-101-' + q.id).inputValue() === JSON.parse(seed.answers)['question-101-' + q.id], 'saved lesson answer restores: ' + q.id);
@@ -107,10 +126,10 @@ const seed = {
         check(new URL(popup.url()).origin === main.origin && new URL(popup.url()).pathname === app.pathname, 'lesson opens local companion');
         await intact(popup);
         await popup.locator('#growing-apps-link').click();
-        await popup.locator('.apps-hub h1').waitFor();
+        await popup.locator('.hub-header h1').waitFor();
         check((await popup.locator('h1').textContent()).trim() === 'Your Growing Apps', 'app return opens hub');
-        await popup.locator('.breadcrumb a').click(); await popup.locator('#home-view').waitFor({ state: 'visible' });
-        check((await popup.locator('#home-growing-apps-link').textContent()).trim() === 'Your Growing Apps', 'hub returns to courses');
+        await popup.locator('#hub-back-link').click(); await popup.locator('#home-view').waitFor({ state: 'visible' });
+        check((await popup.locator('#home-growing-apps-link').textContent()).trim() === 'Growing Apps', 'hub returns to courses');
         await intact(popup);
         await popup.locator('#home-growing-apps-link').click();
         await popup.locator('#weekly-connection-app-link').click();
@@ -129,7 +148,7 @@ const seed = {
         check(new URL(weeklyPage.url()).origin === main.origin, 'lesson opens same-origin Weekly Connection Time');
         await intact(weeklyPage);
         await weeklyPage.locator('#growing-apps-link').click();
-        await weeklyPage.locator('.apps-hub h1').waitFor();
+        await weeklyPage.locator('.hub-header h1').waitFor();
         check(await weeklyPage.locator('.app-button').count()===3, 'weekly companion returns to all three apps');
         await intact(weeklyPage);
         await weeklyPage.locator('#heart52-app-link').click();
