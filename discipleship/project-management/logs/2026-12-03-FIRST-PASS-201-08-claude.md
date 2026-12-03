@@ -14,7 +14,7 @@ Changes (data/201-08.json):
 4. Box "Four Words to Remember" (Mercy, Justified, Righteous, Grace in one line each, matching the widget) before the widget; "Walking Through the Cycle" and its four long paragraphs replaced by one paragraph on justified versus righteous (Romans 5:1 kept) and one on the cycle turning, ending "What you receive, you give away." (Ephesians 4:32 kept).
 5. 8.2 (same id): "Which of the four words means the most to you right now, and why?"
 6. The Mercy That Moves Through You: shortened, the king's question quoted in full (Matthew 18:33).
-7. New 8.3 (201-08-debt): "Is there someone whose debt you are still trying to collect? What would it look like to hand it to God?" Old 8.3 (201-08-3) becomes 8.4, same wording.
+7. New 8.3 (201-08-debt), Dave's wording: "What is a situation where you are struggling to forgive?" Old 8.3 (201-08-3) becomes 8.4, same wording.
 8. New This Week's Practice: thank God for one forgiven debt each morning and hand the 8.3 debt to Him again.
 9. Review restates the four words and ends "What you receive, you give away."
 Also: description; curriculum-toc summary; widget grace-diagram.html: "Receive Grace, Give Grace" (was "We Get and Give Grace"), "See the whole picture" (was "Show whole diagram"), "Start Over" (was "Restart"). About 990 to 860 words.
