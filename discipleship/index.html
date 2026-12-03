@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Raleway:wght@700;800&family=Forum&family=Roboto:wght@500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Roboto:wght@500&display=swap"
         rel="stylesheet">
     <style>
         /* ============================================
@@ -162,24 +162,19 @@
         }
 
         .home-title {
-            font-family: 'Forum', Georgia, serif;
-            font-size: 1.85rem;
-            font-weight: 400;
-            letter-spacing: 0.06em;
-            color: var(--text-primary);
-            margin: 0 0 2px 0;
-            padding-top: 20px;
-            line-height: 1.2;
+            padding-top: 18px;
         }
 
-        .home-title-series {
-            font-family: 'Raleway', sans-serif;
-            font-size: 0.68rem;
-            font-weight: 300;
-            letter-spacing: 0.36em;
-            color: var(--text-secondary);
-            text-transform: uppercase;
-            margin: 0 0 4px 0;
+        .home-title img {
+            display: block;
+            width: 288px;
+            max-width: 63%;
+            height: auto;
+            margin: 0 auto;
+            /* Trim the transparent padding underneath the lettering in the layout. */
+            aspect-ratio: 1158 / 196;
+            object-fit: cover;
+            object-position: center top;
         }
 
         .home-logo {
@@ -3700,12 +3695,14 @@
         <div class="home-view" id="home-view">
             <div class="home-header">
                 <button type="button" class="home-signin-top" id="home-signin-top" hidden>Sign in</button>
-                <h1 class="home-title">Growing Together</h1>
-                <p class="home-title-series">Discipleship Series</p>
+                <h1 class="home-title">
+                    <img src="images/brand/growingtogether-logo-Caps-1.png" width="1158" height="332"
+                        alt="Growing Together Discipleship Series" decoding="async">
+                </h1>
                 <img src="images/optimized/3-circles-coral-640.webp"
                     srcset="images/optimized/3-circles-coral-640.webp 640w, images/optimized/3-circles-coral-1216.webp 1216w"
                     sizes="(max-width: 640px) 88vw, 564px" width="1216" height="454" decoding="async"
-                    alt="Growing Together Discipleship Series" class="home-logo"
+                    alt="Starting, Growing, and Leading in Discipleship" class="home-logo"
                     onerror="this.style.display='none'">
                 <div class="home-tagline">
                     <p class="home-tagline-verse">
