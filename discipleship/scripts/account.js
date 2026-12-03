@@ -38,7 +38,6 @@ const PUSH_DELAY_MS = 1500;
 const SCOPE_TEXT = {
     signedOut: 'Sign in to keep your answers on all your devices.',
     connecting: 'Connecting to your account.',
-    synced: 'Your answers save to your account and show on every device where you sign in.',
     deviceOnly: 'Your answers save on this device.',
     problem: 'Could not reach your account just now. Your answers are still saved on this device.'
 };
@@ -171,7 +170,10 @@ function renderSignedIn(user) {
 }
 
 function showScope(text) {
-    if (home.scope) home.scope.textContent = text;
+    if (home.scope) {
+        home.scope.textContent = text;
+        home.scope.hidden = !text;
+    }
 }
 
 function canSync() {
@@ -221,7 +223,7 @@ function startSync(uid) {
             seen.add(storeId);
             if (seen.size === storeIds.length) {
                 tracker.setLastUid(uid);
-                showScope(SCOPE_TEXT.synced);
+                showScope('');
             }
         }, onSyncProblem);
         unsubscribers.push(unsubscribe);
