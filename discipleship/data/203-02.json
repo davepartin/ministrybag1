@@ -60,7 +60,7 @@
       "type": "image",
       "src": "images/203-02-bless-logo.png",
       "alt": "BLESS - Begin with Prayer, Listen, Eat, Serve, Story",
-      "width": "70%"
+      "width": "55%"
     },
     {
       "type": "box",
@@ -80,7 +80,8 @@
     {
       "type": "heading",
       "text": "Begin with Prayer",
-      "anchor": "study"
+      "anchor": "study",
+      "icon": "images/bless-1prayer.png"
     },
     {
       "type": "text",
@@ -102,7 +103,7 @@
     {
       "type": "question",
       "id": "203-02-1",
-      "text": "2.2 - Write your one and two to four other names from your map who do not yet follow Jesus, with one thing you know about each.",
+      "text": "2.2 - Who is your one? Write a few other names from your personal ministry map who do not yet follow Jesus, with one thing you know about each.",
       "height": "tall"
     },
     {
