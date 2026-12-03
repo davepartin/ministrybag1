@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
 <title>Chiefs Game for Planters — RSVP</title>
 <meta name="description" content="Send Network KC is hosting planters at Arrowhead for Monday Night Football, December 21.">
 <link rel="icon" type="image/svg+xml" href="/ministrybagsatchel1.svg">
@@ -311,7 +312,7 @@
     <a class="cal" id="calLink" target="_blank" rel="noopener">Add to calendar</a>
   </div>
 
-  <div class="foot">Questions? Text Matt Marrs at <a href="sms:+18168101420">(816) 810-1420</a>.</div>
+  <div class="foot" id="footContact"></div>
 </div>
 
 <script>
@@ -329,6 +330,23 @@ const EVENT = {
   address: "1 Arrowhead Dr, Kansas City, MO 64129",
 };
 const ENDPOINT = "https://script.google.com/macros/s/AKfycby1tzgv6ANAHWlNt6JCxsknP11hmu9vT9aijgXX3jjLrshhBZjXIVFQo5v97wWTeczE/exec";
+
+/*
+ * The contact number isn't written into the page source as one readable
+ * string — it's assembled here and dropped in at load time, and every place
+ * on the page that shows it reads from this. A real visitor gets the same
+ * working tap-to-text link as always; a bot that just scrapes the static
+ * HTML/JS text for phone numbers finds nothing contiguous to harvest.
+ * When starting a new event from this template, just change CONTACT_NAME
+ * and the PHONE parts below — nothing else needs to change.
+ */
+const CONTACT_NAME = "Matt Marrs";
+const PHONE = ["816", "810", "1420"].join("");
+const prettyPhone = d => "(" + d.slice(0, 3) + ") " + d.slice(3, 6) + "-" + d.slice(6);
+const contactSms = () => "sms:+1" + PHONE;
+const contactLine = () => "Questions? Text " + CONTACT_NAME + " at " + prettyPhone(PHONE) + ".";
+document.getElementById("footContact").innerHTML =
+  "Questions? Text " + CONTACT_NAME + " at <a href=\"" + contactSms() + "\">" + prettyPhone(PHONE) + "</a>.";
 
 /* Always open at the top — don't let the browser restore a previous scroll position. */
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -423,7 +441,7 @@ $("submit").addEventListener("click", async () => {
   } else {
     $("submit").disabled = false;
     $("submit").textContent = "Send my RSVP";
-    fail("Hmm, that didn't go through. Try again, or text Matt Marrs at (816) 810-1420.");
+    fail("Hmm, that didn't go through. Try again, or text " + CONTACT_NAME + " at " + prettyPhone(PHONE) + ".");
   }
 });
 
@@ -469,8 +487,8 @@ function verifyRsvp(name) {
   const MAX = 8;
   const giveUp = () => set("warn",
     "We couldn't confirm it automatically just yet. Watch for a confirmation from "
-    + "<b>daves-assistant@agentmail.to</b> — if it doesn't arrive, text Matt Marrs at "
-    + "<a href=\"sms:+18168101420\">(816) 810-1420</a> and he'll sort it out.");
+    + "<b>daves-assistant@agentmail.to</b> — if it doesn't arrive, text " + CONTACT_NAME + " at "
+    + "<a href=\"" + contactSms() + "\">" + prettyPhone(PHONE) + "</a> and he'll sort it out.");
 
   const attempt = () => {
     tries++;
@@ -517,7 +535,7 @@ function calUrl() {
     + "&dates=" + stamp(EVENT.startTime) + "/" + stamp(EVENT.endTime)
     + "&ctz=America%2FChicago"
     + "&location=" + encodeURIComponent(EVENT.place + ", " + EVENT.address)
-    + "&details=" + encodeURIComponent("Send Network KC is hosting planters for Monday Night Football. Carpools leave at 4:00 PM. Kickoff 7:15 PM. Questions? Text Matt Marrs (816) 810-1420.");
+    + "&details=" + encodeURIComponent("Send Network KC is hosting planters for Monday Night Football. Carpools leave at 4:00 PM. Kickoff 7:15 PM. " + contactLine());
 }
 
 function showDone(name) {

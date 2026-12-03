@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
 <title>Chiefs Game for Planters</title>
 <meta name="description" content="Send Network KC is hosting planters at Arrowhead for Monday Night Football, December 21. Contact Matt Marrs if interested.">
 <link rel="icon" type="image/svg+xml" href="/ministrybagsatchel1.svg">
@@ -207,11 +208,11 @@
     <div class="q">Interested in going?</div>
     <div class="contact">
       <div class="name">Contact Matt Marrs</div>
-      <a class="btn" href="sms:+18168101420">Text (816) 810-1420</a>
+      <a class="btn" id="contactBtn">Text</a>
     </div>
   </div>
 
-  <div class="foot">Questions? Text Matt Marrs at <a href="sms:+18168101420">(816) 810-1420</a>.</div>
+  <div class="foot" id="footContact"></div>
 </div>
 
 <script>
@@ -221,6 +222,22 @@
 /* Always open at the top — don't let the browser restore a previous scroll position. */
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 window.addEventListener("load", () => window.scrollTo(0, 0));
+
+/*
+ * Matt's number isn't written into the page source as one readable string —
+ * it's assembled here and dropped into the page at load time. A real visitor
+ * gets the exact same working tap-to-text link as before; a bot that just
+ * scrapes the static HTML for phone numbers finds nothing to harvest.
+ */
+const PHONE = ["816", "810", "1420"].join("");
+const prettyPhone = d => "(" + d.slice(0, 3) + ") " + d.slice(3, 6) + "-" + d.slice(6);
+
+const contactBtn = document.getElementById("contactBtn");
+contactBtn.href = "sms:+1" + PHONE;
+contactBtn.textContent = "Text " + prettyPhone(PHONE);
+
+document.getElementById("footContact").innerHTML =
+  "Questions? Text Matt Marrs at <a href=\"sms:+1" + PHONE + "\">" + prettyPhone(PHONE) + "</a>.";
 </script>
 </body>
 </html>

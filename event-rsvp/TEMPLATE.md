@@ -14,8 +14,12 @@ This folder is a reusable design for one-off ministry event pages: a photo hero,
 2. In the `<head>`: update `<title>`, the description `<meta>`, and the `og:title` / `og:description` / `og:url` / `og:image` tags.
 3. In the body: swap the hero image + caption, the `.gameday` tiles (date, carpool/arrival time, kickoff/start time), the `.venue` card, and the `.details` blurb + deadline line.
 4. At the bottom of the `<script>`: update the `EVENT` object (`id`, `title`, `date`, `startTime`, `endTime`, `place`, `address`) and `ENDPOINT` — point it at a new Apps Script deployment, or reuse one and give the event a unique `EVENT.id` so rows land distinctly in the sheet.
-5. Update the footer contact name/number if someone other than Matt Marrs is fielding questions for that event.
+5. Update `CONTACT_NAME` and the `PHONE` array near the top of the `<script>` if someone other than Matt Marrs is fielding questions for that event — see "Protecting the contact number" below for why it's set there instead of just edited in the HTML.
 6. Deploy `apps-script.gs` as a web app (or confirm the existing deployment's sheet has the columns it expects) before sharing the link.
+
+## Protecting the contact number
+
+The page has a `<meta name="robots" content="noindex, nofollow">` tag so search engines won't index it or surface the phone number in search results — fine for a link that's shared directly rather than meant to be publicly discoverable. On top of that, the phone number is never written into the HTML as one plain, readable string: it's split into parts (`PHONE = ["816", "810", "1420"].join("")`) and assembled by JavaScript at load time, then dropped into the footer and contact button. A real visitor gets the exact same tap-to-text link as always; a bot that just scrapes the static page text for phone numbers (the common way personal numbers end up on spam/robocall lists) finds nothing contiguous to grab. Keep this pattern when copying the template forward — change `CONTACT_NAME` and `PHONE`, never hardcode a plain number back into the markup.
 
 ## Closing a page once sign-ups are done
 

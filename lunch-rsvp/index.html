@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
 <title>SendKC Planter Lunch — RSVP</title>
 <meta name="description" content="RSVP for the SendKC Planter Lunch">
 <link rel="icon" type="image/svg+xml" href="/ministrybagsatchel1.svg">
@@ -212,7 +213,7 @@
     <a class="cal" id="calLink" target="_blank" rel="noopener">&#128197; Add to calendar</a>
   </div>
 
-  <div class="foot">Questions? Text Dave Partin at (913) 901-7581.</div>
+  <div class="foot" id="footContact"></div>
 </div>
 
 <div class="modal-backdrop" id="gateBackdrop" role="dialog" aria-modal="true" aria-labelledby="gateHeading">
@@ -296,7 +297,19 @@ const ENDPOINT = "https://script.google.com/macros/s/AKfycby1tzgv6ANAHWlNt6JCxsk
 /* Apps Script usually answers in about a second, but cold or busy starts can take 15s+. */
 const EVENT_TIMEOUT_MS = 30000;        /* give up on a single request after this long */
 const EVENT_BACKUP_AFTER_MS = 8000;    /* on page load, send a second request if the first is this slow */
-const CONTACT_LINE = "Questions? Text Dave Partin at (913) 901-7581.";
+/*
+ * Dave's number isn't written into the page source as one readable string —
+ * it's assembled here and dropped in at load time. A real visitor gets the
+ * same working tap-to-text link as always; a bot that just scrapes the
+ * static HTML/JS text for phone numbers finds nothing contiguous to harvest.
+ */
+const CONTACT_NAME = "Dave Partin";
+const PHONE = ["913", "901", "7581"].join("");
+const prettyPhone = d => "(" + d.slice(0, 3) + ") " + d.slice(3, 6) + "-" + d.slice(6);
+const contactSms = () => "sms:+1" + PHONE;
+const CONTACT_LINE = "Questions? Text " + CONTACT_NAME + " at " + prettyPhone(PHONE) + ".";
+document.getElementById("footContact").innerHTML =
+  "Questions? Text " + CONTACT_NAME + " at <a href=\"" + contactSms() + "\">" + prettyPhone(PHONE) + "</a>.";
 
 const $ = id => document.getElementById(id);
 
@@ -436,7 +449,7 @@ $("submit").addEventListener("click", async () => {
     $("submit").disabled = false;
     $("submit").textContent = "Send my RSVP";
     $("wait").style.display = "none";
-    err.textContent = "Hmm, that didn't go through. Try again, or just text Dave: (913) 901-7581.";
+    err.textContent = "Hmm, that didn't go through. Try again, or just text Dave: " + prettyPhone(PHONE) + ".";
     err.style.display = "block";
   }
 });
@@ -447,7 +460,7 @@ function calUrl() {
     + "&dates=" + calendarStamp(EVENT.date, EVENT.startTime) + "/" + calendarStamp(EVENT.date, EVENT.endTime)
     + "&ctz=America%2FChicago"
     + "&location=" + encodeURIComponent(EVENT.place + ", " + EVENT.address)
-    + "&details=" + encodeURIComponent("SendKC Planter Lunch. Questions? Dave Partin (913) 901-7581");
+    + "&details=" + encodeURIComponent("SendKC Planter Lunch. Questions? " + CONTACT_NAME + " " + prettyPhone(PHONE));
 }
 
 function showDone(name) {
