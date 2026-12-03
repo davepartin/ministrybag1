@@ -445,7 +445,7 @@
         },
         {
             id: "overflow", label: "Grace",
-            cardTitle: 'We Get and Give <span style="font-weight:700;color:#846928">Grace</span>',
+            cardTitle: 'Receive <span style="font-weight:700;color:#846928">Grace</span>, Give Grace',
             color: "#9B7B2F", borderColor: "#9B7B2F", bgColor: "#FBF5E6",
             ref: "Ephesians 2:8-10 (ESV)",
             verse: 'For by <b>grace</b> you have been saved through faith. And this is not your own doing; it is the <b>gift</b> of God, not a result of works, so that no one may boast. For we are his <b>workmanship</b>, created in Christ Jesus for <b>good works</b>...'
@@ -714,7 +714,7 @@
             restartBtn.type = 'button';
             restartBtn.className = 'nav-btn primary';
             restartBtn.setAttribute('data-control', 'restart');
-            restartBtn.textContent = '\u21BB Restart';
+            restartBtn.textContent = '\u21BB Start Over';
             restartBtn.style.background = '#6B5232';
             restartBtn.addEventListener('click', restartToBegin);
 
@@ -741,7 +741,7 @@
             overviewBtn.type = 'button';
             overviewBtn.className = 'overview-btn';
             overviewBtn.setAttribute('data-control', 'overview');
-            overviewBtn.textContent = 'Show whole diagram';
+            overviewBtn.textContent = 'See the whole picture';
             overviewBtn.addEventListener('click', goOverview);
             wrap.appendChild(overviewBtn);
             cardArea.appendChild(wrap);
@@ -826,7 +826,7 @@
             nextBtn.className = 'nav-btn primary';
             const isLast = step === stops.length - 1;
             nextBtn.setAttribute('data-control', isLast ? 'restart' : 'next');
-            nextBtn.textContent = isLast ? '\u21BB Restart' : 'Next \u2192';
+            nextBtn.textContent = isLast ? '\u21BB Start Over' : 'Next \u2192';
             nextBtn.style.background = current.color; if (window.CSS && CSS.supports('color', 'color-mix(in srgb, red 50%, #000)')) nextBtn.style.background = 'color-mix(in srgb, ' + current.color + ' 80%, #000)';
             nextBtn.style.boxShadow = `0 2px 8px ${current.color}33`;
             nextBtn.addEventListener('click', () => {

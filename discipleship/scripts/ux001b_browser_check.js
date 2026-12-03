@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * UX-001b browser check. Synthetic navigation only.
- * Grace widget Restart, Show whole diagram, keyboard, layout and iframe resize.
+ * Grace widget Start Over, See the whole picture, keyboard, layout and iframe resize.
  * Does not read learner answers or credentials.
  */
 'use strict';
@@ -154,7 +154,7 @@ async function walkToLast(frame) {
         await new Promise(function (resolve) { setTimeout(resolve, 120); });
     }
     for (var i = 0; i < 8; i++) {
-        var restart = frame.getByRole('button', { name: /restart/i });
+        var restart = frame.getByRole('button', { name: /start over/i });
         if (await restart.count() && await restart.first().isVisible()) {
             return;
         }
@@ -219,11 +219,11 @@ async function checkViewport(browser, vp) {
 
     var introNames = await controlNames(page);
     assert(prefix + 'intro has Begin', introNames.some(function (n) { return /^begin/i.test(n); }), JSON.stringify(introNames));
-    assert(prefix + 'intro has Show whole diagram', introNames.some(function (n) { return /show whole diagram/i.test(n); }), JSON.stringify(introNames));
+    assert(prefix + 'intro has See the whole picture', introNames.some(function (n) { return /see the whole picture/i.test(n); }), JSON.stringify(introNames));
 
     var introH = await iframeHeight(page);
 
-    await frame.getByRole('button', { name: /show whole diagram/i }).click();
+    await frame.getByRole('button', { name: /see the whole picture/i }).click();
     await page.waitForTimeout(350);
     assert(prefix + 'opening overview focuses Return', await activeControl(page) === 'return');
     var fromIntro = await overviewLabels(page);
@@ -269,7 +269,7 @@ async function checkViewport(browser, vp) {
     var midTitle = await cardTitle(page);
     assert(prefix + 'mid-tour is Justified', /justified/i.test(midTitle), midTitle);
 
-    await frame.getByRole('button', { name: /show whole diagram/i }).click();
+    await frame.getByRole('button', { name: /see the whole picture/i }).click();
     await page.waitForTimeout(250);
     await frame.getByRole('button', { name: /return to steps/i }).click();
     await page.waitForTimeout(250);
@@ -277,11 +277,11 @@ async function checkViewport(browser, vp) {
     var restoredTitle = await cardTitle(page);
     assert(prefix + 'return preserves Justified step', /justified/i.test(restoredTitle), restoredTitle);
 
-    await frame.getByRole('button', { name: /show whole diagram/i }).click();
+    await frame.getByRole('button', { name: /see the whole picture/i }).click();
     await page.waitForTimeout(200);
     await frame.getByRole('button', { name: /return to steps/i }).click();
     await page.waitForTimeout(200);
-    await frame.getByRole('button', { name: /show whole diagram/i }).click();
+    await frame.getByRole('button', { name: /see the whole picture/i }).click();
     await page.waitForTimeout(200);
     var switchNames = await controlNames(page);
     assert(prefix + 'repeated switch stays in overview', switchNames.some(function (n) { return /return to steps/i.test(n); }), JSON.stringify(switchNames));
@@ -290,7 +290,7 @@ async function checkViewport(browser, vp) {
     assert(prefix + 'repeated switch restores Justified', /justified/i.test(await cardTitle(page)), await cardTitle(page));
 
     var guidedH = await iframeHeight(page);
-    await frame.getByRole('button', { name: /show whole diagram/i }).click();
+    await frame.getByRole('button', { name: /see the whole picture/i }).click();
     await page.waitForTimeout(350);
     var shrunk = await iframeHeight(page);
     assert(
@@ -310,21 +310,21 @@ async function checkViewport(browser, vp) {
     await walkToLast(frame);
     await page.waitForTimeout(150);
     var lastNames = await controlNames(page);
-    assert(prefix + 'final step has Restart', lastNames.some(function (n) { return /restart/i.test(n); }), JSON.stringify(lastNames));
-    await frame.getByRole('button', { name: /restart/i }).click();
+    assert(prefix + 'final step has Start Over', lastNames.some(function (n) { return /start over/i.test(n); }), JSON.stringify(lastNames));
+    await frame.getByRole('button', { name: /start over/i }).click();
     await page.waitForTimeout(250);
-    assert(prefix + 'Restart focuses Begin', await activeControl(page) === 'begin');
+    assert(prefix + 'Start Over focuses Begin', await activeControl(page) === 'begin');
     var afterRestart = await controlNames(page);
     assert(
-        prefix + 'Restart returns to Begin',
+        prefix + 'Start Over returns to Begin',
         afterRestart.some(function (n) { return /^begin/i.test(n); }) &&
             !afterRestart.some(function (n) { return /^next/i.test(n); }),
         JSON.stringify(afterRestart)
     );
 
-    await frame.getByRole('button', { name: /show whole diagram/i }).click();
+    await frame.getByRole('button', { name: /see the whole picture/i }).click();
     await page.waitForTimeout(200);
-    await frame.getByRole('button', { name: /restart/i }).click();
+    await frame.getByRole('button', { name: /start over/i }).click();
     await page.waitForTimeout(250);
     var overviewRestart = await controlNames(page);
     assert(
@@ -353,8 +353,8 @@ async function checkViewport(browser, vp) {
         var active = iframe.contentDocument.activeElement;
         return active ? (active.textContent || '').replace(/\s+/g, ' ').trim() : '';
     });
-    assert(prefix + 'Tab from Begin reaches Show whole diagram', /show whole diagram/i.test(focusedOverview), focusedOverview);
-    await frame.getByRole('button', { name: /show whole diagram/i }).press('Enter');
+    assert(prefix + 'Tab from Begin reaches See the whole picture', /see the whole picture/i.test(focusedOverview), focusedOverview);
+    await frame.getByRole('button', { name: /see the whole picture/i }).press('Enter');
     await page.waitForTimeout(250);
     var kbOverview = await controlNames(page);
     assert(prefix + 'keyboard Enter opens overview', kbOverview.some(function (n) { return /return to steps/i.test(n); }), JSON.stringify(kbOverview));
@@ -363,7 +363,7 @@ async function checkViewport(browser, vp) {
     var kbReturn = await controlNames(page);
     assert(prefix + 'keyboard Enter returns to Begin', kbReturn.some(function (n) { return /^begin/i.test(n); }), JSON.stringify(kbReturn));
 
-    await frame.getByRole('button', { name: /show whole diagram/i }).click();
+    await frame.getByRole('button', { name: /see the whole picture/i }).click();
     await page.waitForTimeout(250);
     await checkAlignedOverview(page, prefix + 'normal ');
     var normalFit = await overviewLabels(page);
@@ -384,12 +384,12 @@ async function checkViewport(browser, vp) {
     await mercy.press('Space');
     assert(prefix + 'Space on overview Mercy opens Mercy and focuses Next',
         /mercy/i.test(await cardTitle(page)) && await activeControl(page) === 'next');
-    await frame.getByRole('button', { name: /show whole diagram/i }).click();
+    await frame.getByRole('button', { name: /see the whole picture/i }).click();
     await frame.getByRole('button', { name: /Grace.*GIFT/i }).press('Enter');
     assert(prefix + 'Enter on overview Grace opens Grace and focuses Next',
         /grace/i.test(await cardTitle(page)) && await activeControl(page) === 'next');
     await frame.getByRole('button', { name: /^next/i }).click();
-    await frame.getByRole('button', { name: /show whole diagram/i }).click();
+    await frame.getByRole('button', { name: /see the whole picture/i }).click();
     await frame.getByRole('button', { name: /return to steps/i }).click();
     assert(prefix + 'return preserves final cycle step and focuses Restart',
         await activeControl(page) === 'restart' && /Give Grace, Show Mercy, & Forgive/i.test(await cardTitle(page)));
