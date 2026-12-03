@@ -299,12 +299,31 @@
     $('print-lords').textContent = LORDS_EMAIL;
     if (location.pathname.includes('/tools/daily-prayers/')) {
       const home = new URL('../../index.html', location.href);
+      const hub = new URL('../', location.href).href;
       $('lesson-link').href = home.href + '#101-3';
-      document.querySelector('.wordmark').href = home.href;
+      const menuLesson = $('menu-lesson-link');
+      if (menuLesson) menuLesson.href = home.href + '#101-3';
+      const wordmark = document.querySelector('.wordmark');
+      if (wordmark) wordmark.href = home.href;
       const appsLink = $('growing-apps-link');
-      if (appsLink) appsLink.href = new URL('../', location.href).href;
+      if (appsLink) appsLink.href = hub;
+      const menuApps = $('menu-apps-link');
+      if (menuApps) menuApps.href = hub;
       const migration = $('ministrybag-move');
       if (migration) migration.hidden = false;
+    }
+    const appMenu = $('app-menu');
+    if (appMenu) {
+      const menuBtn = appMenu.querySelector('summary');
+      const closeMenu = event => { if (appMenu.open && !appMenu.contains(event.target)) appMenu.open = false; };
+      document.addEventListener('click', closeMenu);
+      document.addEventListener('focusin', closeMenu);
+      document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || !appMenu.open) return;
+        appMenu.open = false;
+        if (menuBtn) menuBtn.focus();
+      });
+      window.addEventListener('pageshow', () => { appMenu.open = false; });
     }
     let raw = null, generated = null, view = null;
     try { raw = localStorage.getItem(DATA_KEY); generated = localStorage.getItem(PRAYER_KEY); view = localStorage.getItem(VIEW_KEY); }
