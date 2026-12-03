@@ -1,7 +1,7 @@
 # FIRST-PASS-201-08: Claude's first pass on The Grace and Mercy Cycle, before Dave's final pass
 Date: 2026-12-03
 Agent: Claude
-Status: REVIEW (Dave will go part by part)
+Status: DONE (Dave went part by part and approved merge of PR #427, 2026-12-03)
 Branch: claude/201-08-first-pass
 
 Dave asked for a first pass on 201-08 ("the lesson that started it all", the original template), keeping the learner in mind and what the series has learned. He approved the outline in chat ("ok, build it then we can go part by part").
