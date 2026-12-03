@@ -66,30 +66,39 @@
     }
     return text + "In Jesus' name, Amen.";
   }
+  let companionSync = { notifyChange: () => {}, flush: () => {} };
+  let accountSynced = false;
+
+  function setStatus(id, text) {
+    const node = $(id);
+    if (node) node.textContent = text;
+  }
+
   function error(message) {
     $('save-error').textContent = message;
     $('save-error').hidden = !message;
-    if (message) $('copy-tools').open = true;
+    const copyTools = $('copy-tools');
+    if (message && copyTools) copyTools.open = true;
   }
   function write(key, value) {
     try { localStorage.setItem(key, value); return true; }
     catch (_) {
       storageFailed = true;
-      error('This browser could not save your latest changes. Keep this page open and use “Save a copy” below to keep them.');
-      $('save-status').textContent = 'Your latest changes are open here, but have not been saved.';
-      $('draft-status').textContent = 'Not saved. You can keep a copy below.';
+      error('This browser could not save your latest changes. Keep this page open or sign in to keep them.');
+      setStatus('save-status', 'Not saved.');
+      setStatus('draft-status', 'Not saved in this browser.');
       return false;
     }
   }
   function saved() {
     storageFailed = false;
     error('');
-    $('draft-status').textContent = 'Draft saved in this browser.';
-    $('save-status').textContent = 'Saved in this browser, on this device.';
+    setStatus('draft-status', accountSynced ? 'Synced to your account.' : 'Saves automatically.');
+    setStatus('save-status', accountSynced ? 'Synced to your account.' : '');
   }
   function saveDraft() {
     if (blocked || readUnavailable) return false;
-    if (write(DATA_KEY, JSON.stringify(model))) { saved(); return true; }
+    if (write(DATA_KEY, JSON.stringify(model))) { saved(); companionSync.notifyChange(); return true; }
     return false;
   }
   function setView(view, focus) {
@@ -248,14 +257,16 @@
     $('app-message').textContent = 'Your prayers were restored from ' + importedFileName + '.'; $('app-message').hidden = false;
   }
   function refreshPreviousCopy() {
-    try { $('download-previous').hidden = !localStorage.getItem(PREVIOUS_KEY); }
-    catch (_) { $('download-previous').hidden = true; }
+    const prevBtn = $('download-previous');
+    if (!prevBtn) return;
+    try { prevBtn.hidden = !localStorage.getItem(PREVIOUS_KEY); }
+    catch (_) { prevBtn.hidden = true; }
   }
   $('edit-prayers').addEventListener('click', () => { renderEditor(); setView('edit', true); });
   $('prayer-form').addEventListener('submit', event => {
     event.preventDefault(); if (blocked) return;
     prayerText = compose(model);
-    if (saveDraft() && write(PRAYER_KEY, prayerText)) saved();
+    if (saveDraft() && write(PRAYER_KEY, prayerText)) { saved(); companionSync.notifyChange(); }
     renderRead(); setView('read', true);
   });
   for (const id of ['personalCustom', 'churchCustom', 'lostCustom']) $(id).addEventListener('input', () => { model[id] = $(id).value; if (id === 'lostCustom') updatePeoplePreview(); saveDraft(); });
@@ -276,20 +287,20 @@
     }
   });
   $('print-prayers').addEventListener('click', () => window.print());
-  $('download-copy').addEventListener('click', downloadCurrent);
-  $('choose-copy').addEventListener('click', () => $('backup-file').click());
-  $('backup-file').addEventListener('change', () => inspectBackup($('backup-file').files[0]));
-  $('cancel-restore').addEventListener('click', () => { pendingRestore = null; $('restore-dialog').close(); });
-  $('restore-dialog').addEventListener('cancel', () => { pendingRestore = null; });
-  $('confirm-restore').addEventListener('click', restoreBackup);
-  $('download-previous').addEventListener('click', () => {
+  if ($('download-copy')) $('download-copy').addEventListener('click', downloadCurrent);
+  if ($('choose-copy')) $('choose-copy').addEventListener('click', () => $('backup-file')?.click());
+  if ($('backup-file')) $('backup-file').addEventListener('change', () => inspectBackup($('backup-file').files[0]));
+  if ($('cancel-restore')) $('cancel-restore').addEventListener('click', () => { pendingRestore = null; $('restore-dialog')?.close(); });
+  if ($('restore-dialog')) $('restore-dialog').addEventListener('cancel', () => { pendingRestore = null; });
+  if ($('confirm-restore')) $('confirm-restore').addEventListener('click', restoreBackup);
+  if ($('download-previous')) $('download-previous').addEventListener('click', () => {
     try {
       const previous = JSON.parse(localStorage.getItem(PREVIOUS_KEY));
       const data = previous.data === null ? blankData() : normalize(JSON.parse(previous.data));
       download({ format: FORMAT, version: 1, savedAt: new Date().toISOString(), data, generatedPrayer: previous.generated || '' }, 'daily-prayers-before-restore.json');
     } catch (_) {
       try { download({ format: FORMAT + '.recovery', rawStores: JSON.parse(localStorage.getItem(PREVIOUS_KEY)) }, 'daily-prayers-before-restore-recovery.json'); }
-      catch (_) { $('backup-status').textContent = 'The previous copy could not be read.'; }
+      catch (_) { setStatus('backup-status', 'The previous copy could not be read.'); }
     }
   });
 
@@ -329,15 +340,15 @@
     try { raw = localStorage.getItem(DATA_KEY); generated = localStorage.getItem(PRAYER_KEY); view = localStorage.getItem(VIEW_KEY); }
     catch (_) {
       storageFailed = true; readUnavailable = true;
-      error('This browser could not open saved prayers. You can still write and read here, and use “Save a copy” to keep your prayers.');
-      $('save-status').textContent = 'Browser saving is unavailable. Keep a copy before leaving.';
-      $('draft-status').textContent = 'Browser saving is unavailable. Keep a copy.';
+      error('This browser could not open saved prayers. You can still write and read here.');
+      setStatus('save-status', 'Browser saving is unavailable.');
+      setStatus('draft-status', 'Not saved in this browser.');
     }
     if (raw !== null) {
       try { model = normalize(JSON.parse(raw)); }
       catch (_) {
         blocked = true; loadFailed = true;
-        error('Your saved prayer list could not be opened. Nothing has been replaced. Use “Save a copy” to keep the original, or restore a copy you saved earlier.');
+        error('Your saved prayer list could not be opened. Nothing has been replaced.');
         $('prayer-form').inert = true;
       }
     }
@@ -347,7 +358,56 @@
     const initialView = blocked ? (prayerText ? 'read' : 'edit') : (view === 'edit' || !prayerText ? 'edit' : 'read');
     // Loading old data does not rewrite either legacy store.
     $('read-view').hidden = initialView !== 'read'; $('edit-view').hidden = initialView !== 'edit';
-    if (!raw && !generated && !storageFailed) $('save-status').textContent = 'Your prayers will save in this browser, on this device.';
+    if (!raw && !generated && !storageFailed) setStatus('draft-status', 'Saves automatically.');
+
+    if (window.GrowingTogetherCompanionSync && !blocked && !readUnavailable) {
+      companionSync = window.GrowingTogetherCompanionSync.attach({
+        storeId: 'dailyPrayers',
+        readLocal: () => {
+          const out = {};
+          try {
+            const d = localStorage.getItem(DATA_KEY);
+            const g = localStorage.getItem(PRAYER_KEY);
+            if (d !== null) out.data = d;
+            if (g !== null) out.generated = g;
+          } catch (_) {}
+          return out;
+        },
+        applyRemote: updates => {
+          try {
+            if (Object.prototype.hasOwnProperty.call(updates, 'data')) {
+              if (updates.data === null) {
+                localStorage.removeItem(DATA_KEY);
+                model = blankData();
+              } else if (typeof updates.data === 'string') {
+                model = normalize(JSON.parse(updates.data));
+                localStorage.setItem(DATA_KEY, JSON.stringify(model));
+              }
+            }
+            if (Object.prototype.hasOwnProperty.call(updates, 'generated')) {
+              if (updates.generated === null) {
+                localStorage.removeItem(PRAYER_KEY);
+                prayerText = '';
+              } else if (typeof updates.generated === 'string') {
+                prayerText = updates.generated;
+                localStorage.setItem(PRAYER_KEY, prayerText);
+              }
+            }
+            renderEditor();
+            renderRead();
+            if (prayerText && $('read-view').hidden && document.activeElement?.tagName !== 'TEXTAREA' && document.activeElement?.tagName !== 'INPUT') {
+              $('read-view').hidden = false;
+              $('edit-view').hidden = true;
+            }
+          } catch (_) {}
+        },
+        onState: state => {
+          accountSynced = state === 'synced';
+          if (state === 'synced') setStatus('draft-status', 'Synced to your account.');
+          else if (state === 'signed-out') setStatus('draft-status', 'Saves automatically.');
+        }
+      });
+    }
   }
   init();
 })();

@@ -114,8 +114,7 @@ const seed = {
         check(await page.locator('#lesson-link').evaluate(el => el.href) === main.href + '#101-3', 'related lesson stays on this site');
         check(await page.locator('#growing-apps-link').evaluate(el => el.href) === hub.href, 'app returns to standalone hub');
         await intact(page);
-        await page.locator('#copy-tools summary').click();
-        check(await page.locator('#ministrybag-move').isVisible(), 'migration instructions remain available');
+        check(await page.locator('#copy-tools,#save-status,#restore-dialog').count() === 0, 'legacy backup disclosure removed from Daily Prayers');
         await page.locator('#lesson-link').click();
         await page.locator('#session-3.active').waitFor();
         for (const q of questions) check(await page.locator('#question-101-' + q.id).inputValue() === JSON.parse(seed.answers)['question-101-' + q.id], 'saved lesson answer restores: ' + q.id);
