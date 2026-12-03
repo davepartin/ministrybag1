@@ -45,8 +45,8 @@ const EXPECTED_CARDS = [
   },
   {
     heading: 'God-Given Title: Faithful Servant',
-    verse: '"If anyone serves me, the Father will honor him."',
-    ref: 'John 12:26',
+    verse: '"You have been faithful over a little; I will set you over much. Enter into the joy of your master."',
+    ref: 'Matthew 25:21',
     note: 'The world gives its titles to those at the top. God gives His to servants.'
   }
 ];
