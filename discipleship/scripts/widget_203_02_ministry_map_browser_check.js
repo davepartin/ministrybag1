@@ -114,6 +114,7 @@ const BANNED_RE = /\b(tap|click|widget|diagram|restart|notice|imagine|picture)\b
           deviceScaleFactor: width === 390 && motion === 'no-preference' && SCREENSHOT_DIR ? 2 : 1
         });
         const page = await ctx.newPage();
+        await ctx.route('**/favicon.ico', r => r.fulfill({ status: 204, body: '' }));
         const pageErrors = [];
         page.on('pageerror', err => pageErrors.push(err.message));
         page.on('console', msg => {
