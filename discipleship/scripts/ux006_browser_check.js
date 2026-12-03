@@ -16,6 +16,8 @@ function check(name, condition) {
     console.log('PASS: ' + name);
 }
 
+check('About email address is not written out in the page source', !fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8').includes('dave@growingtogetherdiscipleship.com'));
+
 async function stores(page) {
     return page.evaluate(function () {
         return ['christianFoundationsResponses', 'foundationsCompletionData', 'foundationsReadingData']
@@ -78,10 +80,21 @@ async function onlyView(page, name) {
             }));
             var copy = await page.locator('#about-view').innerText();
             check(width + ': bio identifies author, local church and ministry background',
-                ['Dave Partin', '30 years', 'Overland Park, Kansas', 'Neighborhood Church', 'Send Network', 'Cru', 'Young Life']
+                ['Dave Partin', '25 years', 'Overland Park, Kansas', 'Neighborhood Church', 'Send Network', 'Cru', 'Young Life']
                     .every(function (phrase) { return copy.includes(phrase); }));
-            check(width + ': purpose, free access and personal ownership are clear', copy.includes('worship our wonderful Jesus') &&
-                copy.includes('Growing Together is free') && copy.includes('not an official publication'));
+            check(width + ': purpose and free use are clear, with no separate disclaimer section', copy.includes('worship our wonderful Jesus') &&
+                copy.includes('Growing Together is free to use') && !copy.includes('A Gift to Share') && !copy.includes('not an official publication'));
+            var contact = await page.evaluate(function () {
+                var btn = document.getElementById('about-email-btn');
+                var text = document.getElementById('about-email-text');
+                var r = btn.getBoundingClientRect();
+                return { href: btn.getAttribute('href'), label: btn.textContent.trim(), text: text.textContent.trim(), h: r.height };
+            });
+            check(width + ': I would love to hear from you, with an Email Dave button that opens a Growing Together email',
+                copy.includes("I'd Love to Hear from You") && copy.includes('I would love to hear how you are using it') &&
+                contact.label === 'Email Dave' && contact.h >= 44 &&
+                contact.href === 'mailto:dave@growingtogetherdiscipleship.com?subject=Growing%20Together' &&
+                contact.text === 'dave@growingtogetherdiscipleship.com');
             check(width + ': church link is verified and opens safely',
                 await page.locator('#about-view a[target="_blank"]').getAttribute('href') === 'https://neighborhoodchurchop.com/about' &&
                 (await page.locator('#about-view a[target="_blank"]').getAttribute('rel')).includes('noopener'));
@@ -91,8 +104,8 @@ async function onlyView(page, name) {
                 await page.locator('#about-view .esv-footnote').count() === 1 && await page.locator('#home-view .esv-footnote').count() === 0 &&
                 await page.locator('#lesson-view .lesson-esv-footnote').count() === 1);
             await page.click('#about-acknowledgments summary');
-            check(width + ': acknowledgment opens accessibly and retains ESV/WEB text', await page.locator('.esv-footnote').isVisible() &&
-                (await page.locator('.esv-footnote').innerText()).includes('World English Bible'));
+            check(width + ': acknowledgment opens accessibly and retains ESV/WEB text', await page.locator('#about-view .esv-footnote').isVisible() &&
+                (await page.locator('#about-view .esv-footnote').innerText()).includes('World English Bible'));
             check(width + ': text stays within the viewport', await page.evaluate(function () {
                 return document.documentElement.scrollWidth <= innerWidth + 1;
             }));
