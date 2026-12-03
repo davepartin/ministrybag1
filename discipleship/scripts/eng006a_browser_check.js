@@ -163,14 +163,15 @@ function controlFits(box, viewport) {
     assert('keyboard download is a real backup envelope', JSON.parse(keyed.text).kind === 'growing-together-backup');
     await context.close();
 
-    // --- Empty valid data from the home control. ---
+    // --- Empty valid data from the About control. ---
     var emptyCtx = await browser.newContext({ acceptDownloads: true });
     var emptyPage = await emptyCtx.newPage();
     await emptyPage.setViewportSize({ width: 390, height: 844 });
     await emptyPage.goto(BASE, { waitUntil: 'domcontentloaded' });
-    await emptyPage.waitForSelector('#home-download-backup', { timeout: 20000 });
-    var emptyFile = await downloadFile(emptyPage, '#home-download-backup');
-    assert('home backup filename is the versioned name', emptyFile.filename === 'growing-together-backup.json');
+    await emptyPage.locator('#home-about-link').click();
+    await emptyPage.locator('#about-backups summary').click();
+    var emptyFile = await downloadFile(emptyPage, '#about-download-backup');
+    assert('About backup filename is the versioned name', emptyFile.filename === 'growing-together-backup.json');
     assert('empty valid backup is complete', emptyFile.json.complete === true);
     assert('empty valid answers are labeled emptyValid', emptyFile.json.stores.answers.emptyValid === true);
     assert('empty valid completion is labeled emptyValid', emptyFile.json.stores.completion.emptyValid === true);

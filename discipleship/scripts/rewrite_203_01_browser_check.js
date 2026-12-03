@@ -51,8 +51,8 @@ function ck(label,ok){checks++;assert.ok(ok,label);}
     for(const q of retired)ck(tag+' Email original retired prompt/answer '+q.id,outgoing.includes(q.text)&&outgoing.includes(seed['question-203-'+q.id]));
     ck(tag+' Email excludes next lesson',!outgoing.includes(seed[foreignKey]));
     ck(tag+' every earlier answer still stored',await page.evaluate(({seed,retired})=>{const v=JSON.parse(localStorage.getItem('christianFoundationsResponses'));return retired.every(q=>v['question-203-'+q.id]===seed['question-203-'+q.id]);},{seed,retired}));
-    await page.keyboard.press('Escape');await page.goto(base,{waitUntil:'domcontentloaded'});await page.locator('#home-backup-tools summary').click();
-    const started=page.waitForEvent('download');await page.locator('#home-download-backup').click();const dl=await started;assert.equal(await dl.failure(),null);
+    await page.keyboard.press('Escape');await page.goto(base,{waitUntil:'domcontentloaded'});await page.locator('#home-about-link').click();await page.locator('#about-backups summary').click();
+    const started=page.waitForEvent('download');await page.locator('#about-download-backup').click();const dl=await started;assert.equal(await dl.failure(),null);
     const chunks=[];for await(const chunk of await dl.createReadStream())chunks.push(chunk);const backup=JSON.parse(Buffer.concat(chunks).toString()).stores.answers.data;
     ck(tag+' backup current, retired and next-lesson data',backup[editKey]==='SYN-edited-current'&&backup[foreignKey]===seed[foreignKey]&&retired.every(q=>backup['question-203-'+q.id]===seed['question-203-'+q.id]));
     ck(tag+' no page exceptions',errors.length===0);
