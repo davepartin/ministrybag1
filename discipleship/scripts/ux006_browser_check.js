@@ -34,7 +34,7 @@ async function isolatedContext(browser, width) {
         if (localStorage.getItem('christianFoundationsResponses')) return;
         localStorage.setItem('christianFoundationsResponses', JSON.stringify({
             '__gtSharedKeyMigrationV1': true,
-            'question-201-201-08-1': 'SYN-original-answer'
+            'question-201-201-08-2': 'SYN-original-answer'
         }));
         localStorage.setItem('foundationsCompletionData', JSON.stringify({ 'complete-201-8': true }));
         localStorage.setItem('foundationsReadingData', JSON.stringify({ 'notes-101-John-1': 'SYN-note' }));
@@ -154,14 +154,14 @@ async function onlyView(page, name) {
         });
         await page.goto(BASE + '#201-8');
         await page.waitForSelector('#session-8.active');
-        await page.fill('#question-201-201-08-1', 'SYN-unsaved-answer');
+        await page.fill('#question-201-201-08-2', 'SYN-unsaved-answer');
         await page.waitForSelector('#save-status-banner:not([hidden])');
         var disk = await stores(page);
         await page.click('.back-btn');
         await page.click('#home-about-link');
         check('unsaved answer and recovery remain available while reading About', await onlyView(page, 'about') &&
             await page.locator('#save-status-download-backup').isVisible() && await page.evaluate(function () {
-                return responses['question-201-201-08-1'] === 'SYN-unsaved-answer';
+                return responses['question-201-201-08-2'] === 'SYN-unsaved-answer';
             }));
         await page.waitForFunction(function () { return !_suppressHashNav; });
         await page.goBack();
@@ -169,7 +169,7 @@ async function onlyView(page, name) {
         await page.goBack();
         await page.waitForSelector('#lesson-view.active #session-8.active');
         check('browser Back returns to the same lesson and unsaved text', await onlyView(page, 'lesson') &&
-            await page.locator('#question-201-201-08-1').inputValue() === 'SYN-unsaved-answer');
+            await page.locator('#question-201-201-08-2').inputValue() === 'SYN-unsaved-answer');
         check('About did not replace saved data after a write failure', JSON.stringify(await stores(page)) === JSON.stringify(disk));
         await page.evaluate(function () { openAbout(); });
         await page.waitForFunction(function () { return !_suppressHashNav; });

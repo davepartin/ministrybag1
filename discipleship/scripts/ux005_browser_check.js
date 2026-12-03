@@ -33,7 +33,7 @@ async function isolatedPage(browser, width) {
     await context.addInitScript(function () {
         localStorage.setItem('christianFoundationsResponses', JSON.stringify({
             '__gtSharedKeyMigrationV1': true,
-            'question-201-201-08-1': 'SYN-mercy',
+            'question-201-201-08-2': 'SYN-mercy',
             'question-201-201-08-prayer': 'SYN-prayer',
             'question-201-201-07-prayer': 'SYN-private-other-lesson',
             'question-202-202-09-prayer': 'SYN-private-other-course'
@@ -86,8 +86,8 @@ async function isolatedPage(browser, width) {
                 body.startsWith('201 Growing Deep Course\n\nLesson 8: The Grace and Mercy Cycle\n\n') &&
                 body.indexOf('Four words explain what God did for you at the cross') > -1);
             check(width + ': email labels answers with number plus short question, and plain closing labels',
-                /^8\.1 [A-Z].*\nSYN-mercy/m.test(body) && body.includes('Prayer request\nSYN-prayer') &&
-                !body.includes('8.1 -') && !body.includes('8.6\n'));
+                /^8\.2 [A-Z].*\nSYN-mercy/m.test(body) && body.includes('Prayer request\nSYN-prayer') &&
+                !body.includes('8.2 -') && !body.includes('8.6\n'));
             check(width + ': email excludes every other lesson and internal identifiers', !body.includes('SYN-private') &&
                 !body.includes('question-201-') && !body.includes('__gt'));
             check(width + ': email opens preview without opening or sending mail', await page.evaluate(function () {
@@ -98,7 +98,7 @@ async function isolatedPage(browser, width) {
             check(width + ': closing preview returns keyboard focus to Email', await page.locator('#email-lesson-btn').evaluate(function (el) {
                 return document.activeElement === el;
             }));
-            await page.locator('#question-201-201-08-1').fill('SYN-live\nwith & symbols');
+            await page.locator('#question-201-201-08-2').fill('SYN-live\nwith & symbols');
             await page.click('#email-lesson-btn');
             check(width + ': email uses the latest typed answer', (await page.locator('#export-preview-text').textContent()).includes('SYN-live\nwith & symbols'));
             await page.keyboard.press('Escape');
@@ -125,7 +125,7 @@ async function isolatedPage(browser, width) {
             var file = await download(page, '#home-download-backup');
             var envelope = JSON.parse(file.text);
             check(width + ': home download preserves answers, completion and reading notes', envelope.kind === 'growing-together-backup' &&
-                envelope.stores.answers.data['question-201-201-08-1'] === 'SYN-live\nwith & symbols' &&
+                envelope.stores.answers.data['question-201-201-08-2'] === 'SYN-live\nwith & symbols' &&
                 envelope.stores.completion.data['complete-101-1'] === true &&
                 envelope.stores.reading.data['notes-101-John-1'] === 'SYN-chapter-note');
 
@@ -152,7 +152,7 @@ async function isolatedPage(browser, width) {
             await page.click('#backup-preview-restore');
             await page.waitForFunction(function () { return window.__gtLastBackupRestore && window.__gtLastBackupRestore.ok; });
             check(width + ': confirmed home restore preserves all three stores', await page.evaluate(function () {
-                return JSON.parse(localStorage.getItem('christianFoundationsResponses'))['question-201-201-08-1'] === 'SYN-live\nwith & symbols' &&
+                return JSON.parse(localStorage.getItem('christianFoundationsResponses'))['question-201-201-08-2'] === 'SYN-live\nwith & symbols' &&
                     JSON.parse(localStorage.getItem('christianFoundationsResponses'))['question-203-203-01-key'] === 'SYN-before-backup' &&
                     JSON.parse(localStorage.getItem('foundationsReadingData'))['notes-101-John-1'] === 'SYN-chapter-note' &&
                     JSON.parse(localStorage.getItem('foundationsCompletionData'))['complete-101-1'] === true;
@@ -177,16 +177,16 @@ async function isolatedPage(browser, width) {
         });
         await failure.page.goto(BASE + '#201-8');
         await failure.page.waitForSelector('#session-8.active');
-        await failure.page.fill('#question-201-201-08-1', 'SYN-quota-unsaved');
+        await failure.page.fill('#question-201-201-08-2', 'SYN-quota-unsaved');
         await failure.page.waitForSelector('#save-status-banner:not([hidden])');
         check('save-failure recovery remains visible without footer backup buttons',
             await failure.page.locator('#save-status-download-backup').isVisible());
         var recovery = await download(failure.page, '#save-status-download-backup');
         check('save-failure download preserves the unsaved answer',
-            JSON.parse(recovery.text).stores.answers.data['question-201-201-08-1'] === 'SYN-quota-unsaved');
+            JSON.parse(recovery.text).stores.answers.data['question-201-201-08-2'] === 'SYN-quota-unsaved');
         await failure.page.click('#email-lesson-btn');
         check('email also preserves an answer that could not save',
-            /^8\.1 .+\nSYN-quota-unsaved/m.test(await failure.page.locator('#export-preview-text').textContent()));
+            /^8\.2 .+\nSYN-quota-unsaved/m.test(await failure.page.locator('#export-preview-text').textContent()));
         await failure.context.close();
     } finally {
         await browser.close();
