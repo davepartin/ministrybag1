@@ -6,16 +6,56 @@ let verses=[],week=0,mode='read',focusAfter=null,reviewQueue=[],reviewing=false;
 let hideLevel=0,hideOrder=[],revealed=new Set(),recallText='',scored=false,grade=null,revealedAnswer=false,rated=false;
 let audio=null,rate=1,loop=false,deviceVoice=false,mediaGeneration=0;
 const persistence=Heart52Storage.create({notify:status=>{
- $('save-status').textContent=status.kind==='error'?'Changes not saved':'Saved on this device';
+ $('save-status').textContent=status.kind==='error'?'Changes not saved':'Progress saves automatically.';
  $('storage-notice').hidden=status.kind!=='error';$('storage-notice').setAttribute('role','alert');
  $('storage-notice').textContent=status.kind==='error'?'This browser could not save your changes. They may be lost when you leave this page.':'';
 }});
 let progress=persistence.load();
+let companionSync=null;
+function readLocalSync(){
+ if(!persistence.hasProgress()&&!Object.keys(progress.verses||{}).length&&!progress.heart52Settings)return {};
+ const out={};
+ if(Number.isInteger(progress.currentWeek)&&progress.currentWeek>=1&&progress.currentWeek<=52)out.currentWeek=progress.currentWeek;
+ if(progress.heart52Settings&&typeof progress.heart52Settings==='object')out.heart52Settings=JSON.stringify(progress.heart52Settings);
+ for(const [k,v]of Object.entries(progress.verses||{})){
+  const n=Number(k);if(Number.isInteger(n)&&n>=1&&n<=52&&v&&typeof v==='object')out['verse_'+n]=JSON.stringify(v);
+ }
+ return out;
+}
+function applyRemoteSync(changes){
+ if(!changes||typeof changes!=='object')return;
+ const next={...progress,verses:{...(progress.verses||{})}};
+ if(Object.prototype.hasOwnProperty.call(changes,'currentWeek')){
+  const w=changes.currentWeek;
+  next.currentWeek=(Number.isInteger(w)&&w>=1&&w<=52)?w:1;
+ }
+ if(Object.prototype.hasOwnProperty.call(changes,'heart52Settings')){
+  const raw=changes.heart52Settings;
+  if(raw===null)delete next.heart52Settings;
+  else if(typeof raw==='string'){try{const parsed=JSON.parse(raw);if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))next.heart52Settings=parsed;}catch(_){}}
+ }
+ for(const [k,val]of Object.entries(changes)){
+  const m=k.match(/^verse_([1-9][0-9]?)$/);if(!m)continue;
+  const n=Number(m[1]);if(n<1||n>52)continue;
+  if(val===null)delete next.verses[n];
+  else if(typeof val==='string'){try{const parsed=JSON.parse(val);if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))next.verses[n]=parsed;}catch(_){}}
+ }
+ try{
+  const validated=L.validateProgress(next);
+  progress=validated;
+  persistence.save(progress);
+  if(verses.length&&week===0){
+   const wasFlipped=flipped;
+   renderHome(false,true);
+   if(!$('deck-content').hidden)setCardFace(wasFlipped);
+  }
+ }catch(_){}
+}
 function message(text){$('app-message').textContent=text;$('app-message').hidden=!text;}
 function element(tag,classes,text){const node=document.createElement(tag);if(classes)node.className=classes;if(text!==undefined)node.textContent=text;return node;}
 function entry(number=week){return progress.verses[number]||{attempts:0,accuracy:null,confidence:0,lastPracticed:null,nextReview:null};}
 function dateLabel(value){const day=L.dueDay(value);return day?new Date(day+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}):'Ready for review';}
-function save(){return persistence.save(progress);}
+function save(){const ok=persistence.save(progress);if(ok&&companionSync)companionSync.notifyChange();return ok;}
 function routeHash(number,nextMode='read',focus='workspace-heading'){
  focusAfter=focus;const hash='#week-'+number+(nextMode==='read'?'':'/'+nextMode);
  if(location.hash===hash)route(false);else location.hash=hash;
@@ -234,6 +274,12 @@ function bindStatic(){
  }
  window.addEventListener('hashchange',()=>{if(verses.length)route(false);});window.addEventListener('pagehide',stopMedia);
  $('retry-load').onclick=()=>location.reload();
+ const appMenu=$('app-menu');
+ if(appMenu){
+  document.addEventListener('click',e=>{if(appMenu.open&&!appMenu.contains(e.target))appMenu.open=false;});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&appMenu.open){appMenu.open=false;appMenu.querySelector('summary')?.focus();}});
+  appMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{appMenu.open=false;}));
+ }
 }
 async function init(){
  bindStatic();
@@ -245,6 +291,14 @@ async function init(){
   for(const theme of [...new Set(verses.map(v=>v.theme))].sort()){const option=element('option','',theme);option.value=theme;$('theme-filter').append(option);}
   for(const v of verses){const option=element('option','',v.week+' · '+v.reference);option.value=String(v.week);$('week-jump').append(option);}
   $('boot').hidden=true;route(true);
+  if(window.GrowingTogetherCompanionSync){
+   companionSync=window.GrowingTogetherCompanionSync.attach({
+    storeId:'heart52',
+    readLocal:readLocalSync,
+    applyRemote:applyRemoteSync,
+    onState:state=>{if(state==='synced'&&$('storage-notice').hidden)$('save-status').textContent='Synced to your account.';}
+   });
+  }
  }catch(_){$('boot').hidden=true;$('load-error').hidden=false;}
 }
 init();

@@ -1,25 +1,85 @@
 rules_version = '2';
 
-// DATA-002c: each signed-in person can read and write only their own saved
-// work, in three documents: users/{their uid}/stores/answers, completion and
-// reading. Everything else is denied, including deletes and reading anyone
-// else's documents. scripts/answer-sync.js describes the document shape.
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Each signed-in person can read and write only their own synced work
+// across six known store documents:
+//   - Lesson stores: answers, completion, reading
+//   - Companion app stores: dailyPrayers, weeklyConnection, heart52
+// Everything else is denied, including deletes and reading anyone else's
+// documents. scripts/answer-sync.js and scripts/account.js describe the
+// sync document shape.
+//
+// Collection: /users/{uid}/stores/{storeId}
+// Document ID: 'answers' | 'completion' | 'reading' |
+//              'dailyPrayers' | 'weeklyConnection' | 'heart52'
+// Fields:
+//   - entries: map (required, max 5000 keys) - keyed sync entries { v, t }
+//   - updatedAt: timestamp or number (optional) - serverTimestamp() or millis
+//
+// ===============================================================
+
 service cloud.firestore {
   match /databases/{database}/documents {
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    function isKnownStore(storeId) {
+      return storeId in [
+        'answers',
+        'completion',
+        'reading',
+        'dailyPrayers',
+        'weeklyConnection',
+        'heart52'
+      ];
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Domain validator applied to both create and update operations.
+    function isValidStoreDocument(data) {
+      return hasOnlyAllowedFields(['entries', 'updatedAt'])
+        && 'entries' in data
+        && data.entries is map
+        && data.entries.size() <= 5000
+        && (!('updatedAt' in data)
+          || data.updatedAt is timestamp
+          || data.updatedAt is number);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
     match /users/{uid}/stores/{storeId} {
-      function isOwner() {
-        return request.auth != null && request.auth.uid == uid;
-      }
+      allow read: if isOwner(uid) && isKnownStore(storeId);
 
-      function isKnownStore() {
-        return storeId in ['answers', 'completion', 'reading'];
-      }
+      allow create: if isOwner(uid) && isKnownStore(storeId)
+        && isValidStoreDocument(request.resource.data);
 
-      allow read: if isOwner() && isKnownStore();
+      allow update: if isOwner(uid) && isKnownStore(storeId)
+        && isValidStoreDocument(request.resource.data);
 
-      allow create, update: if isOwner() && isKnownStore()
-        && request.resource.data.keys().hasOnly(['entries', 'updatedAt'])
-        && request.resource.data.entries is map;
+      allow delete: if false;
+    }
+
+    // Default deny for all other paths.
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }

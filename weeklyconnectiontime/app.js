@@ -80,18 +80,22 @@ function readStored(key) {
   try { return localStorage.getItem(key); }
   catch (_) { storageReadFailed = true; storageError(); return null; }
 }
+let companionSync = { notifyChange: () => {}, flush: () => {} };
+let accountSynced = false;
+
 function writeStored(key, value) {
   pendingWrites.set(key, String(value));
   if (storageReadFailed) { storageError(); return false; }
   try {
     for (const [name, text] of pendingWrites) { localStorage.setItem(name, text); pendingWrites.delete(name); }
     document.getElementById("saveError").hidden = true;
+    companionSync.notifyChange();
     return true;
   } catch (_) { storageError(); return false; }
 }
 function removeStored(key) {
   if (storageReadFailed) { storageError(); return false; }
-  try { localStorage.removeItem(key); return true; }
+  try { localStorage.removeItem(key); companionSync.notifyChange(); return true; }
   catch (_) { storageError(); return false; }
 }
 
@@ -136,7 +140,7 @@ function showSavedStatus() {
   saveTimer = window.setTimeout(() => {
     if (storageReadFailed || pendingWrites.size) { storageError(); return; }
     elements.saveStatus.classList.remove("is-saving");
-    elements.saveStatus.querySelector("span:last-child").textContent = "Saved on this device";
+    elements.saveStatus.querySelector("span:last-child").textContent = accountSynced ? "Synced to your account" : "Saves automatically";
   }, 450);
 }
 
@@ -301,7 +305,8 @@ function clearAnswers(options = {}) {
   currentStep = 0;
   updateWelcomeState();
   showSavedStatus();
-  document.getElementById("previousCopy").hidden = true;
+  const prevBtn = document.getElementById("previousCopy");
+  if (prevBtn) prevBtn.hidden = true;
   if (returnHome) showOnly("welcome");
 }
 
@@ -357,11 +362,81 @@ renderStep({ persist: false });
 // Keep the canonical app on Growing Together; retain the established MinistryBag route.
 const canonicalApp = /\/tools\/weekly-connection-time(?:\/|$)/.test(location.pathname);
 if (canonicalApp) {
-  document.getElementById("growing-home").href = "../../index.html";
-  document.getElementById("lesson-link").href = "../../index.html#202-8";
-  document.getElementById("growing-apps-link").href = "../";
-  document.getElementById("migration-note").hidden = false;
+  const homeEl = document.getElementById("growing-home");
+  if (homeEl) homeEl.href = "../../index.html";
+  const lessonEl = document.getElementById("lesson-link");
+  if (lessonEl) lessonEl.href = "../../index.html#202-8";
+  const menuLessonEl = document.getElementById("menu-lesson-link");
+  if (menuLessonEl) menuLessonEl.href = "../../index.html#202-8";
+  const appsEl = document.getElementById("growing-apps-link");
+  if (appsEl) appsEl.href = "../";
+  const menuAppsEl = document.getElementById("menu-apps-link");
+  if (menuAppsEl) menuAppsEl.href = "../";
+  const migrationEl = document.getElementById("migration-note");
+  if (migrationEl) migrationEl.hidden = false;
 }
+const appMenu = document.getElementById("app-menu");
+if (appMenu) {
+  const menuBtn = appMenu.querySelector("summary");
+  const closeMenu = (event) => { if (appMenu.open && !appMenu.contains(event.target)) appMenu.open = false; };
+  document.addEventListener("click", closeMenu);
+  document.addEventListener("focusin", closeMenu);
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !appMenu.open) return;
+    appMenu.open = false;
+    if (menuBtn) menuBtn.focus();
+  });
+  window.addEventListener("pageshow", () => { appMenu.open = false; });
+}
+
+if (window.GrowingTogetherCompanionSync && !storageReadFailed) {
+  companionSync = window.GrowingTogetherCompanionSync.attach({
+    storeId: "weeklyConnection",
+    readLocal: () => {
+      const out = {};
+      try {
+        FIELD_IDS.forEach((id) => {
+          const val = localStorage.getItem(`${STORAGE_PREFIX}${id}`);
+          if (val !== null) out[id] = val;
+        });
+        const step = localStorage.getItem(STEP_KEY);
+        if (step !== null) out.current_step = step;
+      } catch (_) {}
+      return out;
+    },
+    applyRemote: (updates) => {
+      try {
+        FIELD_IDS.forEach((id) => {
+          if (!Object.prototype.hasOwnProperty.call(updates, id)) return;
+          const val = updates[id];
+          const input = document.getElementById(id);
+          if (val === null) {
+            localStorage.removeItem(`${STORAGE_PREFIX}${id}`);
+            if (input && document.activeElement !== input) input.value = "";
+          } else if (typeof val === "string") {
+            localStorage.setItem(`${STORAGE_PREFIX}${id}`, val);
+            if (input && document.activeElement !== input) input.value = val;
+          }
+        });
+        if (Object.prototype.hasOwnProperty.call(updates, "current_step")) {
+          if (updates.current_step === null) localStorage.removeItem(STEP_KEY);
+          else localStorage.setItem(STEP_KEY, String(updates.current_step));
+          currentStep = savedStep();
+        }
+        updateWelcomeState();
+        if (!elements.summary.hidden) renderSummary();
+      } catch (_) {}
+    },
+    onState: (state) => {
+      accountSynced = state === "synced";
+      const label = elements.saveStatus && elements.saveStatus.querySelector("span:last-child");
+      if (!label) return;
+      if (state === "synced") label.textContent = "Synced to your account";
+      else if (state === "signed-out") label.textContent = "Saves automatically";
+    }
+  });
+}
+
 function portableCopy() {
   return { app: "growing-together.weekly-connection-time", version: 1, step: currentStep,
     answers: Object.fromEntries(FIELD_IDS.map(id => [id, document.getElementById(id).value])) };
@@ -391,6 +466,7 @@ function persistTransaction(answers, step, recovery) {
     if (step === null) localStorage.removeItem(STEP_KEY);
     else localStorage.setItem(STEP_KEY, String(step));
     pendingWrites.clear(); document.getElementById("saveError").hidden = true;
+    companionSync.notifyChange();
     return true;
   } catch (_) {
     if (writing) for (const [key, value] of before) {
@@ -400,33 +476,40 @@ function persistTransaction(answers, step, recovery) {
   }
 }
 const previousCopy = document.getElementById("previousCopy");
-previousCopy.hidden = !readStored(RECOVERY_KEY);
-previousCopy.addEventListener("click", () => {
-  try { downloadCopy(validateCopy(JSON.parse(readStored(RECOVERY_KEY))), "weekly-connection-previous.json"); }
-  catch (_) { document.getElementById("copyStatus").textContent = "No readable recovery copy is available."; }
-});
-document.getElementById("saveCopy").addEventListener("click", () => downloadCopy(portableCopy(), "weekly-connection-time.json"));
-document.getElementById("restoreCopy").addEventListener("click", () => document.getElementById("copyFile").click());
+if (previousCopy) {
+  previousCopy.hidden = !readStored(RECOVERY_KEY);
+  previousCopy.addEventListener("click", () => {
+    try { downloadCopy(validateCopy(JSON.parse(readStored(RECOVERY_KEY))), "weekly-connection-previous.json"); }
+    catch (_) { const s = document.getElementById("copyStatus"); if (s) s.textContent = "No readable recovery copy is available."; }
+  });
+}
+const saveCopyBtn = document.getElementById("saveCopy");
+if (saveCopyBtn) saveCopyBtn.addEventListener("click", () => downloadCopy(portableCopy(), "weekly-connection-time.json"));
+const restoreCopyBtn = document.getElementById("restoreCopy");
+if (restoreCopyBtn) restoreCopyBtn.addEventListener("click", () => document.getElementById("copyFile")?.click());
 let pendingCopy = null;
 const restoreDialog = document.getElementById("restoreDialog");
-document.getElementById("copyFile").addEventListener("change", async event => {
-  const file = event.target.files[0]; event.target.value = ""; if (!file) return;
-  try {
-    if (file.size > 2 * 1024 * 1024) throw new Error("Choose a copy smaller than 2 MB.");
-    pendingCopy = validateCopy(JSON.parse(await file.text()));
-    restoreDialog.showModal();
-  } catch (_) { pendingCopy = null; document.getElementById("copyStatus").textContent = "That file is not a valid Weekly Connection Time copy. Your answers have not changed."; }
-});
-function cancelRestore() { pendingCopy = null; restoreDialog.close(); }
-document.getElementById("cancelRestore").addEventListener("click", cancelRestore);
-restoreDialog.addEventListener("cancel", () => { pendingCopy = null; });
-document.getElementById("confirmRestore").addEventListener("click", () => {
-  if (!pendingCopy) return;
-  if (!persistTransaction(pendingCopy.answers, pendingCopy.step, true)) { cancelRestore(); return; }
-  const copy = pendingCopy; cancelRestore();
-  FIELD_IDS.forEach(id => { document.getElementById(id).value = copy.answers[id]; });
-  currentStep = copy.step; updateWelcomeState(); showOnly("welcome"); showSavedStatus();
-  previousCopy.hidden = false;
-  document.getElementById("copyStatus").textContent = "Check-in restored. Your previous check-in is available as a recovery copy.";
-});
+const copyFileInput = document.getElementById("copyFile");
+if (copyFileInput && restoreDialog) {
+  copyFileInput.addEventListener("change", async event => {
+    const file = event.target.files[0]; event.target.value = ""; if (!file) return;
+    try {
+      if (file.size > 2 * 1024 * 1024) throw new Error("Choose a copy smaller than 2 MB.");
+      pendingCopy = validateCopy(JSON.parse(await file.text()));
+      restoreDialog.showModal();
+    } catch (_) { pendingCopy = null; const s = document.getElementById("copyStatus"); if (s) s.textContent = "That file is not a valid Weekly Connection Time copy. Your answers have not changed."; }
+  });
+  function cancelRestore() { pendingCopy = null; restoreDialog.close(); }
+  document.getElementById("cancelRestore")?.addEventListener("click", cancelRestore);
+  restoreDialog.addEventListener("cancel", () => { pendingCopy = null; });
+  document.getElementById("confirmRestore")?.addEventListener("click", () => {
+    if (!pendingCopy) return;
+    if (!persistTransaction(pendingCopy.answers, pendingCopy.step, true)) { cancelRestore(); return; }
+    const copy = pendingCopy; cancelRestore();
+    FIELD_IDS.forEach(id => { document.getElementById(id).value = copy.answers[id]; });
+    currentStep = copy.step; updateWelcomeState(); showOnly("welcome"); showSavedStatus();
+    if (previousCopy) previousCopy.hidden = false;
+    const s = document.getElementById("copyStatus"); if (s) s.textContent = "Check-in restored. Your previous check-in is available as a recovery copy.";
+  });
+}
 document.getElementById("connectionForm").addEventListener("submit", event => event.preventDefault());
