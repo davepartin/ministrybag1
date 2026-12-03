@@ -288,6 +288,11 @@
             }
         }
     </style>
+
+<style>
+/* Series text shade: deeper shades so text passes WCAG AA contrast (4.5 to 1). Browsers without color-mix keep the colors above. */
+.verse-card-text b { color: color-mix(in srgb, var(--accent-color) 72%, #000); }
+</style>
 </head>
 <body>
 

@@ -448,6 +448,11 @@
         .title-bar h1 { font: 600 17px/1.15 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #FAF8F3; margin: 0; letter-spacing: 0.2px; text-align: left; }
         .title-bar .course-tag { font: 600 11px/1 system-ui, -apple-system, sans-serif; letter-spacing: 0.9px; text-transform: uppercase; color: #E5DEC9; white-space: nowrap; flex-shrink: 0; }
     </style>
+
+<style>
+/* Series text shade: deeper shades so text passes WCAG AA contrast (4.5 to 1). Browsers without color-mix keep the colors above. */
+.verse-title, .verse-text b, .verse-ref { color: color-mix(in srgb, var(--card-color) 72%, #000); }
+</style>
 </head>
 <body>
 <main class="widget" aria-label="The GUIDE of the Holy Spirit interactive widget">

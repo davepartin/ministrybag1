@@ -318,6 +318,11 @@
         #measure { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; }
         .verse-ref-inline { font-size: 13px; font-weight: 400; color: #6B6358; }
     </style>
+
+<style>
+/* Series text shade: deeper shades so text passes WCAG AA contrast (4.5 to 1). Browsers without color-mix keep the colors above. */
+.verse-title, .verse-text b, .card-note b { color: color-mix(in srgb, var(--card-color) 68%, #000); }
+</style>
 </head>
 <body>
 <main class="widget" aria-label="A whiteboard-style diagram of five farmers in five columns, each mapped to an APEST gift, with a field below that fills with seeds and then plants as you progress">

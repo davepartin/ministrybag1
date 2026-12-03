@@ -249,9 +249,9 @@
         var vc = document.createElement('div'); vc.className = 'verse-card';
         var bar = document.createElement('div'); bar.className = 'verse-card-bar'; bar.style.background = color; vc.appendChild(bar);
         var c = document.createElement('div'); c.className = 'verse-card-content';
-        var k = document.createElement('p'); k.className = 'card-kicker'; k.style.color = color;
+        var k = document.createElement('p'); k.className = 'card-kicker'; k.style.color = color; if (window.CSS && CSS.supports('color', 'color-mix(in srgb, red 50%, #000)')) k.style.color = 'color-mix(in srgb, ' + color + ' 78%, #000)';
         k.textContent = s.stage > 2 ? 'All three steps' : STAGE_NAME[s.stage]; c.appendChild(k);
-        var t = document.createElement('p'); t.className = 'card-title'; t.style.color = color; t.textContent = s.title; c.appendChild(t);
+        var t = document.createElement('p'); t.className = 'card-title'; t.style.color = color; if (window.CSS && CSS.supports('color', 'color-mix(in srgb, red 50%, #000)')) t.style.color = 'color-mix(in srgb, ' + color + ' 78%, #000)'; t.textContent = s.title; c.appendChild(t);
         var x = document.createElement('p'); x.className = 'card-text'; x.textContent = s.text; c.appendChild(x);
         if (s.ref) { var r = document.createElement('p'); r.className = 'card-ref'; r.textContent = s.ref; c.appendChild(r); }
         vc.appendChild(c); return vc;
