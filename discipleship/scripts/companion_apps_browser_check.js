@@ -62,7 +62,7 @@ const seed = {
         await appsLink.scrollIntoViewIfNeeded();
         if (SHOTS) await page.screenshot({ path: `${SHOTS}/home-controls-${job.width}-${job.reducedMotion || 'normal'}.png` });
         await appsLink.focus(); await appsLink.press('Enter');
-        await page.locator('.apps-hub h1').waitFor();
+        await page.locator('#apps-title').waitFor();
         await page.evaluate(() => document.fonts.ready);
         check((await page.locator('h1').textContent()).trim() === 'Your Growing Apps', 'dedicated apps-page heading');
         check(new URL(page.url()).pathname === hub.pathname, 'hub is a separate page');
@@ -72,14 +72,37 @@ const seed = {
         check((await appLink.textContent()).trim().startsWith('Your Daily Prayers'), 'personal app button label');
         check(await appLink.evaluate(el => el.href) === app.href, 'app opens on this site');
         check(await appLink.evaluate(el => Math.abs(el.getBoundingClientRect().width - el.parentElement.clientWidth) < 1 && el.getBoundingClientRect().height >= 44), 'app button fills page width and keeps a large touch target');
-        check(await page.locator('.ministry-link img').evaluate(el => el.complete && el.naturalWidth > 0), 'shared MinistryBag logo loads');
+        const header = page.locator('.hub-header');
+        const back = header.getByRole('link', { name: 'Back to courses' });
+        const menu = header.locator('summary');
+        const menuLinks = header.locator('.hub-menu-links');
+        check(await back.evaluate(el => el.href) === main.href, 'header chevron returns to courses');
+        check(await header.evaluate(el => Array.from(el.querySelectorAll('.hub-control')).every(control =>
+            control.offsetWidth >= 44 && control.offsetHeight >= 44)), 'header controls have 44px tap targets');
+        check(!(await menuLinks.isVisible()), 'menu starts closed');
+        await menu.press('Enter');
+        check(await menuLinks.isVisible(), 'hamburger opens by keyboard');
+        check(await menuLinks.getByText('Browse All Lessons').evaluate(el => el.href) === main.href + '#tree', 'menu links to all lessons');
+        check(await menuLinks.getByText('About Growing Together').evaluate(el => el.href) === main.href + '#about', 'menu links to About');
+        check(await page.locator('.ministry-link img').evaluate(el => el.complete && el.naturalWidth > 0), 'MinistryBag logo loads in menu');
+        await page.keyboard.press('Tab');
+        check(await menuLinks.getByText('Browse All Lessons').evaluate(el => el === document.activeElement), 'keyboard enters the open menu');
+        await page.keyboard.press('Escape');
+        check(!(await menuLinks.isVisible()) && await menu.evaluate(el => el === document.activeElement), 'Escape closes menu and returns focus');
         check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'hub has no horizontal overflow');
         if (SHOTS) await page.screenshot({ path: `${SHOTS}/apps-page-${job.width}-${job.reducedMotion || 'normal'}.png` });
         // Test six rows without adding fake apps to the shipped page.
         const fit = await page.evaluate(() => {
             const original = document.querySelector('.app-button');
             for (let i = original.parentElement.children.length + 1; i <= 6; i++) {
-                const row = original.cloneNode(true); row.removeAttribute('id'); row.dataset.fitSample = 'true'; row.querySelector('span').textContent = 'Example App ' + i; original.parentElement.appendChild(row);
+                const row = original.cloneNode(true);
+                row.removeAttribute('id');
+                row.removeAttribute('aria-labelledby');
+                row.removeAttribute('aria-describedby');
+                row.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+                row.dataset.fitSample = 'true';
+                row.querySelector('.app-title').textContent = 'Example App ' + i;
+                original.parentElement.appendChild(row);
             }
             const fits = document.documentElement.scrollHeight <= innerHeight + 1;
             document.querySelectorAll('[data-fit-sample]').forEach(el => el.remove());
@@ -107,9 +130,9 @@ const seed = {
         check(new URL(popup.url()).origin === main.origin && new URL(popup.url()).pathname === app.pathname, 'lesson opens local companion');
         await intact(popup);
         await popup.locator('#growing-apps-link').click();
-        await popup.locator('.apps-hub h1').waitFor();
+        await popup.locator('#apps-title').waitFor();
         check((await popup.locator('h1').textContent()).trim() === 'Your Growing Apps', 'app return opens hub');
-        await popup.locator('.breadcrumb a').click(); await popup.locator('#home-view').waitFor({ state: 'visible' });
+        await popup.getByRole('link', { name: 'Back to courses' }).click(); await popup.locator('#home-view').waitFor({ state: 'visible' });
         check((await popup.locator('#home-growing-apps-link').textContent()).trim() === 'Your Growing Apps', 'hub returns to courses');
         await intact(popup);
         await popup.locator('#home-growing-apps-link').click();
@@ -129,7 +152,7 @@ const seed = {
         check(new URL(weeklyPage.url()).origin === main.origin, 'lesson opens same-origin Weekly Connection Time');
         await intact(weeklyPage);
         await weeklyPage.locator('#growing-apps-link').click();
-        await weeklyPage.locator('.apps-hub h1').waitFor();
+        await weeklyPage.locator('#apps-title').waitFor();
         check(await weeklyPage.locator('.app-button').count()===3, 'weekly companion returns to all three apps');
         await intact(weeklyPage);
         await weeklyPage.locator('#heart52-app-link').click();
