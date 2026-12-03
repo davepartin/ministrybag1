@@ -2,27 +2,84 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#2C2416">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FAFAF8">
   <meta name="description" content="Your Growing Apps: simple tools for your daily walk with Jesus.">
   <title>Your Growing Apps | Growing Together</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="daily-prayers/app.css">
   <link rel="stylesheet" href="apps.css">
   <script src="../scripts/focus-modality.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to your apps</a>
-  <header class="site-header"><div class="header-inner"><a href="../index.html" class="wordmark">Growing Together<span>COMPANION TOOLS</span></a><a href="https://ministrybag.com/" class="ministry-link"><img src="daily-prayers/ministrybagsatchel1.svg" width="34" height="26" alt="">MinistryBag</a></div></header>
-  <main id="main" class="apps-hub" tabindex="-1">
-    <nav class="breadcrumb" aria-label="Return to Growing Together"><a href="../index.html">&#8592; Back to courses</a></nav>
-    <h1>Your Growing Apps</h1>
-    <p class="apps-intro">Tools for your daily walk with Jesus.</p>
+  <header class="hub-header">
+    <div class="hub-header-inner">
+      <a class="hub-control" id="hub-back-link" href="../index.html" aria-label="Back to courses">
+        <span class="hub-control-circle" aria-hidden="true">
+          <svg class="back-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M15 18l-6-6 6-6"/></svg>
+        </span>
+      </a>
+      <h1 id="apps-title">Your Growing Apps</h1>
+      <details class="hub-menu" id="hub-menu">
+        <summary class="hub-control" aria-label="Menu">
+          <span class="hub-control-circle" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          </span>
+        </summary>
+        <nav class="hub-menu-links" aria-label="Growing Together">
+          <a href="../index.html#tree">All Lessons</a>
+          <a href="../index.html#about">About Growing Together</a>
+          <a href="https://ministrybag.com/" class="hub-menu-ministry">
+            <img src="daily-prayers/ministrybagsatchel1.svg" width="24" height="18" alt="">MinistryBag
+          </a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main" class="apps-hub" aria-labelledby="apps-title" tabindex="-1">
+    <p class="apps-intro">Simple tools for your daily walk with Jesus.</p>
     <nav class="app-buttons" aria-label="Your Growing Apps">
-      <a id="daily-prayers-app-link" class="app-button" href="daily-prayers/"><span>Your Daily Prayers</span><span class="app-arrow" aria-hidden="true">&#8594;</span></a>
-      <a id="weekly-connection-app-link" class="app-button" href="weekly-connection-time/"><span>Your Weekly Connection Time</span><span class="app-arrow" aria-hidden="true">&#8594;</span></a>
-      <a id="heart52-app-link" class="app-button" href="heart52/" aria-label="Your Heart52: Scripture Memory"><span>Your Heart52</span><span class="app-arrow" aria-hidden="true">&#8594;</span></a>
+      <a id="daily-prayers-app-link" class="app-button" href="daily-prayers/" aria-label="Your Daily Prayers">
+        <img src="images/daily-prayers-btn.webp" width="300" height="450" alt="My Daily Prayers" decoding="async">
+        <span class="sr-only">Your Daily Prayers</span>
+      </a>
+      <a id="weekly-connection-app-link" class="app-button" href="weekly-connection-time/" aria-label="Your Weekly Connection Time">
+        <img src="images/weekly-connection-btn.webp" width="300" height="450" alt="Weekly Connection Time" decoding="async">
+        <span class="sr-only">Your Weekly Connection Time</span>
+      </a>
+      <a id="heart52-app-link" class="app-button" href="heart52/" aria-label="Your Heart52: Scripture Memory">
+        <img src="images/heart52-btn.webp" width="300" height="450" alt="Heart 52 Bible Memory" decoding="async">
+        <span class="sr-only">Your Heart52</span>
+      </a>
     </nav>
+
+    <footer class="hub-footer">
+      <a href="https://ministrybag.com/" class="ministry-link">
+        <img src="daily-prayers/ministrybagsatchel1.svg" width="26" height="20" alt="">
+        <span>More free tools at <strong>MinistryBag.com</strong></span>
+      </a>
+    </footer>
   </main>
+
+  <script>
+    (function () {
+      var menu = document.getElementById('hub-menu');
+      var menuButton = menu.querySelector('summary');
+
+      function closeMenuOutside(event) {
+        if (menu.open && !menu.contains(event.target)) menu.open = false;
+      }
+
+      document.addEventListener('click', closeMenuOutside);
+      document.addEventListener('focusin', closeMenuOutside);
+      document.addEventListener('keydown', function (event) {
+        if (event.key !== 'Escape' || !menu.open) return;
+        menu.open = false;
+        menuButton.focus();
+      });
+      window.addEventListener('pageshow', function () { menu.open = false; });
+    })();
+  </script>
 </body>
 </html>
