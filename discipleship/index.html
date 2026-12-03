@@ -2341,21 +2341,6 @@
             line-height: 1.5;
         }
 
-        .home-backup-tools summary {
-            cursor: pointer;
-            padding: 10px 0;
-            font-size: 0.8rem;
-        }
-
-        .home-backup-tools {
-            width: 100%;
-            text-align: center;
-        }
-
-        .home-backup-tools .home-backup-btn {
-            margin: 6px;
-        }
-
         .home-dock-tile:focus-visible,
         .about-view a:focus-visible,
         .about-view button:focus-visible,
@@ -3794,16 +3779,6 @@
                     <button type="button" class="home-backup-btn" id="home-account-signout" hidden>Sign out</button>
                     <p class="home-backup-scope" id="home-account-scope">Sign in to keep your answers on all your devices.</p>
                 </div>
-                <details class="home-backup-tools" id="home-backup-tools">
-                    <summary>Backups and recovery</summary>
-                    <button type="button" class="home-backup-btn" id="home-download-backup"
-                        onclick="downloadVersionedBackup('home')">Download backup</button>
-                    <button type="button" class="home-backup-btn" id="home-preview-backup"
-                        onclick="openBackupFilePicker('home')">Preview a backup</button>
-                    <p class="home-backup-scope" id="home-backup-scope"></p>
-                    <p class="home-backup-status" id="home-backup-status" hidden></p>
-                    <p class="home-backup-status backup-preview-status" id="home-backup-preview-status" hidden></p>
-                </details>
             </footer>
         </div>
 
