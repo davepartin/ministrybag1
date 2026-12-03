@@ -15,7 +15,7 @@ Changes (data/201-08.json):
 5. 8.2 (same id): "Which of the four words means the most to you right now, and why?"
 6. The Mercy That Moves Through You: shortened, the king's question quoted in full (Matthew 18:33).
 7. New 8.3 (201-08-debt), Dave's wording: "What is a situation where you are struggling to forgive?" Old 8.3 (201-08-3) becomes 8.4, same wording.
-8. New This Week's Practice: thank God for one forgiven debt each morning and hand the 8.3 debt to Him again.
+8. New This Week's Practice, Dave's wording: "Each morning this week, thank God for one sin He has forgiven you. Then bring the situation from 8.3 to Him and hand that sin to Him. You do not have to feel finished. You only have to keep handing it over."
 9. Review restates the four words and ends "What you receive, you give away."
 Also: description; curriculum-toc summary; widget grace-diagram.html: "Receive Grace, Give Grace" (was "We Get and Give Grace"), "See the whole picture" (was "Show whole diagram"), "Start Over" (was "Restart"). About 990 to 860 words.
 Checks updated: ux001b (Start Over, See the whole picture), ux005 and ux006 use 201-08-2 as their test field (201-08-1 is retired).
