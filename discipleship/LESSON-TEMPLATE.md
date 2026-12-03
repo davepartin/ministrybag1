@@ -95,7 +95,7 @@ Every lesson should hit these eight goals. The slots below are designed to make 
 ### 10. Mid-lesson question - reflection prompt 3, with optional 4 and 5
 
 - Block type: `question`
-- Target: three to five mid-lesson questions total across the lesson, not counting the three closing reflections. Five is the ceiling for a 30-minute lunch conversation.
+- Target: three to five mid-lesson questions total across the lesson, not counting the closing reflections. Five is the ceiling for a 30-minute lunch conversation.
 
 ### 11. Lesson Review - one short paragraph
 
@@ -108,14 +108,18 @@ Every lesson should hit these eight goals. The slots below are designed to make 
 - Block type: `bible_reading`
 - Purpose: where a course includes a parallel reading plan (like 101 walking through the Gospel of John), this block lives here.
 
-### 13. Closing Reflections - the three standard questions
+### 13. Closing Reflections
 
-- Block types: `heading` with text "Closing Reflections" followed by three `question` blocks.
+- Block types: `heading` with text "Closing Reflections" followed by the closing `question` blocks for the course.
 - 200-level standard (201, 202, 203): three distinct questions, always in this order.
   1. What is one key thing you learned from this lesson?
   2. What is one step you are going to take this week?
   3. What is a prayer request for this week?
-- 100-level exception: the 101 course uses its own ending rhythm (a combined key-thing-plus-next-step question, then a devotions question, then a prayer request). That pattern is intentional for the on-ramp course and does not need to match the Growing-level standard.
+- 100-level (101): four distinct questions, always in this order.
+  1. What is one key thing you learned from this lesson?
+  2. What is one step you are going to take this week?
+  3. What have you learned about God and yourself recently in your Daily Devotions?
+  4. What is a prayer request for this week?
 - 300-level: to be finalized when 301 writing begins. Until then, assume the 200-level standard.
 
 ## Editorial non-negotiables inherited from the Compass

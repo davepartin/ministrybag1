@@ -175,7 +175,7 @@ In summary, every lesson follows this rhythm:
 
 The 200-level courses (201, 202, 203) close every lesson with the same three questions, always in this order: "What is one key thing you learned from this lesson?" / "What is one step you are going to take this week?" / "What is a prayer request for this week?"
 
-The 100-level course (101) uses its own closing rhythm intentionally: a combined key-thing-plus-next-step question, then a daily devotions question, then a prayer request. This is by design for the on-ramp course and does not need to match the Growing-level standard.
+Every 101 lesson ends with four separate Closing Reflections in this order: one key thing learned, one step to take this week, what the learner has learned about God and themselves in daily devotions, and a prayer request for this week.
 
 There are no "homework" or "agenda" sections. The lesson is the homework. People finish a lesson at their own pace and move to the next one naturally. The closing questions create a simple rhythm for one-on-one discipleship conversations.
 
