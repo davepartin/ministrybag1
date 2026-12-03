@@ -1,7 +1,7 @@
 # DEEPER-GOLD-ACCENTS: series gold and accent text pass contrast
 Date: 2026-12-02
 Agent: Claude
-Status: REVIEW
+Status: DONE (Dave approved merge of PR #416, 2026-12-03)
 Branch: claude/deeper-gold-and-accents
 
 Dave said "yes, do both": a deeper series gold, and deeper shades for light heading and bold colors. Drawings unchanged.

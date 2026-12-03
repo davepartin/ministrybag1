@@ -1,6 +1,12 @@
 #!/usr/bin/env node
 // Embedded header regression for PR220. Serve discipleship/ first.
 // GT_BASE_URL selects an exact preview; GT_CHROMIUM_PATH selects local Chromium.
+// GT_WORKERS sets parallel cases (default 3).
+// Renderer crashes: when memory runs short the kernel kills the largest
+// renderer first (202-05 is the heaviest page here). A case whose renderer
+// crashes is logged, then run once more on its own after the parallel pass,
+// in a fresh context with every check. A second crash fails the run. Assertion
+// failures are never retried. Only finished cases add to the check total.
 'use strict';
 const assert = require('assert/strict'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
@@ -15,20 +21,27 @@ const entries = [
   ...[['cornerstone', 'Building From the Cornerstone', 2], ['one-another', 'One Another', 3], ['five-gardeners', 'Five Farmers, One Field', 4], ['trust-the-artist', 'Trust the Creator', 5], ['reflect-glory-202', 'Reflect His Glory', 6], ['help-someone-up', 'Help Someone Up', 7], ['covenant-triangle', 'The Closer to God Triangle', 8], ['starting-gun', 'RUN from Sin', 9], ['baptism-picture', 'Baptism', 10]].map(([f, title, n]) => ({ course: '202', n, file: f + '.html', title }))
 ];
 const jobs = entries.flatMap(entry => [375, 390, 1280].flatMap(width => ['no-preference', 'reduce'].map(motion => ({ ...entry, width, motion }))));
+const workers = Math.max(1, Number(process.env.GT_WORKERS) || 3);
 let checks = 0;
-function ck(label, value) { checks++; assert.ok(value, label); }
+class RendererCrash extends Error {}
 (async () => {
   const browser = await chromium.launch({ headless: true, ...(process.env.GT_CHROMIUM_PATH ? { executablePath: process.env.GT_CHROMIUM_PATH } : {}) });
-  const failures = [];
+  const failures = [], crashed = [], rerun = [];
   async function run(job) {
     const { course, n, file, title, width, motion } = job;
+    // Count this case's checks locally; they join the total only if it finishes.
+    let caseChecks = 0, crashNow;
+    const ck = (label, value) => { caseChecks++; assert.ok(value, label); };
     const lessonTag = course + '-' + String(n).padStart(2, '0'), tag = file + '/' + width + '/' + motion;
     const data = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../data/' + lessonTag + '.json')));
     const questions = data.blocks.filter(b => b.type === 'question');
     const seed = Object.fromEntries(questions.map((q, i) => ['question-' + course + '-' + q.id, 'SYN-headers-' + i]));
     seed['question-101-1-1'] = 'SYN-headers-other-course';
     const context = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: motion });
-    try {
+    // A call already waiting on a crashed page can hang instead of failing, so
+    // the case races its steps against the page's crash event.
+    const crash = new Promise((_, reject) => { crashNow = () => reject(new RendererCrash(tag + ': Page crashed')); });
+    const steps = (async () => {
       await context.route('**/scripts/account.js', r => r.fulfill({ body: '', contentType: 'text/javascript' }));
       await context.addInitScript(seed => {
         window.__headerStorageWrites = 0;
@@ -41,6 +54,7 @@ function ck(label, value) { checks++; assert.ok(value, label); }
         }
       }, seed);
       const page = await context.newPage(), errors = [], httpErrors = [];
+      page.on('crash', () => crashNow());
       page.on('pageerror', e => errors.push(e.message));
       page.on('response', r => { if (r.url().includes('/widgets/') && r.status() >= 400) httpErrors.push(r.status() + ' ' + r.url()); });
       await page.goto(base + '#' + course + '-' + n);
@@ -107,13 +121,34 @@ function ck(label, value) { checks++; assert.ok(value, label); }
         ck(tag + ' other-course answer preserved', await page.evaluate(() => JSON.parse(localStorage.getItem('christianFoundationsResponses'))['question-101-1-1']) === 'SYN-headers-other-course');
       }
       ck(tag + ' no page/widget HTTP errors', errors.length === 0 && httpErrors.length === 0);
+      checks += caseChecks;
       console.log('PASS ' + tag + ' states=' + states);
-    } finally { await context.close(); }
+    })();
+    steps.catch(() => {}); crash.catch(() => {});
+    try {
+      await Promise.race([steps, crash]);
+    } catch (e) {
+      if (!(e instanceof RendererCrash) && /Page crashed|Target crashed/.test(String(e && e.message))) throw new RendererCrash(tag + ': ' + String(e.message).split('\n')[0]);
+      throw e;
+    } finally { await context.close().catch(() => {}); }
+  }
+  const name = job => job.file + '/' + job.width + '/' + job.motion;
+  async function attempt(job, retrying) {
+    try { await run(job); } catch (e) {
+      if (e instanceof RendererCrash && !retrying) {
+        crashed.push(name(job)); rerun.push(job);
+        console.error('RENDERER CRASH ' + e.message + ' (will run this case once more on its own after the parallel pass)');
+      } else {
+        failures.push(name(job) + (retrying ? ' (re-run after renderer crash)' : '') + ': ' + (e instanceof RendererCrash ? 'renderer crashed again: ' + e.message : e.stack));
+        console.error('FAIL ' + failures[failures.length - 1]);
+      }
+    }
   }
   try {
     let cursor = 0;
-    await Promise.all([0, 1, 2].map(async () => { while (cursor < jobs.length) { const job = jobs[cursor++]; try { await run(job); } catch (e) { failures.push(job.file + '/' + job.width + '/' + job.motion + ': ' + e.stack); console.error('FAIL ' + failures[failures.length - 1]); } } }));
+    await Promise.all(Array.from({ length: workers }, async () => { while (cursor < jobs.length) await attempt(jobs[cursor++], false); }));
+    for (const job of rerun) { console.log('RE-RUN ' + name(job) + ' (alone, after renderer crash)'); await attempt(job, true); }
     if (failures.length) throw Error(failures.join('\n'));
-    console.log(checks + ' widget header checks passed across ' + jobs.length + ' embedded cases');
+    console.log(checks + ' widget header checks passed across ' + jobs.length + ' embedded cases' + (crashed.length ? ' (' + crashed.length + ' re-run once after a renderer crash: ' + crashed.join(', ') + ')' : ''));
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });
