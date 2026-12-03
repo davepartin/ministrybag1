@@ -41,7 +41,7 @@
         'one-body.html': 'One Body, Many Parts',
         'oia-method.html': 'Observe, Interpret, Apply',
         'one-another.html': 'One Another',
-        'personal-ministry-map.html': 'Your Personal Ministry Map',
+        'personal-ministry-map.html': 'Personal Ministry Map',
         'read-discover-respond.html': 'Read, Discover, Respond',
         'romans-road.html': 'The Romans Road',
         'stewardship-bridge.html': 'The Generosity Bridge',

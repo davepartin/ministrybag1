@@ -1,261 +1,903 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Personal Ministry Map</title>
-    <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Ministry Map</title>
+<style>
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-        body {
-            font-family: 'Georgia', 'Cambria', serif;
-            background: #F8F6F1;
-            color: #2C2416;
-            -webkit-font-smoothing: antialiased;
-            padding: 0;
-            margin: 0;
-        }
+:root {
+  --ink: #2C2416;
+  --muted: #5C5347;
+  --tray: #F6F4EE;
+  --border: #EBE5D9;
+  --paper: #FFFFFF;
 
-        .widget-outer {
-            background: #FFFFFF;
-            border-radius: 0;
-            overflow: hidden;
-            box-shadow: none;
-            border: none;
-            max-width: 100%;
-            width: 100%;
-            margin: 0;
-            position: relative;
-        }
+  /* BLESS sphere palette (all >= 4.5:1 WCAG AA contrast) */
+  --family: #1D628C;
+  --family-dark: #144868;
+  --family-wash: #E2EEF6;
 
-        @media (min-width: 560px) {
-            body { padding: 16px; background: #F8F6F1; }
-            .widget-outer {
-                border-radius: 12px;
-                box-shadow: 0 6px 20px rgba(44, 36, 22, 0.08);
-                border: 1px solid #EBE5D9;
-                max-width: 460px;
-                margin: 0 auto;
-            }
-        }
+  --friends: #2A6B32;
+  --friends-dark: #1C4B22;
+  --friends-wash: #E3F2E1;
 
-        button { -webkit-tap-highlight-color: transparent; font-family: 'Trebuchet MS', sans-serif; }
-        button:focus-visible { outline: 3px solid #2C2416; outline-offset: 2px; }
+  --faces: #B55216;
+  --faces-dark: #873B0B;
+  --faces-wash: #FDEEE3;
 
-        .title-bar { background: #1D6B3F; padding: 10px 16px; text-align: center; }
-        .title-bar h1 {
-            font-size: 19px; font-weight: 700; color: #FFFFFF; margin: 0; line-height: 1.2;
-            font-family: 'Trebuchet MS', 'Inter', sans-serif;
-        }
+  --strangers: #A8760A;
+  --strangers-dark: #7D5604;
+  --strangers-wash: #FCF2D6;
 
-        .diagram-wrapper { padding: 8px 8px 0; }
-        svg#map { display: block; width: 100%; height: auto; max-height: 300px; }
-        .label { font-family: 'Trebuchet MS', sans-serif; font-size: 13px; font-weight: 700; }
-        .arc-label { font-family: 'Trebuchet MS', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.4px; }
+  --marks: #3B4954;
+  --marks-dark: #28333B;
+  --marks-wash: #EEF1F4;
 
-        #card-area { background-color: #F6F4EE; border-top: 1px solid #EBE5D9; padding-top: 8px; }
-        .verse-card-wrapper { margin: 0 auto; padding: 0 12px 8px; max-width: 460px; }
-        .verse-card { background: #FFFFFF; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 14px rgba(44,36,22,0.06); }
-        .verse-card-bar { height: 4px; }
-        .verse-card-content { padding: 10px 16px; min-height: var(--card-h, 112px); display: flex; flex-direction: column; justify-content: flex-start; }
-        .card-title { font-family: 'Trebuchet MS', sans-serif; font-size: 16px; font-weight: 700; line-height: 1.3; margin-bottom: 4px; }
-        .card-text { font-size: 15px; line-height: 1.4; color: #3D3426; }
-        .card-ref { font-family: 'Trebuchet MS', sans-serif; font-size: 13px; color: #6B6358; margin-top: 4px; }
+  --prayer: #C24E14;
+  --prayer-dark: #8C3508;
+  --prayer-wash: #FDECD8;
 
-        .nav-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding: 0 2px; gap: 8px; }
-        .nav-btn {
-            background: transparent; border: 1.5px solid #D4CFC4; border-radius: 10px;
-            padding: 10px 16px; min-height: 44px; font-size: 14px; color: #5A4E3C; cursor: pointer; font-weight: 600;
-        }
-        .nav-bar .nav-btn { min-width: 112px; text-align: center; }
-        .nav-btn.primary { color: #FFFFFF; border: none; background: #1D6B3F; }
-        .step-count { font-family: 'Trebuchet MS', sans-serif; font-size: 13px; color: #6B6358; }
+  --step-color: #2C2416;
+  --step-dark: #2C2416;
+  --card-h: 120px;
+}
 
-        .begin-wrapper { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 10px 16px 16px; }
-        .begin-text { font-size: 16px; line-height: 1.4; text-align: center; color: #3D3426; max-width: 340px; }
-        .begin-btn {
-            background: #1D6B3F; color: #FFFFFF; border: none; border-radius: 10px;
-            padding: 12px 28px; min-height: 44px; font-size: 16px; font-weight: 700; cursor: pointer;
-        }
-        .overview-btn {
-            background: transparent; border: 1.5px solid #D4CFC4; border-radius: 10px;
-            padding: 10px 16px; min-height: 44px; font-size: 14px; color: #5A4E3C; cursor: pointer; font-weight: 600;
-        }
-        .overview-panel { padding: 0 12px 12px; max-width: 460px; margin: 0 auto; }
-        .overview-caption { font-size: 16px; line-height: 1.4; text-align: center; color: #3D3426; margin: 2px 0 6px; }
-        .item { transition: opacity 0.5s ease; }
-        @media (prefers-reduced-motion: reduce) { .item { transition: none; } }
-        #measure { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; }
-        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    </style>
+body {
+  font-family: Georgia, Cambria, serif;
+  background: #F8F6F1;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 0;
+}
+
+.widget-outer {
+  background: var(--paper);
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  position: relative;
+}
+
+@media (min-width: 560px) {
+  body {
+    padding: 16px;
+    background: #F8F6F1;
+  }
+  .widget-outer {
+    max-width: 460px;
+    margin: 0 auto;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 6px 20px rgba(44, 36, 22, 0.08);
+  }
+}
+
+.title-bar {
+  background: var(--ink);
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.title-bar h1 {
+  font: 600 17px/1.15 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #FAF8F3;
+  letter-spacing: 0.2px;
+  margin: 0;
+}
+
+.course-tag {
+  font: 600 11px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: #E5DEC9;
+  white-space: nowrap;
+}
+
+.stage {
+  background: var(--paper);
+  padding: 6px 6px 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+#pm-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#pm-svg text {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-style: normal;
+}
+
+#pm-svg .sub-lbl {
+  paint-order: stroke fill;
+  stroke: #FFFFFF;
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+}
+
+.lay {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lay.is-on {
+  opacity: 1;
+}
+
+#center-jordan {
+  opacity: 1;
+}
+
+#pm-svg.is-prayer #center-jordan {
+  opacity: 0;
+}
+
+.name-txt {
+  transform: translateX(0);
+}
+
+#pm-svg.show-marks .name-txt {
+  transform: translateX(6px);
+}
+
+.mark-cross,
+.mark-open {
+  opacity: 0;
+}
+
+#pm-svg.show-marks .mark-cross,
+#pm-svg.show-marks .mark-open {
+  opacity: 1;
+}
+
+#pm-svg.is-prayer .person-believer {
+  opacity: 0.56;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lay,
+  #center-jordan,
+  .mark-cross,
+  .mark-open,
+  .person-believer {
+    transition: opacity 0.42s ease, transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .name-txt {
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .step-dot-fill {
+    transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+  }
+  .nav-btn.primary,
+  .verse-card-bar,
+  .card-heading {
+    transition: background-color 0.24s ease, border-color 0.24s ease, color 0.24s ease;
+  }
+}
+
+.step-strip {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px 5px;
+  background: var(--tray);
+  border-bottom: 1px solid var(--border);
+}
+
+.step-dot {
+  appearance: none;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.step-dot-fill {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2.3px solid var(--dot-color, var(--ink));
+  background: var(--paper);
+  display: block;
+}
+
+.step-dot.passed .step-dot-fill {
+  background: color-mix(in srgb, var(--dot-color, var(--ink)) 22%, #FFFFFF);
+}
+
+.step-dot.active .step-dot-fill {
+  background: var(--dot-color, var(--ink));
+  transform: scale(1.14);
+}
+
+.card-area {
+  background: var(--tray);
+  padding: 7px 12px 10px;
+}
+
+.verse-card {
+  background: var(--paper);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 10px rgba(44, 36, 22, 0.05);
+}
+
+.verse-card-bar {
+  height: 4px;
+  background: var(--step-color);
+}
+
+.verse-card-content {
+  padding: 9px 13px;
+  height: var(--card-h, 120px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.card-heading {
+  font: 700 15px/1.22 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--step-dark);
+  margin: 0 0 4px;
+}
+
+.card-verse {
+  font: 400 13.5px/1.36 Georgia, Cambria, serif;
+  font-style: normal;
+  color: #2C2416;
+  margin: 0;
+}
+
+.verse-ref {
+  font: 600 11.5px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-style: normal;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.card-note {
+  display: block;
+  margin-top: 5px;
+  font: 400 12.5px/1.36 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-style: normal;
+  color: #3D3426;
+}
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 7px;
+}
+
+.nav-btn {
+  appearance: none;
+  min-height: 44px;
+  min-width: 96px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #B8B0A2;
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 13.5px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-btn.primary {
+  background: var(--step-color);
+  border-color: var(--step-color);
+  background: color-mix(in srgb, var(--step-color) 80%, #000);
+  border-color: color-mix(in srgb, var(--step-color) 80%, #000);
+  color: #FFFFFF;
+}
+
+.nav-btn:disabled {
+  opacity: 0.36;
+  cursor: default;
+}
+
+.step-count {
+  font: 600 12px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--muted);
+  text-align: center;
+  white-space: nowrap;
+}
+
+button:focus-visible {
+  outline: 3px solid #E0A526;
+  outline-offset: 2px;
+}
+
+@media (max-width: 395px) {
+  .step-strip {
+    gap: 4px;
+    padding: 5px 6px 4px;
+  }
+  .card-area {
+    padding: 6px 10px 8px;
+  }
+  .verse-card-content {
+    padding: 8px 11px;
+  }
+  .card-heading {
+    font-size: 14.5px;
+  }
+  .card-verse {
+    font-size: 13px;
+  }
+  .nav-btn {
+    min-width: 84px;
+    padding: 10px 10px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 340px) {
+  .step-strip {
+    gap: 2px;
+    padding: 5px 4px 4px;
+  }
+  .step-dot {
+    min-width: 26px;
+    min-height: 26px;
+    padding: 3px;
+  }
+  .nav-btn {
+    min-width: 76px;
+    padding: 9px 8px;
+    font-size: 12px;
+  }
+  .step-count {
+    font-size: 11px;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+</style>
 </head>
 <body>
-<div class="widget-outer">
-    <div class="title-bar"><h1>Your Personal Ministry Map</h1></div>
-    <div class="diagram-wrapper">
-        <svg id="map" viewBox="0 0 360 290" role="img" aria-labelledby="pm-desc">
-            <desc id="pm-desc">Circles around you: home, work and school, and your neighborhood.</desc>
-            <defs>
-                <!-- The outer label runs along the bottom of the dashed ring, clear of the Neighborhood label at the top. -->
-                <path id="outer-arc" d="M 49 150 A 131 131 0 0 0 311 150"/>
-            </defs>
-            <circle id="r4" class="item" cx="180" cy="150" r="138" fill="none" stroke-width="2" stroke-dasharray="5 6" opacity="0"/>
-            <text id="l4" class="arc-label item" opacity="0"><textPath href="#outer-arc" startOffset="50%" text-anchor="middle">TO THE END OF THE EARTH</textPath></text>
-            <circle id="r3" cx="180" cy="150" r="116"/>
-            <circle id="r2" cx="180" cy="150" r="88"/>
-            <circle id="r1" cx="180" cy="150" r="60"/>
-            <circle id="r0" cx="180" cy="150" r="30"/>
-            <text id="l3" class="label" x="180" y="53" text-anchor="middle">Neighborhood</text>
-            <text id="l2" class="label" x="180" y="81" text-anchor="middle">Work &amp; School</text>
-            <text id="l1" class="label" x="180" y="110" text-anchor="middle">Home</text>
-            <text id="l0" class="label" x="180" y="155" text-anchor="middle">You</text>
-            <g id="dots"></g>
-        </svg>
+<main class="widget-outer" id="map-shell" aria-label="Personal Ministry Map for 203-02">
+  <header class="title-bar">
+    <h1>Personal Ministry Map</h1>
+    <span class="course-tag lesson-code">203-02</span>
+  </header>
+
+  <div class="stage">
+    <svg id="pm-svg" viewBox="0 0 440 276" width="100%" role="img" aria-labelledby="pm-svg-title pm-svg-desc">
+      <title id="pm-svg-title">Personal Ministry Map</title>
+      <desc id="pm-svg-desc">A rounded box in the center reading Jordan's Personal Ministry.</desc>
+
+      <defs>
+        <!-- Warm star halo behind "your one" on Step 6 -->
+        <radialGradient id="one-star-halo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFE699" stop-opacity="0.95"/>
+          <stop offset="52%" stop-color="#FDECD8" stop-opacity="0.65"/>
+          <stop offset="100%" stop-color="#FDECD8" stop-opacity="0"/>
+        </radialGradient>
+
+        <!-- Soft center halo behind the BLESS prayer-hand icon -->
+        <radialGradient id="prayer-center-halo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FDECD8" stop-opacity="0.95"/>
+          <stop offset="65%" stop-color="#FDECD8" stop-opacity="0.38"/>
+          <stop offset="100%" stop-color="#FDECD8" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- ================================================================= -->
+      <!-- STEP 6 BACKDROP: SOFT PRAYER LINES TO EVERY OPEN-CIRCLE NAME      -->
+      <!-- Radiates from center (220, 138) to Sam, Ben, Leo, Dan, Luis, Kai, Owen -->
+      <!-- ================================================================= -->
+      <g id="lay-prayer-lines" class="lay">
+        <circle cx="220" cy="138" r="44" fill="url(#prayer-center-halo)"/>
+        <g fill="none" stroke="#C24E14" stroke-linecap="round">
+          <!-- To Sam (138, 26) -->
+          <path d="M 206 116 Q 176 74 144 37" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.52"/>
+          <!-- To Ben - "your one" (290, 26) - warm highlighted line -->
+          <path d="M 232 114 Q 262 72 284 38" stroke-width="2.5" stroke-dasharray="5 3" opacity="0.88"/>
+          <!-- To Leo (396, 115) -->
+          <path d="M 248 132 Q 312 122 362 116" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.52"/>
+          <!-- To Dan (52, 250) -->
+          <path d="M 196 152 Q 134 202 74 239" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.52"/>
+          <!-- To Luis (144, 250) -->
+          <path d="M 208 160 Q 180 202 152 239" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.52"/>
+          <!-- To Kai (396, 154) -->
+          <path d="M 248 142 Q 310 148 362 153" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.52"/>
+          <!-- To Owen (296, 250) -->
+          <path d="M 232 160 Q 262 202 288 239" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.52"/>
+        </g>
+      </g>
+
+      <!-- ================================================================= -->
+      <!-- BRANCH 1 (TOP-LEFT): FAMILY (BLUE #1D628C / #144868 / #E2EEF6)    -->
+      <!-- ================================================================= -->
+      <g id="lay-family" class="lay">
+        <!-- Curved trunk & twigs -->
+        <g fill="none" stroke="#1D628C" stroke-linecap="round">
+          <path d="M 202 130 C 174 116, 144 100, 122 85" stroke-width="2.5"/>
+          <path d="M 96 59 C 82 47, 68 41, 56 37" stroke-width="1.7" opacity="0.8"/>
+          <path d="M 122 59 C 128 47, 134 41, 138 37" stroke-width="1.7" opacity="0.8"/>
+          <path d="M 76 74 C 60 81, 50 88, 46 95" stroke-width="1.7" opacity="0.8"/>
+        </g>
+
+        <!-- Sphere hub: Family -->
+        <rect x="74" y="59" width="82" height="26" rx="13" fill="#E2EEF6" stroke="#1D628C" stroke-width="1.8"/>
+        <text x="115" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#144868">Family</text>
+
+        <!-- Name 1: Mom (follows Jesus - cross) -->
+        <g class="person-believer">
+          <rect x="16" y="15" width="68" height="22" rx="11" fill="#FFFFFF" stroke="#1D628C" stroke-width="1.5"/>
+          <g class="mark-cross" stroke="#144868" stroke-width="1.9" stroke-linecap="round">
+            <line x1="28" y1="21" x2="28" y2="31"/>
+            <line x1="24.5" y1="24.2" x2="31.5" y2="24.2"/>
+          </g>
+          <text class="name-txt" x="50" y="29.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#144868">Mom</text>
+        </g>
+
+        <!-- Name 2: Sam (open circle) -->
+        <g class="person-seeker">
+          <rect x="104" y="15" width="68" height="22" rx="11" fill="#FFFFFF" stroke="#1D628C" stroke-width="1.5"/>
+          <circle class="mark-open" cx="116" cy="26" r="4.3" fill="#FFFFFF" stroke="#144868" stroke-width="1.9"/>
+          <text class="name-txt" x="138" y="29.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#144868">Sam</text>
+        </g>
+
+        <!-- Name 3: Mia (follows Jesus - cross) -->
+        <g class="person-believer">
+          <rect x="10" y="95" width="68" height="22" rx="11" fill="#FFFFFF" stroke="#1D628C" stroke-width="1.5"/>
+          <g class="mark-cross" stroke="#144868" stroke-width="1.9" stroke-linecap="round">
+            <line x1="22" y1="101" x2="22" y2="111"/>
+            <line x1="18.5" y1="104.2" x2="25.5" y2="104.2"/>
+          </g>
+          <text class="name-txt" x="44" y="109.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#144868">Mia</text>
+        </g>
+      </g>
+
+      <!-- ================================================================= -->
+      <!-- BRANCH 2 (TOP-RIGHT): FRIENDS (GREEN #2A6B32 / #1C4B22 / #E3F2E1) -->
+      <!-- ================================================================= -->
+      <g id="lay-friends" class="lay">
+        <!-- Curved trunk & twigs -->
+        <g fill="none" stroke="#2A6B32" stroke-linecap="round">
+          <path d="M 238 130 C 254 114, 266 96, 278 79" stroke-width="2.5"/>
+          <path d="M 304 55 C 298 46, 294 41, 290 37" stroke-width="1.7" opacity="0.8"/>
+          <path d="M 336 55 C 352 46, 370 41, 384 37" stroke-width="1.7" opacity="0.8"/>
+          <path d="M 360 72 C 378 80, 390 91, 396 104" stroke-width="1.7" opacity="0.8"/>
+        </g>
+
+        <!-- Sphere hub: Friends + sub-labels (work, school) -->
+        <rect x="268" y="55" width="92" height="26" rx="13" fill="#E3F2E1" stroke="#2A6B32" stroke-width="1.8"/>
+        <text x="314" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#1C4B22">Friends</text>
+        <text class="sub-lbl" x="322" y="94" text-anchor="middle" font-size="10" font-weight="700" fill="#1C4B22">work · school</text>
+
+        <!-- Name 1: Ben (open circle - becomes "your one" on Step 6) -->
+        <g class="person-seeker" id="node-ben">
+          <rect x="256" y="15" width="68" height="22" rx="11" fill="#FFFFFF" stroke="#2A6B32" stroke-width="1.5"/>
+          <circle class="mark-open" cx="268" cy="26" r="4.3" fill="#FFFFFF" stroke="#1C4B22" stroke-width="1.9"/>
+          <text class="name-txt" x="290" y="29.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1C4B22">Ben</text>
+        </g>
+
+        <!-- Name 2: Maya (follows Jesus - cross) -->
+        <g class="person-believer">
+          <rect x="358" y="15" width="68" height="22" rx="11" fill="#FFFFFF" stroke="#2A6B32" stroke-width="1.5"/>
+          <g class="mark-cross" stroke="#1C4B22" stroke-width="1.9" stroke-linecap="round">
+            <line x1="370" y1="21" x2="370" y2="31"/>
+            <line x1="366.5" y1="24.2" x2="373.5" y2="24.2"/>
+          </g>
+          <text class="name-txt" x="392" y="29.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1C4B22">Maya</text>
+        </g>
+
+        <!-- Name 3: Leo (open circle) -->
+        <g class="person-seeker">
+          <rect x="362" y="104" width="68" height="22" rx="11" fill="#FFFFFF" stroke="#2A6B32" stroke-width="1.5"/>
+          <circle class="mark-open" cx="374" cy="115" r="4.3" fill="#FFFFFF" stroke="#1C4B22" stroke-width="1.9"/>
+          <text class="name-txt" x="396" y="118.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1C4B22">Leo</text>
+        </g>
+      </g>
+
+      <!-- ================================================================= -->
+      <!-- BRANCH 3 (BOTTOM-LEFT): FACES YOU KNOW (WARM ORANGE #B55216)      -->
+      <!-- ================================================================= -->
+      <g id="lay-faces" class="lay">
+        <!-- Curved trunk & twigs -->
+        <g fill="none" stroke="#B55216" stroke-linecap="round">
+          <path d="M 202 146 C 174 158, 146 169, 126 179" stroke-width="2.5"/>
+          <path d="M 76 184 C 60 178, 50 172, 46 165" stroke-width="1.7" opacity="0.8"/>
+          <path d="M 86 222 C 74 228, 64 233, 56 239" stroke-width="1.7" opacity="0.8"/>
+          <path d="M 128 222 C 134 228, 139 233, 143 239" stroke-width="1.7" opacity="0.8"/>
+        </g>
+
+        <!-- Sphere hub: Faces You Know + sub-labels -->
+        <rect x="52" y="179" width="124" height="26" rx="13" fill="#FDEEE3" stroke="#B55216" stroke-width="1.8"/>
+        <text x="114" y="196" text-anchor="middle" font-size="12.5" font-weight="700" fill="#873B0B">Faces You Know</text>
+        <text class="sub-lbl" x="114" y="217" text-anchor="middle" font-size="9.6" font-weight="700" fill="#873B0B">coworkers · neighbors · classmates</text>
+
+        <!-- Name 1: Nora (follows Jesus - cross) -->
+        <g class="person-believer">
+          <rect x="10" y="143" width="68" height="22" rx="11" fill="#FFFFFF" stroke="#B55216" stroke-width="1.5"/>
+          <g class="mark-cross" stroke="#873B0B" stroke-width="1.9" stroke-linecap="round">
+            <line x1="22" y1="149" x2="22" y2="159"/>
+            <line x1="18.5" y1="152.2" x2="25.5" y2="152.2"/>
+          </g>
+          <text class="name-txt" x="44" y="157.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#873B0B">Nora</text>
+        </g>
+
+        <!-- Name 2: Dan (open circle) -->
+        <g class="person-seeker">
+          <rect x="18" y="239" width="68" height="22" rx="11" fill="#FFFFFF" stroke="#B55216" stroke-width="1.5"/>
+          <circle class="mark-open" cx="30" cy="250" r="4.3" fill="#FFFFFF" stroke="#873B0B" stroke-width="1.9"/>
+          <text class="name-txt" x="52" y="253.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#873B0B">Dan</text>
+        </g>
+
+        <!-- Name 3: Luis (open circle) -->
+        <g class="person-seeker">
+          <rect x="110" y="239" width="68" height="22" rx="11" fill="#FFFFFF" stroke="#B55216" stroke-width="1.5"/>
+          <circle class="mark-open" cx="122" cy="250" r="4.3" fill="#FFFFFF" stroke="#873B0B" stroke-width="1.9"/>
+          <text class="name-txt" x="144" y="253.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#873B0B">Luis</text>
+        </g>
+      </g>
+
+      <!-- ================================================================= -->
+      <!-- BRANCH 4 (BOTTOM-RIGHT): STRANGERS (GOLD #A8760A / #7D5604)       -->
+      <!-- ================================================================= -->
+      <g id="lay-strangers" class="lay">
+        <!-- Curved trunk & twigs -->
+        <g fill="none" stroke="#A8760A" stroke-linecap="round">
+          <path d="M 238 146 C 266 158, 294 169, 314 179" stroke-width="2.5"/>
+          <path d="M 366 184 C 380 178, 390 172, 394 165" stroke-width="1.7" opacity="0.8"/>
+          <path d="M 312 222 C 306 228, 301 233, 297 239" stroke-width="1.7" opacity="0.8"/>
+          <path d="M 354 222 C 366 228, 376 233, 384 239" stroke-width="1.7" opacity="0.8"/>
+        </g>
+
+        <!-- Sphere hub: Strangers + sub-label -->
+        <rect x="276" y="179" width="100" height="26" rx="13" fill="#FCF2D6" stroke="#A8760A" stroke-width="1.8"/>
+        <text x="326" y="196" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7D5604">Strangers</text>
+        <text class="sub-lbl" x="326" y="217" text-anchor="middle" font-size="9.6" font-weight="700" fill="#7D5604">people God puts next to you</text>
+
+        <!-- Name 1: Kai (open circle) -->
+        <g class="person-seeker">
+          <rect x="362" y="143" width="68" height="22" rx="11" fill="#FFFFFF" stroke="#A8760A" stroke-width="1.5"/>
+          <circle class="mark-open" cx="374" cy="154" r="4.3" fill="#FFFFFF" stroke="#7D5604" stroke-width="1.9"/>
+          <text class="name-txt" x="396" y="157.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7D5604">Kai</text>
+        </g>
+
+        <!-- Name 2: Owen (open circle) -->
+        <g class="person-seeker">
+          <rect x="262" y="239" width="68" height="22" rx="11" fill="#FFFFFF" stroke="#A8760A" stroke-width="1.5"/>
+          <circle class="mark-open" cx="274" cy="250" r="4.3" fill="#FFFFFF" stroke="#7D5604" stroke-width="1.9"/>
+          <text class="name-txt" x="296" y="253.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7D5604">Owen</text>
+        </g>
+
+        <!-- Name 3: Rosa (follows Jesus - cross) -->
+        <g class="person-believer">
+          <rect x="354" y="239" width="68" height="22" rx="11" fill="#FFFFFF" stroke="#A8760A" stroke-width="1.5"/>
+          <g class="mark-cross" stroke="#7D5604" stroke-width="1.9" stroke-linecap="round">
+            <line x1="366" y1="245" x2="366" y2="255"/>
+            <line x1="362.5" y1="248.2" x2="369.5" y2="248.2"/>
+          </g>
+          <text class="name-txt" x="388" y="253.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7D5604">Rosa</text>
+        </g>
+      </g>
+
+      <!-- ================================================================= -->
+      <!-- CENTER HUB: "Jordan's Personal Ministry" (Steps 0..5)             -->
+      <!-- ================================================================= -->
+      <g id="center-jordan">
+        <rect x="156" y="116" width="128" height="44" rx="12" fill="#FCF9F2" stroke="#2C2416" stroke-width="2"/>
+        <text x="220" y="134.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2C2416">Jordan's</text>
+        <text x="220" y="150.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2C2416">Personal Ministry</text>
+      </g>
+
+      <!-- ================================================================= -->
+      <!-- STEP 6 FOREGROUND: BLESS PRAYER HANDS AT CENTER + "YOUR ONE" STAR -->
+      <!-- ================================================================= -->
+      <g id="lay-prayer-spark" class="lay">
+        <!-- Center BLESS orange prayer-hand icon -->
+        <circle cx="220" cy="138" r="29" fill="#FDECD8" stroke="#C24E14" stroke-width="2"/>
+        <image href="../images/bless-1prayer.png" x="197" y="115" width="46" height="45" preserveAspectRatio="xMidYMid meet"/>
+
+        <!-- Star glow + highlighted pill on Ben ("your one") -->
+        <ellipse cx="290" cy="26" rx="48" ry="23" fill="url(#one-star-halo)"/>
+        <!-- Crisp star rays around Ben -->
+        <g stroke="#C24E14" stroke-width="1.6" stroke-linecap="round" opacity="0.85">
+          <line x1="290" y1="5" x2="290" y2="11"/>
+          <line x1="330" y1="12" x2="325" y2="16"/>
+          <line x1="332" y1="26" x2="327" y2="26"/>
+          <line x1="330" y1="40" x2="325" y2="36"/>
+        </g>
+        <!-- Four-point star sparkle at top-right corner of Ben's pill -->
+        <path d="M 326 11 L 328 16 L 333 18 L 328 20 L 326 25 L 324 20 L 319 18 L 324 16 Z" fill="#E87424" stroke="#8C3508" stroke-width="0.7"/>
+        <!-- Highlighted Ben pill -->
+        <rect x="255" y="14" width="70" height="24" rx="12" fill="#FFF7DE" stroke="#C24E14" stroke-width="2.2"/>
+        <circle cx="268" cy="26" r="4.3" fill="#FFFFFF" stroke="#8C3508" stroke-width="2"/>
+        <text x="296" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#8C3508">Ben</text>
+
+        <!-- "your one" callout badge beside Ben -->
+        <rect x="184" y="16" width="64" height="20" rx="10" fill="#FDECD8" stroke="#C24E14" stroke-width="1.5"/>
+        <text x="216" y="29.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8C3508">your one</text>
+        <line x1="248" y1="26" x2="255" y2="26" stroke="#C24E14" stroke-width="1.6"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="step-strip" id="step-strip" role="group" aria-label="Personal Ministry Map steps"></div>
+
+  <section class="card-area" aria-label="Teaching note and navigation">
+    <div class="verse-card">
+      <div class="verse-card-bar" id="card-bar"></div>
+      <div class="verse-card-content" id="card-content">
+        <h2 class="card-heading" id="card-heading"></h2>
+        <p class="card-verse" id="card-verse"><span id="verse-text"></span><span class="verse-ref" id="verse-ref"></span></p>
+        <p class="card-note" id="card-note"></p>
+      </div>
     </div>
-    <div id="card-area" aria-live="polite"></div>
-    <p class="sr-only" id="status" aria-live="polite"></p>
-</div>
+    <div class="nav-bar">
+      <button type="button" class="nav-btn" id="prev-btn">&larr; Back</button>
+      <span class="step-count" id="step-count"></span>
+      <button type="button" class="nav-btn primary" id="next-btn">Begin &rarr;</button>
+    </div>
+  </section>
+
+  <p class="visually-hidden" id="status" aria-live="polite"></p>
+</main>
+
 <script>
-    var GREEN = '#1D6B3F', GOLD = '#B8892B', NS = 'http://www.w3.org/2000/svg';
-    // active: ring that is highlighted (0 = you ... 3 = neighborhood). dots: how many rings show people.
-    // ask: show who knows the gospel (filled) and who does not yet (hollow). gold: final step. outer: dashed ring.
-    var steps = [
-        { active: 0, dots: 0, color: GREEN,
-          title: 'You are sent.', text: 'Jesus sends you the way the Father sent Him: into ordinary life, among real people.', ref: '“As the Father has sent me, even so I am sending you.” (John 20:21)',
-          desc: 'The center circle, you, lights up.' },
-        { active: 1, dots: 1, color: GREEN,
-          title: 'Home: your first mission field.', text: 'Start at your front door. The people who see you most can see Jesus in you first.', ref: '“talk of them when you sit in your house” (Deuteronomy 6:7)',
-          desc: 'The first circle, home, lights up with people inside it.' },
-        { active: 2, dots: 2, color: GREEN,
-          title: 'Work and school.', text: 'Coworkers, classmates, and clients. Most of your week happens here, beside the same people.', ref: '“let your light shine before others” (Matthew 5:16)',
-          desc: 'The second circle, work and school, lights up with people.' },
-        { active: 3, dots: 3, color: GREEN,
-          title: 'Your neighborhood.', text: 'Neighbors, teammates, the barista, the parent at the ball field: everywhere else you keep showing up.', ref: '“You shall love your neighbor as yourself.” (Mark 12:31)',
-          desc: 'The third circle, your neighborhood, lights up with people.' },
-        { active: -1, dots: 3, ask: true, color: GREEN,
-          title: 'Who knows the good news?', text: 'Look at the names on your map. Does everyone who knows you know about the gospel?', ref: '“lift up your eyes, and see that the fields are white for harvest” (John 4:35)',
-          desc: 'Some people on the map are filled in because they know the gospel. Others are hollow because they have not heard it yet.' },
-        { active: -1, dots: 3, gold: true, outer: true, color: GOLD,
-          title: 'The map keeps going.', text: 'This is your Jerusalem, where Acts 1:8 begins. Later in this course, your map moves out to your city, new churches, and the nations.', ref: '“and to the end of the earth” (Acts 1:8)',
-          desc: 'All three circles glow gold, and a dashed circle beyond them reads: to the end of the earth.' }
-    ];
-    // People in each ring: [angle in degrees, radius, knows the gospel]. Angles avoid the labels at the top.
-    var PEOPLE = [
-        [],
-        [[25, 45, true], [150, 45, false], [205, 42, false], [335, 42, true]],
-        [[10, 74, false], [60, 74, true], [120, 74, false], [170, 74, false], [205, 74, true], [335, 74, false]],
-        [[15, 102, false], [45, 102, true], [80, 102, false], [115, 102, false], [150, 102, true], [185, 102, false], [215, 102, false], [325, 102, false]]
-    ];
-    var dotEls = [];
-    PEOPLE.forEach(function (ring, k) {
-        dotEls[k] = ring.map(function (p) {
-            var a = p[0] * Math.PI / 180, x = 180 + p[1] * Math.cos(a), y = 150 + p[1] * Math.sin(a);
-            var c = document.createElementNS(NS, 'circle');
-            c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); c.setAttribute('r', '4.5');
-            c.setAttribute('class', 'item'); c.setAttribute('opacity', '0');
-            c.setAttribute('data-knows', p[2] ? '1' : '0');
-            document.getElementById('dots').appendChild(c); return c;
-        });
+(function () {
+  'use strict';
+
+  var STEPS = [
+    {
+      heading: 'Your Personal Ministry',
+      dotLabel: 'Start: Your Personal Ministry',
+      verse: '"I will bless you... so that you will be a blessing."',
+      ref: 'Genesis 12:2',
+      note: 'God has already placed people all around you. A simple map helps you see them.',
+      accent: '#2C2416',
+      accentDark: '#2C2416',
+      on: [],
+      marks: false,
+      prayer: false,
+      desc: 'A rounded box in the center reading Jordan\'s Personal Ministry.'
+    },
+    {
+      heading: 'Family',
+      dotLabel: 'Step 1: Family',
+      verse: '"Go home to your friends and tell them how much the Lord has done for you."',
+      ref: 'Mark 5:19',
+      note: 'Start with the people under your roof and in your family.',
+      accent: '#1D628C',
+      accentDark: '#144868',
+      on: ['lay-family'],
+      marks: false,
+      prayer: false,
+      desc: 'The Family branch grows from the center with three names: Mom, Sam, and Mia.'
+    },
+    {
+      heading: 'Friends',
+      dotLabel: 'Step 2: Friends',
+      verse: '"Philip found Nathanael and said to him, \'We have found him...\'"',
+      ref: 'John 1:45',
+      note: 'The people you already enjoy and trust.',
+      accent: '#2A6B32',
+      accentDark: '#1C4B22',
+      on: ['lay-family', 'lay-friends'],
+      marks: false,
+      prayer: false,
+      desc: 'The Friends branch grows with sub-labels work and school and three names: Ben, Maya, and Leo.'
+    },
+    {
+      heading: 'Faces You Know',
+      dotLabel: 'Step 3: Faces You Know',
+      verse: '"You shall love your neighbor as yourself."',
+      ref: 'Mark 12:31',
+      note: 'The people you see every week but may not know well yet.',
+      accent: '#B55216',
+      accentDark: '#873B0B',
+      on: ['lay-family', 'lay-friends', 'lay-faces'],
+      marks: false,
+      prayer: false,
+      desc: 'The Faces You Know branch grows with coworkers, neighbors, and classmates: Nora, Dan, and Luis.'
+    },
+    {
+      heading: 'Strangers',
+      dotLabel: 'Step 4: Strangers',
+      verse: '"And the Spirit said to Philip, \'Go over and join this chariot.\'"',
+      ref: 'Acts 8:29',
+      note: 'Sometimes on purpose, sometimes by surprise.',
+      accent: '#A8760A',
+      accentDark: '#7D5604',
+      on: ['lay-family', 'lay-friends', 'lay-faces', 'lay-strangers'],
+      marks: false,
+      prayer: false,
+      desc: 'The Strangers branch grows for people God puts next to you: Kai, Owen, and Rosa.'
+    },
+    {
+      heading: 'Who Knows Jesus?',
+      dotLabel: 'Step 5: Who Knows Jesus?',
+      verse: '"I urge that supplications, prayers, intercessions, and thanksgivings be made for all people."',
+      ref: '1 Timothy 2:1',
+      note: 'Those who follow Jesus are partners in your personal ministry. The others are the people you begin to pray for.',
+      accent: '#3B4954',
+      accentDark: '#28333B',
+      on: ['lay-family', 'lay-friends', 'lay-faces', 'lay-strangers'],
+      marks: true,
+      prayer: false,
+      desc: 'Names who already follow Jesus receive a small cross mark, while the others receive a small open circle.'
+    },
+    {
+      heading: 'Begin with Prayer',
+      dotLabel: 'Step 6: Begin with Prayer',
+      verse: '"...that God may open to us a door for the word."',
+      ref: 'Colossians 4:3',
+      note: 'Pray for each name: their life, their heart, my part. Then ask, "Who\'s your one?"',
+      accent: '#C24E14',
+      accentDark: '#8C3508',
+      on: ['lay-prayer-lines', 'lay-family', 'lay-friends', 'lay-faces', 'lay-strangers', 'lay-prayer-spark'],
+      marks: true,
+      prayer: true,
+      desc: 'The BLESS orange prayer-hand icon appears at the center with lines of prayer reaching every open-circle name, and Ben glows like a star labeled your one.'
+    }
+  ];
+
+  var LAYERS = ['lay-prayer-lines', 'lay-family', 'lay-friends', 'lay-faces', 'lay-strangers', 'lay-prayer-spark'];
+  var current = 0;
+
+  var svgEl = document.getElementById('pm-svg');
+  var svgDesc = document.getElementById('pm-svg-desc');
+  var stripEl = document.getElementById('step-strip');
+  var cardContent = document.getElementById('card-content');
+  var headingEl = document.getElementById('card-heading');
+  var verseText = document.getElementById('verse-text');
+  var verseRef = document.getElementById('verse-ref');
+  var noteEl = document.getElementById('card-note');
+  var prevBtn = document.getElementById('prev-btn');
+  var nextBtn = document.getElementById('next-btn');
+  var countEl = document.getElementById('step-count');
+  var statusEl = document.getElementById('status');
+
+  var dots = [];
+  STEPS.forEach(function (st, idx) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'step-dot';
+    btn.style.setProperty('--dot-color', st.accent);
+    btn.setAttribute('aria-label', st.dotLabel);
+    btn.setAttribute('aria-pressed', 'false');
+    var fill = document.createElement('span');
+    fill.className = 'step-dot-fill';
+    btn.appendChild(fill);
+    btn.addEventListener('click', function () { goTo(idx, true); });
+    stripEl.appendChild(btn);
+    dots.push(btn);
+  });
+
+  function applyCard(st) {
+    headingEl.textContent = st.heading;
+    verseText.textContent = st.verse + ' ';
+    verseRef.textContent = st.ref;
+    noteEl.textContent = st.note;
+  }
+
+  function applyScene(st) {
+    LAYERS.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.toggle('is-on', st.on.indexOf(id) !== -1);
+    });
+    svgEl.classList.toggle('show-marks', !!st.marks);
+    svgEl.classList.toggle('is-prayer', !!st.prayer);
+    svgDesc.textContent = st.desc;
+  }
+
+  function goTo(idx, announce) {
+    current = Math.max(0, Math.min(STEPS.length - 1, idx));
+    var st = STEPS[current];
+
+    document.documentElement.style.setProperty('--step-color', st.accent);
+    document.documentElement.style.setProperty('--step-dark', st.accentDark);
+
+    applyScene(st);
+    applyCard(st);
+
+    dots.forEach(function (btn, i) {
+      var isCurrent = i === current;
+      btn.classList.toggle('active', isCurrent);
+      btn.classList.toggle('passed', i < current);
+      btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
     });
 
-    var step = -1, mode = 'guide', resumeStep = -1, pendingFocus = null;
-    function el(id) { return document.getElementById(id); }
-    function paint(s, faded) {
-        var showAll = !!s && (s.gold || s.ask || s.active === -1);
-        for (var k = 0; k < 4; k++) {
-            var ring = el('r' + k);
-            var on = !!s && (showAll || k <= s.active);
-            var active = !!s && s.active === k;
-            var fill = !s ? '#F3F5F2' : s.gold ? ['#F6E9C8', '#F9F0D8', '#FBF5E6', '#FDFAF2'][k] : active ? '#D1EDD9' : on ? '#E8F2EA' : '#F3F5F2';
-            ring.setAttribute('fill', fill);
-            ring.setAttribute('stroke', s && s.gold ? GOLD : active ? GREEN : on ? '#9CC7A9' : '#DDE3DD');
-            ring.setAttribute('stroke-width', active ? '3' : '2');
-            el('l' + k).setAttribute('fill', on ? (s.gold ? '#8A6519' : '#155030') : '#9AA89C');
-            dotEls[k].forEach(function (d) {
-                var shown = !!s && s.dots >= k;
-                var hollow = !!s && s.ask && d.getAttribute('data-knows') === '0';
-                d.setAttribute('opacity', shown ? '1' : '0');
-                d.setAttribute('fill', hollow ? '#FFFFFF' : (s && s.gold ? GOLD : GREEN));
-                d.setAttribute('stroke', hollow ? GREEN : 'none');
-                d.setAttribute('stroke-width', hollow ? '2' : '0');
-            });
-        }
-        var outer = !!s && !!s.outer;
-        el('r4').setAttribute('stroke', GOLD);
-        el('r4').setAttribute('opacity', outer ? '1' : '0');
-        el('l4').setAttribute('fill', '#8A6519');
-        el('l4').setAttribute('opacity', outer ? '1' : '0');
-        el('map').style.opacity = faded ? '0.55' : '1';
-        el('pm-desc').textContent = s ? s.desc : 'Circles around you: home, work and school, and your neighborhood.';
-    }
-    function setFocus(n) { pendingFocus = n; }
-    function applyFocus() { if (!pendingFocus) return; var t = document.querySelector('[data-control="' + pendingFocus + '"]'); pendingFocus = null; if (t) t.focus(); }
-    function button(label, control, cls, onClick) { var b = document.createElement('button'); b.type = 'button'; b.className = cls; b.setAttribute('data-control', control); b.textContent = label; b.addEventListener('click', onClick); return b; }
-    function buildCard(s) {
-        var vc = document.createElement('div'); vc.className = 'verse-card';
-        var bar = document.createElement('div'); bar.className = 'verse-card-bar'; bar.style.background = s.color; vc.appendChild(bar);
-        var c = document.createElement('div'); c.className = 'verse-card-content';
-        var t = document.createElement('p'); t.className = 'card-title'; t.style.color = s.color === GOLD ? '#8A6519' : s.color; t.textContent = s.title; c.appendChild(t);
-        var x = document.createElement('p'); x.className = 'card-text'; x.textContent = s.text; c.appendChild(x);
-        if (s.ref) { var r = document.createElement('p'); r.className = 'card-ref'; r.textContent = s.ref; c.appendChild(r); }
-        vc.appendChild(c); return vc;
-    }
-    function fitCards() {
-        var area = el('card-area'), m = document.createElement('div'), max = 0;
-        m.id = 'measure'; m.style.width = area.clientWidth + 'px';
-        document.documentElement.style.setProperty('--card-h', '0px');
-        steps.forEach(function (s) { var w = document.createElement('div'); w.className = 'verse-card-wrapper'; w.appendChild(buildCard(s)); m.appendChild(w); });
-        document.body.appendChild(m);
-        m.querySelectorAll('.verse-card-content').forEach(function (c) { max = Math.max(max, c.offsetHeight); });
-        document.body.removeChild(m);
-        document.documentElement.style.setProperty('--card-h', Math.max(max, 112) + 'px');
-    }
-    function go(i) { mode = 'guide'; step = i; resumeStep = i; render(); }
-    function render() {
-        var card = el('card-area'); card.innerHTML = '';
-        if (mode === 'overview') {
-            paint(steps[steps.length - 1], false);
-            var panel = document.createElement('div'); panel.className = 'overview-panel';
-            var cap = document.createElement('p'); cap.className = 'overview-caption';
-            cap.textContent = 'You are sent, starting with the people already around you: home, work and school, and your neighborhood. And the map keeps going.';
-            panel.appendChild(cap);
-            var onav = document.createElement('div'); onav.className = 'nav-bar';
-            onav.appendChild(button('Return to steps', 'return', 'nav-btn', function () { mode = 'guide'; step = resumeStep; setFocus(step === -1 ? 'begin' : 'next'); render(); }));
-            onav.appendChild(button('↻ Restart', 'restart', 'nav-btn primary', function () { resumeStep = -1; setFocus('begin'); go(-1); }));
-            panel.appendChild(onav); card.appendChild(panel);
-            el('status').textContent = 'Whole map shown.'; applyFocus(); return;
-        }
-        if (step === -1) {
-            paint(steps[3], true);
-            var wrap = document.createElement('div'); wrap.className = 'begin-wrapper';
-            var intro = document.createElement('p'); intro.className = 'begin-text';
-            intro.textContent = 'Who has God already placed around you?';
-            wrap.appendChild(intro);
-            wrap.appendChild(button('Begin →', 'begin', 'begin-btn', function () { setFocus('next'); go(0); }));
-            wrap.appendChild(button('Show whole map', 'overview', 'overview-btn', function () { resumeStep = step; mode = 'overview'; setFocus('return'); render(); }));
-            card.appendChild(wrap); el('status').textContent = ''; applyFocus(); return;
-        }
-        var s = steps[step]; paint(s, false);
-        var wrapper = document.createElement('div'); wrapper.className = 'verse-card-wrapper';
-        wrapper.appendChild(buildCard(s));
-        var nav = document.createElement('div'); nav.className = 'nav-bar';
-        nav.appendChild(button('← Back', 'back', 'nav-btn', function () { setFocus(step === 0 ? 'begin' : 'back'); go(step - 1); }));
-        var count = document.createElement('span'); count.className = 'step-count'; count.textContent = (step + 1) + ' of ' + steps.length; nav.appendChild(count);
-        if (step < steps.length - 1) nav.appendChild(button('Next →', 'next', 'nav-btn primary', function () { setFocus('next'); go(step + 1); }));
-        else nav.appendChild(button('↻ Restart', 'restart', 'nav-btn primary', function () { setFocus('begin'); go(-1); }));
-        wrapper.appendChild(nav); card.appendChild(wrapper);
-        el('status').textContent = 'Step ' + (step + 1) + ' of ' + steps.length + ': ' + s.title; applyFocus();
-    }
-    fitCards(); render();
-    var rt = null, lastWidth = window.innerWidth;
-    // Refit only when the width changes. The page briefly resizes this frame's height to measure it,
-    // and refitting on that would start a measure-resize loop that jolts the page while scrolling.
-    window.addEventListener('resize', function () {
-        if (window.innerWidth === lastWidth) return;
-        lastWidth = window.innerWidth;
-        clearTimeout(rt); rt = setTimeout(fitCards, 150);
+    prevBtn.disabled = current === 0;
+    nextBtn.textContent = current === 0
+      ? 'Begin \u2192'
+      : (current === STEPS.length - 1 ? '\u21BB Start Over' : 'Next \u2192');
+
+    var label = current === 0 ? 'Start' : ('Step ' + current + ' of ' + (STEPS.length - 1));
+    countEl.textContent = label;
+    if (announce) statusEl.textContent = label + ': ' + st.heading;
+  }
+
+  prevBtn.addEventListener('click', function () {
+    if (current > 0) goTo(current - 1, true);
+  });
+
+  nextBtn.addEventListener('click', function () {
+    goTo(current === STEPS.length - 1 ? 0 : current + 1, true);
+  });
+
+  var lastW = window.innerWidth;
+  var measuredW = 0;
+
+  function fitCardHeight() {
+    if (!cardContent) return;
+    var w = cardContent.clientWidth;
+    if (w > 0 && w === measuredW) return;
+    measuredW = w;
+
+    var tallest = 0;
+    cardContent.style.height = 'auto';
+    STEPS.forEach(function (st) {
+      applyCard(st);
+      tallest = Math.max(tallest, Math.ceil(cardContent.getBoundingClientRect().height));
     });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCards);
+    applyCard(STEPS[current]);
+    var locked = Math.max(112, tallest) + 'px';
+    document.documentElement.style.setProperty('--card-h', locked);
+    cardContent.style.height = '';
+  }
+
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth === lastW) return;
+    lastW = window.innerWidth;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(fitCardHeight, 140);
+  });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      measuredW = 0;
+      fitCardHeight();
+    });
+  }
+
+  goTo(0, false);
+  fitCardHeight();
+})();
 </script>
 </body>
 </html>

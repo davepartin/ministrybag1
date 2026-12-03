@@ -11,7 +11,7 @@ const specs = [
  ['guide-spirit2.html','201-03','Each stop shows one steady work of the Holy Spirit.'],
  ['mission-map.html',null,'Where does God want you on mission, and who is with you?'],
  ['oia-method.html','201-07','Three questions, asked in order.'],
- ['personal-ministry-map.html',null,'Who has God already placed around you?'],
+ ['personal-ministry-map.html',null,'God has already placed people all around you.'],
  ['three-spaces.html',null,'Where does your week actually happen?']
 ];
 let checks=0,cases=0;
