@@ -454,8 +454,9 @@ function syntheticBackupText(tag) {
     var homePage = await homeCtx.newPage();
     await homePage.setViewportSize({ width: 390, height: 844 });
     await homePage.goto(BASE, { waitUntil: 'domcontentloaded' });
-    await homePage.waitForSelector('#home-preview-backup', { timeout: 20000 });
-    var emptyFile = await downloadFile(homePage, '#home-download-backup');
+    await homePage.locator('#home-about-link').click();
+    await homePage.locator('#about-backups summary').click();
+    var emptyFile = await downloadFile(homePage, '#about-download-backup');
     var emptyPath = writeTempBackup(emptyFile.text, 'gt-eng006b-empty.json');
     temps.push(emptyPath);
     await setBackupFile(homePage, emptyPath);
@@ -467,9 +468,9 @@ function syntheticBackupText(tag) {
             unchanged: window.__gtLastBackupPreview.unchanged
         };
     });
-    assert('home preview accepts an empty valid downloaded backup', emptyView.open === true && emptyView.complete === true);
+    assert('About preview accepts an empty valid downloaded backup', emptyView.open === true && emptyView.complete === true);
     assert('empty valid preview is not treated as a failed load', emptyView.emptyValid === true);
-    assert('home preview does not write empty storage', emptyView.unchanged === true);
+    assert('About preview does not write empty storage', emptyView.unchanged === true);
     await homePage.keyboard.press('Escape');
     await homeCtx.close();
 

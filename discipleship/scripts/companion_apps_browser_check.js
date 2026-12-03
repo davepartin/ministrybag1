@@ -52,10 +52,11 @@ const seed = {
         check((await appsLink.textContent()).trim() === 'Your Growing Apps', 'home apps button label');
         const layout = await appsLink.evaluate(el => {
             const a = el.getBoundingClientRect(), prior = el.previousElementSibling, b = prior.getBoundingClientRect();
-            return { title: prior.textContent.trim(), width: Math.abs(a.width - b.width), height: Math.abs(a.height - b.height), gap: a.top - b.bottom, minimum: a.height };
+            return { title: prior.textContent.trim(), width: Math.abs(a.width - b.width), height: Math.abs(a.height - b.height), gap: a.top - b.bottom, minimum: a.height, destinations: Array.from(el.closest('nav').children, row => row.textContent.trim()) };
         });
         check(layout.title === 'Browse All Lessons', 'renamed browse button immediately precedes apps');
-        check(layout.width < 1 && layout.height < 1 && layout.gap >= 8 && layout.minimum >= 44, 'two matching full-width accessible buttons');
+        check(layout.width < 1 && layout.height < 1 && Math.abs(layout.gap) < 1 && layout.minimum >= 44, 'two matching full-width rows in one panel');
+        check(layout.destinations.join('|') === 'Browse All Lessons|Your Growing Apps|About Growing Together', 'home panel has the three destinations in order');
         check(await appsLink.evaluate(el => el.href) === hub.href, 'home apps button links to standalone same-site hub');
         check(await page.locator('#home-view #daily-prayers-app-link').count() === 0, 'app list removed from home');
         await intact(page);
