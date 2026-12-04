@@ -22,21 +22,16 @@ const SITE = 'https://growingtogetherdiscipleship.com';
 const SITE_NAME = 'Growing Together Discipleship';
 const ORG_ID = SITE + '/#organization';
 
-// 301 stays "Coming soon": it is listed by name only, with no lesson pages.
+// 301 stays "Coming soon": its lesson names are listed, with no lesson pages.
 const COURSES = [
-    { id: '101', name: 'Starting in Discipleship', tag: 'in the Greenhouse', color: '#1E6FA0', bg: '#DCEEFB',
-        about: 'The foundation: your story, salvation and baptism, prayer, the Bible, the church, sharing Jesus, and what to do when you drift.' },
-    { id: '201', name: 'Growing Deep', tag: 'with God', color: '#1A6B55', bg: '#D4F2E8',
-        about: 'Roots in the gospel: loving God, your new identity in Jesus, the Holy Spirit, the Bible, grace, the fruit of the Spirit, and repentance.' },
-    { id: '202', name: 'Growing Up', tag: 'with Family', color: '#1D6B3F', bg: '#D1EDD9',
-        about: 'Christlike character in how you love your neighbors, your family, and your church, with your gifts, worship, giving, and purity.' },
-    { id: '203', name: 'Growing Out', tag: 'with the Gospel', color: '#1A5C38', bg: '#CCE6D4',
-        about: 'Living on mission: your personal ministry, the BLESS rhythms, faith at work and school, and helping someone else follow Jesus.' },
-    { id: '301', name: 'Leading in Discipleship', tag: '', color: '#C85A56', bg: '#FCEAE8', comingSoon: true,
-        about: '' }
+    { id: '101', name: 'Starting in Discipleship', color: '#1E6FA0', bg: '#DCEEFB' },
+    { id: '201', name: 'Growing Deep', color: '#1A6B55', bg: '#D4F2E8' },
+    { id: '202', name: 'Growing Up', color: '#1D6B3F', bg: '#D1EDD9' },
+    { id: '203', name: 'Growing Out', color: '#1A5C38', bg: '#CCE6D4' },
+    { id: '301', name: 'Leading in Discipleship', color: '#C85A56', bg: '#FCEAE8', comingSoon: true }
 ];
 
-const ESV_NOTICE = 'Unless otherwise noted, Scripture quotations are from the ESV&reg; Bible (The Holy Bible, English Standard Version&reg;), copyright &copy; 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.';
+const ESV_NOTICE = 'Unless otherwise noted, Scripture quotations are from the ESV&reg; Bible, copyright &copy; 2001 by Crossway. Used by permission.';
 
 function esc(s) {
     return String(s)
@@ -126,6 +121,7 @@ function loadLessons() {
             const verse = keyScripture(blocks, row['Key Verse']);
             lessons.push({
                 course, num, code, title, description,
+                appTitle: plain(data.title),
                 subtitle: plain(row.Subtitle),
                 headings, questions,
                 verse: verse ? { ref: plain(verse.reference), text: plain(verse.text) } : null,
@@ -137,9 +133,34 @@ function loadLessons() {
     return lessons;
 }
 
+function loadComingSoon() {
+    const toc = parseCsv(fs.readFileSync(path.join(ROOT, 'curriculum-toc.csv'), 'utf8'));
+    return COURSES.filter(c => c.comingSoon).flatMap(c => toc
+        .filter(r => r.Course === c.id && /^\d{3}\.\d{2}$/.test(r.Lesson))
+        .map(r => ({ num: Number(r.Lesson.split('.')[1]), title: plain(r.Title) })));
+}
+
 function courseLabel(c) {
     return c.id + ' ' + c.name;
 }
+
+// The round course logo the app floats beside each lesson title (COURSE_META in index.html),
+// served from its optimized copy.
+function courseLogos() {
+    const index = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+    const assets = require('./lesson-image-assets.js');
+    const logos = {};
+    for (const m of index.matchAll(/'(\d{3})':\s*\{[^}]*?\blogo:\s*'([^']+)'/g)) {
+        const asset = assets[m[2]];
+        if (!asset) continue;
+        const v = asset.variants[asset.variants.length - 1];
+        logos[m[1]] = { src: '/' + v.src, width: v.width, height: Math.round(asset.height * v.width / asset.width) };
+    }
+    return logos;
+}
+
+const ICON_BACK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
+const ICON_MENU = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>';
 
 function head({ title, description, canonical, ogType, jsonLd }) {
     return `<!DOCTYPE html>
@@ -171,35 +192,11 @@ ${JSON.stringify(jsonLd, null, 2).replace(/</g, '\\u003c')}
 `;
 }
 
-function siteBar() {
-    return `    <header class="site-bar">
-        <a class="site-name" href="/">Growing Together</a>
-        <a class="site-link" href="/lessons/">All Lessons</a>
-    </header>
-`;
-}
-
-function siteFoot() {
-    return `    <footer class="site-foot">
-        <nav aria-label="Growing Together">
-            <a href="/">Home</a>
-            <a href="/lessons/">All Lessons</a>
-            <a href="/tools/">Growing Apps</a>
-        </nav>
-        <p>${ESV_NOTICE}</p>
-    </footer>
-</body>
-
-</html>
-`;
-}
-
 function courseJsonLd(c) {
     return {
         '@type': 'Course',
         '@id': SITE + '/lessons/#course-' + c.id,
-        name: courseLabel(c) + (c.tag ? ' ' + c.tag : ''),
-        description: c.about,
+        name: courseLabel(c),
         url: SITE + '/lessons/#course-' + c.id,
         provider: { '@id': ORG_ID },
         isAccessibleForFree: true,
@@ -207,7 +204,7 @@ function courseJsonLd(c) {
     };
 }
 
-function lessonPage(lesson, prev, next) {
+function lessonPage(lesson, prev, next, logo, courseCount) {
     const c = lesson.course;
     const docTitle = `${lesson.code}: ${lesson.title} | ${SITE_NAME}`;
     const jsonLd = {
@@ -230,78 +227,80 @@ function lessonPage(lesson, prev, next) {
                 '@type': 'BreadcrumbList',
                 itemListElement: [
                     { '@type': 'ListItem', position: 1, name: 'Growing Together', item: SITE + '/' },
-                    { '@type': 'ListItem', position: 2, name: 'All Lessons', item: SITE + '/lessons/' },
+                    { '@type': 'ListItem', position: 2, name: 'All Courses and Lessons', item: SITE + '/lessons/' },
                     { '@type': 'ListItem', position: 3, name: `${lesson.code}: ${lesson.title}`, item: lesson.url }
                 ]
             }
         ]
     };
-    const start = `<a class="start-btn" href="/#${lesson.code}">Start Lesson ${lesson.num}</a>`;
+    const navLink = (l, cls, label) => l
+        ? `<a class="nav-btn ${cls}" href="${l.path}" aria-label="${label} lesson: ${esc(l.code)} ${esc(l.title)}">${label === 'Previous' ? '&#8249; Previous' : 'Next &#8250;'}</a>`
+        : `<span class="nav-btn ${cls} nav-btn-off" aria-hidden="true"></span>`;
     let html = head({ title: docTitle, description: lesson.description, canonical: lesson.url, ogType: 'article', jsonLd });
     html += `
-<body style="--course: ${c.color}; --course-bg: ${c.bg};">
-${siteBar()}
-    <main class="page">
-        <nav class="crumbs" aria-label="Breadcrumb">
-            <ol>
-                <li><a href="/">Home</a></li>
-                <li><a href="/lessons/">All Lessons</a></li>
-                <li><a href="/lessons/#course-${c.id}">${esc(courseLabel(c))}</a></li>
-            </ol>
-        </nav>
-        <p class="eyebrow"><span class="marker">${c.id}</span> ${esc(c.name)} &middot; Lesson ${lesson.num}</p>
-        <h1>${esc(lesson.title)}</h1>
+<body style="--accent: ${c.color};">
+    <div class="app-container">
+        <header class="lesson-topbar">
+            <div class="topbar-row-1">
+                <a class="back-btn" href="/" aria-label="Back to courses"><span class="back-btn-circle" aria-hidden="true">${ICON_BACK}</span></a>
+                <p class="compact-lesson-label"><span class="compact-lesson-code">${lesson.code} &middot;</span><span class="compact-lesson-topic">${esc(lesson.title)}</span></p>
+                <a class="toc-menu-btn" href="/lessons/" aria-label="All lessons"><span class="back-btn-circle" aria-hidden="true">${ICON_MENU}</span></a>
+            </div>
+        </header>
+
+        <main class="lesson-content">
 `;
-    if (lesson.subtitle) html += `        <p class="subtitle">${esc(lesson.subtitle)}</p>\n`;
-    html += `        <p class="lede">${esc(lesson.description)}</p>
-        <p class="start">${start}</p>
+    if (logo) html += `            <img class="session-course-logo" src="${logo.src}" width="${logo.width}" height="${logo.height}" decoding="async" alt="${esc(c.name)}">\n`;
+    html += `            <h1 class="session-title">${esc(lesson.appTitle)}</h1>
+            <p class="session-description">${esc(lesson.description)}</p>
+            <p class="start-row"><a class="start-btn" href="/#${lesson.code}">Start Lesson ${lesson.num}</a></p>
 `;
     if (lesson.verse) {
         html += `
-        <section aria-labelledby="key-scripture">
-            <h2 id="key-scripture">Key Scripture</h2>
-            <blockquote class="verse">
-                <p>&ldquo;${esc(lesson.verse.text)}&rdquo;</p>
-                <cite>${esc(lesson.verse.ref)}</cite>
+            <blockquote class="block-verse">
+                <cite class="verse-ref">${esc(lesson.verse.ref)}</cite>
+                <p class="verse-text">${esc(lesson.verse.text)}</p>
             </blockquote>
-        </section>
 `;
     }
     if (lesson.headings.length) {
         html += `
-        <section aria-labelledby="in-this-lesson">
-            <h2 id="in-this-lesson">In This Lesson</h2>
-            <ul class="outline">
+            <h2 class="block-heading">In This Lesson</h2>
+            <ul class="lesson-contents">
 ${lesson.headings.map(h => `                <li>${esc(h)}</li>`).join('\n')}
             </ul>
-        </section>
 `;
     }
     if (lesson.questions.length) {
         html += `
-        <section aria-labelledby="questions">
-            <h2 id="questions">Questions to Talk Through</h2>
-            <ol class="questions">
-${lesson.questions.map(q => `                <li><span class="qnum">${esc(q.num)}</span> ${esc(q.text)}</li>`).join('\n')}
+            <h2 class="block-heading">Questions to Talk Through</h2>
+            <ol class="question-list">
+${lesson.questions.map(q => `                <li class="question-label">${esc(q.num)} - ${esc(q.text)}</li>`).join('\n')}
             </ol>
-        </section>
 `;
     }
     html += `
-        <p class="start">${start}</p>
+            <p class="start-row"><a class="start-btn" href="/#${lesson.code}">Start Lesson ${lesson.num}</a></p>
+        </main>
 
-        <nav class="pager" aria-label="More lessons">
+        <p class="esv-footnote">${ESV_NOTICE}</p>
+
+        <nav class="bottom-nav" aria-label="More lessons">
+            <div class="bottom-nav-inner">
+                ${navLink(prev, 'nav-btn-prev', 'Previous')}
+                <span class="nav-session-num">${lesson.num} / ${courseCount}</span>
+                ${navLink(next, 'nav-btn-next', 'Next')}
+            </div>
+        </nav>
+    </div>
+</body>
+
+</html>
 `;
-    if (prev) html += `            <a class="pager-prev" href="${prev.path}"><span>Previous</span>${esc(prev.code)}: ${esc(prev.title)}</a>\n`;
-    if (next) html += `            <a class="pager-next" href="${next.path}"><span>Next</span>${esc(next.code)}: ${esc(next.title)}</a>\n`;
-    html += `        </nav>
-    </main>
-
-${siteFoot()}`;
     return html;
 }
 
-function indexPage(lessons) {
+function indexPage(lessons, soon) {
     const description = 'Every lesson in the Growing Together Discipleship Series, a free path for following Jesus and helping someone else follow Him, grouped by course.';
     const url = SITE + '/lessons/';
     const jsonLd = {
@@ -310,7 +309,7 @@ function indexPage(lessons) {
             {
                 '@type': 'CollectionPage',
                 '@id': url + '#page',
-                name: 'All Lessons',
+                name: 'All Courses and Lessons',
                 description,
                 url,
                 inLanguage: 'en',
@@ -321,44 +320,50 @@ function indexPage(lessons) {
                 '@type': 'BreadcrumbList',
                 itemListElement: [
                     { '@type': 'ListItem', position: 1, name: 'Growing Together', item: SITE + '/' },
-                    { '@type': 'ListItem', position: 2, name: 'All Lessons', item: url }
+                    { '@type': 'ListItem', position: 2, name: 'All Courses and Lessons', item: url }
                 ]
             }
         ]
     };
-    let html = head({ title: `All Lessons | ${SITE_NAME}`, description, canonical: url, ogType: 'website', jsonLd });
+    let html = head({ title: `All Courses and Lessons | ${SITE_NAME}`, description, canonical: url, ogType: 'website', jsonLd });
     html += `
 <body>
-${siteBar()}
-    <main class="page">
-        <nav class="crumbs" aria-label="Breadcrumb">
-            <ol>
-                <li><a href="/">Home</a></li>
-            </ol>
-        </nav>
-        <h1>All Lessons</h1>
-        <p class="lede">Growing Together is a free discipleship series to help you follow Jesus and help someone else follow Him. Each lesson pairs a Bible story with clear teaching, a simple diagram, and questions to talk through with a mentor or a friend.</p>
-        <p class="start"><a class="start-btn" href="/#101-01">Start at the Beginning</a></p>
+    <header class="tree-topbar">
+        <a class="tree-close-btn" href="/" aria-label="Back to courses"><span class="back-btn-circle" aria-hidden="true">${ICON_BACK}</span></a>
+        <h1 class="tree-topbar-title">All Courses and Lessons</h1>
+    </header>
+
+    <main class="tree-content">
+        <div class="tree-grid">
 `;
     for (const c of COURSES) {
-        html += `
-        <section class="course" id="course-${c.id}" style="--course: ${c.color}; --course-bg: ${c.bg};" aria-labelledby="course-${c.id}-title">
-            <h2 id="course-${c.id}-title"><span class="marker">${c.id}</span> ${esc(c.name)}${c.tag ? ` <span class="course-tag">${esc(c.tag)}</span>` : ''}${c.comingSoon ? ' <span class="soon">Coming soon</span>' : ''}</h2>
+        const tag = c.comingSoon ? '<span class="coming-soon-tag">Coming Soon</span>' : '';
+        html += `            <section class="tree-course-section" id="course-${c.id}" style="border-color:${c.color};">
+                <h2 class="tree-course-header" style="background:${c.bg}; color:${c.color}; border-bottom-color:${c.color};">
+                    <span class="tree-course-badge" style="color:${c.color};">${c.id}</span>
+                    <span class="tree-course-name">${esc(c.name)}${tag}</span>
+                </h2>
+                <ol class="tree-lesson-list">
 `;
-        if (c.about) html += `            <p class="course-about">${esc(c.about)}</p>\n`;
-        const list = lessons.filter(l => l.course.id === c.id);
-        if (list.length) {
-            html += `            <ol class="lesson-list">
-${list.map(l => `                <li><a href="${l.path}"><span class="lesson-code">${l.code}</span><span class="lesson-title">${esc(l.title)}</span>${l.subtitle ? `<span class="lesson-sub">${esc(l.subtitle)}</span>` : ''}</a></li>`).join('\n')}
-            </ol>
-`;
+        const num = n => `<span class="tree-lesson-num" style="background:${c.bg}; color:${c.color};">${n}</span>`;
+        const text = (title, sub) => `<span class="tree-lesson-text"><span class="tree-lesson-topic">${esc(title)}</span>${sub ? `<span class="tree-lesson-subtitle">${esc(sub)}</span>` : ''}</span>`;
+        if (c.comingSoon) {
+            for (const l of soon) html += `                    <li class="tree-lesson-row">${num(l.num)}${text(l.title, '')}</li>\n`;
+        } else {
+            for (const l of lessons.filter(x => x.course.id === c.id)) {
+                html += `                    <li><a class="tree-lesson-row" href="${l.path}">${num(l.num)}${text(l.title, l.subtitle)}</a></li>\n`;
+            }
         }
-        html += `        </section>
+        html += `                </ol>
+            </section>
 `;
     }
-    html += `    </main>
+    html += `        </div>
+    </main>
+</body>
 
-${siteFoot()}`;
+</html>
+`;
     return html;
 }
 
@@ -381,9 +386,11 @@ ${urls.map(u => `  <url><loc>${u}</loc></url>`).join('\n')}
 
 function build() {
     const lessons = loadLessons();
+    const logos = courseLogos();
     const files = new Map();
-    files.set('lessons/index.html', indexPage(lessons));
-    lessons.forEach((l, i) => files.set(`lessons/${l.code}/index.html`, lessonPage(l, lessons[i - 1], lessons[i + 1])));
+    files.set('lessons/index.html', indexPage(lessons, loadComingSoon()));
+    lessons.forEach((l, i) => files.set(`lessons/${l.code}/index.html`, lessonPage(l, lessons[i - 1], lessons[i + 1],
+        logos[l.course.id], lessons.filter(x => x.course.id === l.course.id).length)));
     files.set('sitemap.xml', sitemap(lessons));
     return { lessons, files };
 }

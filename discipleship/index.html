@@ -478,25 +478,53 @@
         }
 
         .home-series {
-            padding: 6px 2px 8px;
+            margin: 0 auto;
             color: var(--text-secondary);
             font-size: 0.9rem;
             line-height: 1.6;
         }
 
-        .home-series h2 {
-            margin: 0 0 8px;
-            color: var(--text-primary);
-            font-size: 1rem;
-        }
-
-        .home-series p {
-            margin: 0 0 10px;
-        }
-
-        .home-series-link {
-            color: var(--blue-heading);
+        .home-series summary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 44px;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
             font-weight: 600;
+            cursor: pointer;
+            list-style: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .home-series summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .home-series summary::after {
+            content: "\203A";
+            font-size: 1.1rem;
+            line-height: 1;
+            transition: transform 0.2s ease;
+        }
+
+        .home-series[open] summary::after {
+            transform: rotate(90deg);
+        }
+
+        .home-series summary:focus-visible {
+            outline: 2.5px solid var(--accent);
+            outline-offset: 2px;
+            border-radius: var(--radius-xs);
+        }
+
+        .home-series-body {
+            padding: 4px 2px 8px;
+        }
+
+        .home-series-body p {
+            margin: 0 0 10px;
         }
 
         .home-dock {
@@ -3864,23 +3892,24 @@
                 </div>
             </footer>
 
-            <section class="home-series" aria-labelledby="home-series-title">
-                <h2 id="home-series-title">About the Series</h2>
-                <p>Growing Together is a free discipleship series to help you follow Jesus and help someone else
-                    follow Him. Each lesson pairs a Bible story with clear teaching, a simple diagram, and questions
-                    to talk through with a mentor or a friend.</p>
-                <p>It is for anyone ready for a next step with Jesus, whether you are new to faith or have followed
-                    Him for years, and for anyone walking alongside someone else. Use it on your own, one on one, in a
-                    small group, or across your church.</p>
-                <p>The series moves through five courses. 101 Starting in Discipleship lays the foundation. 201 Growing
-                    Deep roots you in the gospel and God's Word. 202 Growing Up shapes how you love your family, your
-                    church, and your neighbors. 203 Growing Out sends you on mission to the people around you. 301
-                    Leading in Discipleship is coming soon.</p>
-                <p>It all follows the picture Jesus gave in the parable of the soils. The good soil is the people
-                    &ldquo;who hear the word and accept it and bear fruit&rdquo; (Mark 4:20). Hear the Word, accept it,
-                    bear fruit, and multiply. What you receive, you give away.</p>
-                <p><a class="home-series-link" href="lessons/">See all lessons</a></p>
-            </section>
+            <details class="home-series">
+                <summary>About the Series</summary>
+                <div class="home-series-body">
+                    <p>Growing Together is a free discipleship series to help you follow Jesus and help someone else
+                        follow Him. Each lesson pairs a Bible story with clear teaching, a simple diagram, and questions
+                        to talk through with a mentor or a friend.</p>
+                    <p>It is for anyone ready for a next step with Jesus, whether you are new to faith or have followed
+                        Him for years, and for anyone walking alongside someone else. Use it on your own, one on one, in
+                        a small group, or across your church.</p>
+                    <p>The series moves through five courses. 101 Starting in Discipleship lays the foundation. 201
+                        Growing Deep roots you in the gospel and God's Word. 202 Growing Up shapes how you love your
+                        family, your church, and your neighbors. 203 Growing Out sends you on mission to the people
+                        around you. 301 Leading in Discipleship is coming soon.</p>
+                    <p>It all follows the picture Jesus gave in the parable of the soils. The good soil is the people
+                        &ldquo;who hear the word and accept it and bear fruit&rdquo; (Mark 4:20). Hear the Word, accept
+                        it, bear fruit, and multiply. What you receive, you give away.</p>
+                </div>
+            </details>
         </div>
 
         <section class="about-view" id="about-view" aria-labelledby="about-heading">
