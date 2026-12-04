@@ -13,14 +13,14 @@ Built the 7-screen Studio Wash **Personal Ministry Map** widget (`discipleship/w
 
 - `discipleship/widgets/personal-ministry-map.html`:
   - Dark compact title bar (`#2C2416`) reading `Personal Ministry Map` on the left and `203-02` on the right.
-  - Whiteboard/napkin SVG mind map (`viewBox="0 0 440 276"`) centered on `Jordan's Personal Ministry` that grows four curved, color-coded branches with three short made-up first names per branch:
-    - **Start (`Your Personal Ministry` / `Genesis 12:2`):** Center rounded box `Jordan's Personal Ministry`, `Begin ->` primary button.
-    - **Step 1 (`Family` / `Mark 5:19`):** Blue branch (`Mom`, `Sam`, `Mia`).
-    - **Step 2 (`Friends` / `John 1:45`):** Green branch with sub-label `work · school` (`Ben`, `Maya`, `Leo`).
-    - **Step 3 (`Faces You Know` / `Mark 12:31`):** Warm orange branch with sub-label `coworkers · neighbors · classmates` (`Nora`, `Dan`, `Luis`).
-    - **Step 4 (`Strangers` / `Acts 8:29`):** Gold branch with sub-label `people God puts next to you` (`Kai`, `Owen`, `Rosa`).
-    - **Step 5 (`Who Knows Jesus?` / `1 Timothy 2:1`):** Small cross mark inside believer pills (`Mom`, `Mia`, `Maya`, `Nora`, `Rosa`) and small open circle inside the other seven pills (`Sam`, `Ben`, `Leo`, `Dan`, `Luis`, `Kai`, `Owen`).
-    - **Step 6 (`Begin with Prayer` / `Colossians 4:3`):** BLESS orange prayer-hand icon (`../images/optimized/bless-1prayer-244.webp`) at the center, soft dashed prayer lines reaching every open-circle name, `Ben` glowing like a star with a `your one` callout badge, and `↻ Start Over` button.
+  - Whiteboard/napkin SVG mind map (`viewBox="0 0 440 256"`) centered on `Jordan's Personal Ministry` that grows four curved, color-coded branches with two nodes per branch (places under `Strangers`) and short, clean card notes:
+    - **Start (`Your Personal Ministry` | `Genesis 12:2`):** Center rounded box `Jordan's Personal Ministry`, `Begin ->` primary button.
+    - **Step 1 (`Family` | `Mark 5:19`):** Blue branch (`Mom`, `Sam`).
+    - **Step 2 (`Friends` | `John 1:45`):** Green branch (`Ben`, `Maya`).
+    - **Step 3 (`Faces You Know` | `Mark 12:31`):** Warm orange branch (`Nora`, `Dan`).
+    - **Step 4 (`Strangers` | `Acts 8:29`):** Gold branch with places (`Gym`, `Store`).
+    - **Step 5 (`Who Knows Jesus?` | `1 Timothy 2:1`):** Small cross mark inside believer pills (`Mom`, `Maya`, `Nora`) and small open circle inside the other five pills (`Sam`, `Ben`, `Dan`, `Gym`, `Store`).
+    - **Step 6 (`Begin with Prayer` | `Colossians 4:3`):** BLESS orange prayer-hand icon (`../images/optimized/bless-1prayer-244.webp`) at the center, soft dashed prayer lines reaching every open-circle node without crossing any label, `Ben` glowing like a star with a `your one` callout badge, and `↻ Start Over` button.
   - Fixed card height across all seven steps, zero italics, zero em dashes, zero banned coaching/UI words, zero storage writes, WCAG AA contrast (`>= 4.5:1`) on every visible HTML and SVG text element, and instant state changes under `prefers-reduced-motion: reduce`.
 - `discipleship/scripts/widget-iframe.js`:
   - Registered `'personal-ministry-map.html': 'Personal Ministry Map'` in `KNOWN_TITLES`.
