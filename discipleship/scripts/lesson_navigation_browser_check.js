@@ -80,6 +80,13 @@ function ck(label,ok){assert.ok(ok,label);passed++;}
    await p.waitForFunction(()=>!location.hash&&document.querySelector('#home-view:not(.hidden)'));
    ck(tag+' final published course returns home at top',await p.evaluate(()=>scrollY<=1));
    ck(tag+' coming-soon course not auto-opened',await p.evaluate(()=>!document.querySelector('#lesson-view.active')));
+   await p.setViewportSize({width,height:600});
+   await p.locator('.home-footer').scrollIntoViewIfNeeded();
+   ck(tag+' home is scrolled before refresh',await p.evaluate(()=>scrollY>20));
+   await p.reload({waitUntil:'load'});
+   await p.waitForFunction(()=>history.scrollRestoration==='auto');
+   ck(tag+' refreshing the scrolled homepage starts at top',await p.evaluate(()=>!location.hash&&scrollY<=1));
+   await p.setViewportSize({width,height:844});
    await p.goto(base+'#101-1',{waitUntil:'domcontentloaded'});await p.locator('#'+editKey).waitFor();
    ck(tag+' edited answer survives course changes and reload',await p.locator('#'+editKey).inputValue()==='SYN-nav-edited');
    ck(tag+' John completion restored',await p.locator('#reading-check-101-John-1').isChecked());
