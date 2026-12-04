@@ -2,6 +2,7 @@
 
 | Task | Status | Owner / date | Scope |
 |---|---|---|---|
+| UI-HEART52-BUTTON | REVIEW | Codex / codex/heart52-button-palette / 2026-12-04 | The Heart52 tile on Your Growing Apps uses the app logo's blue and gray palette. Foundation QA and phone and desktop browser checks passed. [Task log](logs/2026-12-04-UI-HEART52-BUTTON-codex.md). |
 | BRAND-ASSETS | REVIEW | Codex / codex/growing-together-brand-assets / 2026-12-03 | Added three original PNGs under images/brand for later favicon, app icon, and link-preview work. PNG integrity and foundation QA passed. [Task log](logs/2026-12-03-BRAND-ASSETS-codex.md). |
 | BRAND-INTEGRATION | REVIEW | Codex / codex/growing-together-brand-integration / 2026-12-03 | Preview the supplied tree on the About button and in browser and home-screen icons. The landscape logo is the link card. Foundation and browser checks passed. [Task log](logs/2026-12-03-BRAND-INTEGRATION-codex.md). |
 | UI-HOME-SYNC-NOTE | REVIEW | Codex / codex/remove-home-account-footer-note / 2026-12-03 | Hide the homepage success note once account sync completes. Foundation, account and sync unit checks, and signed-in browser checks passed. [Task log](logs/2026-12-03-UI-HOME-SYNC-NOTE-codex.md). |
