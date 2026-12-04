@@ -624,7 +624,7 @@ button:focus-visible {
       }));
       var oc = document.createElement('span');
       oc.className = 'step-count';
-      oc.textContent = 'Whole diagram';
+      oc.textContent = 'The whole picture';
       onav.appendChild(oc);
       onav.appendChild(button('\u21BB Start Over', 'restart', 'nav-btn primary', function () {
         resumeStep = -1;
@@ -633,7 +633,7 @@ button:focus-visible {
       }));
       cardArea.appendChild(onav);
       updateDots();
-      el('status').textContent = 'Whole diagram shown.';
+      el('status').textContent = 'The whole picture is shown.';
       applyFocus();
       return;
     }
@@ -644,7 +644,7 @@ button:focus-visible {
       cardArea.appendChild(buildCard(INTRO_CARD));
       var inav = document.createElement('div');
       inav.className = 'nav-bar';
-      inav.appendChild(button('Whole diagram', 'overview', 'nav-btn', function () {
+      inav.appendChild(button('See the whole picture', 'overview', 'nav-btn', function () {
         resumeStep = step;
         mode = 'overview';
         setFocus('return');
