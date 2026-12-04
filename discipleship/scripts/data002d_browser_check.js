@@ -143,8 +143,9 @@ async function uidFor(email) {
     await laptop.fill(Q1, 'Laptop answer typed before sign-in');
     await laptop.waitForTimeout(500);
     await signIn(laptop, EMAIL_A, true);
-    await waitForScope(laptop, 'save to your account');
-    assert('signed in, home says answers save to the account', true);
+    await laptop.waitForSelector('#home-account-scope[hidden]', { ...WAIT, state: 'attached' });
+    assert('signed in, home no longer shows a message after successful sync',
+        (await laptop.locator('#home-account-scope').textContent()) === '');
     var uidA = await uidFor(EMAIL_A);
     await laptop.waitForTimeout(3000);
     var account = await accountAnswers(uidA);

@@ -126,10 +126,9 @@ async function statusText(page) {
     await waitSignedIn(page);
     assert('creating an account signs in and closes the dialog', !(await visible(page, '#account-overlay')));
     assert('home shows who is signed in', (await text(page, '#home-account-status')) === 'Signed in as ' + EMAIL);
-    await page.waitForFunction(function () {
-        return document.getElementById('home-account-scope').textContent.indexOf('save to your account') !== -1;
-    }, null, { timeout: 10000 });
-    assert('home says answers save to the account once connected', true);
+    await page.waitForSelector('#home-account-scope[hidden]', { state: 'attached', timeout: 10000 });
+    assert('home no longer shows a message after successful sync',
+        (await text(page, '#home-account-scope')) === '');
     if (SHOTS) await page.screenshot({ path: SHOTS + '/home-signed-in-390.png', fullPage: true });
 
     // Stays signed in after reload.
