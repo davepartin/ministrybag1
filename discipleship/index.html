@@ -5,6 +5,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="format-detection" content="email=no">
+    <script>
+        // Skip the browser's saved scroll position on a homepage reload only.
+        if (!location.hash && performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+            const scrollRestoration = history.scrollRestoration;
+            history.scrollRestoration = 'manual';
+            window.addEventListener('pageshow', () => {
+                requestAnimationFrame(() => {
+                    if (!location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+                    history.scrollRestoration = scrollRestoration;
+                });
+            }, { once: true });
+        }
+    </script>
     <title>Growing Together Discipleship Series</title>
     <meta name="description" content="A free discipleship series to help you follow Jesus and help someone else follow Him.">
     <meta name="theme-color" content="#FAFAF8">
