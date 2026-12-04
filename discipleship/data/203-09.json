@@ -26,9 +26,19 @@
     },
     {
       "type": "image",
-      "imageBw": "images/203-09-tentmakers-bw.jpg",
-      "imageColor": "images/203-09-tentmakers-color.jpg",
-      "alt": "Priscilla, Aquila, and Paul work side by side in an open Corinth shop, stitching and cutting tent cloth as people pass in the street",
+      "imageSequence": [
+        "images/203-09-apollos-farewell-seq-1.jpg",
+        "images/203-09-apollos-farewell-seq-2.jpg",
+        "images/203-09-apollos-farewell-seq-3.jpg",
+        "images/203-09-apollos-farewell-seq-4.jpg"
+      ],
+      "imageSequenceStops": [
+        0,
+        0.2,
+        0.4,
+        0.6
+      ],
+      "alt": "Marker sketch of Priscilla and Aquila praying over Apollos, then watching him step out the door onto the road",
       "touchNext": true,
       "anchor": "story"
     },

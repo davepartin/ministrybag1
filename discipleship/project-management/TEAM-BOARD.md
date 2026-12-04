@@ -1,5 +1,7 @@
 # Growing Together Team Board
 
+ART-203-09-APOLLOS REVIEW, December 4: four Apollos farewell marker frames replace the Tentmakers dissolve before The Tentmakers in 203-09. Stops `[0, 0.2, 0.4, 0.6]`. Lesson copy and saved-answer IDs unchanged. Old files kept unused. Stop at REVIEW. [Evidence](logs/2026-12-04-ART-203-09-APOLLOS-discipleshipbot.md).
+
 ART-202-03-TABLE REVIEW, November 20: three shared-table frames replace the early-church sequence before The Early Church. Stops `[0, 0.3, 0.6]`. Lesson copy and saved-answer IDs unchanged. Old files kept unused. Stop at REVIEW. [Evidence](logs/2026-11-20-ART-202-03-TABLE-cursor.md).
 
 RETIRE-LEGACY-PRS DONE, November 20: Dave retired #325 (alternative203-01 widget), #346 (redundant202-06 tracking), #222 (old202-01 placement), #68 (old planner), #28 (restore labels), #2 (denomination draft), and #305 (replacement branding). All7 closed without merging, reasons appended to each PR while preserving its original description. Keep the current Great Commission widget and the current logos/icons/site look. Dave confirms the live202-06 Moses artwork is finished. A subsequent check found newly opened PR #359 (202-03 shared-table artwork), which is outside this retirement request and remains open. No runtime files changed. Log: logs/2026-11-20-RETIRE-LEGACY-PRS-codex.md.
