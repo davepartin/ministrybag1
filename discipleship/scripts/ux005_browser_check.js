@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Synthetic footer, email, home backup/restore and save-failure recovery checks.
+// Synthetic footer, email, no-backup home and save-failure recovery checks.
 'use strict';
 
 var assert = require('assert');
@@ -121,43 +121,14 @@ async function isolatedPage(browser, width) {
             check(width + ': private Gmail is not published on the page', !(await page.locator('body').textContent()).includes('davepartin@gmail.com') &&
                 await page.locator('a[href*="davepartin@gmail.com"]').count() === 0);
             await page.click('#about-back-btn');
-            await page.locator('#home-backup-tools summary').click();
-            var file = await download(page, '#home-download-backup');
-            var envelope = JSON.parse(file.text);
-            check(width + ': home download preserves answers, completion and reading notes', envelope.kind === 'growing-together-backup' &&
-                envelope.stores.answers.data['question-201-201-08-2'] === 'SYN-live\nwith & symbols' &&
-                envelope.stores.completion.data['complete-101-1'] === true &&
-                envelope.stores.reading.data['notes-101-John-1'] === 'SYN-chapter-note');
-
-            // Restore from the actual home download, with conflict choice and safety file.
-            await page.evaluate(function () {
-                var el = document.getElementById('question-203-203-01-key');
-                el.value = 'SYN-after-backup';
-                saveResponse(el);
-            });
-            var chooserStarted = page.waitForEvent('filechooser');
-            await page.click('#home-preview-backup');
-            await (await chooserStarted).setFiles({ name: file.name, mimeType: 'application/json', buffer: Buffer.from(file.text) });
-            await page.waitForSelector('#backup-preview-overlay.open');
-            check(width + ': restore has no preselected conflicts and is initially disabled',
-                await page.locator('#backup-preview-body input[type="radio"]:checked').count() === 0 &&
-                await page.locator('#backup-preview-restore').isDisabled());
-            var choices = page.locator('#backup-preview-body input[value="use-backup"]');
-            check(width + ': home restore detects the changed answer', await choices.count() === 1);
-            for (var i = 0; i < await choices.count(); i += 1) await choices.nth(i).check();
-            var safety = await download(page, '#backup-preview-safety');
-            check(width + ': safety backup preserves the edit before restore',
-                JSON.parse(safety.text).stores.answers.data['question-203-203-01-key'] === 'SYN-after-backup');
-            await page.locator('#backup-preview-safety-ack').check();
-            await page.click('#backup-preview-restore');
-            await page.waitForFunction(function () { return window.__gtLastBackupRestore && window.__gtLastBackupRestore.ok; });
-            check(width + ': confirmed home restore preserves all three stores', await page.evaluate(function () {
-                return JSON.parse(localStorage.getItem('christianFoundationsResponses'))['question-201-201-08-2'] === 'SYN-live\nwith & symbols' &&
-                    JSON.parse(localStorage.getItem('christianFoundationsResponses'))['question-203-203-01-key'] === 'SYN-before-backup' &&
-                    JSON.parse(localStorage.getItem('foundationsReadingData'))['notes-101-John-1'] === 'SYN-chapter-note' &&
-                    JSON.parse(localStorage.getItem('foundationsCompletionData'))['complete-101-1'] === true;
-            }));
-            await page.click('#backup-preview-close');
+            // Backups were removed from Home (Dave, 2026-12-03: the site is new; sign-in sync keeps work across devices).
+            check(width + ': home has no backup section, and saved work keeps answers, completion and reading notes',
+                await page.locator('#home-backup-tools, #home-download-backup, #home-preview-backup').count() === 0 &&
+                await page.evaluate(function () {
+                    return JSON.parse(localStorage.getItem('christianFoundationsResponses'))['question-201-201-08-2'] === 'SYN-live\nwith & symbols' &&
+                        JSON.parse(localStorage.getItem('foundationsReadingData'))['notes-101-John-1'] === 'SYN-chapter-note' &&
+                        JSON.parse(localStorage.getItem('foundationsCompletionData'))['complete-101-1'] === true;
+                }));
             check(width + ': no horizontal overflow or page errors', errors.length === 0 && await page.evaluate(function () {
                 return document.documentElement.scrollWidth <= innerWidth + 1;
             }));
