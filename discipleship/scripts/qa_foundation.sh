@@ -119,4 +119,9 @@ echo "PASS: bundled John text is complete and no Bible API credential remains."
 node scripts/test_lesson_images.js || fail "Lesson image delivery checks failed."
 echo "PASS: optimized image assets, deferred sources, and print readiness checks."
 
+# 17) Crawlable lesson pages and sitemap match the lesson data; plain links reach every lesson.
+node scripts/build_seo_pages.js --check || fail "Crawlable lesson pages are stale. Run: node scripts/build_seo_pages.js"
+node scripts/seo_crawl_check.js >/dev/null || fail "SEO crawl checks failed. Run: node scripts/seo_crawl_check.js"
+echo "PASS: lesson pages, sitemap, robots.txt, titles and plain-link crawl."
+
 echo "All foundation QA checks passed."
