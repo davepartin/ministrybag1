@@ -83,6 +83,34 @@
       box-shadow: 0 4px 16px rgba(26, 95, 122, 0.75);
     }
 
+    .genex-button-img {
+      height: 150px;
+      object-fit: contain;
+      background: #f9f7f4;
+    }
+
+    .growing-together-link {
+      text-decoration: none;
+    }
+
+    .growing-together-tile {
+      height: 150px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      background: #f9f7f4;
+      color: #191919;
+      font: 700 13px/1 Arial, sans-serif;
+      text-align: center;
+    }
+
+    .growing-together-subtitle {
+      font-size: 8px;
+      line-height: 1.2;
+    }
+
     /* Remove old background styles and add new blue theme background styles */
     .background-container {
       position: fixed;
@@ -271,8 +299,12 @@
       <a href="https://ministrybag.com/thegospeldiagram/" class="button-link">
         <img src="thegospel.png" alt="The Gospel Diagram" class="button-img" />
       </a>
-      <a href="https://growingtogetherdiscipleship.com/" class="button-link" aria-label="Growing Together Discipleship Series">
-        <img src="growingtogetherbutton.png" alt="Growing Together Discipleship Series (Beta)" class="button-img" />
+      <a href="https://growingtogetherdiscipleship.com/" class="button-link growing-together-link" aria-label="Growing Together Discipleship Series">
+        <span class="button-img growing-together-tile">
+          <img src="discipleship/images/brand/icon-192.png" alt="" width="92" height="92" />
+          <span>Growing<br />Together</span>
+          <span class="growing-together-subtitle">Discipleship Series</span>
+        </span>
       </a>
       <a href="https://ministrybag.com/weeklyconnectiontime/" class="button-link">
         <img src="weeklyconnectiontime.png" alt="Weekly Connection Time" class="button-img" />
@@ -293,7 +325,7 @@
         <img src="aiinministry.png" alt="AI in Ministry" class="button-img" />
       </a>
       <a href="https://ministrybag.com/genex/" class="button-link">
-        <img src="genexbutton.jpg" alt="GENEX Genesis and Exodus Alphabet" class="button-img" />
+        <img src="genexbutton.jpg" alt="GENEX Genesis and Exodus Alphabet" class="button-img genex-button-img" />
       </a>
     </div>
   </div>
