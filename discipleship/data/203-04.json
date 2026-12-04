@@ -26,8 +26,14 @@
     },
     {
       "type": "image",
-      "imageBw": "images/jesus-washing-feet-bw.png",
-      "imageColor": "images/jesus-washing-feet-color.png",
+      "imageSequence": [
+        "images/jesus-washing-feet-bw.png",
+        "images/jesus-washing-feet-color.png"
+      ],
+      "imageSequenceStops": [
+        0,
+        0.5
+      ],
       "alt": "Jesus kneeling with a basin and a towel, washing the feet of His disciples at the Last Supper",
       "touchNext": true,
       "anchor": "story"
