@@ -51,20 +51,10 @@ function check(name, condition) {
         await page.keyboard.press('Escape');
         check('Escape closes preview', !(await page.locator('#export-preview-overlay').getAttribute('class')).includes('open'));
         const before = await page.evaluate(() => localStorage.getItem('christianFoundationsResponses'));
-        // Recovery tools moved to Home; lessons now expose Email and PDF only.
-        await page.goto(BASE);
-        await page.locator('#home-backup-tools summary').click();
-        await page.locator('#home-download-backup').waitFor({ state: 'visible' });
-        const started = page.waitForEvent('download');
-        await page.click('#home-download-backup');
-        const download = await started;
-        assert.equal(await download.failure(), null);
-        const chunks = [];
-        for await (const chunk of await download.createReadStream()) chunks.push(chunk);
-        const file = JSON.parse(Buffer.concat(chunks).toString('utf8'));
-        const data = file.stores.answers.data;
-        check('actual backup contains retired and new answers independently', data['question-202-202-09-devos'] === 'SYN-retired-devotions' && data['question-202-202-09-step'] === 'SYN-next-step & café\nsecond line' && data['question-202-202-08-step'] === 'SYN-marriage-next-step');
-        check('backup does not change browser answers', await page.evaluate(() => localStorage.getItem('christianFoundationsResponses')) === before);
+        // Backups were removed (Dave, 2026-12-03); check the saved answers directly.
+        const data = JSON.parse(await page.evaluate(() => localStorage.getItem('christianFoundationsResponses')));
+        check('saved answers keep retired and new answers independently', data['question-202-202-09-devos'] === 'SYN-retired-devotions' && data['question-202-202-09-step'] === 'SYN-next-step & café\nsecond line' && data['question-202-202-08-step'] === 'SYN-marriage-next-step');
+        check('opening the export preview does not change saved answers', await page.evaluate(() => localStorage.getItem('christianFoundationsResponses')) === before);
         for (const width of [375, 390, 1280]) {
             await page.setViewportSize({ width, height: width === 1280 ? 800 : 844 });
             for (const lesson of [8, 9]) {
