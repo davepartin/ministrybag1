@@ -359,22 +359,20 @@
         .level-item {
             display: flex;
             flex-direction: column;
+            scroll-margin-top: max(8px, env(safe-area-inset-top));
         }
 
         .level-dropdown {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.35s ease;
+            display: none;
             background: var(--surface);
             border-left: 1px solid var(--border-light);
             border-right: 1px solid var(--border-light);
-            border-bottom: 0px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
             border-radius: 0 0 var(--radius) var(--radius);
         }
 
         .level-dropdown.open {
-            max-height: 900px;
-            border-bottom-width: 1px;
+            display: block;
         }
 
         .level-dropdown-lesson {
@@ -3814,7 +3812,7 @@
 
             <div class="level-stack">
                 <div class="level-item" id="level-item-101">
-                    <button class="level-card" data-series="101" onclick="toggleCourseDropdown('101')">
+                    <button class="level-card" data-series="101" aria-expanded="false" aria-controls="level-dropdown-101" onclick="toggleCourseDropdown('101')">
                         <div class="level-marker">101</div>
                         <div class="level-info">
                             <h2>Starting in Discipleship</h2>
@@ -3826,7 +3824,7 @@
                 </div>
 
                 <div class="level-item" id="level-item-201">
-                    <button class="level-card" data-series="201" onclick="toggleCourseDropdown('201')">
+                    <button class="level-card" data-series="201" aria-expanded="false" aria-controls="level-dropdown-201" onclick="toggleCourseDropdown('201')">
                         <div class="level-marker">201</div>
                         <div class="level-info">
                             <h2>Growing Deep</h2>
@@ -3838,7 +3836,7 @@
                 </div>
 
                 <div class="level-item" id="level-item-202">
-                    <button class="level-card" data-series="202" onclick="toggleCourseDropdown('202')">
+                    <button class="level-card" data-series="202" aria-expanded="false" aria-controls="level-dropdown-202" onclick="toggleCourseDropdown('202')">
                         <div class="level-marker">202</div>
                         <div class="level-info">
                             <h2>Growing Up</h2>
@@ -3850,7 +3848,7 @@
                 </div>
 
                 <div class="level-item" id="level-item-203">
-                    <button class="level-card" data-series="203" onclick="toggleCourseDropdown('203')">
+                    <button class="level-card" data-series="203" aria-expanded="false" aria-controls="level-dropdown-203" onclick="toggleCourseDropdown('203')">
                         <div class="level-marker">203</div>
                         <div class="level-info">
                             <h2>Growing Out</h2>
@@ -3862,7 +3860,7 @@
                 </div>
 
                 <div class="level-item" id="level-item-301">
-                    <button class="level-card" data-series="301" onclick="toggleCourseDropdown('301')">
+                    <button class="level-card" data-series="301" aria-expanded="false" aria-controls="level-dropdown-301" onclick="toggleCourseDropdown('301')">
                         <div class="level-marker">301</div>
                         <div class="level-info">
                             <h2>Leading in Discipleship <span class="coming-soon-tag">Coming Soon</span></h2>
@@ -4341,6 +4339,7 @@
         // HOME PAGE COURSE ACCORDION
         // ============================================
         let cachedCurriculum = null;
+        let homeCourseRequest = 0;
 
         async function getCurriculumData() {
             if (!cachedCurriculum) {
@@ -4360,47 +4359,67 @@
             return '';
         }
 
+        function closeCourseDropdowns() {
+            homeCourseRequest++;
+            document.querySelectorAll('.level-dropdown.open').forEach(dropdown => dropdown.classList.remove('open'));
+            document.querySelectorAll('.level-card.open').forEach(card => {
+                card.classList.remove('open');
+                card.setAttribute('aria-expanded', 'false');
+            });
+            document.getElementById('home-view').style.removeProperty('min-height');
+        }
+
         async function toggleCourseDropdown(seriesId) {
-            const card = document.querySelector(`#level-item-${seriesId} .level-card`);
+            const homeView = document.getElementById('home-view');
+            const item = document.getElementById(`level-item-${seriesId}`);
+            const card = item.querySelector('.level-card');
             const dropdown = document.getElementById(`level-dropdown-${seriesId}`);
             const isOpen = dropdown.classList.contains('open');
+            const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
 
-            // Close all dropdowns and reset arrows
-            document.querySelectorAll('.level-dropdown').forEach(d => d.classList.remove('open'));
-            document.querySelectorAll('.level-card').forEach(c => c.classList.remove('open'));
-
-            if (!isOpen) {
-                // Always rebuild so completion checks are fresh from current completionData
-                const courses = await getCurriculumData();
-                const course = courses.find(c => c.id === seriesId);
-                const meta = COURSE_META[seriesId];
-                let html = '';
-                if (course && meta) {
-                    course.lessons.forEach(lesson => {
-                        const isDone = !!completionData[`complete-${seriesId}-${lesson.num}`];
-                        const subtitleHTML = lesson.subtitle
-                            ? `<span class="level-dropdown-subtitle">${lesson.subtitle}</span>`
-                            : '';
-                        html += `<button type="button" class="level-dropdown-lesson" onclick="openFromDropdown('${seriesId}', ${lesson.num})" aria-label="Open lesson ${lesson.num}: ${lesson.title}${COMING_SOON_SERIES.has(seriesId) ? ' (coming soon)' : ''}">
-                            <div class="level-dropdown-num" style="background:${meta.bg}; color:${meta.color};">${lesson.num}</div>
-                            <span class="level-dropdown-text">
-                                <span class="level-dropdown-title">${lesson.title}${comingSoonTag(seriesId)}</span>
-                                ${subtitleHTML}
-                            </span>
-                            <div class="level-dropdown-check ${isDone ? 'done' : ''}" style="${isDone ? 'background:' + meta.color + '; border-color:' + meta.color + ';' : ''}">&#10003;</div>
-                        </button>`;
-                    });
-                }
-                dropdown.innerHTML = html;
-                dropdown.classList.add('open');
-                card.classList.add('open');
+            closeCourseDropdowns();
+            if (isOpen) {
+                window.scrollTo({ top: 0, behavior });
+                return;
             }
+
+            const request = homeCourseRequest;
+            const courses = await getCurriculumData();
+            if (request !== homeCourseRequest || homeView.classList.contains('hidden')) return;
+
+            // Rebuild from the latest completion marks every time a course opens.
+            const course = courses.find(c => c.id === seriesId);
+            const meta = COURSE_META[seriesId];
+            let html = '';
+            if (course && meta) {
+                course.lessons.forEach(lesson => {
+                    const isDone = !!completionData[`complete-${seriesId}-${lesson.num}`];
+                    const subtitleHTML = lesson.subtitle
+                        ? `<span class="level-dropdown-subtitle">${lesson.subtitle}</span>`
+                        : '';
+                    html += `<button type="button" class="level-dropdown-lesson" onclick="openFromDropdown('${seriesId}', ${lesson.num})" aria-label="Open lesson ${lesson.num}: ${lesson.title}${COMING_SOON_SERIES.has(seriesId) ? ' (coming soon)' : ''}">
+                        <div class="level-dropdown-num" style="background:${meta.bg}; color:${meta.color};">${lesson.num}</div>
+                        <span class="level-dropdown-text">
+                            <span class="level-dropdown-title">${lesson.title}${comingSoonTag(seriesId)}</span>
+                            ${subtitleHTML}
+                        </span>
+                        <div class="level-dropdown-check ${isDone ? 'done' : ''}" style="${isDone ? 'background:' + meta.color + '; border-color:' + meta.color + ';' : ''}">&#10003;</div>
+                    </button>`;
+                });
+            }
+            dropdown.innerHTML = html;
+            dropdown.classList.add('open');
+            card.classList.add('open');
+            card.setAttribute('aria-expanded', 'true');
+
+            // Keep the last course alignable even when the rest of the homepage is short.
+            const offset = item.getBoundingClientRect().top - homeView.getBoundingClientRect().top;
+            homeView.style.minHeight = `calc(100dvh + ${offset}px)`;
+            item.scrollIntoView({ block: 'start', behavior });
         }
 
         async function openFromDropdown(seriesId, lessonNum) {
-            // Close dropdowns before navigating
-            document.querySelectorAll('.level-dropdown').forEach(d => d.classList.remove('open'));
-            document.querySelectorAll('.level-card').forEach(c => c.classList.remove('open'));
+            closeCourseDropdowns();
             // Wait for the course to finish loading before opening the chosen lesson.
             // A fixed delay lost the race on slower phones and landed on lesson 1.
             await openSeries(seriesId);

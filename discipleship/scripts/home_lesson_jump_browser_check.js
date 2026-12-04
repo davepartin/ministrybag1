@@ -6,6 +6,46 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8765';
 (async () => {
   const b = await chromium.launch({ ...(process.env.GT_CHROMIUM_PATH ? { executablePath: process.env.GT_CHROMIUM_PATH } : {}) }); let ok=0, fail=0;
   const ck=(l,c)=>{ c?ok++:fail++; if(!c) console.log('FAIL',l); };
+  for (const [width, height, reducedMotion] of [[320, 667, 'no-preference'], [390, 844, 'reduce'], [1280, 1080, 'no-preference']]) {
+    const page = await b.newPage({ viewport: { width, height }, reducedMotion, hasTouch: width < 500 });
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    const press = card => width < 500 ? card.tap() : card.press('Enter');
+    await page.goto(BASE + '/index.html', { waitUntil: 'domcontentloaded' });
+    for (const series of ['201', '301']) {
+      const item = page.locator(`#level-item-${series}`);
+      const card = item.locator('.level-card');
+      const panel = item.locator('.level-dropdown');
+      await press(card);
+      await page.waitForFunction(id => {
+        const item = document.getElementById(`level-item-${id}`);
+        return item.querySelector('.level-card').getAttribute('aria-expanded') === 'true' &&
+          Math.abs(item.getBoundingClientRect().top - parseFloat(getComputedStyle(item).scrollMarginTop)) <= 1;
+      }, series);
+      ck(`${width} ${series} exposes all ten lessons`, await panel.locator('.level-dropdown-lesson').count() === 10 &&
+        await panel.evaluate(el => el.scrollHeight <= el.clientHeight + 1));
+      ck(`${width} ${series} is the only open course`, await page.locator('.level-dropdown.open').count() === 1);
+      await press(card);
+      await page.waitForFunction(() => scrollY <= 1);
+      ck(`${width} ${series} closes at home top`, await card.getAttribute('aria-expanded') === 'false' &&
+        !(await panel.isVisible()) && await page.locator('#home-view').evaluate(el => !el.style.minHeight));
+    }
+    ck(`${width} course scrolling has no page errors`, errors.length === 0);
+    await page.close();
+  }
+  {
+    const page = await b.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+    let requests = 0;
+    await page.route('**/curriculum-toc.csv?*', async route => {
+      if (++requests === 1) await new Promise(resolve => setTimeout(resolve, 450));
+      await route.continue();
+    });
+    await page.goto(BASE + '/index.html', { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => Promise.all([toggleCourseDropdown('201'), toggleCourseDropdown('203')]));
+    ck('rapid course selection opens only the last choice', await page.locator('.level-dropdown.open').count() === 1 &&
+      await page.locator('#level-dropdown-203').isVisible());
+    await page.close();
+  }
   for (const delay of [0, 900]) {
     for (const [series, num] of [['202',6],['203',4],['201',9],['101',3]]) {
       const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
