@@ -212,7 +212,7 @@ Optional `imageDissolveOnEntry: true` on a two-layer image starts at 100% B&W wh
 | 203-06 | A City on a Hill | B&W -> Color | `203-06-city-hill-bw.jpg` -> `203-06-city-hill-color.jpg` (`1792x1008`, 16:9; Dave's pair 2026-11-29) | Live (`touchNext: true`); the Daniel pair stays unused |
 | 203-07 | Jesus Sends the 72 | **4-Frame Sequence** | `203-07-story-seq-1.jpg` .. `4.jpg` (stops `[0, 0.18, 0.34, 0.5]`; built from `jesus-sends-72.jpg`) | Live (`touchNext: true`) |
 | 203-08 | Four Generations | Single B&W | `203.08-paul-timothy-bw.jpg` (`touchNext: true`) | Keep static per Dave / PR #248; `ART-008` paused pending new direction |
-| 203-09 | The Tentmakers | B&W -> Color | `203-09-tentmakers-bw.jpg` -> `203-09-tentmakers-color.jpg` | Live (`touchNext: true`) |
+| 203-09 | The Tentmakers | **4-Frame Sequence** | `203-09-apollos-farewell-seq-1.jpg` .. `4.jpg` (`1248x832`, 3:2; stops `[0, 0.2, 0.4, 0.6]`; Dave's revised marker frames 2026-12-04: prayer huddle, heads lift, Apollos steps away, Apollos at the doorway) | REVIEW (`touchNext: true`); old `203-09-tentmakers-bw.jpg` and `-color.jpg` stay unused |
 | 203-10 | Opened Eyes and a Table for Enemies | B&W -> B&W Reveal | `203-10-dothan-sketch-1.jpg` -> `203-10-dothan-sketch-2.jpg` (`1164x782`, 3:2; Dave's marker drawings 2026-11-23, frame 2 adds the horses and chariots of fire on the hills; earlier `203-10-dothan-1.jpg` and `-2.jpg` kept unused) | Live (`touchNext: true`, `imageDissolveOnEntry: true`) |
 
 ---

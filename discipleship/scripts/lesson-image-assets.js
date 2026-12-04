@@ -1136,6 +1136,66 @@
             }
         ]
     },
+    "images/203-09-apollos-farewell-seq-1.jpg": {
+        "width": 1248,
+        "height": 832,
+        "sourceHash": "ab25889890cab4893be5c69a5de7f23a918c47f654eb3ead95b41968062a0f5d",
+        "variants": [
+            {
+                "src": "images/optimized/203-09-apollos-farewell-seq-1-640.webp",
+                "width": 640
+            },
+            {
+                "src": "images/optimized/203-09-apollos-farewell-seq-1-1248.webp",
+                "width": 1248
+            }
+        ]
+    },
+    "images/203-09-apollos-farewell-seq-2.jpg": {
+        "width": 1248,
+        "height": 832,
+        "sourceHash": "3e341b4958f914a1dfdaa9a64bcca336d6ec234e7286d72366d2b6485d45a6d5",
+        "variants": [
+            {
+                "src": "images/optimized/203-09-apollos-farewell-seq-2-640.webp",
+                "width": 640
+            },
+            {
+                "src": "images/optimized/203-09-apollos-farewell-seq-2-1248.webp",
+                "width": 1248
+            }
+        ]
+    },
+    "images/203-09-apollos-farewell-seq-3.jpg": {
+        "width": 1248,
+        "height": 832,
+        "sourceHash": "cdba0c24526efed81e0717688cb768e80c1ae9934827d0fd33bcdb6cb6626e51",
+        "variants": [
+            {
+                "src": "images/optimized/203-09-apollos-farewell-seq-3-640.webp",
+                "width": 640
+            },
+            {
+                "src": "images/optimized/203-09-apollos-farewell-seq-3-1248.webp",
+                "width": 1248
+            }
+        ]
+    },
+    "images/203-09-apollos-farewell-seq-4.jpg": {
+        "width": 1248,
+        "height": 832,
+        "sourceHash": "4519824e3a85e7aa218f42a83a6e5a0b6ea81d2c5148116e3d428ae192ea2fa6",
+        "variants": [
+            {
+                "src": "images/optimized/203-09-apollos-farewell-seq-4-640.webp",
+                "width": 640
+            },
+            {
+                "src": "images/optimized/203-09-apollos-farewell-seq-4-1248.webp",
+                "width": 1248
+            }
+        ]
+    },
     "images/203-09-tentmakers-bw.jpg": {
         "width": 1248,
         "height": 832,
