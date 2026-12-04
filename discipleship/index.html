@@ -25,6 +25,36 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://growingtogetherdiscipleship.com/images/brand/link-preview.jpg">
     <meta name="twitter:image:alt" content="The Growing Together Discipleship Series name beside a tree in a green circle.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://growingtogetherdiscipleship.com/#website",
+          "url": "https://growingtogetherdiscipleship.com/",
+          "name": "Growing Together Discipleship Series",
+          "alternateName": "Growing Together",
+          "description": "A free discipleship series to help you follow Jesus and help someone else follow Him.",
+          "inLanguage": "en",
+          "publisher": { "@id": "https://growingtogetherdiscipleship.com/#organization" }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://growingtogetherdiscipleship.com/#organization",
+          "name": "Growing Together Discipleship",
+          "url": "https://growingtogetherdiscipleship.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://growingtogetherdiscipleship.com/images/brand/GT-Logo-words-square.png",
+            "width": 1408,
+            "height": 1408
+          },
+          "founder": { "@type": "Person", "name": "Dave Partin" }
+        }
+      ]
+    }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -445,6 +475,28 @@
             gap: 12px;
             color: var(--text-secondary);
             font-size: 0.8rem;
+        }
+
+        .home-series {
+            padding: 6px 2px 8px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .home-series h2 {
+            margin: 0 0 8px;
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .home-series p {
+            margin: 0 0 10px;
+        }
+
+        .home-series-link {
+            color: var(--blue-heading);
+            font-weight: 600;
         }
 
         .home-dock {
@@ -2442,13 +2494,14 @@
             overflow-wrap: anywhere;
         }
 
-        .about-content h1 {
+        .about-content .about-title {
+            color: inherit;
             font-size: 2rem;
             line-height: 1.2;
             margin: 0 0 8px;
         }
 
-        .about-content h1:focus {
+        .about-content .about-title:focus {
             outline: none;
         }
 
@@ -3781,12 +3834,13 @@
 
             <footer class="home-footer">
                 <nav class="home-dock" aria-label="Explore Growing Together">
-                    <button type="button" class="home-dock-tile" id="home-all-lessons-btn" onclick="openTree()">
+                    <a class="home-dock-tile" id="home-all-lessons-btn" href="lessons/"
+                        onclick="event.preventDefault(); openTree()">
                         <span class="home-dock-badge" aria-hidden="true">
                             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>
                         </span>
                         <span class="home-dock-label">All Lessons</span>
-                    </button>
+                    </a>
                     <a class="home-dock-tile" id="home-growing-apps-link" href="tools/">
                         <span class="home-dock-badge" aria-hidden="true">
                             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
@@ -3809,6 +3863,24 @@
                     <p class="home-backup-scope" id="home-account-scope" hidden></p>
                 </div>
             </footer>
+
+            <section class="home-series" aria-labelledby="home-series-title">
+                <h2 id="home-series-title">About the Series</h2>
+                <p>Growing Together is a free discipleship series to help you follow Jesus and help someone else
+                    follow Him. Each lesson pairs a Bible story with clear teaching, a simple diagram, and questions
+                    to talk through with a mentor or a friend.</p>
+                <p>It is for anyone ready for a next step with Jesus, whether you are new to faith or have followed
+                    Him for years, and for anyone walking alongside someone else. Use it on your own, one on one, in a
+                    small group, or across your church.</p>
+                <p>The series moves through five courses. 101 Starting in Discipleship lays the foundation. 201 Growing
+                    Deep roots you in the gospel and God's Word. 202 Growing Up shapes how you love your family, your
+                    church, and your neighbors. 203 Growing Out sends you on mission to the people around you. 301
+                    Leading in Discipleship is coming soon.</p>
+                <p>It all follows the picture Jesus gave in the parable of the soils. The good soil is the people
+                    &ldquo;who hear the word and accept it and bear fruit&rdquo; (Mark 4:20). Hear the Word, accept it,
+                    bear fruit, and multiply. What you receive, you give away.</p>
+                <p><a class="home-series-link" href="lessons/">See all lessons</a></p>
+            </section>
         </div>
 
         <section class="about-view" id="about-view" aria-labelledby="about-heading">
@@ -3822,7 +3894,7 @@
                 <span class="about-topbar-title">About</span>
             </header>
             <div class="about-content">
-                <h1 id="about-heading" tabindex="-1">Growing Together</h1>
+                <h2 class="about-title" id="about-heading" tabindex="-1">Growing Together</h2>
                 <img class="about-portrait" id="about-portrait" data-lesson-src="images/dave-partin.webp"
                     width="480" height="480" loading="lazy" decoding="async" alt="Dave Partin">
 
