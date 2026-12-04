@@ -1,7 +1,7 @@
 # BLESS-ICONS-BEGIN-IN-PRAYER: BLESS letter icons in 203-03 to 203-05; "Begin in prayer" everywhere
 Date: 2026-12-04
 Agent: Claude
-Status: REVIEW
+Status: DONE (Dave approved merge of PR #453, 2026-12-04)
 Branch: claude/bless-icons-begin-in-prayer
 
 Dave (December 4): "yes, add the icons, use Begin in prayer."
