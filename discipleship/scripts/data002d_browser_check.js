@@ -48,7 +48,7 @@ async function openDevice(browser, width, errors) {
 
 async function goHome(page) {
     await page.goto(HOME, { waitUntil: 'load' });
-    await page.waitForSelector('#home-account:not([hidden])', WAIT);
+    await page.waitForSelector('#home-signin-top:not([hidden]), #home-account-signout:not([hidden])', WAIT);
 }
 
 async function goLesson(page) {
@@ -58,8 +58,8 @@ async function goLesson(page) {
 
 async function signIn(page, email, create) {
     await goHome(page);
-    await page.waitForSelector('#home-account-signin:not([hidden])', WAIT);
-    await page.click('#home-account-signin');
+    await page.waitForSelector('#home-signin-top:not([hidden])', WAIT);
+    await page.click('#home-signin-top');
     if (create) await page.click('#account-switch');
     await page.fill('#account-email', email);
     await page.fill('#account-password', PASSWORD);
@@ -71,14 +71,7 @@ async function signOut(page) {
     await goHome(page);
     await page.waitForSelector('#home-account-signout:not([hidden])', WAIT);
     await page.click('#home-account-signout');
-    await page.waitForSelector('#home-account-signin:not([hidden])', WAIT);
-}
-
-async function waitForScope(page, words) {
-    await page.waitForFunction(function (w) {
-        var el = document.getElementById('home-account-scope');
-        return el && el.textContent.indexOf(w) !== -1;
-    }, words, WAIT);
+    await page.waitForSelector('#home-signin-top:not([hidden])', WAIT);
 }
 
 async function waitForValue(page, selector, value) {
@@ -128,15 +121,14 @@ async function uidFor(email) {
     await fetch(AUTH + '/emulator/v1/projects/' + PROJECT + '/accounts', { method: 'DELETE' });
     await fetch(FIRESTORE + '/emulator/v1/projects/' + PROJECT + '/databases/(default)/documents', { method: 'DELETE' });
 
-    var browser = await chromium.launch({ headless: true, channel: process.env.GT_BROWSER_CHANNEL || 'chrome' });
+    var browser = await chromium.launch({ headless: true, ...(process.env.GT_CHROMIUM_PATH ? { executablePath: process.env.GT_CHROMIUM_PATH } : { channel: process.env.GT_BROWSER_CHANNEL || 'chrome' }) });
     var errors = [];
     var laptop = await openDevice(browser, 1280, errors);
     var phone = await openDevice(browser, 390, errors);
 
     // Signed out, the home screen invites sign-in.
     await goHome(laptop);
-    await waitForScope(laptop, 'Sign in to keep your answers');
-    assert('signed out, home invites sign-in to keep answers everywhere', true);
+    assert('signed out, home shows the Sign in pill', await laptop.locator('#home-signin-top').isVisible());
 
     // Dave's case: an answer typed on the laptop before signing in.
     await goLesson(laptop);
