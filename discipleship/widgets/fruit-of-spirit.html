@@ -345,7 +345,7 @@ var fruits = [
         title: 'Goodness',
         wedgeLabel: ['Goodness'],
         color: '#C66F24',
-        definition: 'Moral integrity that chooses what is right and compels us toward good works.',
+        definition: 'Moral integrity that chooses what is right and moves you toward good works.',
         line: 'It steps into the mess of someone\'s life and does something beautiful there.'
     },
     {
@@ -369,7 +369,7 @@ var fruits = [
         title: 'Self-Control',
         wedgeLabel: ['Self-', 'Control'],
         color: '#E8640A',
-        definition: 'Disciplined mastery over desires, freeing us to love God and others well.',
+        definition: 'Disciplined mastery over desires, freeing you to love God and others well.',
         line: 'It protects what God is growing by refusing to let lesser appetites run the show.'
     }
 ];
@@ -628,7 +628,7 @@ function renderDiagram() {
         label.style.transform = 'translateX(-50%)';
         label.style.fontSize = '12px';
         label.style.color = step >= fruits.length ? '#D97522' : '#9B917F';
-        label.textContent = step >= fruits.length ? 'One fruit, formed by the Spirit' : 'One fruit, many expressions';
+        label.textContent = step >= fruits.length ? 'One fruit, formed by the Spirit' : 'One fruit, nine expressions';
         diagram.appendChild(label);
     }
 
@@ -691,11 +691,11 @@ function renderCard() {
     if (step === -1) {
         title.textContent = 'The Fruit of the Spirit';
         title.style.color = CHARCOAL;
-        text.innerHTML = '<i>"The fruit of the Spirit is love, joy, peace..."</i> (Galatians 5:22) The Spirit does not grow nine separate fruits in us, but one whole fruit with many expressions.';
+        text.innerHTML = '"The fruit of the Spirit is love, joy, peace..." (Galatians 5:22) The Spirit does not grow nine separate fruits in you. He grows one whole fruit with nine expressions.';
     } else if (step >= fruits.length) {
         title.textContent = 'A Life Formed by the Spirit';
         title.style.color = '#A3581A';
-        text.innerHTML = 'The fruit of the Spirit grows as we abide in Christ and walk with Him. What the Spirit begins to form in us, He also matures into a life that looks more like Jesus.';
+        text.innerHTML = 'As you stay close to Jesus, His Spirit grows this fruit in you. What He begins, He keeps growing, making your life look more like Jesus.';
     } else {
         var fruit = fruits[step];
         title.textContent = fruit.title;
@@ -752,7 +752,7 @@ function buildNav(color) {
     nextBtn.className = 'nav-btn primary';
     nextBtn.style.background = color;
     nextBtn.style.boxShadow = '0 2px 8px ' + color + '33';
-    nextBtn.textContent = step >= fruits.length ? '\u21BB Restart' : (step === -1 ? 'Begin \u2192' : 'Next \u2192');
+    nextBtn.textContent = step >= fruits.length ? '\u21BB Start Over' : (step === -1 ? 'Begin \u2192' : 'Next \u2192');
     nextBtn.addEventListener('click', function() {
         if (step >= fruits.length) {
             step = -1;
@@ -803,7 +803,7 @@ function gtWatchWidth(fn) {
     });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fn);
 }
-function gtFit() { gtFitCards([{ title: 'The Fruit of the Spirit', text: 'The Spirit does not grow nine separate fruits in us, but one whole fruit with many expressions. As Christ is formed in us, these qualities begin to grow together.' }, { title: 'A Life Formed by the Spirit', text: 'The fruit of the Spirit grows as we abide in Christ and walk with Him. What the Spirit begins to form in us, He also matures into a life that looks more like Jesus.' }].concat(fruits.map(function (f) { return { title: f.title, text: f.definition + ' <b>' + f.line + '</b>' }; }))); }
+function gtFit() { gtFitCards([{ title: 'The Fruit of the Spirit', text: '"The fruit of the Spirit is love, joy, peace..." (Galatians 5:22) The Spirit does not grow nine separate fruits in you. He grows one whole fruit with nine expressions.' }, { title: 'A Life Formed by the Spirit', text: 'As you stay close to Jesus, His Spirit grows this fruit in you. What He begins, He keeps growing, making your life look more like Jesus.' }].concat(fruits.map(function (f) { return { title: f.title, text: f.definition + ' <b>' + f.line + '</b>' }; }))); }
 gtFit(); gtWatchWidth(gtFit);
 </script>
 
