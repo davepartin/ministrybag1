@@ -1,6 +1,6 @@
 # FIRST-PASS-201-09 (Claude)
 
-Status: REVIEW
+Status: DONE
 
 ## Request
 
@@ -33,3 +33,18 @@ Dave asked for Claude's first pass on 201-09 as part of his final 201 read-throu
 - `node scripts/test_widget_iframe.js`: 32 passed
 - Lesson render at 375, 390 and 1280 (questions present, text present, no sideways scroll, no page errors): 18 passed
 - Widget screenshots of all 11 screens at 390 with reduced motion: no page errors.
+
+## Part by part (Dave, 2026-12-04)
+
+Dave said "ok" to each part:
+1. Opening: "you learned four words"; "Every debt is paid."; "So a question comes up"; "Sanctification is a big word for a simple truth".
+2. Parable opens "Jesus had just washed..." (no repeat of "the night before the cross"); "If you belong to Jesus, His words about fruitless branches being taken away are not a threat to you."
+3. "Just before Paul lists the fruit"; "He lists what the flesh produces, and then"; "segments"; Mark 4:39 "He woke in the middle of a storm".
+4. "The tug-of-war Paul describes is real, and you will feel it."; "For you, staying joined looks like ordinary things: time in God's Word, prayer, worship with your church, and walking with other believers."
+5. Pruning: "The Father holds the shears, and He never cuts carelessly."; "It hurts, and the hurt is real."; "goes through painful cuts".
+6. Practice unchanged.
+7. Review in two paragraphs; the vine picture replaces the backyard tree; "sometimes it comes through pruning"; next-lesson line unchanged.
+
+Dave: "ok, approved, merge it." sha256 (first 12): data/201-09.json `26453013ff31`; widgets/fruit-of-spirit.html `4e75ae5ac45f`. Words in text, parable and question blocks: 1,383 (was 1,460).
+
+Checks rerun after merging main: qa_foundation 0, assets 0, export 212, answer storage 73, widget iframe 32, lesson render 18/18, lesson navigation 964.
