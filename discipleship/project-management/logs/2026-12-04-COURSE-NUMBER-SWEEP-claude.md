@@ -1,6 +1,6 @@
 # COURSE-NUMBER-SWEEP (Claude)
 
-Status: REVIEW
+Status: DONE
 
 ## Request
 
@@ -64,3 +64,7 @@ The number goes in front: "101 Starting Course", "201 Growing Deep", "202 Growin
 - Lesson navigation: 964 passed
 - Lesson render at 375, 390 and 1280 for 101-06, 201-01, 202-01, 202-10, 203-01, 203-10: 18 of 18 each
 - A sweep script confirms no other course name in lesson text is missing its number.
+
+## Approval
+
+Dave: "approved, merge it" (2026-12-04). sha256 (first 12): data/101-06.json `ec12bbaae928`; data/101-07.json `355c2f77fc69`; data/201-01.json `2ac8e78b04ad`; data/201-04.json `acb55263ceed`; data/201-06.json `05db11c3a9eb`; data/201-07.json `3a09d66bfb83`; data/202-01.json `6fa6f8bdea13`; data/202-02.json `5c538faad176`; data/202-03.json `360416eda1c0`; data/202-06.json `145f913788da`; data/202-08.json `179c38dc317d`; data/202-09.json `ff67c4bbe58f`; data/202-10.json `f452fca33a91`; data/203-01.json `ccbb8f18795e`; data/203-09.json `550ce4d8e1d1`; data/203-10.json `45511182663b`
