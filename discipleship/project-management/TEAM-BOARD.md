@@ -1,6 +1,6 @@
 # Growing Together Team Board
 
-ART-203-09-APOLLOS REVIEW, December 4: four Apollos farewell marker frames replace the Tentmakers dissolve before The Tentmakers in 203-09. Stops `[0, 0.2, 0.4, 0.6]`. Lesson copy and saved-answer IDs unchanged. Old files kept unused. Stop at REVIEW. [Evidence](logs/2026-12-04-ART-203-09-APOLLOS-discipleshipbot.md).
+ART-203-09-APOLLOS DONE, December 4 (Dave approved in chat; recorded in DAVE.md): four Apollos farewell marker frames replace the Tentmakers dissolve before The Tentmakers in 203-09. Stops `[0, 0.2, 0.4, 0.6]`. Lesson copy and saved-answer IDs unchanged. Old files kept unused. Stop at REVIEW. [Evidence](logs/2026-12-04-ART-203-09-APOLLOS-discipleshipbot.md).
 
 ART-202-03-TABLE REVIEW, November 20: three shared-table frames replace the early-church sequence before The Early Church. Stops `[0, 0.3, 0.6]`. Lesson copy and saved-answer IDs unchanged. Old files kept unused. Stop at REVIEW. [Evidence](logs/2026-11-20-ART-202-03-TABLE-cursor.md).
 
