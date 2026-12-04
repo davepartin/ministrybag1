@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /**
  * ENG-002 browser check. Confirms 202-10 and 203-04 teaching images load.
+ * 203-04 shows its two drawings as a two-frame scroll sequence (stops 0 and 0.5) so the
+ * change finishes twice as fast as a full-range dissolve.
  * Synthetic navigation only. Does not read or write learner answers.
  */
 'use strict';
@@ -59,6 +61,32 @@ async function checkLessonPair(page, hash, sessionId, expected, label) {
     return info;
 }
 
+async function checkLessonSequence(page, hash, sessionId, expected, label) {
+    await page.goto(BASE + hash, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector(sessionId + '.active', { timeout: 15000 });
+    await page.waitForSelector(sessionId + ' [data-parable-sequence] .parable-sequence-frame', { timeout: 15000 });
+    await page.locator(sessionId + ' [data-parable-sequence]').first().scrollIntoViewIfNeeded();
+    await page.waitForFunction(function (sid) {
+        var frames = Array.from(document.querySelectorAll(sid + ' [data-parable-sequence] .parable-sequence-frame'));
+        return frames.length === 2 && frames.every(function (img) { return img.complete && img.naturalWidth > 0; });
+    }, sessionId, { timeout: 15000 });
+    var info = await page.evaluate(function (sid) {
+        var root = document.querySelector(sid + ' [data-parable-sequence]');
+        var frames = Array.from(root.querySelectorAll('.parable-sequence-frame'));
+        return {
+            count: frames.length,
+            stops: root.getAttribute('data-sequence-stops'),
+            srcs: frames.map(function (img) { return img.getAttribute('src'); }),
+            sizes: frames.map(function (img) { return [img.naturalWidth, img.naturalHeight]; })
+        };
+    }, sessionId);
+    assert(label + ' shows two sequence frames', info.count === 2, JSON.stringify(info));
+    assert(label + ' finishes the change halfway through the scroll', info.stops === '0,0.5', info.stops);
+    assert(label + ' first frame is the B&W drawing', srcMatches(info.srcs[0], expected.bw), info.srcs[0]);
+    assert(label + ' second frame is the finished drawing', srcMatches(info.srcs[1], expected.color), info.srcs[1]);
+    return { bwW: info.sizes[0][0], bwH: info.sizes[0][1], colorW: info.sizes[1][0], colorH: info.sizes[1][1] };
+}
+
 (async function () {
     var browser = await chromium.launch({ headless: true, channel: process.env.GT_BROWSER_CHANNEL || 'chrome' });
     var page = await browser.newPage();
@@ -72,7 +100,7 @@ async function checkLessonPair(page, hash, sessionId, expected, label) {
         bw: 'images/202-10-bread-cup-bw.jpg'
     }, '202-10 phone');
 
-    var feet = await checkLessonPair(page, '#203-4', '#session-4', {
+    var feet = await checkLessonSequence(page, '#203-4', '#session-4', {
         color: 'images/jesus-washing-feet-color.png',
         bw: 'images/jesus-washing-feet-bw.png'
     }, '203-04 phone');
