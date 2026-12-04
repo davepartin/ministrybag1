@@ -80,7 +80,7 @@ async function onlyView(page, name) {
             }));
             var copy = await page.locator('#about-view').innerText();
             check(width + ': bio identifies author, local church and ministry background',
-                ['Dave Partin', '25 years', 'Overland Park, Kansas', 'Neighborhood Church', 'Send Network', 'Cru', 'Young Life']
+                ['Dave Partin', '30 years', 'Overland Park, Kansas', 'Neighborhood Church', 'Send Network', 'Europe', 'Young Life']
                     .every(function (phrase) { return copy.includes(phrase); }));
             check(width + ': purpose and free use are clear, with no separate disclaimer section', copy.includes('worship our wonderful Jesus') &&
                 copy.includes('Growing Together is free to use') && !copy.includes('A Gift to Share') && !copy.includes('not an official publication'));
