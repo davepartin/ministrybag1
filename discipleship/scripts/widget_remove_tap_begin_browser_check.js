@@ -11,7 +11,7 @@ const specs = [
  ['guide-spirit2.html','201-03','Each stop shows one steady work of the Holy Spirit.'],
  ['mission-map.html',null,'Where does God want you on mission, and who is with you?'],
  ['oia-method.html','201-07','Three questions, asked in order.'],
- ['personal-ministry-map.html',null,'God has placed people around you.'],
+ ['personal-ministry-map.html','203-02','God has already placed people all around you.'],
  ['three-spaces.html',null,'Where does your week actually happen?']
 ];
 let checks=0,cases=0;
@@ -55,8 +55,8 @@ const forbidden=/tap\s+begin|begin the walk/i;
    }
   }
   // Each active embedding: current answers, real edit/reload and iframe geometry.
-  // cross-the-road and personal-ministry-map remain on disk; their lesson embeds were retired
-  // (202-01 in PR #202, 203-01 in the 2026-11-18 rewrite).
+  // cross-the-road remains on disk; its 202-01 embed was retired in PR #202.
+  // personal-ministry-map is embedded in 203-02 (rebuilt December 2026).
   for(const [file,lessonId,hook] of specs.filter(s=>s[1])){
    const data=require('../data/'+lessonId+'.json'),course=lessonId.slice(0,3),session=Number(lessonId.slice(4));
    const questions=data.blocks.filter(b=>b.type==='question');

@@ -25,12 +25,12 @@ if (SCREENSHOT_DIR) fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
 
 const EXPECTED_STEPS = [
   { heading: 'Your Personal Ministry', ref: 'Genesis 12:2', count: 'Start', nextRe: /^Begin/ },
-  { heading: 'Family', ref: 'Mark 5:19', count: 'Step 1 of 6', nextRe: /^Next/ },
-  { heading: 'Friends', ref: 'John 1:45', count: 'Step 2 of 6', nextRe: /^Next/ },
-  { heading: 'Faces You Know', ref: 'Mark 12:31', count: 'Step 3 of 6', nextRe: /^Next/ },
-  { heading: 'Strangers', ref: 'Acts 8:29', count: 'Step 4 of 6', nextRe: /^Next/ },
-  { heading: 'Who Knows Jesus?', ref: '1 Timothy 2:1', count: 'Step 5 of 6', nextRe: /^Next/ },
-  { heading: 'Begin with Prayer', ref: 'Colossians 4:3', count: 'Step 6 of 6', nextRe: /Start Over$/ }
+  { heading: 'Family', ref: 'Acts 16:31', count: 'Step 1 of 6', nextRe: /^Next/ },
+  { heading: 'Friends', ref: 'Mark 2:5', count: 'Step 2 of 6', nextRe: /^Next/ },
+  { heading: 'Faces You Know', ref: 'Colossians 4:5', count: 'Step 3 of 6', nextRe: /^Next/ },
+  { heading: 'Strangers', ref: '1 Peter 3:15', count: 'Step 4 of 6', nextRe: /^Next/ },
+  { heading: 'Who Knows Jesus?', ref: '1 Timothy 2:3-4', count: 'Step 5 of 6', nextRe: /^Next/ },
+  { heading: 'Begin with Prayer', ref: 'Colossians 4:2-3', count: 'Step 6 of 6', nextRe: /Start Over$/ }
 ];
 
 const MIME = {
