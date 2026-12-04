@@ -20,7 +20,7 @@ Built the 7-screen Studio Wash **Personal Ministry Map** widget (`discipleship/w
     - **Step 3 (`Faces You Know` | `Mark 12:31`):** Warm orange branch (`Nora`, `Dan`).
     - **Step 4 (`Strangers` | `Acts 8:29`):** Gold branch with places (`Gym`, `Store`).
     - **Step 5 (`Who Knows Jesus?` | `1 Timothy 2:1`):** Small cross mark inside believer pills (`Mom`, `Maya`, `Nora`) and small open circle inside the other five pills (`Sam`, `Ben`, `Dan`, `Gym`, `Store`).
-    - **Step 6 (`Begin with Prayer` | `Colossians 4:3`):** BLESS orange prayer-hand icon (`../images/optimized/bless-1prayer-244.webp`) at the center, soft dashed prayer lines reaching every open-circle node without crossing any label, `Ben` glowing like a star with a `your one` callout badge, and `↻ Start Over` button.
+    - **Step 6 (`Begin with Prayer` | `Colossians 4:3`):** BLESS orange prayer-hand icon (`../images/optimized/bless-1prayer-244.webp`) at the center, warm orange glow behind each open-circle node (`Sam`, `Ben`, `Dan`, `Gym`, `Store`), `Ben` glowing like a star with a `your one` callout badge, and `↻ Start Over` button.
   - Fixed card height across all seven steps, zero italics, zero em dashes, zero banned coaching/UI words, zero storage writes, WCAG AA contrast (`>= 4.5:1`) on every visible HTML and SVG text element, and instant state changes under `prefers-reduced-motion: reduce`.
 - `discipleship/scripts/widget-iframe.js`:
   - Registered `'personal-ministry-map.html': 'Personal Ministry Map'` in `KNOWN_TITLES`.

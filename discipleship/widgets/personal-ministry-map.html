@@ -416,30 +416,31 @@ button:focus-visible {
 
         <!-- Soft center halo behind the BLESS prayer-hand icon -->
         <radialGradient id="prayer-center-halo" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#FDECD8" stop-opacity="0.95"/>
-          <stop offset="65%" stop-color="#FDECD8" stop-opacity="0.38"/>
+          <stop offset="0%" stop-color="#F28A30" stop-opacity="0.48"/>
+          <stop offset="60%" stop-color="#FDECD8" stop-opacity="0.42"/>
+          <stop offset="100%" stop-color="#FDECD8" stop-opacity="0"/>
+        </radialGradient>
+
+        <!-- Warm BLESS orange glow behind each node Jordan is praying for -->
+        <radialGradient id="prayer-node-halo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#F07D24" stop-opacity="0.88"/>
+          <stop offset="58%" stop-color="#F5943C" stop-opacity="0.62"/>
+          <stop offset="82%" stop-color="#FAC387" stop-opacity="0.28"/>
           <stop offset="100%" stop-color="#FDECD8" stop-opacity="0"/>
         </radialGradient>
       </defs>
 
       <!-- ================================================================= -->
-      <!-- STEP 6 BACKDROP: SOFT PRAYER LINES TO EVERY OPEN-CIRCLE NODE      -->
-      <!-- Radiates from center (220, 128) to Sam, Ben, Dan, Gym, and Store  -->
+      <!-- STEP 6 BACKDROP: WARM ORANGE GLOW BEHIND EACH PRAYED-FOR NODE     -->
+      <!-- Soft orange glow behind center icon, Sam, Ben, Dan, Gym, Store    -->
       <!-- ================================================================= -->
       <g id="lay-prayer-lines" class="lay">
-        <circle cx="220" cy="128" r="42" fill="url(#prayer-center-halo)"/>
-        <g fill="none" stroke="#C24E14" stroke-linecap="round">
-          <!-- To Sam (139, 30) -->
-          <path d="M 204 106 Q 178 72 150 42" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.54"/>
-          <!-- To Ben - "your one" (299, 30) - warm highlighted line -->
-          <path d="M 236 106 Q 264 72 292 42" stroke-width="2.5" stroke-dasharray="5 3" opacity="0.9"/>
-          <!-- To Dan (149, 226) -->
-          <path d="M 204 150 Q 186 184 158 214" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.54"/>
-          <!-- To Gym (291, 226) -->
-          <path d="M 236 150 Q 258 184 282 214" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.54"/>
-          <!-- To Store (388, 226) - sweeps cleanly outside Strangers -->
-          <path d="M 248 133 C 322 138, 398 156, 394 214" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.54"/>
-        </g>
+        <circle cx="220" cy="128" r="46" fill="url(#prayer-center-halo)"/>
+        <ellipse cx="139" cy="30" rx="52" ry="26" fill="url(#prayer-node-halo)"/>
+        <ellipse cx="299" cy="30" rx="56" ry="28" fill="url(#prayer-node-halo)"/>
+        <ellipse cx="149" cy="226" rx="52" ry="26" fill="url(#prayer-node-halo)"/>
+        <ellipse cx="291" cy="226" rx="52" ry="26" fill="url(#prayer-node-halo)"/>
+        <ellipse cx="388" cy="226" rx="53" ry="26" fill="url(#prayer-node-halo)"/>
       </g>
 
       <!-- ================================================================= -->
@@ -716,7 +717,7 @@ button:focus-visible {
       on: ['lay-prayer-lines', 'lay-family', 'lay-friends', 'lay-faces', 'lay-strangers', 'lay-prayer-spark'],
       marks: true,
       prayer: true,
-      desc: 'The BLESS orange prayer-hand icon appears at the center with soft prayer lines to Sam, Ben, Dan, Gym, and Store, and Ben glows like a star labeled your one.'
+      desc: 'The BLESS orange prayer-hand icon appears at the center, a warm orange glow shines behind Sam, Ben, Dan, Gym, and Store, and Ben glows like a star labeled your one.'
     }
   ];
 
