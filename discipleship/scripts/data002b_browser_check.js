@@ -43,20 +43,16 @@ async function visible(page, selector) {
     return page.locator(selector).isVisible();
 }
 
-async function waitForHome(page) {
-    await page.waitForSelector('#home-account:not([hidden])', { timeout: 20000 });
-}
-
 async function waitSignedIn(page) {
     await page.waitForSelector('#home-account-signout:not([hidden])', { timeout: 10000 });
 }
 
 async function waitSignedOut(page) {
-    await page.waitForSelector('#home-account-signin:not([hidden])', { timeout: 10000 });
+    await page.waitForSelector('#home-signin-top:not([hidden])', { timeout: 10000 });
 }
 
 async function openDialog(page) {
-    await page.click('#home-account-signin');
+    await page.click('#home-signin-top');
     await page.waitForSelector('#account-overlay.open');
 }
 
@@ -69,7 +65,7 @@ async function statusText(page) {
     var reset = await fetch(EMULATOR + '/emulator/v1/projects/' + PROJECT + '/accounts', { method: 'DELETE' });
     assert('the Authentication emulator is running', reset.ok, 'start it with firebase emulators:exec --only auth');
 
-    var browser = await chromium.launch({ headless: true, channel: process.env.GT_BROWSER_CHANNEL || 'chrome' });
+    var browser = await chromium.launch({ headless: true, ...(process.env.GT_CHROMIUM_PATH ? { executablePath: process.env.GT_CHROMIUM_PATH } : { channel: process.env.GT_BROWSER_CHANNEL || 'chrome' }) });
     var errors = [];
 
     // Without the flag, as on ministrybag.com: no sign-in, no Firebase download.
@@ -79,7 +75,7 @@ async function statusText(page) {
     plain.on('pageerror', function (err) { errors.push(String(err)); });
     await plain.goto(WITHOUT_AUTH, { waitUntil: 'load' });
     await plain.waitForTimeout(800);
-    assert('sign-in is hidden without the emulator flag', !(await visible(plain, '#home-account')));
+    assert('sign-in is hidden without the emulator flag', !(await visible(plain, '#home-signin-top')));
     assert('Firebase is not downloaded without the flag', firebaseRequests === 0, firebaseRequests + ' requests');
     await plain.close();
 
@@ -87,12 +83,9 @@ async function statusText(page) {
     var page = await context.newPage();
     page.on('pageerror', function (err) { errors.push(String(err)); });
     await page.goto(WITH_AUTH, { waitUntil: 'load' });
-    await waitForHome(page);
     await waitSignedOut(page);
-    assert('signed out: Sign in shows and Sign out is hidden',
-        (await visible(page, '#home-account-signin')) && !(await visible(page, '#home-account-signout')));
-    assert('home invites sign-in to keep answers on every device',
-        (await text(page, '#home-account')).indexOf('Sign in to keep your answers on all your devices') !== -1);
+    assert('signed out: the top Sign in shows and the footer account row is hidden',
+        (await visible(page, '#home-signin-top')) && !(await visible(page, '#home-account')));
     if (SHOTS) await page.screenshot({ path: SHOTS + '/home-signed-out-390.png', fullPage: true });
 
     // Dialog: focus, Escape, and focus returning to the button.
@@ -104,7 +97,7 @@ async function statusText(page) {
     await page.keyboard.press('Escape');
     assert('Escape closes the dialog', !(await visible(page, '#account-overlay')));
     assert('focus returns to Sign in',
-        await page.evaluate(function () { return document.activeElement.id === 'home-account-signin'; }));
+        await page.evaluate(function () { return document.activeElement.id === 'home-signin-top'; }));
 
     // Empty fields.
     await openDialog(page);
@@ -126,6 +119,9 @@ async function statusText(page) {
     await waitSignedIn(page);
     assert('creating an account signs in and closes the dialog', !(await visible(page, '#account-overlay')));
     assert('home shows who is signed in', (await text(page, '#home-account-status')) === 'Signed in as ' + EMAIL);
+    assert('signed in: the top pill is hidden and Sign out is next to the account status',
+        !(await visible(page, '#home-signin-top')) &&
+        await visible(page, '#home-account-status + #home-account-signout'));
     await page.waitForSelector('#home-account-scope[hidden]', { state: 'attached', timeout: 10000 });
     assert('home no longer shows a message after successful sync',
         (await text(page, '#home-account-scope')) === '');
@@ -133,7 +129,6 @@ async function statusText(page) {
 
     // Stays signed in after reload.
     await page.reload({ waitUntil: 'load' });
-    await waitForHome(page);
     await waitSignedIn(page);
     assert('still signed in after reload', (await text(page, '#home-account-status')) === 'Signed in as ' + EMAIL);
 

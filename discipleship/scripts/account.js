@@ -36,7 +36,6 @@ const FIRESTORE_EMULATOR = { host: '127.0.0.1', port: 8080 };
 const PUSH_DELAY_MS = 1500;
 
 const SCOPE_TEXT = {
-    signedOut: 'Sign in to keep your answers on all your devices.',
     connecting: 'Connecting to your account.',
     deviceOnly: 'Your answers save on this device.',
     problem: 'Could not reach your account just now. Your answers are still saved on this device.'
@@ -49,8 +48,8 @@ const el = (id) => document.getElementById(id);
 
 const home = {
     wrap: el('home-account'),
+    title: el('home-title'),
     status: el('home-account-status'),
-    signIn: el('home-account-signin'),
     signInTop: el('home-signin-top'),
     signOut: el('home-account-signout'),
     scope: el('home-account-scope')
@@ -108,18 +107,11 @@ async function start() {
         fs.connectFirestoreEmulator(db, FIRESTORE_EMULATOR.host, FIRESTORE_EMULATOR.port);
     }
     wireUp();
-    home.wrap.hidden = false;
     api.onAuthStateChanged(auth, renderSignedIn);
 }
 
 function wireUp() {
-    home.signIn.addEventListener('click', openDialog);
-    if (home.signInTop) {
-        home.signInTop.addEventListener('click', () => {
-            if (home.signInTop.dataset.state === 'in') onSignOut();
-            else openDialog();
-        });
-    }
+    home.signInTop.addEventListener('click', openDialog);
     home.signOut.addEventListener('click', onSignOut);
     dialog.cancel.addEventListener('click', closeDialog);
     dialog.google.addEventListener('click', onGoogle);
@@ -140,32 +132,22 @@ function wireUp() {
 }
 
 function renderSignedIn(user) {
+    const signedIn = Boolean(user);
+    const signInHadFocus = document.activeElement === home.signInTop;
+    home.title.classList.toggle('signed-in', signedIn);
+    home.signInTop.hidden = signedIn;
+    home.signOut.hidden = !signedIn;
+    home.wrap.hidden = !signedIn;
+
     if (user) {
         const who = user.email || user.displayName || 'your account';
         showHomeStatus('Signed in as ' + who);
-        home.wrap.hidden = false;
-        home.signIn.hidden = true;
-        // Signed in: the top pill becomes Sign out, so the bottom Sign out button is not needed.
-        home.signOut.hidden = !!home.signInTop;
-        if (home.signInTop) {
-            home.signInTop.textContent = 'Sign out';
-            home.signInTop.dataset.state = 'in';
-            home.signInTop.hidden = false;
-        }
+        if (signInHadFocus) home.title.focus({ preventScroll: true });
         startSync(user.uid);
     } else {
         stopSync();
         showHomeStatus('');
-        showScope(SCOPE_TEXT.signedOut);
-        // Signed out: the top-right pill is the only sign-in control; the bottom block stays hidden.
-        home.signIn.hidden = true;
-        home.signOut.hidden = true;
-        home.wrap.hidden = !!home.signInTop;
-        if (home.signInTop) {
-            home.signInTop.textContent = 'Sign in';
-            home.signInTop.dataset.state = 'out';
-            home.signInTop.hidden = false;
-        }
+        showScope('');
     }
 }
 
@@ -308,7 +290,7 @@ function closeDialog() {
     if (lastFocus && typeof lastFocus.focus === 'function' && !lastFocus.hidden) {
         lastFocus.focus();
     } else if (!home.signOut.hidden) {
-        home.signOut.focus();
+        home.title.focus({ preventScroll: true });
     }
     lastFocus = null;
 }
@@ -393,7 +375,7 @@ async function onSignOut() {
         await flushPushes();
         stopSync();
         await api.signOut(auth);
-        (home.signInTop || home.signIn).focus();
+        home.signInTop.focus();
     } catch (error) {
         showHomeStatus(helpers.messageFor(error && error.code));
     }
