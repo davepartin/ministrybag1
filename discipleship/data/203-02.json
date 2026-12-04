@@ -1,7 +1,7 @@
 {
   "id": "2",
   "title": "Lesson 2: BLESS - Begin in Prayer",
-  "description": "God blessed Abram so that he would be a blessing to every family on earth, and that blessing has reached you. Every BLESS rhythm begins with prayer: talk to God about your one before you talk to your one about God.",
+  "description": "Does everyone who knows you know the gospel? God blessed Abram to be a blessing, and that blessing has reached you. This lesson maps the people God has placed in your life and begins where every BLESS rhythm begins: talk to God about people before you talk to people about God.",
   "contents": [
     {
       "label": "Story",
@@ -10,25 +10,19 @@
     },
     {
       "label": "Study",
-      "title": "Jesus Prays for You First",
+      "title": "Begin with Prayer",
       "anchor": "study"
     },
     {
       "label": "Diagram",
-      "title": "Prayer Card",
+      "title": "Personal Ministry Map",
       "anchor": "diagram"
     }
   ],
   "blocks": [
     {
       "type": "text",
-      "text": "In Lesson 1 you wrote the names on your map and asked, <strong>Who's your one?</strong> Now you will learn to love your one with the BLESS rhythms: Begin with prayer, Listen, Eat, Serve, and Story. They are not a program. They are simple habits that turn the places where you already live, work, and play into places of mission. Every one of them starts with a promise God made thousands of years ago."
-    },
-    {
-      "type": "image",
-      "src": "images/203-02-bless-logo.png",
-      "alt": "BLESS - Begin with Prayer, Listen, Eat, Serve, Story",
-      "width": "70%"
+      "text": "In Lesson 1 you saw the circles where Jesus sends you, met the five BLESS rhythms, and asked, <strong>\"Who's your one?\"</strong>, the one person God has put on your heart to pray for and love toward Jesus. This lesson begins long before you, with a promise God made thousands of years ago."
     },
     {
       "type": "image",
@@ -46,7 +40,7 @@
     },
     {
       "type": "text",
-      "text": "God blessed Abram before Abram did anything, and the blessing was never meant to stop with him. It was meant to flow through him to every family on earth. That promise has reached all the way to you. Paul says God <em>\"preached the gospel beforehand to Abraham,\"</em> and <em>\"those who are of faith are blessed along with Abraham\"</em> (Galatians 3:8-9). He even says, <em>\"if you are Christ's, then you are Abraham's offspring\"</em> (Galatians 3:29). Look up at that night sky with Abram. If you belong to Jesus, you are one of those stars. <strong>You are blessed to be a blessing.</strong>"
+      "text": "God blessed Abram before Abram did anything, and the blessing was never meant to stop with him. It was meant to flow through him to every family on earth. That promise has reached all the way to you. Paul says God <em>\"preached the gospel beforehand to Abraham,\"</em> and <em>\"those who are of faith are blessed along with Abraham\"</em> (Galatians 3:8-9). If you belong to Jesus, you are one of those stars. You are blessed to be a blessing. <strong>What you receive, you give away.</strong>"
     },
     {
       "type": "question",
@@ -56,20 +50,42 @@
     },
     {
       "type": "heading",
-      "text": "Jesus Prays for You First",
-      "anchor": "study"
+      "text": "Does Everyone Who Knows You Know the Gospel?",
+      "anchor": "diagram"
     },
     {
       "type": "text",
-      "text": "Every BLESS rhythm starts with something Jesus has already done for you, and prayer comes first. On the night Peter would deny Him, Jesus told him, <em>\"I have prayed for you that your faith may not fail. And when you have turned again, strengthen your brothers\"</em> (Luke 22:32). Jesus has not stopped. He <em>\"always lives to make intercession\"</em> for His people (Hebrews 7:25). Before you ever pray for your one, Jesus is praying for you."
+      "text": "Here is a question to sit underneath every name in your life: <strong>Does everyone who knows you know the gospel?</strong> It is not asking whether you have preached at everyone. It is asking whether the people in your regular life have seen enough of your faith and heard enough of your story to know what you believe and why."
+    },
+    {
+      "type": "text",
+      "text": "Your personal ministry is the people God has already placed in your life, and a simple map helps you see them. Write your name in the middle of a page and draw four branches: <strong>family, friends, faces, places.</strong> Family is the people under your roof and in your family. Friends are the people you already enjoy and trust. Faces are the people you see every week, like coworkers, neighbors, and classmates. Places are where you go, like the gym or the store, where God puts new people next to you, sometimes on purpose and sometimes by surprise. Write names on each branch. Then mark the ones who already follow Jesus. They are partners in your personal ministry. The others are the people you begin to pray for."
+    },
+    {
+      "type": "widget",
+      "src": "widgets/personal-ministry-map.html",
+      "title": "Personal Ministry Map",
+      "height": "560px"
+    },
+    {
+      "type": "question",
+      "id": "203-02-1",
+      "text": "2.2 - Who is your one? Write a few other names from your personal ministry map who do not yet follow Jesus, with one thing you know about each.",
+      "height": "tall"
     },
     {
       "type": "heading",
-      "text": "Abraham Prayed for His Neighbors"
+      "text": "Begin with Prayer",
+      "anchor": "study",
+      "icon": "images/bless-1prayer.png"
     },
     {
       "type": "text",
-      "text": "Years after that first promise, Abraham learned that judgment was coming on Sodom, the city where his nephew Lot lived. He did not shrug, and he did not gloat. He <em>\"still stood before the LORD\"</em> and pleaded for the city, again and again: What if there are fifty righteous people there? Forty-five? Thirty? Ten? (Genesis 18:22-32). The man God had blessed spent that blessing praying for his neighbors."
+      "text": "Every BLESS rhythm starts with something Jesus has already done for you, and prayer comes first. On the night Peter would deny Him, Jesus told him, <em>\"I have prayed for you that your faith may not fail. And when you have turned again, strengthen your brothers\"</em> (Luke 22:32). Jesus has not stopped. He <em>\"always lives to make intercession\"</em> for His people (Hebrews 7:25). Before you ever pray for anyone, Jesus is praying for you."
+    },
+    {
+      "type": "text",
+      "text": "Abraham learned to pray this way too. When judgment was coming on Sodom, where his nephew Lot lived, he did not shrug, and he did not gloat. He <em>\"still stood before the LORD\"</em> and pleaded for the city, again and again (Genesis 18:22-32). The man God had blessed spent that blessing praying for his neighbors."
     },
     {
       "type": "text",
@@ -81,18 +97,12 @@
       "text": "First of all, then, I urge that supplications, prayers, intercessions, and thanksgivings be made for all people... This is good, and it is pleasing in the sight of God our Savior, who desires all people to be saved and to come to the knowledge of the truth."
     },
     {
-      "type": "question",
-      "id": "203-02-1",
-      "text": "2.2 - Write your one and two to four other names from your map who do not yet follow Jesus, with one thing you know about each.",
-      "height": "tall"
-    },
-    {
       "type": "heading",
       "text": "Your Prayer Card"
     },
     {
       "type": "text",
-      "text": "Here is a simple way to pray for your one, and for each name on your card, with more than a quick \"bless them.\" Pray three things for each person."
+      "text": "Here is a simple way to pray for each name on your card, with more than a quick \"bless them.\" Pray three things for each person."
     },
     {
       "type": "box",
@@ -101,8 +111,7 @@
         "<strong>Their life.</strong> Pray for what they are carrying right now: health, family, work, money, a hard decision. Pray the way you would want a friend to pray for you.",
         "<strong>Their heart.</strong> Pray that God would draw them to Himself and open their eyes to Jesus. Only He can do that (John 6:44), so ask Him boldly.",
         "<strong>My part.</strong> Pray that God would open a door, give you eyes to notice it, and give you the courage and kindness to walk through it."
-      ],
-      "anchor": "diagram"
+      ]
     },
     {
       "type": "text",
@@ -110,12 +119,12 @@
     },
     {
       "type": "text",
-      "text": "Make this one habit, not a second system. Open the Daily Prayers app in your Growing Apps, the prayers you built from the Lord's Prayer pattern in 101, and add your one and your other names to the <strong>Pray for people to know Jesus</strong> section. That is your kingdom step. Each day, when you pray \"Your kingdom come,\" pray their life, their heart, and your part for each name. If you have not built your daily prayers yet, this is a good week to start."
+      "text": "Make this one habit, not a second system. Open the Daily Prayers app in your Growing Apps and add your names to the Pray for people to know Jesus section. Each day, when you pray \"Your kingdom come,\" pray their life, their heart, and your part for each name. If you have not built your daily prayers yet, this is a good week to start."
     },
     {
       "type": "tool",
       "title": "Your Daily Prayers",
-      "description": "Add your one and your other names to the Pray for people to know Jesus section of your Daily Prayers app, so praying for them becomes part of the Lord's Prayer pattern you already use.",
+      "description": "Add your names to the Pray for people to know Jesus section of your Daily Prayers app, so praying for them becomes part of the Lord's Prayer pattern you already use.",
       "url": "tools/daily-prayers/",
       "buttonText": "Open Daily Prayers"
     },
@@ -125,11 +134,15 @@
     },
     {
       "type": "text",
-      "text": "Prayer for neighbors grows best when it is tied to something you already do. Pray for your one while the coffee brews, on your commute, or when you pull into the driveway. Some people take a prayer walk, quietly praying for each home they pass or each desk at work. You do not need a quiet hour. You need a few honest minutes, most days."
+      "text": "Prayer for neighbors grows best when it is tied to something you already do. Pray while the coffee brews, on your commute, or when you pull into the driveway. Some people take a prayer walk, quietly praying for each home they pass or each desk at work. You do not need a quiet hour. You need a few honest minutes, most days."
     },
     {
       "type": "text",
-      "text": "Prayer also happens in the middle of life. You can pray a short, silent prayer in the middle of a conversation: Lord, help me listen. Give me the right words. Sometimes the simplest open door is a question for your one: \"How can I pray for you?\" If it feels natural, pray with them right then in a sentence or two. Then write it down and ask about it next week. Few things say \"I care\" like remembering."
+      "text": "Prayer also happens in the middle of life. You can pray a short, silent prayer in the middle of a conversation: <em>Lord, help me listen. Give me the right words.</em> Sometimes the simplest open door is a question: <strong>\"How can I pray for you?\"</strong> If it feels natural, pray with them right then in a sentence or two. Then write it down and ask about it next week. Few things say \"I care\" like remembering."
+    },
+    {
+      "type": "text",
+      "text": "And when you forget, take heart. Prayer is not a test you pass to stay in God's good graces. You come to the Father because Jesus has already made the way, and He is still praying for you. When you miss a day, do not quit. Just begin again."
     },
     {
       "type": "verse",
@@ -141,14 +154,6 @@
       "id": "203-02-rhythm",
       "text": "2.3 - When and where in your day will you pray for your names, and what will remind you?",
       "height": "tall"
-    },
-    {
-      "type": "heading",
-      "text": "Prayer Is Not a Performance"
-    },
-    {
-      "type": "text",
-      "text": "You might read this and remember every time you said \"I'll pray for you\" and then forgot. Take heart. Prayer is not a test you pass to stay in God's good graces. You come to the Father because Jesus has already made the way, and He is still praying for you. When you miss a day, do not quit. Just begin again."
     },
     {
       "type": "text",
@@ -166,7 +171,7 @@
     },
     {
       "type": "text",
-      "text": "Pray for your one by name every day this week: their life, their heart, my part. Add your other names as you can. Then look for one natural moment to ask your one, \"How can I pray for you?\""
+      "text": "Draw your personal ministry map on paper this week, and keep it where you pray. Pray for your one by name every day: their life, their heart, my part. Add your other names as you can. Then look for one natural moment to ask, \"How can I pray for you?\""
     },
     {
       "type": "heading",
@@ -174,7 +179,7 @@
     },
     {
       "type": "text",
-      "text": "God blessed Abram so that through him all the families of the earth would be blessed, and in Jesus that blessing has reached you. <strong>You are blessed to be a blessing</strong>, and the blessing begins with prayer. Jesus prays for you first. Then, like Abraham, you talk to God about people before you talk to people about God. Pray most days for your one and the other names on your card, their life, their heart, and your part, and watch for the doors only God can open."
+      "text": "God blessed Abram so that through him all the families of the earth would be blessed, and in Jesus that blessing has reached you. So ask the honest question: does everyone who knows you know the gospel? Map the people God has placed in your life, and begin where every BLESS rhythm begins. Jesus prays for you first. Then, like Abraham, you talk to God about people before you talk to people about God: their life, their heart, and your part. <strong>What you receive, you give away.</strong>"
     },
     {
       "type": "text",
