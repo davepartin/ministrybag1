@@ -747,8 +747,8 @@
 
         backBtn.disabled = step === 0;
         nextBtn.style.background = cur.accent;
-        nextBtn.innerHTML = step === steps.length - 1 ? '&#8635; Restart' : 'Next &rarr;';
-        nextBtn.setAttribute('aria-label', step === steps.length - 1 ? 'Restart diagram' : 'Next step');
+        nextBtn.innerHTML = step === steps.length - 1 ? '&#8635; Start Over' : 'Next &rarr;';
+        nextBtn.setAttribute('aria-label', step === steps.length - 1 ? 'Start over' : 'Next step');
         renderDots();
         render.lastStep = step;
     }
