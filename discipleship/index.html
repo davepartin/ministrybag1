@@ -270,6 +270,8 @@
         }
 
         .level-card {
+            --course-ink: var(--accent);
+            --course-tint: var(--accent-light);
             background: var(--surface);
             border: 1px solid transparent;
             border-radius: var(--radius);
@@ -292,6 +294,14 @@
             transform: scale(0.98);
         }
 
+        .level-card.open {
+            background: var(--course-tint);
+            background: color-mix(in srgb, var(--course-tint) 66%, var(--surface));
+            border-color: var(--course-ink);
+            border-color: color-mix(in srgb, var(--course-ink) 62%, var(--surface));
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+
         .level-card .level-marker {
             width: 48px;
             height: 48px;
@@ -302,6 +312,8 @@
             font-size: 1.1rem;
             font-weight: 700;
             flex-shrink: 0;
+            color: var(--course-ink);
+            background: var(--course-tint);
         }
 
         .level-card .level-info h2 {
@@ -326,33 +338,33 @@
 
         .level-card.open .level-arrow {
             transform: rotate(90deg);
-            color: var(--accent);
+            color: var(--course-ink);
         }
 
         /* Course color themes - matched to Growing Together Discipleship logo */
-        .level-card[data-series="101"] .level-marker {
-            color: #1E6FA0;
-            background: #DCEEFB;
+        .level-card[data-series="101"] {
+            --course-ink: #1E6FA0;
+            --course-tint: #DCEEFB;
         }
 
-        .level-card[data-series="201"] .level-marker {
-            color: #1A6B55;
-            background: #D4F2E8;
+        .level-card[data-series="201"] {
+            --course-ink: #1A6B55;
+            --course-tint: #D4F2E8;
         }
 
-        .level-card[data-series="202"] .level-marker {
-            color: #1D6B3F;
-            background: #D1EDD9;
+        .level-card[data-series="202"] {
+            --course-ink: #1D6B3F;
+            --course-tint: #D1EDD9;
         }
 
-        .level-card[data-series="203"] .level-marker {
-            color: #1A5C38;
-            background: #CCE6D4;
+        .level-card[data-series="203"] {
+            --course-ink: #1A5C38;
+            --course-tint: #CCE6D4;
         }
 
-        .level-card[data-series="301"] .level-marker {
-            color: #C85A56;
-            background: #FCEAE8;
+        .level-card[data-series="301"] {
+            --course-ink: #C85A56;
+            --course-tint: #FCEAE8;
         }
 
         /* Home page accordion dropdown */
