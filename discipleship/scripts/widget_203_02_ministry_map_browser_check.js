@@ -27,8 +27,8 @@ const EXPECTED_STEPS = [
   { heading: 'Your Personal Ministry', ref: 'Genesis 12:2', count: 'Start', nextRe: /^Begin/ },
   { heading: 'Family', ref: 'Acts 16:31', count: 'Step 1 of 6', nextRe: /^Next/ },
   { heading: 'Friends', ref: 'Mark 2:5', count: 'Step 2 of 6', nextRe: /^Next/ },
-  { heading: 'Faces You Know', ref: 'Colossians 4:5', count: 'Step 3 of 6', nextRe: /^Next/ },
-  { heading: 'Strangers', ref: '1 Peter 3:15', count: 'Step 4 of 6', nextRe: /^Next/ },
+  { heading: 'Faces', ref: 'Colossians 4:5', count: 'Step 3 of 6', nextRe: /^Next/ },
+  { heading: 'Places', ref: '1 Peter 3:15', count: 'Step 4 of 6', nextRe: /^Next/ },
   { heading: 'Who Knows Jesus?', ref: '1 Timothy 2:3-4', count: 'Step 5 of 6', nextRe: /^Next/ },
   { heading: 'Begin with Prayer', ref: 'Colossians 4:2-3', count: 'Step 6 of 6', nextRe: /Start Over$/ }
 ];
