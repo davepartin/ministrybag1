@@ -1,6 +1,6 @@
 # FIRST-PASS-201-10 (Claude)
 
-Status: REVIEW
+Status: DONE
 
 ## Request
 
@@ -31,3 +31,21 @@ Dave asked for Claude's first pass on 201-10, the last lesson of his final 201 r
 - `widget_201_10_learning_circle_browser_check.js`: 196 assertions passed
 - Lesson render at 375, 390 and 1280: 18 passed
 - Screenshots of the first and last widget cards at 390: text fits, no page errors.
+
+## Part by part (Dave, 2026-12-04)
+
+Dave said "ok" to each part:
+1. Opening: "as you stay close to Jesus"; "sometimes you drift"; "201 Growing Deep".
+2. Parable: "to the moment he comes to his senses"; the "Every drift from God turns at this same place" paragraph moved before the older brother, so the story ends on "both kinds of wanderers" and leads into 10.1.
+3. "This lesson is not about shame. It is about grace."; "rebellion or pride"; "He comes after you."; the turning-around-on-a-road picture.
+4. Dave's wording "In the 101 Starting Course"; widget "Everyone drifts at times." Dave's rule: every course name carries its number (recorded in DAVE.md). In 201-10: "201 Growing Deep", "202 Growing Up", "203 Growing Out"; heading "On to 202 Growing Up".
+5. "or pride like the older brother's."
+6. Dave asked about "boss". Kept as the echo of 201-01 ("A boss watches your work and measures your performance"), now "a boss who measures your performance".
+7. Look-back lists all ten lessons (deep roots and fruit added); "when you drift"; "201 Growing Deep" once.
+8. Review in two paragraphs, the circle in order ending "get back on the path".
+
+Dave: "ok, approved, merge it." sha256 (first 12): data/201-10.json `48713e44ffb5`; widgets/learning-circle2.html `818ec97595ba`. Words in text, parable and question blocks: 1,469 (was 1,412).
+
+Checks rerun after merging main: qa_foundation 0, assets 0, export 212, answer storage 73, widget iframe 32, Learning Circle 196, lesson render 18/18, lesson navigation 964.
+
+Follow-up: course numbers in the rest of the series, in a separate PR.
