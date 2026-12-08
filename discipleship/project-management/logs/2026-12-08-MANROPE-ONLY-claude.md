@@ -1,6 +1,6 @@
 # Homepage title in Manrope only
 
-Claude · December 8, 2026 · claude/manrope-only · REVIEW
+Claude · December 8, 2026 · claude/manrope-only · DONE (Dave asked to merge; PR #484)
 
 ## Request
 
