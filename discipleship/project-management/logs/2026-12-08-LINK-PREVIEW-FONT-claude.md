@@ -1,6 +1,6 @@
 # Link preview card in the homepage font
 
-Claude · December 8, 2026 · claude/link-preview-font · REVIEW
+Claude · December 8, 2026 · claude/link-preview-font · DONE (Dave asked to merge; PR #483)
 
 ## Request
 
