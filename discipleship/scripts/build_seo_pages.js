@@ -180,7 +180,7 @@ function head({ title, description, canonical, ogType, jsonLd }) {
     <meta property="og:url" content="${canonical}">
     <meta property="og:title" content="${esc(title.replace(/ \| .*$/, ''))}">
     <meta property="og:description" content="${esc(description)}">
-    <meta property="og:image" content="${SITE}/images/brand/link-preview.jpg">
+    <meta property="og:image" content="${SITE}/images/brand/link-preview.jpg?v=2">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
