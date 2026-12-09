@@ -269,6 +269,10 @@
         .nav-btn { min-width: 100px; min-height: 44px; padding: 10px 12px; border: 1.5px solid #D4CFC4; border-radius: 10px; background: transparent; color: #5A4E3C; font-size: 14px; font-weight: 600; text-align: center; }
         .nav-btn.primary { background: #1D6B3F !important; color: #FFFFFF; border: none; box-shadow: none !important; }
         .dot-nav { gap: 4px; }
+        /* "Step 3 of 8" above the dots, so a mentor can name the step. */
+        .step-nav { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+        .step-nav .dot-nav { flex: none; }
+        .step-count { font: 600 12px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #6B6358; white-space: nowrap; }
         #measure { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; }
     </style>
 
@@ -339,7 +343,10 @@
         </div>
         <div class="controls" aria-label="Diagram controls">
             <button class="nav-btn" id="backBtn" type="button" aria-label="Previous step">&larr; Back</button>
-            <div class="dot-nav" id="dotNav"></div>
+            <div class="step-nav">
+                <span class="step-count" id="stepCount" aria-live="polite"></span>
+                <div class="dot-nav" id="dotNav"></div>
+            </div>
             <button class="nav-btn primary" id="nextBtn" type="button" aria-label="Next step">Next &rarr;</button>
         </div>
     </div>
@@ -380,37 +387,8 @@
             accent: '#7A4B42'
         },
         {
-            white: [198, 114],
-            whiteOpacity: 1,
-            black: [58, 258],
-            blackOpacity: 1,
-            blackOnTop: false,
-            cross: 0,
-            glow: 0,
-            bottom: 0.8,
-            marker: 0,
-            title: 'God with Us',
-            text: 'The Word became flesh and dwelt among us.',
-            ref: 'John 1:14',
-            accent: '#C49A3A'
-        },
-        {
-            white: [198, 114],
-            whiteOpacity: 1,
-            black: [58, 258],
-            blackOpacity: 1,
-            blackOnTop: false,
-            cross: 1,
-            glow: 0.34,
-            bottom: 0.8,
-            marker: 1,
-            title: 'Jesus is the Final Sacrifice',
-            text: 'Behold, the Lamb of God, who takes away the sin of the world!',
-            ref: 'John 1:29',
-            accent: '#C49A3A'
-        },
-        {
             white: [198, 166],
+            whitePath: [[198, 114], [198, 166]],
             whiteOpacity: 1,
             black: [58, 258],
             blackOpacity: 1,
@@ -419,9 +397,9 @@
             glow: 0.5,
             bottom: 0.8,
             marker: 1,
-            title: 'God Shows His Love',
-            text: 'While we were still sinners, Christ died for us.',
-            ref: 'Romans 5:8',
+            title: 'Jesus is the Final Sacrifice',
+            text: 'Behold, the Lamb of God, who takes away the sin of the world!',
+            ref: 'John 1:29',
             accent: '#C49A3A'
         },
         {
@@ -535,6 +513,7 @@
     var backBtn = document.getElementById('backBtn');
     var nextBtn = document.getElementById('nextBtn');
     var dotNav = document.getElementById('dotNav');
+    var stepCount = document.getElementById('stepCount');
     var infoBar = document.getElementById('infoBar');
     var infoTitle = document.getElementById('infoTitle');
     var infoText = document.getElementById('infoText');
@@ -735,7 +714,7 @@
             whiteDot.setAttribute('opacity', '0');
         }
 
-        move(whiteDot, cur.white, cur.whiteOpacity, cur.whitePath);
+        move(whiteDot, cur.white, cur.whiteOpacity, previousStep === step - 1 ? cur.whitePath : null);
         move(blackDot, cur.black, cur.blackOpacity);
         move(humanFrontDot, cur.black, 1);
 
@@ -749,6 +728,7 @@
         nextBtn.style.background = cur.accent;
         nextBtn.innerHTML = step === steps.length - 1 ? '&#8635; Start Over' : 'Next &rarr;';
         nextBtn.setAttribute('aria-label', step === steps.length - 1 ? 'Start over' : 'Next step');
+        stepCount.textContent = 'Step ' + (step + 1) + ' of ' + steps.length;
         renderDots();
         render.lastStep = step;
     }
