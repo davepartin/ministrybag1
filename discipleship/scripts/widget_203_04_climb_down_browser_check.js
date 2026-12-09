@@ -59,6 +59,7 @@ const FORBIDDEN_PHRASES = [
 ];
 
 const JOBS = [
+  { width: 320, height: 812, reducedMotion: 'no-preference' },
   { width: 375, height: 812, reducedMotion: 'no-preference' },
   { width: 390, height: 844, reducedMotion: 'no-preference' },
   { width: 1280, height: 800, reducedMotion: 'no-preference' },
@@ -247,18 +248,27 @@ function startStaticServer(rootDir) {
       const cardHeight = await page.locator('#card-content').evaluate(e => e.getBoundingClientRect().height);
       const widgetHeight = await page.locator('#widget').evaluate(e => e.getBoundingClientRect().height);
       const cardVar = await page.locator('#widget').evaluate(e => e.style.getPropertyValue('--card-h'));
-      const stepCount = await page.locator('.step-dot').count();
-      check(`${tag}: five step dots present`, stepCount === 5);
+      const dotCount = await page.locator('#dot-nav .dot').count();
+      const hasLegacyStrip = await page.locator('.step-strip').count();
+      check(`${tag}: four pill step dots in nav-bar and no separate dot strip`, dotCount === 4 && hasLegacyStrip === 0);
 
-      const sizesOk = await page.evaluate(() => {
-        const navOk = Array.from(document.querySelectorAll('.nav-btn')).every(b => b.getBoundingClientRect().height >= 44);
-        const dotOk = Array.from(document.querySelectorAll('.step-dot')).every(b => {
-          const r = b.getBoundingClientRect();
-          return r.width >= 28 && r.height >= 28;
-        });
-        return navOk && dotOk;
+      const navMetrics = await page.evaluate(() => {
+        const nav = document.querySelector('.nav-bar').getBoundingClientRect();
+        const prev = document.getElementById('prev-btn').getBoundingClientRect();
+        const next = document.getElementById('next-btn').getBoundingClientRect();
+        const dots = document.getElementById('dot-nav').getBoundingClientRect();
+        const navBtnsOk = Array.from(document.querySelectorAll('.nav-btn')).every(b => b.getBoundingClientRect().height >= 44 && b.getBoundingClientRect().height <= 46);
+        const dotHeightOk = Array.from(document.querySelectorAll('#dot-nav .dot')).every(d => Math.round(d.getBoundingClientRect().height) === 7);
+        return {
+          navH: Math.round(nav.height),
+          navBtnsOk,
+          dotHeightOk,
+          gapLeft: Math.round(dots.left - prev.right),
+          gapRight: Math.round(next.left - dots.right)
+        };
       });
-      check(`${tag}: buttons >= 44px and dots >= 28x28`, sizesOk);
+      check(`${tag}: single-line 44px nav row, 7px dots between buttons`,
+        navMetrics.navBtnsOk && navMetrics.dotHeightOk && navMetrics.navH <= 46 && navMetrics.gapLeft >= 4 && navMetrics.gapRight >= 4);
 
       if (job.width === 390) {
         check(`${tag}: total widget height <= 560px (${Math.round(widgetHeight)}px)`, widgetHeight <= 560);
@@ -284,20 +294,53 @@ function startStaticServer(rootDir) {
         startState.heroPos === 'translate(306.0,203.0)' &&
         startState.scaleLabel === 'THE WORLD' && !startState.flipped && !startState.popupVis);
 
-      // Walk through all 5 steps (0..4)
-      for (let s = 0; s < stepCount; s++) {
+      // Walk through all 5 screens (Ready + Steps 1..4)
+      const EXPECTED_LABELS = ['Ready', 'Step 1 of 4', 'Step 2 of 4', 'Step 3 of 4', 'Step 4 of 4'];
+      for (let s = 0; s < EXPECTED_CARDS.length; s++) {
         if (s > 0) {
           await page.locator('#next-btn').click();
           const dur = Number(await page.locator('#widget').getAttribute('data-step-dur')) || 0;
           if (job.reducedMotion === 'reduce') {
             check(`${tag}: reduced motion instant step ${s}`,
               dur === 0 && await page.locator('#widget').evaluate(e => e.classList.contains('is-instant')));
+          } else if (s === 1 || s === 3) {
+            // Verify black (#2C2416) reaching/grabbing arm is visible mid-swap on both Step 1 and Step 3
+            await page.waitForTimeout(560);
+            const armMid = await page.evaluate(() => ({
+              op: parseFloat(document.getElementById('grab-arm').getAttribute('opacity') || '0'),
+              lineStroke: document.getElementById('grab-line').getAttribute('stroke'),
+              hookStroke: document.getElementById('grab-hook').getAttribute('stroke'),
+              lineD: document.getElementById('grab-line').getAttribute('d') || '',
+              hookD: document.getElementById('grab-hook').getAttribute('d') || ''
+            }));
+            check(`${tag}: black grabbing arm visible mid-swap on step ${s}`,
+              armMid.op > 0.5 && armMid.lineStroke === '#2C2416' && armMid.hookStroke === '#2C2416' &&
+              armMid.lineD.length > 0 && armMid.hookD.length > 0);
+            await page.waitForTimeout(Math.max(220, dur - 560 + 360));
+          } else {
+            await page.waitForTimeout(Math.max(220, dur + 360));
           }
-          await page.waitForTimeout(job.reducedMotion === 'reduce' ? 60 : Math.max(220, dur + 360));
         }
 
-        check(`${tag}: active dot step ${s}`,
-          await page.locator('.step-dot[aria-pressed="true"]').getAttribute('data-step') === String(s));
+        const stepNavState = await page.evaluate(() => {
+          const dots = Array.from(document.querySelectorAll('#dot-nav .dot'));
+          const cur = dots.find(d => d.classList.contains('current'));
+          return {
+            label: document.getElementById('step-count').textContent.trim(),
+            seenCount: dots.filter(d => d.classList.contains('seen')).length,
+            curIdx: dots.findIndex(d => d.classList.contains('current')),
+            curWidth: cur ? Math.round(cur.getBoundingClientRect().width) : 0,
+            navH: Math.round(document.querySelector('.nav-bar').getBoundingClientRect().height),
+            armOp: parseFloat(document.getElementById('grab-arm').getAttribute('opacity') || '0')
+          };
+        });
+        check(`${tag}: step label and pill dots step ${s}`,
+          stepNavState.label === EXPECTED_LABELS[s] &&
+          stepNavState.seenCount === Math.max(0, s - 1) &&
+          stepNavState.curIdx === (s === 0 ? -1 : s - 1) &&
+          (s === 0 || stepNavState.curWidth >= 17) &&
+          stepNavState.navH === navMetrics.navH &&
+          stepNavState.armOp === 0);
         check(`${tag}: heading, ESV verse, ref, and note exact on step ${s}`,
           (await page.locator('#card-heading').textContent()) === EXPECTED_CARDS[s].heading &&
           (await page.locator('#card-verse-text').textContent()) === EXPECTED_CARDS[s].verse &&
@@ -394,13 +437,23 @@ function startStaticServer(rootDir) {
         !(await page.locator('#well-done-popup').evaluate(e => e.classList.contains('is-visible'))) &&
         !(await page.locator('#you-glow-layer').evaluate(e => e.classList.contains('is-visible'))));
 
-      // Jump to step 4 then Start Over restores step 0 with full pyramid visible
-      await page.locator('.step-dot[data-step="4"]').click();
+      // Seen dot jumps back from step 3 to step 1, then advance to step 4 and Start Over restores Ready (step 0)
+      await page.locator('#dot-nav .dot').nth(0).click();
       await page.waitForTimeout(60);
+      check(`${tag}: seen dot jumps back to step 1`,
+        await page.locator('#widget').getAttribute('data-step') === '1' &&
+        (await page.locator('#step-count').textContent()).trim() === 'Step 1 of 4');
+
+      // Advance back to step 4 via Next then Start Over restores step 0 with full pyramid visible
+      for (let k = 0; k < 3; k++) {
+        await page.locator('#next-btn').click();
+        await page.waitForTimeout(60);
+      }
       await page.locator('#next-btn').click();
       await page.waitForTimeout(60);
       check(`${tag}: Start Over restores step 0 with pyramid visible`,
         await page.locator('#widget').getAttribute('data-step') === '0' &&
+        (await page.locator('#step-count').textContent()).trim() === 'Ready' &&
         await page.locator('#prev-btn').isDisabled() &&
         await page.locator('#hero-group').getAttribute('transform') === 'translate(306.0,203.0)');
 
