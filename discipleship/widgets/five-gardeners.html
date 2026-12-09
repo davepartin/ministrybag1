@@ -333,6 +333,13 @@
 <style>
 /* Series text shade: deeper shades so text passes WCAG AA contrast (4.5 to 1). Browsers without color-mix keep the colors above. */
 .verse-title, .verse-text b, .card-note b { color: color-mix(in srgb, var(--card-color) 68%, #000); }
+
+        /* Keep "↻ Start Over" on one line on the narrowest phones, so the
+           nav row stays one line tall on every step (widgets/widget.md). */
+        .nav-btn.nav-btn { white-space: nowrap; }
+        @media (max-width: 380px) {
+            .nav-btn.nav-btn { min-width: 84px; padding-left: 10px; padding-right: 10px; }
+        }
 </style>
 </head>
 <body>
