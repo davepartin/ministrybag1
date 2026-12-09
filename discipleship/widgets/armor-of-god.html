@@ -269,66 +269,77 @@ button:focus-visible {
   font-weight: 700;
 }
 
-/* Accessible Step Dots + Nav Bar */
-.dot-tray {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  margin: 8px 0 6px;
-}
-
-.dot-btn {
-  appearance: none;
-  border: none;
-  background: transparent;
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  border-radius: 50%;
-}
-
-.dot-pip {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: #D4CEC2;
-  transition: transform 0.2s ease, background-color 0.2s ease;
-}
-
-.dot-btn.done .dot-pip {
-  background: var(--dot-color);
-  opacity: 0.65;
-}
-
-.dot-btn[aria-pressed="true"] .dot-pip {
-  background: var(--dot-color);
-  opacity: 1;
-  transform: scale(1.32);
-  box-shadow: 0 0 0 2.5px #FFFFFF, 0 0 0 4px var(--dot-color);
-}
-
+/* Standard Stepped Nav Bar: Back | Step Label + Pill Dots | Next */
 .nav-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  margin-top: 10px;
+}
+
+.step-nav {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.step-count {
+  font: 600 12px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #6B6358;
+  white-space: nowrap;
+}
+
+.dot-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #D4CFC4;
+  cursor: default;
+  flex: none;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.dot.seen {
+  background: var(--dot-color, #1F684A);
+  cursor: pointer;
+}
+
+.dot.current {
+  width: 18px;
+  background: var(--dot-color, #1F684A);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    transition: none;
+  }
 }
 
 .nav-btn {
+  flex: none;
   min-height: 44px;
-  min-width: 102px;
-  padding: 10px 14px;
+  padding: 10px 12px;
   border-radius: 10px;
   border: 1.5px solid #D4CFC4;
   background: #FFFFFF;
   color: #4D4334;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -346,6 +357,7 @@ button:focus-visible {
 }
 
 .nav-btn.primary {
+  min-width: 106px;
   background: var(--sage);
   border-color: var(--sage);
   color: #FFFFFF;
@@ -356,11 +368,18 @@ button:focus-visible {
   border-color: var(--sage-dark);
 }
 
-.step-counter {
-  font: 600 12px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: var(--muted);
-  text-align: center;
-  flex: 1;
+@media (max-width: 359px) {
+  .nav-bar {
+    gap: 6px;
+  }
+  .nav-btn {
+    padding: 10px 9px;
+    font-size: 12.5px;
+  }
+  .nav-btn.primary {
+    min-width: 98px;
+    padding: 10px 9px;
+  }
 }
 
 #measure {
@@ -627,12 +646,13 @@ button:focus-visible {
       </div>
     </div>
 
-    <div class="dot-tray" id="dot-tray" role="group" aria-label="Armor pieces"></div>
-
     <div class="nav-bar">
-      <button type="button" class="nav-btn" id="btn-back">&#8592; Back</button>
-      <span class="step-counter" id="step-counter">Ready</span>
-      <button type="button" class="nav-btn primary" id="btn-next">Begin &#8594;</button>
+      <button type="button" class="nav-btn" id="backBtn">&#8592; Back</button>
+      <div class="step-nav">
+        <span class="step-count" id="stepCount" aria-live="polite">Ready</span>
+        <div class="dot-nav" id="dotNav"></div>
+      </div>
+      <button type="button" class="nav-btn primary" id="nextBtn">Begin &#8594;</button>
     </div>
   </div>
 </div>
@@ -708,36 +728,41 @@ button:focus-visible {
     text: 'Jesus stands with you, before you, and has won. <b>Your call is simply to stand.</b>'
   };
 
-  var step = -1; // -1 = intro, 0..5 = pieces, 6 = Stand Firm
+  var TOTAL = STEPS.length + 1; // 6 armor pieces + Step 7 Stand Firm
+  var STEP_COLORS = STEPS.map(function (s) { return s.color; }).concat([COMPLETE.color]);
+
+  var step = -1; // -1 = intro (Ready), 0..5 = pieces (Steps 1..6), 6 = Stand Firm (Step 7)
 
   var cardTitle = document.getElementById('card-title');
   var cardRef = document.getElementById('card-ref');
   var cardText = document.getElementById('card-text');
-  var btnBack = document.getElementById('btn-back');
-  var btnNext = document.getElementById('btn-next');
-  var stepCounter = document.getElementById('step-counter');
-  var dotTray = document.getElementById('dot-tray');
+  var backBtn = document.getElementById('backBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var stepCount = document.getElementById('stepCount');
+  var dotNav = document.getElementById('dotNav');
   var standAura = document.getElementById('stand-aura');
   var darts = document.getElementById('darts');
   var svgDesc = document.getElementById('svg-desc');
 
-  // Build accessible wordless step dots
+  // Build one pill dot per step (Steps 1..7 including Stand Firm)
   var dotButtons = [];
-  STEPS.forEach(function (s, idx) {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'dot-btn';
-    b.style.setProperty('--dot-color', s.color);
-    b.setAttribute('aria-label', 'Step ' + (idx + 1) + ': ' + s.title);
-    b.setAttribute('aria-pressed', 'false');
-    b.innerHTML = '<span class="dot-pip" aria-hidden="true"></span>';
-    b.addEventListener('click', function () {
-      step = idx;
-      render();
-    });
-    dotTray.appendChild(b);
-    dotButtons.push(b);
-  });
+  for (var i = 0; i < TOTAL; i++) {
+    (function (idx) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'dot';
+      dot.style.setProperty('--dot-color', STEP_COLORS[idx]);
+      dot.setAttribute('aria-label', 'Go to step ' + (idx + 1));
+      dot.addEventListener('click', function () {
+        if (idx < step) {
+          step = idx;
+          render();
+        }
+      });
+      dotNav.appendChild(dot);
+      dotButtons.push(dot);
+    })(i);
+  }
 
   // Also allow tapping equipped pieces or callout labels directly
   STEPS.forEach(function (s, idx) {
@@ -781,42 +806,48 @@ button:focus-visible {
         calloutEl.classList.toggle('visible', isEquipped);
         calloutEl.classList.toggle('past', isEquipped && !isCurrent && !allDone);
       }
+    });
 
-      var dot = dotButtons[idx];
-      dot.classList.toggle('done', isEquipped);
-      dot.setAttribute('aria-pressed', String(isCurrent));
+    dotButtons.forEach(function (dot, idx) {
+      var isSeen = idx < step;
+      var isCurrent = idx === step;
+      dot.className = 'dot' + (isSeen ? ' seen' : '') + (isCurrent ? ' current' : '');
+      if (isCurrent) {
+        dot.setAttribute('aria-current', 'step');
+      } else {
+        dot.removeAttribute('aria-current');
+      }
     });
 
     if (darts) {
       darts.classList.toggle('active', step >= 3);
     }
 
-    btnBack.disabled = step === -1;
-    btnBack.style.visibility = step === -1 ? 'hidden' : 'visible';
+    backBtn.disabled = step === -1;
+    backBtn.style.visibility = step === -1 ? 'hidden' : 'visible';
+
+    stepCount.textContent = step === -1 ? 'Ready' : 'Step ' + (step + 1) + ' of ' + TOTAL;
 
     if (step === -1) {
-      stepCounter.textContent = 'Ready';
-      btnNext.textContent = 'Begin \u2192';
+      nextBtn.textContent = 'Begin \u2192';
       svgDesc.textContent = 'A sketched believer stands ready to put on the six pieces of the armor of God.';
     } else if (allDone) {
-      stepCounter.textContent = 'All 6 pieces on';
-      btnNext.textContent = '\u21BB Start Over';
+      nextBtn.textContent = '\u21BB Start Over';
       svgDesc.textContent = 'All six pieces of the armor of God are in place: belt of truth, breastplate of righteousness, shoes of the gospel, shield of faith, helmet of salvation, and sword of the Spirit.';
     } else {
-      stepCounter.textContent = 'Piece ' + (step + 1) + ' of ' + STEPS.length;
-      btnNext.textContent = 'Next \u2192';
+      nextBtn.textContent = 'Next \u2192';
       svgDesc.textContent = cur.title + ' equipped. ' + cur.ref + '.';
     }
   }
 
-  btnBack.addEventListener('click', function () {
+  backBtn.addEventListener('click', function () {
     if (step > -1) {
       step -= 1;
       render();
     }
   });
 
-  btnNext.addEventListener('click', function () {
+  nextBtn.addEventListener('click', function () {
     if (step >= STEPS.length) {
       step = -1;
     } else {
