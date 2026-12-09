@@ -1,0 +1,5 @@
+# Phone gestures and church serving choices
+
+The main lesson app and its embedded widgets limit phone gestures to vertical scrolling. The 101-05 serving choices now cycle from clear to green Yes, yellow Maybe, and clear. The legend and symbols show the meaning of each color. Earlier saved indexes open as Yes. Negative entries in the same stored array encode Maybe, using `-(index + 1)` so the first tile is supported. Email and text exports distinguish the two choices when Maybe is used.
+
+`bash discipleship/scripts/qa_foundation.sh` and `git diff --check` passed. The lesson-export suite (214), widget iframe suite (32), answer-sync suite (39), and backup-preview suite (75) passed. The serving choice browser checks passed across five viewport and motion cases, and 123 service checklist checks covered storage, keyboard input, and export. Chrome DevTools touch input verified rapid double tap, pinch, and horizontal and vertical gestures at 390 px. The same gesture style was verified inside the Romans Road frame. Native iPhone behavior was not checked in this environment.

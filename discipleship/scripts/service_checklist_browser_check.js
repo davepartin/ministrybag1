@@ -52,6 +52,8 @@ function ck(label, ok) { checks++; assert.ok(ok, label); }
         await other.focus(); await page.keyboard.press('Space');
         ck(width + ' Space selects native Other button', await other.getAttribute('aria-pressed') === 'true');
         await page.keyboard.press('Enter');
+        ck(width + ' Enter changes the Other button to Maybe', await other.getAttribute('aria-pressed') === 'mixed');
+        await page.keyboard.press('Enter');
         ck(width + ' Enter deselects native Other button', await other.getAttribute('aria-pressed') === 'false');
         await page.locator('#email-lesson-btn').click();
         const outgoing = await page.locator('#export-preview-text').textContent();

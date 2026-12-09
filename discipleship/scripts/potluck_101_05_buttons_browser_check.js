@@ -54,6 +54,8 @@ async function openLesson10105(page, baseUrl) {
 async function runViewportCheck(browser, baseUrl, viewport, options = {}) {
   const context = await browser.newContext({
     viewport,
+    isMobile: viewport.width < 600,
+    hasTouch: viewport.width < 600,
     reducedMotion: options.reducedMotion || "no-preference"
   });
   await context.route("**/scripts/account.js", route => route.fulfill({ body: "", contentType: "text/javascript" }));
@@ -130,62 +132,77 @@ async function runViewportCheck(browser, baseUrl, viewport, options = {}) {
     await page.screenshot({ path: path.join(options.captureDir, "before_white.png") });
   }
 
-  // Click first 6 visible buttons -> rotates in exact order: blue (0), teal (1), mustard (2), blue (0), teal (1), mustard (2)
-  const visibleLoc = page.locator("#checklist-101-service-interests .checklist-tile:not([hidden])");
-  const firstColors = [];
-  for (let i = 0; i < 6; i++) {
-    await visibleLoc.nth(i).click();
-    const color = await visibleLoc.nth(i).getAttribute("data-color");
-    const pressed = await visibleLoc.nth(i).getAttribute("aria-pressed");
-    assert.strictEqual(pressed, "true", `Tile ${i} should have aria-pressed=true`);
-    firstColors.push(color);
+  const mobile = viewport.width < 600;
+  const first = page.locator("#checklist-101-service-interests [data-index='0']");
+  const second = page.locator("#checklist-101-service-interests [data-index='1']");
+  const third = page.locator("#checklist-101-service-interests [data-index='2']");
+  const select = tile => mobile ? tile.tap() : tile.click();
+
+  // Prior numeric saves keep their original item indexes and open as Yes.
+  await page.evaluate(() => {
+    const key = "christianFoundationsResponses";
+    const stored = JSON.parse(localStorage.getItem(key) || "{}");
+    stored["checklist-101-service-interests"] = [11, 15];
+    localStorage.setItem(key, JSON.stringify(stored));
+  });
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await first.waitFor();
+  assert.strictEqual(await page.locator("#checklist-101-service-interests [data-index='15']").getAttribute("data-choice"), "yes");
+  assert.strictEqual(await page.locator("#checklist-101-service-interests [data-index='11']").getAttribute("data-choice"), "yes");
+
+  async function expectChoice(tile, choice, pressed, color) {
+    assert.strictEqual(await tile.getAttribute("data-choice"), choice);
+    assert.strictEqual(await tile.getAttribute("aria-pressed"), pressed);
+    await page.waitForFunction(({ choice, color, index }) => {
+      const el = document.querySelector(`#checklist-101-service-interests [data-index="${index}"]`);
+      return el.dataset.choice === choice && getComputedStyle(el).backgroundColor === color;
+    }, { choice, color, index: await tile.getAttribute("data-index") });
   }
-  assert.deepStrictEqual(
-    firstColors,
-    ["0", "1", "2", "0", "1", "2"],
-    `Expected blue(0), teal(1), mustard(2) repeating in order, got ${firstColors.join(",")}`
-  );
+
+  await select(first);
+  await expectChoice(first, "yes", "true", "rgb(40, 100, 71)");
+  await select(first);
+  await expectChoice(first, "maybe", "mixed", "rgb(245, 213, 117)");
+  await select(second);
+  await expectChoice(second, "yes", "true", "rgb(40, 100, 71)");
+  await select(third);
+  await select(third);
+  await select(third);
+  if (!mobile) await page.mouse.move(0, 0);
+  await expectChoice(third, "clear", "false", "rgb(255, 255, 255)");
 
   if (options.captureDir) {
-    await page.waitForTimeout(260);
     await page.screenshot({ path: path.join(options.captureDir, "after_colored.png") });
   }
 
-  // Turn tile 0 OFF (returns to clean white, no data-color), then turn it back ON -> gets a new rotating color!
-  const prevColor0 = firstColors[0];
-  await visibleLoc.nth(0).click();
-  await page.waitForTimeout(options.reducedMotion === "reduce" ? 20 : 260);
-  const offState = await visibleLoc.nth(0).evaluate((el) => ({
-    selected: el.classList.contains("selected"),
-    color: el.getAttribute("data-color"),
-    pressed: el.getAttribute("aria-pressed"),
-    bg: getComputedStyle(el).backgroundColor
-  }));
-  assert.strictEqual(offState.selected, false);
-  assert.strictEqual(offState.color, null);
-  assert.strictEqual(offState.pressed, "false");
-  assert(
-    offState.bg === "rgb(255, 255, 255)" || offState.bg === "rgb(252, 251, 248)",
-    `Unselected tile should return to clean white, got ${offState.bg}`
-  );
-
-  await visibleLoc.nth(0).click();
-  const nextColor0 = await visibleLoc.nth(0).getAttribute("data-color");
-  assert.notStrictEqual(nextColor0, prevColor0, "Re-enabling a tile should cycle to another color");
-
-  // Reload page and confirm chosen items stay saved and hydrate cleanly with colors
   await page.reload({ waitUntil: "domcontentloaded" });
-  await page.waitForSelector("#checklist-101-service-interests .checklist-tile", { timeout: 20000 });
-  const reloadedSelected = await page.evaluate(() => {
-    const selected = Array.from(document.querySelectorAll("#checklist-101-service-interests .checklist-tile.selected"));
-    return selected.map((el) => ({
-      idx: el.getAttribute("data-index"),
-      color: el.getAttribute("data-color"),
-      pressed: el.getAttribute("aria-pressed")
-    }));
+  await first.waitFor();
+  await expectChoice(first, "maybe", "mixed", "rgb(245, 213, 117)");
+  await expectChoice(second, "yes", "true", "rgb(40, 100, 71)");
+  await expectChoice(third, "clear", "false", "rgb(255, 255, 255)");
+  const saved = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("christianFoundationsResponses"))["checklist-101-service-interests"]
+  );
+  assert.deepStrictEqual(saved, [-1, 1, 11, 15]);
+
+  const viewportBehavior = await page.evaluate(() => {
+    const root = document.documentElement;
+    const gesture = new Event("gesturestart", { cancelable: true });
+    document.dispatchEvent(gesture);
+    return {
+      touch: getComputedStyle(root).touchAction,
+      gestureBlocked: gesture.defaultPrevented,
+      scale: visualViewport.scale
+    };
   });
-  assert.strictEqual(reloadedSelected.length, 6, `Expected 6 persisted tiles after reload, got ${reloadedSelected.length}`);
-  assert(reloadedSelected.every((s) => s.color !== null && s.pressed === "true"), "Persisted tiles missing color/aria-pressed");
+  // Quick taps and sideways pans are held steady, but a deliberate pinch may still zoom.
+  assert.strictEqual(viewportBehavior.touch, mobile ? "pan-y pinch-zoom" : "auto");
+  assert.strictEqual(viewportBehavior.gestureBlocked, false);
+  assert.strictEqual(viewportBehavior.scale, 1);
+  const viewportMeta = await page.evaluate(() => document.querySelector('meta[name="viewport"]').content);
+  assert.ok(!/user-scalable\s*=\s*no|maximum-scale/.test(viewportMeta), `Pinch zoom must stay available: ${viewportMeta}`);
+  const keyText = await page.evaluate(() => document.querySelector("#checklist-101-service-interests-key").textContent);
+  assert.ok(!/tap/i.test(keyText), `Key must not say tap: ${keyText}`);
 
   if (options.reducedMotion === "reduce") {
     const dur = await page.evaluate(() => {
@@ -202,7 +219,7 @@ async function main() {
   fs.mkdirSync(SHOT_DIR, { recursive: true });
   const fixture = process.env.POTLUCK_BASE_URL ? null : await startStaticServer(ROOT);
   const url = process.env.POTLUCK_BASE_URL || fixture.url;
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.GT_CHROMIUM_PATH ? { executablePath: process.env.GT_CHROMIUM_PATH } : {});
   try {
     await runViewportCheck(browser, url, { width: 390, height: 844 }, { captureDir: SHOT_DIR });
     await runViewportCheck(browser, url, { width: 375, height: 812 });

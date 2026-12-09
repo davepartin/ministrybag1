@@ -108,6 +108,18 @@
         return doc ? doc.body : null;
     }
 
+    // Keeps quick taps from zooming and stops the page sliding sideways on phones.
+    // A deliberate two-finger pinch still zooms, so readers can enlarge the text.
+    function stabilizePhoneGestures(doc) {
+        if (!doc || !doc.head || doc.getElementById('gt-phone-gestures')) return;
+        var style = doc.createElement('style');
+        style.id = 'gt-phone-gestures';
+        style.textContent = '@media (pointer: coarse) {' +
+            'html, body { touch-action: pan-y pinch-zoom; overflow-x: clip; overscroll-behavior-x: none; }' +
+            '}';
+        doc.head.appendChild(style);
+    }
+
     function numericHeight(value) {
         return typeof value === 'number' && isFinite(value) && value > 0 ? value : 0;
     }
@@ -266,6 +278,7 @@
             if (cleaned) return;
             refresh();
             if (attachObservers()) {
+                stabilizePhoneGestures(getIframeDocument(iframe));
                 applyDocumentTitle();
                 return;
             }
@@ -349,6 +362,7 @@
         getIframeBody: getIframeBody,
         measureContentHeight: measureContentHeight,
         applyHeight: applyHeight,
+        stabilizePhoneGestures: stabilizePhoneGestures,
         bindWidgetIframe: bindWidgetIframe,
         createHost: createHost
     };
