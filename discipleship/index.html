@@ -2249,8 +2249,39 @@
             font-size: 0.96rem;
             font-weight: 600;
             color: var(--text-primary);
-            margin-bottom: 12px;
+            margin-bottom: 8px;
             line-height: 1.4;
+        }
+
+        .checklist-key {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 4px 14px;
+            font-size: 0.78rem;
+            color: var(--text-secondary, #5C5347);
+            margin-bottom: 10px;
+        }
+
+        .checklist-key-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .checklist-key-swatch {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 14px;
+            height: 14px;
+            border: 1px solid var(--choice-border, #D8D1C4);
+            border-radius: 3px;
+            background: var(--choice-fill, #FFFFFF);
+            color: var(--choice-ink, var(--text-primary));
+            font-size: 0.6rem;
+            font-weight: 700;
+            line-height: 1;
         }
 
         .checklist-grid {
@@ -2260,13 +2291,14 @@
         }
 
         .checklist-tile {
+            position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
             min-width: 0;
             min-height: 34px;
-            padding: 6px 8px;
+            padding: 6px 18px;
             border: 1.5px solid #D8D1C4;
             border-radius: 8px;
             background: #FFFFFF;
@@ -2305,36 +2337,37 @@
         }
 
         .checklist-tile.selected {
-            --tile-bg: #224E70;
-            --tile-border: #224E70;
-            --tile-edge: #15334B;
-            --tile-fg: #FFFFFF;
-            border-color: var(--tile-border);
-            background: var(--tile-bg);
-            color: var(--tile-fg);
-            font-weight: 600;
-            box-shadow: 0 2px 0 var(--tile-edge);
+            border-color: var(--choice-border);
+            background: var(--choice-fill);
+            color: var(--choice-ink);
+            box-shadow: 0 2px 0 var(--choice-border);
         }
 
-        .checklist-tile.selected[data-color="0"] {
-            --tile-bg: #224E70;
-            --tile-border: #224E70;
-            --tile-edge: #15334B;
-            --tile-fg: #FFFFFF;
+        .block-checklist [data-choice="yes"] {
+            --choice-fill: #286447;
+            --choice-border: #20573C;
+            --choice-ink: #FFFFFF;
         }
 
-        .checklist-tile.selected[data-color="1"] {
-            --tile-bg: #286C6A;
-            --tile-border: #286C6A;
-            --tile-edge: #184745;
-            --tile-fg: #FFFFFF;
+        .block-checklist [data-choice="maybe"] {
+            --choice-fill: #F5D575;
+            --choice-border: #9D7624;
+            --choice-ink: #382905;
         }
 
-        .checklist-tile.selected[data-color="2"] {
-            --tile-bg: #E6AE2B;
-            --tile-border: #C48F14;
-            --tile-edge: #AD7E12;
-            --tile-fg: #231A0F;
+        .checklist-tile-mark {
+            position: absolute;
+            right: 6px;
+            font-size: 0.65rem;
+            font-weight: 700;
+        }
+
+        .checklist-tile[data-choice="yes"] .checklist-tile-mark::before {
+            content: '✓';
+        }
+
+        .checklist-tile[data-choice="maybe"] .checklist-tile-mark::before {
+            content: '?';
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -2354,14 +2387,13 @@
             .checklist-prompt {
                 font-size: 0.88rem;
                 line-height: 1.3;
-                margin-bottom: 10px;
             }
             .checklist-grid {
                 gap: 5px;
             }
             .checklist-tile {
                 min-height: 32px;
-                padding: 4px 5px;
+                padding: 4px 15px;
                 border-radius: 7px;
                 font-size: 0.685rem;
                 line-height: 1.12;
@@ -4275,6 +4307,7 @@
         let lastSafetyEnvelope = null;
         const widgetIframeApi = window.GrowingTogetherWidgetIframe;
         let widgetIframeHost = null;
+        if (widgetIframeApi) widgetIframeApi.stabilizePhoneGestures(document);
 
         function teardownWidgetIframes() {
             if (widgetIframeHost) {
@@ -5074,15 +5107,16 @@
 
                             case 'checklist': {
                                 const clId = `checklist-${currentSeries}-${b.id}`;
-                                html += `<div class="block-checklist" id="${clId}">
-                                    <div class="checklist-prompt">${b.prompt}</div>
+                                html += `<div class="block-checklist" id="${clId}" role="group" aria-labelledby="${clId}-prompt" aria-describedby="${clId}-key">
+                                    <div class="checklist-prompt" id="${clId}-prompt">${b.prompt}</div>
+                                    <div class="checklist-key" id="${clId}-key"><span class="checklist-key-item"><span class="checklist-key-swatch" data-choice="yes" aria-hidden="true">✓</span>Yes</span><span class="checklist-key-item"><span class="checklist-key-swatch" data-choice="maybe" aria-hidden="true">?</span>Maybe</span><span class="checklist-key-item"><span class="checklist-key-swatch" aria-hidden="true"></span>Clear</span></div>
                                     <div class="checklist-grid">`;
                                 b.items.forEach((item, i) => {
                                     // Keep retired positions in the DOM so stored numeric selections
                                     // retain their meaning when visible choices are edited.
                                     const retired = Array.isArray(b.retiredItemIndexes) && b.retiredItemIndexes.includes(i);
                                     const orderAttr = item === 'Other' ? ' style="order: 1; grid-column: 1 / -1;"' : '';
-                                    html += `<button type="button" class="checklist-tile" data-checklist="${clId}" data-index="${i}" aria-pressed="false"${retired ? ' hidden' : ''}${orderAttr} onclick="toggleChecklistTile(this)">${item}</button>`;
+                                    html += `<button type="button" class="checklist-tile" data-checklist="${clId}" data-index="${i}" aria-pressed="false"${retired ? ' hidden' : ''}${orderAttr} onclick="toggleChecklistTile(this)">${item}<span class="checklist-tile-mark" aria-hidden="true"></span></button>`;
                                 });
                                 html += `</div></div>`;
                                 break;
@@ -6929,61 +6963,39 @@
             persistResponses();
         }
 
-        const CHECKLIST_COLOR_COUNT = 3;
-        let checklistColorCursor = 0;
+        const CHECKLIST_PRESSED = { clear: 'false', yes: 'true', maybe: 'mixed' };
+        const CHECKLIST_NEXT = { clear: 'yes', yes: 'maybe', maybe: 'clear' };
 
-        function setChecklistTileVisual(tile, isSelected, colorIdx) {
-            if (isSelected) {
-                tile.classList.add('selected');
-                tile.setAttribute('aria-pressed', 'true');
-                if (!tile.hasAttribute('data-color')) {
-                    let resolved;
-                    if (typeof colorIdx === 'number') {
-                        resolved = ((colorIdx % CHECKLIST_COLOR_COUNT) + CHECKLIST_COLOR_COUNT) % CHECKLIST_COLOR_COUNT;
-                    } else {
-                        const prevColor = tile.getAttribute('data-last-color');
-                        if (prevColor !== null && String(checklistColorCursor) === prevColor) {
-                            checklistColorCursor = (checklistColorCursor + 1) % CHECKLIST_COLOR_COUNT;
-                        }
-                        resolved = checklistColorCursor;
-                        checklistColorCursor = (checklistColorCursor + 1) % CHECKLIST_COLOR_COUNT;
-                    }
-                    tile.setAttribute('data-color', String(resolved));
-                    tile.setAttribute('data-last-color', String(resolved));
-                }
-            } else {
-                tile.classList.remove('selected');
-                tile.removeAttribute('data-color');
-                tile.setAttribute('aria-pressed', 'false');
-            }
+        function setChecklistTileVisual(tile, choice) {
+            tile.dataset.choice = choice;
+            tile.classList.toggle('selected', choice !== 'clear');
+            tile.setAttribute('aria-pressed', CHECKLIST_PRESSED[choice]);
         }
 
         function hydrateChecklistContainer(container, saved) {
-            const hasSaved = Array.isArray(saved);
-            const tiles = container.querySelectorAll('.checklist-tile');
-            let pickOrder = 0;
-            tiles.forEach(function (tile, index) {
-                const isSelected = hasSaved && saved.indexOf(index) !== -1;
-                if (isSelected) {
-                    setChecklistTileVisual(tile, true, pickOrder);
-                    pickOrder += 1;
-                } else {
-                    setChecklistTileVisual(tile, false);
-                }
+            const selections = new Set(Array.isArray(saved) ? saved : []);
+            container.querySelectorAll('.checklist-tile').forEach(function (tile, index) {
+                const choice = selections.has(index) ? 'yes' : selections.has(-index - 1) ? 'maybe' : 'clear';
+                setChecklistTileVisual(tile, choice);
             });
-            checklistColorCursor = pickOrder % CHECKLIST_COLOR_COUNT;
+        }
+
+        function readChecklistChoices(container) {
+            const selections = [];
+            container.querySelectorAll('.checklist-tile').forEach((tile, index) => {
+                if (tile.dataset.choice === 'yes') selections.push(index);
+                // Negative entries encode Maybe. The existing nonnegative indexes still mean Yes.
+                if (tile.dataset.choice === 'maybe') selections.push(-index - 1);
+            });
+            return selections;
         }
 
         function toggleChecklistTile(el) {
-            const willSelect = !el.classList.contains('selected');
-            setChecklistTileVisual(el, willSelect);
             const clId = el.getAttribute('data-checklist');
             const container = document.getElementById(clId);
             if (!container) return;
-            const tiles = container.querySelectorAll('.checklist-tile');
-            const selected = [];
-            tiles.forEach((t, i) => { if (t.classList.contains('selected')) selected.push(i); });
-            responses[clId] = selected;
+            setChecklistTileVisual(el, CHECKLIST_NEXT[el.dataset.choice || 'clear']);
+            responses[clId] = readChecklistChoices(container);
             persistResponses();
         }
 
@@ -7239,12 +7251,7 @@
                 live[ta.id] = ta.value;
             });
             document.querySelectorAll('.block-checklist').forEach(container => {
-                const tiles = container.querySelectorAll('.checklist-tile');
-                const selected = [];
-                tiles.forEach((t, i) => {
-                    if (t.classList.contains('selected')) selected.push(i);
-                });
-                live[container.id] = selected;
+                live[container.id] = readChecklistChoices(container);
             });
             const commitKey = `commitment-${currentSeries}`;
             const checked = document.querySelector(`input[name="${commitKey}"]:checked`);

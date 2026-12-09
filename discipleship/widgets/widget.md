@@ -195,6 +195,68 @@ The bottom card/verse area uses:
 
 ---
 
+## Step Label and Dots (house pattern)
+
+Every stepped widget uses this one pattern so a mentor can say "on step 3" while two people look at the same screen. Dave chose it on December 9, 2026. The live reference is `widgets/great-exchange3.html` (201-02).
+
+Rules:
+
+- Between Back and Next sits one centered column: a small text label on top and a row of small dots under it.
+- The label says `Ready` on the opening screen (before Begin), then `Step 1 of 6`, `Step 2 of 6` and so on. Always use the word "Step", never "Piece", "Stage", "Part" or a theme word. If a widget has no opening screen, it starts at `Step 1 of M`.
+- M counts every screen after Begin, including a closing screen such as "Stand Firm" or "See the whole picture", so the last screen has a number too. One dot per counted step.
+- Dots are small pills, `7px` tall. The current step's dot stretches to `18px` wide. Steps already seen may keep their step color; steps ahead are `#D4CFC4`.
+- No large circles, rings, halos, shadows or `28px` dot buttons. Back and Next are the `44px` touch controls; the dots are a progress hint that can also be tapped to revisit a step already seen.
+- Do not put the step number anywhere else (not in the card, the title bar or under the diagram).
+- The nav row stays one line tall at `320px` and does not change height from step to step. Check that the dots do not push Back or Next.
+
+```html
+<div class="nav-bar">
+  <button class="nav-btn" id="backBtn" type="button">&larr; Back</button>
+  <div class="step-nav">
+    <span class="step-count" id="stepCount" aria-live="polite">Ready</span>
+    <div class="dot-nav" id="dotNav"></div>
+  </div>
+  <button class="nav-btn primary" id="nextBtn" type="button">Begin &rarr;</button>
+</div>
+```
+
+```css
+/* "Step 2 of 6" above the dots, so a mentor can name the step. */
+.step-nav { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.step-count { font: 600 12px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #6B6358; white-space: nowrap; }
+.dot-nav { display: flex; align-items: center; justify-content: center; gap: 5px; }
+.dot { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 999px; background: #D4CFC4; cursor: default; transition: width 0.25s ease, background 0.25s ease; }
+.dot.seen { background: var(--dot-color, #1A6B55); cursor: pointer; }
+.dot.current { width: 18px; background: var(--dot-color, #1A6B55); }
+@media (prefers-reduced-motion: reduce) { .dot { transition: none; } }
+```
+
+```js
+// step is -1 on the opening screen, then 0, 1, 2 ... for each step after Begin.
+function renderStepNav() {
+  stepCount.textContent = step === -1 ? 'Ready' : 'Step ' + (step + 1) + ' of ' + steps.length;
+  dotNav.innerHTML = '';
+  steps.forEach(function (s, idx) {
+    var dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'dot' + (idx < step ? ' seen' : '') + (idx === step ? ' current' : '');
+    if (s.color) dot.style.setProperty('--dot-color', s.color);
+    dot.setAttribute('aria-label', 'Go to step ' + (idx + 1));
+    if (idx === step) dot.setAttribute('aria-current', 'step');
+    if (idx <= step) {
+      dot.addEventListener('click', function () { step = idx; render(); });
+    } else {
+      dot.disabled = true;
+    }
+    dotNav.appendChild(dot);
+  });
+}
+```
+
+Call `renderStepNav()` from `render()` on every step change, including Back, Start Over and a tap on a dot.
+
+---
+
 ## Course Colors
 
 Use these accent colors consistently by course:

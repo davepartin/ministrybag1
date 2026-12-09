@@ -33,3 +33,7 @@ The label is added where each widget builds its nav (wrapping the existing dots 
 - Existing checks, same counts before and after: `widget_201_title_bars_browser_check.js` 189 passed; `widget_remove_tap_begin_browser_check.js` 402 passed across 32 cases; `widget_headers_browser_check.js` 3,828 passed across 72 embedded cases; `widget_203_frames_browser_check.js` 810 passed.
 - `bash scripts/qa_foundation.sh`: all foundation QA checks passed.
 - `git diff --check`: clean.
+
+## Merge note (Claude, 2026-12-09)
+
+Dave approved PRs #495 and #498 together ("ok, approved, merge both"). Before merging, the armor-of-god.html change in this PR was dropped: Gemini's new 203-07 Armor of God (PR #496) had already replaced that widget with its own "Ready", "Step 1 of 7" to "Step 7 of 7" navigation. The five other widgets merged as built. Their round 8px dots stay for now; matching the 7px pills in widgets/widget.md can come later.
