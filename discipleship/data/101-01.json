@@ -4,11 +4,6 @@
   "description": "Following Jesus is the greatest decision you will ever make. This first lesson shows you the shape of the journey, helps you see where God has already been at work in your story, and starts you reading the Gospel of John.",
   "blocks": [
     {
-      "type": "image",
-      "src": "images/3-circles-coral.png",
-      "alt": "Growing Together Discipleship Series: Starting in Discipleship, Growing Deep, Growing Up, Growing Out, and Leading in Discipleship."
-    },
-    {
       "type": "heading",
       "text": "Growing Together<br>Discipleship Series"
     },
@@ -20,6 +15,12 @@
     {
       "type": "text",
       "text": "This discipleship series is built around a picture Jesus painted: a seed that falls on good soil, takes root, and produces an incredible harvest. That is what God has in mind for you. Not a checklist to finish, but a life that grows over time as you <strong>hear the word</strong>, <strong>accept it</strong>, and <strong>bear fruit</strong> that multiplies. Each course builds on the one before it, from the foundations of your faith all the way to helping someone else follow Jesus. There is no rush. Stay in the Scripture, and let the Holy Spirit grow you from the inside out."
+    },
+    {
+      "type": "image",
+      "src": "images/3-circles-coral.png",
+      "threeCirclesGrowth": true,
+      "alt": "Growing Together Discipleship Series: Starting in Discipleship, Growing Deep, Growing Up, Growing Out, and Leading in Discipleship."
     },
     {
       "type": "heading",
