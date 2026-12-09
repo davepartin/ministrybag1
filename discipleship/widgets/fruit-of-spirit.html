@@ -218,10 +218,25 @@
             align-items: center;
         }
 
+        /* House step dots (widgets/widget.md): 7px pills, current 18px wide,
+           seen steps in their fruit color, steps ahead #D4CFC4. */
         .dot {
-            height: 8px;
-            border-radius: 4px;
-            transition: all 0.3s ease;
+            width: 7px;
+            height: 7px;
+            padding: 0;
+            border: 0;
+            border-radius: 999px;
+            background: #D4CFC4;
+            cursor: default;
+            transition: width 0.25s ease, background 0.25s ease;
+        }
+
+        .dot.current {
+            width: 18px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .dot { transition: none; }
         }
 
         .orange-svg {
@@ -733,19 +748,23 @@ function buildNav(color) {
 
     var dots = document.createElement('div');
     dots.className = 'dot-nav';
-    for (var i = 0; i < fruits.length; i++) {
+    // One dot per counted step: the nine fruit plus the closing screen.
+    for (var i = 0; i <= fruits.length; i++) {
         (function(idx) {
-            var d = document.createElement('div');
-            d.className = 'dot';
-            var active = step === idx;
-            d.style.width = active ? '20px' : '8px';
-            d.style.background = idx <= step ? fruits[idx].color : '#D4CFC4';
-            d.style.cursor = idx <= step ? 'pointer' : 'default';
+            var d = document.createElement('button');
+            d.type = 'button';
+            d.className = 'dot' + (step === idx ? ' current' : '');
+            d.setAttribute('aria-label', 'Go to step ' + (idx + 1));
+            if (step === idx) d.setAttribute('aria-current', 'step');
             if (idx <= step) {
+                d.style.background = idx < fruits.length ? fruits[idx].color : '#D97522';
+                d.style.cursor = 'pointer';
                 d.addEventListener('click', function() {
                     step = idx;
                     render();
                 });
+            } else {
+                d.disabled = true;
             }
             dots.appendChild(d);
         })(i);
