@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="format-detection" content="email=no">
     <script>
         // Skip the browser's saved scroll position on a homepage reload only.
@@ -2257,17 +2257,31 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 6px;
-            font-size: 0.75rem;
+            gap: 4px 14px;
+            font-size: 0.78rem;
+            color: var(--text-secondary, #5C5347);
             margin-bottom: 10px;
         }
 
-        .checklist-key span {
-            padding: 2px 7px;
+        .checklist-key-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .checklist-key-swatch {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 14px;
+            height: 14px;
             border: 1px solid var(--choice-border, #D8D1C4);
-            border-radius: 5px;
-            color: var(--choice-ink, var(--text-primary));
+            border-radius: 3px;
             background: var(--choice-fill, #FFFFFF);
+            color: var(--choice-ink, var(--text-primary));
+            font-size: 0.6rem;
+            font-weight: 700;
+            line-height: 1;
         }
 
         .checklist-grid {
@@ -2284,7 +2298,7 @@
             text-align: center;
             min-width: 0;
             min-height: 34px;
-            padding: 6px 14px;
+            padding: 6px 18px;
             border: 1.5px solid #D8D1C4;
             border-radius: 8px;
             background: #FFFFFF;
@@ -2343,7 +2357,7 @@
 
         .checklist-tile-mark {
             position: absolute;
-            right: 4px;
+            right: 6px;
             font-size: 0.65rem;
             font-weight: 700;
         }
@@ -2379,7 +2393,7 @@
             }
             .checklist-tile {
                 min-height: 32px;
-                padding: 4px 13px;
+                padding: 4px 15px;
                 border-radius: 7px;
                 font-size: 0.685rem;
                 line-height: 1.12;
@@ -5095,7 +5109,7 @@
                                 const clId = `checklist-${currentSeries}-${b.id}`;
                                 html += `<div class="block-checklist" id="${clId}" role="group" aria-labelledby="${clId}-prompt" aria-describedby="${clId}-key">
                                     <div class="checklist-prompt" id="${clId}-prompt">${b.prompt}</div>
-                                    <div class="checklist-key" id="${clId}-key">Tap to cycle <span data-choice="yes">✓ Yes</span> <span data-choice="maybe">? Maybe</span> <span>Clear</span></div>
+                                    <div class="checklist-key" id="${clId}-key"><span class="checklist-key-item"><span class="checklist-key-swatch" data-choice="yes" aria-hidden="true">✓</span>Yes</span><span class="checklist-key-item"><span class="checklist-key-swatch" data-choice="maybe" aria-hidden="true">?</span>Maybe</span><span class="checklist-key-item"><span class="checklist-key-swatch" aria-hidden="true"></span>Clear</span></div>
                                     <div class="checklist-grid">`;
                                 b.items.forEach((item, i) => {
                                     // Keep retired positions in the DOM so stored numeric selections

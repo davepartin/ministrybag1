@@ -195,9 +195,14 @@ async function runViewportCheck(browser, baseUrl, viewport, options = {}) {
       scale: visualViewport.scale
     };
   });
-  assert.strictEqual(viewportBehavior.touch, mobile ? "pan-y" : "auto");
-  assert.strictEqual(viewportBehavior.gestureBlocked, mobile);
+  // Quick taps and sideways pans are held steady, but a deliberate pinch may still zoom.
+  assert.strictEqual(viewportBehavior.touch, mobile ? "pan-y pinch-zoom" : "auto");
+  assert.strictEqual(viewportBehavior.gestureBlocked, false);
   assert.strictEqual(viewportBehavior.scale, 1);
+  const viewportMeta = await page.evaluate(() => document.querySelector('meta[name="viewport"]').content);
+  assert.ok(!/user-scalable\s*=\s*no|maximum-scale/.test(viewportMeta), `Pinch zoom must stay available: ${viewportMeta}`);
+  const keyText = await page.evaluate(() => document.querySelector("#checklist-101-service-interests-key").textContent);
+  assert.ok(!/tap/i.test(keyText), `Key must not say tap: ${keyText}`);
 
   if (options.reducedMotion === "reduce") {
     const dur = await page.evaluate(() => {
