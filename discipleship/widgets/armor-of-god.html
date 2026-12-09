@@ -1,749 +1,870 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Put on the Armor of God</title>
-    <style>
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            padding: 8px 12px;
-            margin: 0;
-            font-family: Georgia, Cambria, serif;
-            background: #F8F6F1;
-            color: #2C2416;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        button {
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .widget-outer {
-            background: #FFFFFF;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 6px 20px rgba(44, 36, 22, 0.08);
-            border: 1px solid #EBE5D9;
-            max-width: 370px;
-            margin: 0 auto;
-            position: relative;
-        }
-
-        .title-bar {
-            background: #2C2416;
-            padding: 10px 20px 8px;
-            text-align: center;
-        }
-
-        .title-bar h1 {
-            font-size: 22px;
-            font-weight: 700;
-            color: #FAF8F3;
-            line-height: 1.2;
-            font-family: 'Trebuchet MS', 'Inter', sans-serif;
-            letter-spacing: 0.1px;
-            margin: 0;
-        }
-
-        .title-bar p {
-            font-size: 13px;
-            color: #D4CFC4;
-            margin: 4px 0 0;
-            font-family: Inter, -apple-system, sans-serif;
-            letter-spacing: 0.2px;
-        }
-
-        .diagram-wrapper {
-            padding: 4px 0 0;
-            display: flex;
-            justify-content: center;
-            height: 370px;
-        }
-
-        .diagram-container {
-            position: relative;
-            width: 350px;
-            height: 370px;
-            overflow: visible;
-        }
-
-        .diagram-label {
-            position: absolute;
-            font-family: 'Trebuchet MS', sans-serif;
-            font-weight: 500;
-            letter-spacing: 0.15px;
-            pointer-events: none;
-            white-space: normal;
-            opacity: 0;
-            transform: translateY(6px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-            font-size: 14px;
-            line-height: 1.12;
-            width: 114px;
-            padding: 7px 10px 8px;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.84);
-            border: 1px solid rgba(235, 229, 217, 0.95);
-            box-shadow: 0 6px 16px rgba(44, 36, 22, 0.08);
-        }
-
-        .diagram-label .label-strong {
-            font-weight: 900;
-            letter-spacing: 0;
-        }
-
-        .diagram-label.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .diagram-label.past {
-            opacity: 0.72;
-        }
-
-        .intro-overlay {
-            position: absolute;
-            inset: 0;
-            z-index: 20;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 30px 28px;
-            pointer-events: none;
-        }
-
-        .intro-verse {
-            font-size: 19px;
-            line-height: 1.45;
-            color: #2C2416;
-            font-style: italic;
-            margin-bottom: 8px;
-            text-shadow: 0 1px 6px rgba(250,248,243,0.95);
-        }
-
-        .intro-ref {
-            font-size: 13px;
-            color: #8C8375;
-            font-family: 'Trebuchet MS', sans-serif;
-            font-weight: 600;
-        }
-
-        #card-area {
-            background-color: #F6F4EE;
-            border-top: 1px solid #EBE5D9;
-            padding-top: 10px;
-        }
-
-        .verse-card-wrapper {
-            margin: 0 auto;
-            padding: 0 16px 8px;
-        }
-
-        .verse-card {
-            background: #FFFFFF;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 2px 14px rgba(44, 36, 22, 0.06);
-            animation: fadeSlide 0.35s ease;
-        }
-
-        .verse-card-bar {
-            height: 4px;
-        }
-
-        .verse-card-content {
-            padding: 10px 16px;
-            height: 100px;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-        }
-
-        .verse-card-title {
-            font-size: 15px;
-            font-weight: 700;
-            color: #5A4E3C;
-            margin-bottom: 4px;
-            line-height: 1.25;
-            font-family: 'Playfair Display', Georgia, serif;
-        }
-
-        .verse-card-text {
-            font-size: 13px;
-            line-height: 1.45;
-            color: #3D3426;
-            margin-bottom: 6px;
-            flex-grow: 1;
-        }
-
-        .verse-card-text b {
-            color: var(--accent-color, #2C2416);
-        }
-
-        .verse-card-ref {
-            font-size: 11px;
-            color: #6B6358;
-            font-weight: 600;
-            font-family: 'Trebuchet MS', sans-serif;
-        }
-
-        .nav-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 10px;
-            padding: 0 2px;
-        }
-
-        .nav-btn {
-            background: transparent;
-            border: 1.5px solid #D4CFC4;
-            border-radius: 10px;
-            padding: 8px 14px;
-            font-size: 12px;
-            font-family: 'Trebuchet MS', sans-serif;
-            cursor: pointer;
-            font-weight: 600;
-        }
-
-        .nav-btn.primary {
-            color: #fff;
-            border: none;
-        }
-
-        .dot-nav {
-            display: flex;
-            gap: 5px;
-            align-items: center;
-        }
-
-        .dot {
-            height: 8px;
-            border-radius: 4px;
-            transition: all 0.3s ease;
-        }
-
-        @keyframes fadeSlide {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    
-        /* ---- A-standard chrome: matches three-spaces, wheel, shape, covenant-triangle, starting-gun, mission-map ---- */
-        button { font-family: 'Trebuchet MS', sans-serif; -webkit-tap-highlight-color: transparent; }
-        button:focus-visible { outline: 3px solid #2C2416; outline-offset: 2px; }
-        .title-bar { background: #1D6B3F; padding: 10px 16px; text-align: center; }
-        .title-bar h1 { font-size: 19px; font-weight: 700; color: #FFFFFF; margin: 0; line-height: 1.2; font-family: 'Trebuchet MS', 'Inter', sans-serif; letter-spacing: 0; }
-        .title-bar p { display: none; }
-        #card-area { background-color: #F6F4EE; border-top: 1px solid #EBE5D9; padding-top: 8px; }
-        .verse-card-wrapper { margin: 0 auto; padding: 0 12px 10px; max-width: 460px; }
-        .verse-card-content { padding: 10px 16px; height: auto; min-height: var(--card-h, 112px); overflow: visible; justify-content: flex-start; }
-        .verse-card-title { font-family: 'Trebuchet MS', sans-serif; font-size: 16px; font-weight: 700; line-height: 1.3; margin: 0 0 4px; }
-        .verse-card-text { font-size: 15px; line-height: 1.4; color: #3D3426; margin: 0; flex-grow: 0; }
-        .verse-card-ref { font-family: 'Trebuchet MS', sans-serif; font-size: 13px; font-weight: 400; color: #6B6358; margin: 4px 0 0; }
-        .nav-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding: 0 2px; gap: 8px; }
-        .nav-btn { background: transparent; border: 1.5px solid #D4CFC4; border-radius: 10px; padding: 10px 12px; min-height: 44px; min-width: 112px; text-align: center; font-size: 14px; font-weight: 600; color: #5A4E3C; cursor: pointer; font-family: 'Trebuchet MS', sans-serif; }
-        .nav-btn.primary { color: #FFFFFF; border: none; background: #1D6B3F !important; box-shadow: none !important; }
-        .nav-btn[disabled] { opacity: 0.35; cursor: default; }
-        .begin-btn { background: #1D6B3F; color: #FFFFFF; border: none; border-radius: 10px; padding: 12px 28px; min-height: 44px; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: none; font-family: 'Trebuchet MS', sans-serif; }
-        .overview-btn { background: transparent; border: 1.5px solid #D4CFC4; border-radius: 10px; padding: 10px 16px; min-height: 44px; font-size: 14px; color: #5A4E3C; cursor: pointer; font-weight: 600; }
-        .dot-nav { flex: 1; justify-content: center; }
-        #measure { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; }
-    
-        /* Full-bleed on phones, card on desktop (widget.md) */
-        body { padding: 0; }
-        .widget-outer { border-radius: 0; box-shadow: none; border: none; max-width: 100%; margin: 0; }
-        @media (min-width: 560px) {
-            body { padding: 16px; }
-            .widget-outer { border-radius: 12px; box-shadow: 0 6px 20px rgba(44, 36, 22, 0.08); border: 1px solid #EBE5D9; max-width: 460px; margin: 0 auto; }
-        }
-        /* The figure starts well below the top of its 370px canvas; trim that empty band */
-        .diagram-wrapper { height: 340px; overflow: hidden; }
-        .diagram-container { margin-top: -34px; }
-
-        /* Growing Together header/frame: teaching and diagrams stay intact. */
-        .title-bar {
-            display: flex; align-items: center; justify-content: space-between; gap: 10px;
-            min-height: 40px; padding: 9px 12px; background: #2C2416; text-align: left;
-        }
-        .title-bar h1 {
-            flex: 1; min-width: 0; margin: 0;
-            font: 700 clamp(14px, 4.2vw, 18px)/1.2 'Trebuchet MS', 'Inter', sans-serif;
-            color: #FAF8F3; letter-spacing: 0; text-align: left;
-        }
-        .title-bar .lesson-code {
-            flex: none; font: 700 11px/1.2 'Trebuchet MS', 'Inter', sans-serif;
-            color: #E5DEC9; letter-spacing: .1em; white-space: nowrap;
-        }
-        @media (min-width: 560px) {
-            .widget-outer {
-                border: 1px solid #E7DECE; border-radius: 16px;
-                box-shadow: 0 10px 28px rgba(44, 36, 22, .08);
-            }
-        }
-    </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Put on the Armor of God</title>
 <style>
-/* Series text shade: deeper shades so text passes WCAG AA contrast (4.5 to 1). Browsers without color-mix keep the colors above. */
-.verse-card-text b { color: color-mix(in srgb, var(--accent-color) 72%, #000); }
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --ink: #2C2416;
+  --muted: #6E6559;
+  --tray: #F6F4EE;
+  --border: #EBE5D9;
+  --paper: #FFFFFF;
+
+  --gold: #A8760A;
+  --gold-dark: #7D5604;
+  --gold-wash: #FCF2D6;
+
+  --crimson: #8B1A2B;
+  --crimson-dark: #6D1422;
+  --crimson-wash: #F7E3E5;
+
+  --ochre: #96631A;
+  --ochre-dark: #6F4810;
+  --ochre-wash: #FBF0DC;
+
+  --blue: #2A5B7C;
+  --blue-dark: #1E435C;
+  --blue-wash: #E2EEF6;
+
+  --sage: #1F684A;
+  --sage-dark: #164E37;
+  --sage-wash: #E1F1E9;
+
+  --plum: #5F4684;
+  --plum-dark: #473366;
+  --plum-wash: #EDE7F6;
+
+  --step-color: #2C2416;
+  --step-dark: #2C2416;
+  --card-h: 120px;
+}
+
+body {
+  font-family: Georgia, Cambria, serif;
+  background: #F8F6F1;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 0;
+}
+
+button {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+button:focus-visible {
+  outline: 3px solid #E0A526;
+  outline-offset: 2px;
+}
+
+.widget-outer {
+  background: var(--paper);
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  position: relative;
+}
+
+@media (min-width: 560px) {
+  body {
+    padding: 16px;
+    background: #F8F6F1;
+  }
+  .widget-outer {
+    max-width: 460px;
+    margin: 0 auto;
+    border-radius: 16px;
+    border: 1px solid #E7DECE;
+    box-shadow: 0 10px 28px rgba(44, 36, 22, 0.08);
+  }
+}
+
+.title-bar {
+  background: var(--ink);
+  min-height: 40px;
+  padding: 9px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.title-bar h1 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font: 700 clamp(14px, 4.2vw, 17px)/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #FAF8F3;
+  letter-spacing: 0.1px;
+  text-align: left;
+}
+
+.title-bar .lesson-code {
+  flex: none;
+  font: 700 11px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #E5DEC9;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.stage {
+  background: var(--paper);
+  padding: 6px 6px 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+#armor-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Hand-inked organic sketch feel */
+.piece-group {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.piece-group.equipped {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.piece-group.dimmed {
+  opacity: 0.72;
+}
+
+.callout-group {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.callout-group.visible {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.callout-group.past {
+  opacity: 0.56;
+}
+
+.callout-title {
+  font: 700 11.5px/1.15 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0.1px;
+}
+
+.callout-sub {
+  font: 600 10px/1.15 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  fill: #6E6559;
+}
+
+.stand-aura {
+  opacity: 0;
+}
+
+.stand-aura.visible {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .piece-group {
+    transition: opacity 0.42s ease, transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .callout-group {
+    transition: opacity 0.4s ease;
+  }
+  .stand-aura {
+    transition: opacity 0.6s ease;
+  }
+  .dart-group {
+    transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.dart-group {
+  opacity: 0;
+  transform: translate(-18px, -10px);
+}
+
+.dart-group.active {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Card & Navigation Tray (Studio Wash Standard) */
+.card-tray {
+  background: var(--tray);
+  padding: 10px 12px 12px;
+}
+
+.verse-card {
+  background: var(--paper);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(44, 36, 22, 0.05);
+}
+
+.verse-card-bar {
+  height: 4px;
+  background: var(--step-color);
+}
+
+.verse-card-content {
+  padding: 11px 15px 12px;
+  min-height: var(--card-h);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.verse-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.verse-card-title {
+  font: 700 15.5px/1.25 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--step-dark);
+  margin: 0;
+}
+
+.verse-card-ref {
+  font: 600 11.5px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.verse-card-text {
+  font: 400 14px/1.48 Georgia, Cambria, serif;
+  color: #3A3124;
+  margin: 0;
+}
+
+.verse-card-text b {
+  color: var(--step-dark);
+  font-weight: 700;
+}
+
+/* Accessible Step Dots + Nav Bar */
+.dot-tray {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  margin: 8px 0 6px;
+}
+
+.dot-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.dot-pip {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #D4CEC2;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.dot-btn.done .dot-pip {
+  background: var(--dot-color);
+  opacity: 0.65;
+}
+
+.dot-btn[aria-pressed="true"] .dot-pip {
+  background: var(--dot-color);
+  opacity: 1;
+  transform: scale(1.32);
+  box-shadow: 0 0 0 2.5px #FFFFFF, 0 0 0 4px var(--dot-color);
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nav-btn {
+  min-height: 44px;
+  min-width: 102px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #D4CFC4;
+  background: #FFFFFF;
+  color: #4D4334;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.nav-btn:hover:not(:disabled) {
+  background: #F4F0E8;
+}
+
+.nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.nav-btn.primary {
+  background: var(--sage);
+  border-color: var(--sage);
+  color: #FFFFFF;
+}
+
+.nav-btn.primary:hover:not(:disabled) {
+  background: var(--sage-dark);
+  border-color: var(--sage-dark);
+}
+
+.step-counter {
+  font: 600 12px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--muted);
+  text-align: center;
+  flex: 1;
+}
+
+#measure {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
 </style>
 </head>
 <body>
 
 <div class="widget-outer">
-    <div class="title-bar">
-        <h1>Put on the Armor of God</h1>
-        <span class="lesson-code">203-07</span>
-        <p>Dress for the battle you are already in</p>
+  <div class="title-bar">
+    <h1>Put on the Armor of God</h1>
+    <span class="lesson-code">203-07</span>
+  </div>
+
+  <div class="stage">
+    <svg id="armor-svg" viewBox="0 0 440 318" width="100%" role="img" aria-labelledby="svg-title svg-desc">
+      <title id="svg-title">Put on the Armor of God</title>
+      <desc id="svg-desc">Hand-sketched standing believer equipping the six pieces of the armor of God from Ephesians 6.</desc>
+
+      <defs>
+        <!-- Very subtle organic pen turbulence for a warm hand-inked "not too perfect" feel -->
+        <filter id="hand-ink" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.35" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <radialGradient id="stand-glow" cx="50%" cy="54%" r="44%">
+          <stop offset="0%" stop-color="#FCF2D6" stop-opacity="0.72"/>
+          <stop offset="55%" stop-color="#E1F1E9" stop-opacity="0.32"/>
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="blade-wash" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#EDE7F6"/>
+          <stop offset="50%" stop-color="#FFFFFF"/>
+          <stop offset="100%" stop-color="#DCD2EC"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Step 7 Stand Firm subtle warm Studio Wash aura behind the fully armored believer -->
+      <g class="stand-aura" id="stand-aura">
+        <ellipse cx="220" cy="170" rx="116" ry="136" fill="url(#stand-glow)"/>
+        <path d="M138 292 Q220 301 302 292" fill="none" stroke="#1F684A" stroke-width="2.2" stroke-linecap="round" opacity="0.45" filter="url(#hand-ink)"/>
+      </g>
+
+      <!-- Warm pencil ground sketch -->
+      <g filter="url(#hand-ink)">
+        <path d="M118 290 Q170 286 220 289 Q270 291 322 288" fill="none" stroke="#D5CEC0" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M148 296 Q220 299 292 295" fill="none" stroke="#E4DEC9" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+
+      <!-- BASE STANDING BELIEVER (warm hand-sketched silhouette, grounded stance, tunic drapery) -->
+      <g id="base-figure" filter="url(#hand-ink)">
+        <!-- Subtle paper wash inside tunic -->
+        <path d="M196 95 Q220 88 244 95 L254 114 L249 175 L257 224 Q220 232 183 224 L191 175 L186 114 Z"
+              fill="#F5F1E8" stroke="none"/>
+        <!-- Head & calm neck -->
+        <path d="M220 46 C206 46 198 56 199 69 C200 81 209 89 220 89 C231 89 240 81 241 69 C242 56 234 46 220 46 Z"
+              fill="#F8F5EE" stroke="#BEB6A6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M213 88 L212 97 M227 88 L228 97" stroke="#BEB6A6" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- Shoulders & tunic torso -->
+        <path d="M191 102 Q204 94 220 94 Q236 94 249 102 L254 126 L248 175 L256 222 Q220 229 184 222 L192 175 L186 126 Z"
+              fill="none" stroke="#BEB6A6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Gentle tunic fold sketch lines -->
+        <path d="M204 180 L200 220 M220 182 L220 224 M236 180 L240 220" stroke="#D5CEC0" stroke-width="1.4" stroke-linecap="round"/>
+        <!-- Left arm with short sleeve, forearm, and simple rounded hand -->
+        <path d="M188 106 L174 128 L184 134" fill="#F5F1E8" stroke="#BEB6A6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M177 131 L168 152 L164 182 Q163 189 169 190 Q175 190 175 182 L177 154 L184 134" fill="#F8F5EE" stroke="#BEB6A6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Right arm with short sleeve, forearm, and simple rounded hand -->
+        <path d="M252 106 L266 128 L256 134" fill="#F5F1E8" stroke="#BEB6A6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M263 131 L272 152 L276 182 Q277 189 271 190 Q265 190 265 182 L263 154 L256 134" fill="#F8F5EE" stroke="#BEB6A6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Grounded legs -->
+        <path d="M198 225 L191 278 M211 226 L206 278" fill="none" stroke="#BEB6A6" stroke-width="2.3" stroke-linecap="round"/>
+        <path d="M229 226 L234 278 M242 225 L249 278" fill="none" stroke="#BEB6A6" stroke-width="2.3" stroke-linecap="round"/>
+        <!-- Simple bare feet outline before sandals -->
+        <path d="M189 278 Q186 286 198 287 L211 286 Q211 280 206 278" fill="none" stroke="#CCC5B7" stroke-width="2" stroke-linecap="round"/>
+        <path d="M234 278 Q229 280 229 286 L242 287 Q254 286 251 278" fill="none" stroke="#CCC5B7" stroke-width="2" stroke-linecap="round"/>
+      </g>
+
+      <!-- =========================================================
+           ARMOR PIECES (Hand-inked + Studio Wash translucent fills)
+           ========================================================= -->
+
+      <!-- 3. SHOES OF THE GOSPEL OF PEACE (Laced Roman Caligae Sandals) -->
+      <g class="piece-group" id="piece-shoes" data-piece="2" filter="url(#hand-ink)" style="transform: translateY(14px);">
+        <!-- Left sandal -->
+        <path d="M189 258 L208 258 L211 286 Q197 290 183 286 Q180 282 184 276 L189 272 Z"
+              fill="#FBF0DC" stroke="#96631A" stroke-width="2.6" stroke-linejoin="round"/>
+        <!-- Left sandal sole & crisscross straps -->
+        <path d="M182 285 Q197 290 212 286" fill="none" stroke="#6F4810" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M189 264 L208 271 M208 264 L189 271 M188 273 L209 280 M208 273 L187 280"
+              fill="none" stroke="#96631A" stroke-width="1.6" stroke-linecap="round"/>
+        <!-- Right sandal -->
+        <path d="M232 258 L251 258 L251 272 L256 276 C260 281 258 286 254 286 Q240 290 229 286 Z"
+              fill="#FBF0DC" stroke="#96631A" stroke-width="2.6" stroke-linejoin="round"/>
+        <!-- Right sandal sole & crisscross straps -->
+        <path d="M228 286 Q243 290 258 285" fill="none" stroke="#6F4810" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M232 264 L251 271 M251 264 L232 271 M231 273 L252 280 M252 273 L231 280"
+              fill="none" stroke="#96631A" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+
+      <!-- 2. BREASTPLATE OF RIGHTEOUSNESS (Sculpted Roman Cuirass) -->
+      <g class="piece-group" id="piece-breastplate" data-piece="1" filter="url(#hand-ink)" style="transform: translateY(-16px);">
+        <!-- Shoulder pauldrons -->
+        <path d="M185 103 Q198 94 208 96 L204 114 Q192 117 184 112 Z"
+              fill="#F7E3E5" stroke="#8B1A2B" stroke-width="2.3" stroke-linejoin="round"/>
+        <path d="M255 103 Q242 94 232 96 L236 114 Q248 117 256 112 Z"
+              fill="#F7E3E5" stroke="#8B1A2B" stroke-width="2.3" stroke-linejoin="round"/>
+        <!-- Main contoured cuirass guarding the heart -->
+        <path d="M196 101 Q208 106 220 106 Q232 106 244 101 L252 118 L246 164 Q234 176 220 179 Q206 176 194 164 L188 118 Z"
+              fill="#F7E3E5" stroke="#8B1A2B" stroke-width="2.8" stroke-linejoin="round"/>
+        <!-- Subtle inner plates & center sternum line -->
+        <path d="M220 107 L220 174" fill="none" stroke="#8B1A2B" stroke-width="1.8" stroke-linecap="round" opacity="0.72"/>
+        <path d="M195 129 Q207 134 218 131 M222 131 Q233 134 245 129" fill="none" stroke="#8B1A2B" stroke-width="1.5" stroke-linecap="round" opacity="0.58"/>
+        <path d="M196 148 Q208 153 218 151 M222 151 Q232 153 244 148" fill="none" stroke="#8B1A2B" stroke-width="1.5" stroke-linecap="round" opacity="0.52"/>
+        <!-- Subtle double-hairline inner rim -->
+        <path d="M199 107 L241 107" fill="none" stroke="#6D1422" stroke-width="1.2" opacity="0.45"/>
+      </g>
+
+      <!-- 1. BELT OF TRUTH (Roman Cingulum with Buckle & Hanging Straps) -->
+      <g class="piece-group" id="piece-belt" data-piece="0" filter="url(#hand-ink)" style="transform: scaleX(0.84); transform-origin: 220px 176px;">
+        <!-- Hanging leather pteruges straps below belt -->
+        <path d="M196 184 L194 211 Q198 214 202 211 L203 184 Z" fill="#FCF2D6" stroke="#A8760A" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M208 185 L207 215 Q211 218 215 215 L216 185 Z" fill="#FCF2D6" stroke="#A8760A" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M224 185 L225 215 Q229 218 233 215 L232 185 Z" fill="#FCF2D6" stroke="#A8760A" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M237 184 L238 211 Q242 214 246 211 L244 184 Z" fill="#FCF2D6" stroke="#A8760A" stroke-width="1.8" stroke-linejoin="round"/>
+        <!-- Main belt band wrapping the waist -->
+        <path d="M187 169 Q220 175 253 169 L255 184 Q220 190 185 184 Z"
+              fill="#FCF2D6" stroke="#A8760A" stroke-width="2.8" stroke-linejoin="round"/>
+        <!-- Center brass clasp buckle -->
+        <rect x="210" y="168" width="20" height="19" rx="3.5" fill="#FFFFFF" stroke="#7D5604" stroke-width="2.6"/>
+        <line x1="215" y1="177.5" x2="225" y2="177.5" stroke="#A8760A" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- Subtle brass rivets -->
+        <circle cx="196" cy="177" r="2" fill="#A8760A"/>
+        <circle cx="244" cy="177" r="2" fill="#A8760A"/>
+      </g>
+
+      <!-- 4. SHIELD OF FAITH (Curved Roman Scutum + Extinguished Flaming Darts) -->
+      <g class="piece-group" id="piece-shield" data-piece="3" filter="url(#hand-ink)" style="transform: translateX(-22px);">
+        <!-- Curved tower shield body -->
+        <path d="M135 124 Q159 117 182 125 L180 216 Q159 230 137 215 Z"
+              fill="#E2EEF6" stroke="#2A5B7C" stroke-width="2.9" stroke-linejoin="round"/>
+        <!-- Inner double hairline frame -->
+        <path d="M141 131 Q159 125 176 132 L174 210 Q159 221 143 209 Z"
+              fill="none" stroke="#2A5B7C" stroke-width="1.3" opacity="0.58"/>
+        <!-- Subtle cross-beams & central boss (umbo) -->
+        <path d="M159 126 L159 219 M138 170 L179 170" fill="none" stroke="#3B6F91" stroke-width="1.6" opacity="0.52"/>
+        <circle cx="159" cy="170" r="10.5" fill="#FFFFFF" stroke="#1E435C" stroke-width="2.4"/>
+        <circle cx="159" cy="170" r="4" fill="#2A5B7C" opacity="0.7"/>
+        <!-- Two sketched fiery darts extinguished on contact with the shield edge -->
+        <g class="dart-group" id="darts">
+          <!-- Upper dart -->
+          <path d="M108 139 L131 148" stroke="#8B1A2B" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M127 143 L133 149 L125 150" fill="none" stroke="#8B1A2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Tiny extinguished spark puffs -->
+          <path d="M135 142 Q138 138 140 141 M133 154 Q137 156 139 153" fill="none" stroke="#C48F10" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- Lower dart -->
+          <path d="M110 190 L132 184" stroke="#8B1A2B" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M126 182 L134 183 L128 189" fill="none" stroke="#8B1A2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M136 178 Q139 175 141 178" fill="none" stroke="#C48F10" stroke-width="1.8" stroke-linecap="round"/>
+        </g>
+      </g>
+
+      <!-- 5. HELMET OF SALVATION (Roman Galea with Cheek Guards & Crest) -->
+      <g class="piece-group" id="piece-helmet" data-piece="4" filter="url(#hand-ink)" style="transform: translateY(-18px);">
+        <!-- Graceful top crest plume -->
+        <path d="M214 34 Q220 22 227 34 Q224 41 220 42 Q216 41 214 34 Z"
+              fill="#E1F1E9" stroke="#1F684A" stroke-width="2.2" stroke-linejoin="round"/>
+        <!-- Main rounded helmet dome -->
+        <path d="M195 66 C195 45 206 36 220 36 C234 36 245 45 245 66 L247 71 Q220 65 193 71 Z"
+              fill="#E1F1E9" stroke="#1F684A" stroke-width="2.8" stroke-linejoin="round"/>
+        <!-- Brow ridge & protective cheek guards -->
+        <path d="M196 63 Q220 58 244 63" fill="none" stroke="#164E37" stroke-width="2" stroke-linecap="round"/>
+        <path d="M196 69 L204 71 L206 87 L198 83 Z" fill="#E1F1E9" stroke="#1F684A" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M244 69 L236 71 L234 87 L242 83 Z" fill="#E1F1E9" stroke="#1F684A" stroke-width="2.2" stroke-linejoin="round"/>
+        <!-- Subtle ridge highlight -->
+        <path d="M220 38 L220 60" fill="none" stroke="#1F684A" stroke-width="1.5" opacity="0.5"/>
+      </g>
+
+      <!-- 6. SWORD OF THE SPIRIT (Roman Gladius gripped in right hand) -->
+      <g class="piece-group" id="piece-sword" data-piece="5" filter="url(#hand-ink)" style="transform: translate(18px, -12px);">
+        <!-- Subtle truth light rays tucked cleanly around the blade tip -->
+        <path d="M298 86 L305 79 M306 97 L314 95 M286 81 L285 73" stroke="#C48F10" stroke-width="1.7" stroke-linecap="round" opacity="0.68"/>
+        <!-- Tapered double-edged gladius blade angled crisply upward-right from the hand -->
+        <g transform="rotate(15 272 187)">
+          <path d="M272 86 L280 104 L278 175 L266 175 L264 104 Z"
+                fill="url(#blade-wash)" stroke="#5F4684" stroke-width="2.6" stroke-linejoin="round"/>
+          <!-- Central fuller groove -->
+          <line x1="272" y1="97" x2="272" y2="171" stroke="#5F4684" stroke-width="1.4" opacity="0.55"/>
+          <!-- Crossguard -->
+          <path d="M256 175 Q272 179 288 175 L288 182 Q272 185 256 182 Z"
+                fill="#FCF2D6" stroke="#5F4684" stroke-width="2.4" stroke-linejoin="round"/>
+          <!-- Grip & pommel -->
+          <rect x="268.5" y="183" width="7" height="17" rx="2" fill="#EDE7F6" stroke="#473366" stroke-width="2.2"/>
+          <circle cx="272" cy="204" r="5" fill="#FCF2D6" stroke="#473366" stroke-width="2.2"/>
+          <!-- Believer's hand curled around the grip -->
+          <rect x="265.5" y="184" width="13" height="10" rx="4.5" fill="#F8F5EE" stroke="#9C9282" stroke-width="2"/>
+        </g>
+      </g>
+
+      <!-- =========================================================
+           NON-OVERLAPPING MARGIN CALLOUTS (3 Left Column, 3 Right Column)
+           Zero collisions with shield, sword, or shoes!
+           ========================================================= -->
+
+      <!-- LEFT COLUMN: Helmet (top), Shield (mid), Belt (lower-mid) -->
+      <g class="callout-group" id="callout-helmet" data-piece="4">
+        <path d="M126 56 L178 56 L192 56" fill="none" stroke="#1F684A" stroke-width="1.3" stroke-dasharray="2.5 2.5" opacity="0.7"/>
+        <circle cx="192" cy="56" r="2.6" fill="#1F684A"/>
+        <text x="120" y="53" text-anchor="end" class="callout-title" fill="#164E37">Helmet</text>
+        <text x="120" y="66" text-anchor="end" class="callout-sub">of Salvation</text>
+      </g>
+
+      <g class="callout-group" id="callout-shield" data-piece="3">
+        <path d="M92 164 L126 164" fill="none" stroke="#2A5B7C" stroke-width="1.3" stroke-dasharray="2.5 2.5" opacity="0.7"/>
+        <circle cx="130" cy="164" r="2.6" fill="#2A5B7C"/>
+        <text x="86" y="161" text-anchor="end" class="callout-title" fill="#1E435C">Shield</text>
+        <text x="86" y="174" text-anchor="end" class="callout-sub">of Faith</text>
+      </g>
+
+      <g class="callout-group" id="callout-belt" data-piece="0">
+        <path d="M114 238 L184 238 L199 204" fill="none" stroke="#A8760A" stroke-width="1.3" stroke-dasharray="2.5 2.5" opacity="0.7"/>
+        <circle cx="199" cy="204" r="2.6" fill="#A8760A"/>
+        <text x="108" y="235" text-anchor="end" class="callout-title" fill="#7D5604">Belt</text>
+        <text x="108" y="248" text-anchor="end" class="callout-sub">of Truth</text>
+      </g>
+
+      <!-- RIGHT COLUMN: Breastplate (upper), Sword (mid), Shoes (bottom) -->
+      <g class="callout-group" id="callout-breastplate" data-piece="1">
+        <path d="M254 114 L272 60 L322 60" fill="none" stroke="#8B1A2B" stroke-width="1.3" stroke-dasharray="2.5 2.5" opacity="0.7"/>
+        <circle cx="254" cy="114" r="2.6" fill="#8B1A2B"/>
+        <text x="328" y="57" text-anchor="start" class="callout-title" fill="#6D1422">Breastplate</text>
+        <text x="328" y="70" text-anchor="start" class="callout-sub">of Righteousness</text>
+      </g>
+
+      <g class="callout-group" id="callout-sword" data-piece="5">
+        <path d="M298 158 L324 158" fill="none" stroke="#5F4684" stroke-width="1.3" stroke-dasharray="2.5 2.5" opacity="0.7"/>
+        <circle cx="294" cy="158" r="2.6" fill="#5F4684"/>
+        <text x="330" y="155" text-anchor="start" class="callout-title" fill="#473366">Sword</text>
+        <text x="330" y="168" text-anchor="start" class="callout-sub">of the Spirit</text>
+      </g>
+
+      <g class="callout-group" id="callout-shoes" data-piece="2">
+        <path d="M262 276 L322 276" fill="none" stroke="#96631A" stroke-width="1.3" stroke-dasharray="2.5 2.5" opacity="0.7"/>
+        <circle cx="258" cy="276" r="2.6" fill="#96631A"/>
+        <text x="328" y="273" text-anchor="start" class="callout-title" fill="#6F4810">Shoes</text>
+        <text x="328" y="286" text-anchor="start" class="callout-sub">of the Gospel</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="card-tray">
+    <div class="verse-card">
+      <div class="verse-card-bar" id="card-bar"></div>
+      <div class="verse-card-content">
+        <div class="verse-card-head">
+          <h2 class="verse-card-title" id="card-title">Put on the Armor of God</h2>
+          <span class="verse-card-ref" id="card-ref">Ephesians 6:11</span>
+        </div>
+        <p class="verse-card-text" id="card-text"></p>
+      </div>
     </div>
 
-    <div class="diagram-wrapper">
-        <div class="diagram-container" id="diagram"></div>
-    </div>
+    <div class="dot-tray" id="dot-tray" role="group" aria-label="Armor pieces"></div>
 
-    <div id="card-area"></div>
+    <div class="nav-bar">
+      <button type="button" class="nav-btn" id="btn-back">&#8592; Back</button>
+      <span class="step-counter" id="step-counter">Ready</span>
+      <button type="button" class="nav-btn primary" id="btn-next">Begin &#8594;</button>
+    </div>
+  </div>
 </div>
 
 <script>
-var steps = [
+(function () {
+  'use strict';
+
+  var STEPS = [
     {
-        id: "belt",
-        piece: "belt",
-        title: "The Belt of Truth",
-        color: "#7A5A3A",
-        ref: "Ephesians 6:14",
-        text: "The Bible and the gospel ground your life in what is true. <b>Truth holds everything in place.</b>"
+      id: 'belt',
+      title: 'The Belt of Truth',
+      color: '#A8760A',
+      dark: '#7D5604',
+      ref: 'Ephesians 6:14',
+      text: 'The Bible and the gospel ground your life in what is true. <b>Truth holds everything in place.</b>'
     },
     {
-        id: "breastplate",
-        piece: "breastplate",
-        title: "The Breastplate of Righteousness",
-        color: "#8A4E42",
-        ref: "Ephesians 6:14",
-        text: "This is not your goodness. It is Christ's righteousness guarding your heart. <b>When the enemy calls you a failure, be reminded of Jesus' victory.</b>"
+      id: 'breastplate',
+      title: 'The Breastplate of Righteousness',
+      color: '#8B1A2B',
+      dark: '#6D1422',
+      ref: 'Ephesians 6:14',
+      text: 'This is not your goodness. It is Christ\'s righteousness guarding your heart. <b>When the enemy calls you a failure, be reminded of Jesus\' victory.</b>'
     },
     {
-        id: "shoes",
-        piece: "shoes",
-        title: "The Shoes of the Gospel of Peace",
-        color: "#A47A3C",
-        ref: "Ephesians 6:15",
-        text: "Because you have peace with God, you can stand steady when the ground shifts. <b>Peace is the presence of God that moves you on mission.</b>"
+      id: 'shoes',
+      title: 'The Shoes of the Gospel of Peace',
+      color: '#96631A',
+      dark: '#6F4810',
+      ref: 'Ephesians 6:15',
+      text: 'Because you have peace with God, you can stand steady when the ground shifts. <b>Peace is the presence of God that moves you on mission.</b>'
     },
     {
-        id: "shield",
-        piece: "shield",
-        title: "The Shield of Faith",
-        color: "#55697B",
-        ref: "Ephesians 6:16",
-        text: "The enemy fires doubt, fear, shame, and temptation. <b>Hold up the shield of faith in God's promises to hold back the enemy's fire.</b>"
+      id: 'shield',
+      title: 'The Shield of Faith',
+      color: '#2A5B7C',
+      dark: '#1E435C',
+      ref: 'Ephesians 6:16',
+      text: 'The enemy fires doubt, fear, shame, and temptation. <b>Hold up the shield of faith in God\'s promises to hold back the enemy\'s fire.</b>'
     },
     {
-        id: "helmet",
-        piece: "helmet",
-        title: "The Helmet of Salvation",
-        color: "#596B56",
-        ref: "Ephesians 6:17",
-        text: "The battle for your day is shaped by what you believe about Christ. <b>Remember, nothing can separate you from His love. He protects you.</b>"
+      id: 'helmet',
+      title: 'The Helmet of Salvation',
+      color: '#1F684A',
+      dark: '#164E37',
+      ref: 'Ephesians 6:17',
+      text: 'The battle for your day is shaped by what you believe about Christ. <b>Remember, nothing can separate you from His love. He protects you.</b>'
     },
     {
-        id: "sword",
-        piece: "sword",
-        title: "The Sword of the Spirit",
-        color: "#47505A",
-        ref: "Ephesians 6:17",
-        text: "This is the offensive weapon. Jesus answered temptation with, \"It is written.\" <b>When you fight lies with truth, those lies become powerless.</b>"
+      id: 'sword',
+      title: 'The Sword of the Spirit',
+      color: '#5F4684',
+      dark: '#473366',
+      ref: 'Ephesians 6:17',
+      text: 'This is the offensive weapon. Jesus answered temptation with, "It is written." <b>When you fight lies with truth, those lies become powerless.</b>'
     }
-];
+  ];
 
-var NS = 'http://www.w3.org/2000/svg';
-var W = 350;
-var H = 370;
-var CHARCOAL = "#2C2416";
-var FAINT = "#E3DED4";
-var GUIDE = "#CFC8BA";
-var step = -1;
+  var INTRO = {
+    title: 'Put on the Armor of God',
+    color: '#2C2416',
+    dark: '#2C2416',
+    ref: 'Ephesians 6:11',
+    text: '"Put on the whole armor of God, that you may be able to stand." God supplies every piece. Your job is to put it on.'
+  };
 
-var PIECES = {
-    belt:        { targetX: 175, targetY: 199, sideX: 304, sideY: 199, labelX: 18,  labelY: 259, labelHtml: '<span class="label-strong">Belt</span> of Truth' },
-    breastplate: { targetX: 175, targetY: 156, sideX: 304, sideY: 148, labelX: 233, labelY: 126, labelHtml: '<span class="label-strong">Breastplate</span><br>of Righteousness' },
-    shoes:       { targetX: 175, targetY: 298, sideX: 304, sideY: 298, labelX: 224, labelY: 298, labelHtml: '<span class="label-strong">Shoes</span> of<br>the Gospel' },
-    shield:      { targetX: 113, targetY: 184, sideX: 304, sideY: 184, labelX: 10,  labelY: 207, labelHtml: '<span class="label-strong">Shield</span> of Faith' },
-    helmet:      { targetX: 175, targetY: 97,  sideX: 304, sideY: 97,  labelX: 18,  labelY: 75, labelHtml: '<span class="label-strong">Helmet</span> of<br>Salvation' },
-    sword:       { targetX: 229, targetY: 186, sideX: 304, sideY: 186, labelX: 236, labelY: 222, labelHtml: '<span class="label-strong">Sword</span> of<br>the Spirit' }
-};
+  var COMPLETE = {
+    title: 'Stand Firm',
+    color: '#1F684A',
+    dark: '#164E37',
+    ref: 'Ephesians 6:13',
+    text: 'Jesus stands with you, before you, and has won. <b>Your call is simply to stand.</b>'
+  };
 
-function svgEl(tag, attrs) {
-    var el = document.createElementNS(NS, tag);
-    for (var k in attrs) el.setAttribute(k, attrs[k]);
-    return el;
-}
+  var step = -1; // -1 = intro, 0..5 = pieces, 6 = Stand Firm
 
-function animateMove(group, startX, startY, endX, endY, duration) {
-    var start = null;
-    duration = duration || 800;
-    function tick(timestamp) {
-        if (!start) start = timestamp;
-        var progress = Math.min((timestamp - start) / duration, 1);
-        var eased = 1 - Math.pow(1 - progress, 3);
-        var x = startX + (endX - startX) * eased;
-        var y = startY + (endY - startY) * eased;
-        group.setAttribute('transform', 'translate(' + x + ' ' + y + ')');
-        if (progress < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-}
+  var cardTitle = document.getElementById('card-title');
+  var cardRef = document.getElementById('card-ref');
+  var cardText = document.getElementById('card-text');
+  var btnBack = document.getElementById('btn-back');
+  var btnNext = document.getElementById('btn-next');
+  var stepCounter = document.getElementById('step-counter');
+  var dotTray = document.getElementById('dot-tray');
+  var standAura = document.getElementById('stand-aura');
+  var darts = document.getElementById('darts');
+  var svgDesc = document.getElementById('svg-desc');
 
-function sketchLine(parent, x1, y1, x2, y2, color, width, opacity) {
-    parent.appendChild(svgEl('line', {
-        x1: x1, y1: y1, x2: x2, y2: y2,
-        stroke: color, 'stroke-width': width, 'stroke-linecap': 'round',
-        opacity: opacity == null ? 1 : opacity
-    }));
-    parent.appendChild(svgEl('line', {
-        x1: x1 + 0.6, y1: y1 - 0.6, x2: x2 - 0.6, y2: y2 + 0.6,
-        stroke: color, 'stroke-width': Math.max(1, width - 1), 'stroke-linecap': 'round',
-        opacity: opacity == null ? 0.5 : opacity * 0.55
-    }));
-}
+  // Build accessible wordless step dots
+  var dotButtons = [];
+  STEPS.forEach(function (s, idx) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dot-btn';
+    b.style.setProperty('--dot-color', s.color);
+    b.setAttribute('aria-label', 'Step ' + (idx + 1) + ': ' + s.title);
+    b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = '<span class="dot-pip" aria-hidden="true"></span>';
+    b.addEventListener('click', function () {
+      step = idx;
+      render();
+    });
+    dotTray.appendChild(b);
+    dotButtons.push(b);
+  });
 
-function sketchPath(parent, d, color, width, opacity, fill) {
-    parent.appendChild(svgEl('path', {
-        d: d, fill: fill || 'none', stroke: color,
-        'stroke-width': width, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
-        opacity: opacity == null ? 1 : opacity
-    }));
-    parent.appendChild(svgEl('path', {
-        d: d, fill: 'none', stroke: color,
-        'stroke-width': Math.max(1, width - 1), 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
-        opacity: opacity == null ? 0.45 : opacity * 0.5
-    }));
-}
+  // Also allow tapping equipped pieces or callout labels directly
+  STEPS.forEach(function (s, idx) {
+    var pieceEl = document.getElementById('piece-' + s.id);
+    var calloutEl = document.getElementById('callout-' + s.id);
+    [pieceEl, calloutEl].forEach(function (el) {
+      if (!el) return;
+      el.addEventListener('click', function () {
+        if (step >= idx || step === STEPS.length) {
+          step = idx;
+          render();
+        }
+      });
+    });
+  });
 
-function drawFigure(svg) {
-    var g = svgEl('g', {});
-    sketchPath(g, 'M175 72 C162 72 154 81 154 93 C154 106 163 115 175 115 C187 115 196 106 196 93 C196 81 188 72 175 72 Z', GUIDE, 3, 0.78);
-    sketchLine(g, 169, 114, 169, 123, GUIDE, 2.5, 0.6);
-    sketchLine(g, 181, 114, 181, 123, GUIDE, 2.5, 0.6);
-    sketchPath(g, 'M154 132 C160 123 168 119 175 119 C182 119 190 123 196 132 L201 198 C194 208 156 208 149 198 Z', GUIDE, 3, 0.72, 'rgba(207,200,186,0.10)');
-    sketchLine(g, 149, 140, 129, 184, GUIDE, 3, 0.65);
-    sketchLine(g, 129, 184, 122, 230, GUIDE, 3, 0.6);
-    sketchLine(g, 201, 140, 220, 184, GUIDE, 3, 0.65);
-    sketchLine(g, 220, 184, 228, 232, GUIDE, 3, 0.6);
-    sketchLine(g, 166, 209, 152, 264, GUIDE, 3, 0.68);
-    sketchLine(g, 152, 264, 145, 308, GUIDE, 3, 0.62);
-    sketchLine(g, 184, 209, 198, 264, GUIDE, 3, 0.68);
-    sketchLine(g, 198, 264, 205, 308, GUIDE, 3, 0.62);
-    sketchLine(g, 138, 311, 158, 311, GUIDE, 3, 0.58);
-    sketchLine(g, 192, 311, 212, 311, GUIDE, 3, 0.58);
-    return g;
-}
+  function render() {
+    var cur = step === -1 ? INTRO : (step >= STEPS.length ? COMPLETE : STEPS[step]);
+    document.documentElement.style.setProperty('--step-color', cur.color);
+    document.documentElement.style.setProperty('--step-dark', cur.dark);
 
-function makePiece(kind, color) {
-    var g = svgEl('g', {});
-    if (kind === 'helmet') {
-        sketchPath(g, 'M-23 10 C-23 -12 -11 -29 0 -29 C11 -29 23 -12 23 10 L15 10 C15 -8 8 -19 0 -19 C-8 -19 -15 -8 -15 10 Z', color, 4, 1, 'rgba(89,107,86,0.12)');
-        sketchLine(g, -14, 10, 14, 10, color, 2.5, 0.7);
-        sketchLine(g, -11, 10, -11, 18, color, 2.2, 0.6);
-        sketchLine(g, 11, 10, 11, 18, color, 2.2, 0.6);
-        sketchPath(g, 'M-14 -3 C-9 -9 -4 -12 0 -12 C4 -12 9 -9 14 -3', color, 2.2, 0.55);
-    } else if (kind === 'breastplate') {
-        sketchPath(g, 'M-20 -30 L20 -30 L31 -8 L25 30 L0 40 L-25 30 L-31 -8 Z', color, 4, 1, 'rgba(138,78,66,0.10)');
-        sketchLine(g, 0, -30, 0, 34, color, 2.5, 0.8);
-        sketchLine(g, -12, -20, -5, 22, color, 2, 0.55);
-        sketchLine(g, 12, -20, 5, 22, color, 2, 0.55);
-    } else if (kind === 'belt') {
-        sketchPath(g, 'M-38 -8 L38 -8 L38 8 L-38 8 Z', color, 4, 1, 'rgba(122,90,58,0.12)');
-        sketchPath(g, 'M6 -8 L21 -8 L21 8 L6 8 Z', color, 3, 1, 'rgba(248,246,241,0.9)');
-        sketchLine(g, -28, 0, -10, 0, color, 2, 0.45);
-    } else if (kind === 'shoes') {
-        sketchPath(g, 'M-34 -14 L-14 -14 L-6 -2 L-4 17 L-23 17 L-35 10 Z', color, 4, 1, 'rgba(164,122,60,0.10)');
-        sketchPath(g, 'M6 -14 L26 -14 L34 -2 L36 17 L17 17 L5 10 Z', color, 4, 1, 'rgba(164,122,60,0.10)');
-        sketchLine(g, -28, -14, -28, 9, color, 2.2, 0.72);
-        sketchLine(g, -20, -14, -20, 13, color, 2.2, 0.72);
-        sketchLine(g, 12, -14, 12, 9, color, 2.2, 0.72);
-        sketchLine(g, 20, -14, 20, 13, color, 2.2, 0.72);
-        sketchLine(g, -33, 8, -10, 8, color, 1.8, 0.45);
-        sketchLine(g, 7, 8, 30, 8, color, 1.8, 0.45);
-    } else if (kind === 'shield') {
-        sketchPath(g, 'M0 -44 C24 -38 32 -18 32 8 C32 36 13 54 0 62 C-13 54 -32 36 -32 8 C-32 -18 -24 -38 0 -44 Z', color, 4, 1, 'rgba(85,105,123,0.10)');
-        sketchLine(g, 0, -30, 0, 44, color, 2.5, 0.7);
-    } else if (kind === 'sword') {
-        sketchPath(g, 'M0 -60 L8 -8 L0 34 L-8 -8 Z', color, 3.5, 1, 'rgba(71,80,90,0.10)');
-        sketchLine(g, -18, 32, 18, 32, color, 3.5, 1);
-        sketchLine(g, 0, 32, 0, 56, color, 3.5, 1);
-    }
-    return g;
-}
+    cardTitle.textContent = cur.title;
+    cardRef.textContent = cur.ref;
+    cardText.innerHTML = cur.text;
 
-function addPiece(svg, kind, color, animateIn) {
-    var spec = PIECES[kind];
-    var piece = makePiece(kind, color);
-    svg.appendChild(piece);
-    if (animateIn) {
-        piece.setAttribute('transform', 'translate(' + spec.sideX + ' ' + spec.sideY + ')');
-        animateMove(piece, spec.sideX, spec.sideY, spec.targetX, spec.targetY, 820);
-    } else {
-        piece.setAttribute('transform', 'translate(' + spec.targetX + ' ' + spec.targetY + ')');
-    }
-}
+    var allDone = step >= STEPS.length;
+    standAura.classList.toggle('visible', allDone);
 
-function addLabel(parent, html, x, y, color, isPast) {
-    var el = document.createElement('div');
-    el.className = 'diagram-label visible' + (isPast ? ' past' : '');
-    el.style.top = y + 'px';
-    el.style.color = color;
-    el.style.left = x + 'px';
-    el.style.textAlign = 'left';
-    el.style.boxShadow = 'inset 3px 0 0 ' + color + ', 0 6px 16px rgba(44, 36, 22, 0.08)';
-    el.innerHTML = html;
-    parent.appendChild(el);
-}
+    STEPS.forEach(function (s, idx) {
+      var pieceEl = document.getElementById('piece-' + s.id);
+      var calloutEl = document.getElementById('callout-' + s.id);
+      var isEquipped = step >= idx;
+      var isCurrent = step === idx;
 
-function renderDiagram() {
-    var diagram = document.getElementById('diagram');
-    diagram.innerHTML = '';
+      if (pieceEl) {
+        pieceEl.classList.toggle('equipped', isEquipped);
+        pieceEl.classList.toggle('dimmed', isEquipped && !isCurrent && !allDone);
+        pieceEl.style.transform = isEquipped ? 'translate(0, 0) scale(1)' : '';
+      }
+      if (calloutEl) {
+        calloutEl.classList.toggle('visible', isEquipped);
+        calloutEl.classList.toggle('past', isEquipped && !isCurrent && !allDone);
+      }
 
-    var svg = svgEl('svg', {
-        width: W,
-        height: H,
-        viewBox: '0 0 ' + W + ' ' + H,
-        style: 'display:block;'
+      var dot = dotButtons[idx];
+      dot.classList.toggle('done', isEquipped);
+      dot.setAttribute('aria-pressed', String(isCurrent));
     });
 
-    // Ground line
-    sketchLine(svg, 42, 332, 308, 332, FAINT, 3, 0.65);
-    // Figure
-    svg.appendChild(drawFigure(svg));
-
-    // Draw all previously equipped pieces and the current one
-    for (var i = 0; i < steps.length; i++) {
-        if (i < step) {
-            addPiece(svg, steps[i].piece, steps[i].color, false);
-        } else if (i === step) {
-            addPiece(svg, steps[i].piece, steps[i].color, true);
-            break;
-        }
+    if (darts) {
+      darts.classList.toggle('active', step >= 3);
     }
 
-    // Fully armored state: draw all pieces
-    if (step >= steps.length) {
-        for (var j = 0; j < steps.length; j++) {
-            addPiece(svg, steps[j].piece, steps[j].color, false);
-        }
-    }
-
-    diagram.appendChild(svg);
-
-    // Add persistent labels for all equipped pieces
-    var labelLimit = step >= steps.length ? steps.length : step + 1;
-    for (var k = 0; k < labelLimit; k++) {
-        if (k < 0) continue;
-        var s = steps[k];
-        var spec = PIECES[s.piece];
-        var isPast = k < step && step < steps.length;
-        addLabel(diagram, spec.labelHtml, spec.labelX, spec.labelY, s.color, isPast);
-    }
-
-    // Intro overlay: retired. The figure is already drawn, so it shows at once.
-    if (false) {
-        var overlay = document.createElement('div');
-        overlay.className = 'intro-overlay';
-        overlay.innerHTML = '<div>' +
-            '<p class="intro-verse">"Put on the whole armor of God,<br>that you may be able to stand."</p>' +
-            '<p class="intro-ref">Ephesians 6:11</p>' +
-            '</div>';
-        diagram.appendChild(overlay);
-    }
-}
-
-function renderCard() {
-    var cardArea = document.getElementById('card-area');
-    cardArea.innerHTML = '';
-
-    var wrapper = document.createElement('div');
-    wrapper.className = 'verse-card-wrapper';
-
-    var card = document.createElement('div');
-    card.className = 'verse-card';
-
-    var bar = document.createElement('div');
-    bar.className = 'verse-card-bar';
-
-    var content = document.createElement('div');
-    content.className = 'verse-card-content';
+    btnBack.disabled = step === -1;
+    btnBack.style.visibility = step === -1 ? 'hidden' : 'visible';
 
     if (step === -1) {
-        bar.style.background = CHARCOAL;
-        content.style.setProperty('--accent-color', CHARCOAL);
-
-        var introTitle = document.createElement('h2');
-        introTitle.className = 'verse-card-title';
-        introTitle.style.color = CHARCOAL;
-        introTitle.textContent = 'Put on the Armor of God';
-        content.appendChild(introTitle);
-
-        var introText = document.createElement('p');
-        introText.className = 'verse-card-text';
-        introText.innerHTML = '"Put on the whole armor of God, that you may be able to stand." (Ephesians 6:11) God supplies the armor. Your job is to put it on.';
-        content.appendChild(introText);
-
-    } else if (step >= steps.length) {
-        var doneColor = '#1A5C38';
-        bar.style.background = doneColor;
-        content.style.setProperty('--accent-color', doneColor);
-
-        var doneTitle = document.createElement('h2');
-        doneTitle.className = 'verse-card-title';
-        doneTitle.style.color = doneColor;
-        doneTitle.textContent = 'Stand Firm';
-        content.appendChild(doneTitle);
-
-        var doneText = document.createElement('p');
-        doneText.className = 'verse-card-text';
-        doneText.innerHTML = 'Jesus stands with you, before you, and has won. <b>Your call is simply to stand.</b>';
-        content.appendChild(doneText);
-
-        var doneRef = document.createElement('p');
-        doneRef.className = 'verse-card-ref';
-        doneRef.textContent = 'Ephesians 6:13';
-        content.appendChild(doneRef);
-
+      stepCounter.textContent = 'Ready';
+      btnNext.textContent = 'Begin \u2192';
+      svgDesc.textContent = 'A sketched believer stands ready to put on the six pieces of the armor of God.';
+    } else if (allDone) {
+      stepCounter.textContent = 'All 6 pieces on';
+      btnNext.textContent = '\u21BB Start Over';
+      svgDesc.textContent = 'All six pieces of the armor of God are in place: belt of truth, breastplate of righteousness, shoes of the gospel, shield of faith, helmet of salvation, and sword of the Spirit.';
     } else {
-        var cur = steps[step];
-        bar.style.background = cur.color;
-        content.style.setProperty('--accent-color', cur.color);
-
-        var title = document.createElement('h2');
-        title.className = 'verse-card-title';
-        title.innerHTML = cur.title;
-        content.appendChild(title);
-
-        var text = document.createElement('p');
-        text.className = 'verse-card-text';
-        text.innerHTML = cur.text;
-        content.appendChild(text);
-
-        var ref = document.createElement('p');
-        ref.className = 'verse-card-ref';
-        ref.textContent = cur.ref;
-        content.appendChild(ref);
+      stepCounter.textContent = 'Piece ' + (step + 1) + ' of ' + STEPS.length;
+      btnNext.textContent = 'Next \u2192';
+      svgDesc.textContent = cur.title + ' equipped. ' + cur.ref + '.';
     }
+  }
 
-    card.appendChild(bar);
-    card.appendChild(content);
-    wrapper.appendChild(card);
+  btnBack.addEventListener('click', function () {
+    if (step > -1) {
+      step -= 1;
+      render();
+    }
+  });
 
-    var navColor = step === -1 ? CHARCOAL : (step >= steps.length ? '#1A5C38' : steps[step].color);
-    wrapper.appendChild(buildNav(navColor));
-    cardArea.appendChild(wrapper);
-}
-
-function buildNav(color) {
-    var nav = document.createElement('div');
-    nav.className = 'nav-bar';
-
-    var backBtn = document.createElement('button');
-    backBtn.className = 'nav-btn';
-    backBtn.textContent = '\u2190 Back';
-    if (step === -1) {
-        backBtn.style.visibility = 'hidden';
+  btnNext.addEventListener('click', function () {
+    if (step >= STEPS.length) {
+      step = -1;
     } else {
-        backBtn.addEventListener('click', function() {
-            step -= 1;
-            render();
-        });
+      step += 1;
     }
-    nav.appendChild(backBtn);
+    render();
+  });
 
-    var dots = document.createElement('div');
-    dots.className = 'dot-nav';
-    for (var i = 0; i < steps.length; i++) {
-        (function(idx) {
-            var dot = document.createElement('div');
-            dot.className = 'dot';
-            dot.style.width = step === idx ? '20px' : '8px';
-            dot.style.background = idx <= step ? steps[idx].color : '#D4CFC4';
-            if (idx <= step && step < steps.length) {
-                dot.style.cursor = 'pointer';
-                dot.addEventListener('click', function() {
-                    step = idx;
-                    render();
-                });
-            }
-            dots.appendChild(dot);
-        })(i);
-    }
-    nav.appendChild(dots);
-
-    var nextBtn = document.createElement('button');
-    nextBtn.className = 'nav-btn primary';
-    nextBtn.style.background = color;
-    nextBtn.style.boxShadow = '0 2px 8px ' + color + '33';
-
-    if (step >= steps.length) {
-        nextBtn.textContent = '\u21BB Start Over';
-        nextBtn.addEventListener('click', function() {
-            step = -1;
-            render();
-        });
-    } else {
-        nextBtn.textContent = step === -1 ? 'Begin \u2192' : 'Next \u2192';
-        nextBtn.addEventListener('click', function() {
-            step += 1;
-            render();
-        });
-    }
-    nav.appendChild(nextBtn);
-
-    return nav;
-}
-
-function render() {
-    renderDiagram();
-    renderCard();
-}
-
-render();
-
-// Size every card to the tallest step so the buttons never move (A-standard pattern).
-function gtFitCards(items) {
-    var area = document.getElementById('card-area');
-    if (!area || !area.clientWidth) return;
-    var m = document.createElement('div'), max = 0;
-    m.id = 'measure'; m.style.width = area.clientWidth + 'px';
+  function fitCardHeight() {
+    var tray = document.querySelector('.card-tray');
+    if (!tray || !tray.clientWidth) return;
+    var items = [INTRO, COMPLETE].concat(STEPS);
+    var m = document.createElement('div');
+    m.id = 'measure';
+    m.style.width = (tray.clientWidth - 24) + 'px';
     document.documentElement.style.setProperty('--card-h', '0px');
     items.forEach(function (it) {
-        m.insertAdjacentHTML('beforeend', '<div class="verse-card-wrapper"><div class="verse-card"><div class="verse-card-content">' +
-            (it.title ? '<h2 class="verse-card-title">' + it.title + '</h2>' : '') +
-            (it.text ? '<p class="verse-card-text">' + it.text + '</p>' : '') +
-            (it.ref ? '<p class="verse-card-ref">' + it.ref + '</p>' : '') + '</div></div></div>');
+      m.insertAdjacentHTML('beforeend',
+        '<div class="verse-card"><div class="verse-card-content">' +
+        '<div class="verse-card-head"><h2 class="verse-card-title">' + it.title + '</h2><span class="verse-card-ref">' + it.ref + '</span></div>' +
+        '<p class="verse-card-text">' + it.text + '</p></div></div>'
+      );
     });
     document.body.appendChild(m);
-    m.querySelectorAll('.verse-card-content').forEach(function (c) { max = Math.max(max, c.offsetHeight); });
-    document.body.removeChild(m);
-    document.documentElement.style.setProperty('--card-h', Math.max(max, 112) + 'px');
-}
-// Refit only when the width changes. The page briefly resizes this frame's height to measure it,
-// and refitting on that would start a measure-resize loop that jolts the page while scrolling.
-function gtWatchWidth(fn) {
-    var rt = null, lastWidth = window.innerWidth;
-    window.addEventListener('resize', function () {
-        if (window.innerWidth === lastWidth) return;
-        lastWidth = window.innerWidth;
-        clearTimeout(rt); rt = setTimeout(fn, 150);
+    var max = 0;
+    m.querySelectorAll('.verse-card-content').forEach(function (c) {
+      max = Math.max(max, c.offsetHeight);
     });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fn);
-}
-function gtFit() { gtFitCards([{ title: 'Put on the Armor of God', text: 'God does not send you into battle empty-handed. This armor is not something you manufacture. It is something God supplies. Your job is to put it on.' }, { title: 'Stand Firm', text: 'Jesus stands with you, before you, and has won. <b>Your call is simply to stand.</b>', ref: 'Ephesians 6:13' }].concat(steps.map(function (s) { return { title: s.title, text: s.text, ref: s.ref }; }))); }
-gtFit(); gtWatchWidth(gtFit);
-</script>
+    document.body.removeChild(m);
+    document.documentElement.style.setProperty('--card-h', Math.max(max, 96) + 'px');
+  }
 
+  var lastWidth = window.innerWidth;
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth === lastWidth) return;
+    lastWidth = window.innerWidth;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(fitCardHeight, 140);
+  });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(fitCardHeight);
+  }
+
+  render();
+  fitCardHeight();
+})();
+</script>
 </body>
 </html>
