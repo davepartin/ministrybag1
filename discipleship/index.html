@@ -1872,6 +1872,48 @@
             opacity: 1 !important;
         }
 
+        /* Active scroll-driven 3-Circles logo (zero chrome, transparent outer edges) */
+        .three-circles-growth {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1216 / 454;
+            margin: 0 auto;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .three-circles-growth .three-circles-layer {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            border-radius: 0;
+            pointer-events: none;
+            will-change: opacity, transform, clip-path;
+        }
+
+        .three-circles-growth .three-circles-layer:not([data-tc-layer="base"]):not([data-tc-layer="c1-seed"]):not([data-tc-layer="c2-ground"]):not([data-tc-layer="c3-fg"]) {
+            opacity: 0;
+        }
+
+        .three-circles-growth.parable-dissolve-static .three-circles-layer {
+            opacity: 0 !important;
+        }
+
+        .three-circles-growth.parable-dissolve-static .three-circles-layer-final {
+            opacity: 1 !important;
+        }
+
+        @media print {
+            .three-circles-growth .three-circles-layer {
+                opacity: 0 !important;
+            }
+            .three-circles-growth .three-circles-layer-final {
+                opacity: 1 !important;
+            }
+        }
+
         .block-image.block-image-touch-next + .block-parable {
             margin-top: 0;
             border-top-left-radius: 0;
@@ -4172,6 +4214,7 @@
     <script src="scripts/widget-iframe.js"></script>
     <script src="scripts/lesson-image-assets.js"></script>
     <script src="scripts/lesson-images.js"></script>
+    <script src="scripts/three-circles-growth.js"></script>
     <script src="scripts/account-helpers.js"></script>
     <script src="scripts/answer-sync.js"></script>
     <script type="module" src="scripts/account.js"></script>
@@ -4942,7 +4985,11 @@
                                 const imgStyle = b.width ? `style="width: ${b.width}; max-width: 100%; height: auto;"` : '';
                                 const imageClasses = `block-image${b.touchNext ? ' block-image-touch-next' : ''}`;
                                 const imageAnchor = lessonJumpAnchorAttrs(b.anchor);
-                                if (Array.isArray(b.imageSequence) && b.imageSequence.length) {
+                                if (b.threeCirclesGrowth === true && window.GrowingTogetherThreeCirclesGrowth) {
+                                    html += `<div class="${imageClasses}${imageAnchor.cls}"${imageAnchor.attrs}>
+                                        ${window.GrowingTogetherThreeCirclesGrowth.markup(b.alt, BUILD_VERSION)}
+                                    </div>`;
+                                } else if (Array.isArray(b.imageSequence) && b.imageSequence.length) {
                                     const dissolveClasses = `block-image-dissolve${b.frame ? ' block-image-dissolve-framed' : ''}`;
                                     const sequenceStops = Array.isArray(b.imageSequenceStops) ? ` data-sequence-stops="${b.imageSequenceStops.join(',')}"` : '';
                                     html += `<div class="${imageClasses}${imageAnchor.cls}"${imageAnchor.attrs}>
@@ -5307,6 +5354,10 @@
 
             if (prefersReducedMotion || !canAnimateOnScroll) {
                 dissolveEls.forEach((el) => {
+                    if (el.hasAttribute('data-three-circles-growth') && window.GrowingTogetherThreeCirclesGrowth) {
+                        window.GrowingTogetherThreeCirclesGrowth.setFinal(el);
+                        return;
+                    }
                     el.classList.add('parable-dissolve-static');
                     const bwImg = el.querySelector('.parable-img-bw');
                     if (bwImg) bwImg.style.opacity = '0';
@@ -5330,6 +5381,10 @@
                 const fadeRange = Math.max(fadeStartY - fadeEndY, 1);
 
                 dissolveEls.forEach((el) => {
+                    if (el.hasAttribute('data-three-circles-growth') && window.GrowingTogetherThreeCirclesGrowth) {
+                        window.GrowingTogetherThreeCirclesGrowth.update(el, contentTop, visibleHeight);
+                        return;
+                    }
                     const sequenceFrames = Array.from(el.querySelectorAll('.parable-sequence-frame'));
                     if (sequenceFrames.length) {
                         const rect = el.getBoundingClientRect();
