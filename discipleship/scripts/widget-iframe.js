@@ -108,6 +108,25 @@
         return doc ? doc.body : null;
     }
 
+    function stabilizePhoneGestures(doc) {
+        if (!doc || !doc.head || doc.getElementById('gt-phone-gestures')) return;
+        var style = doc.createElement('style');
+        style.id = 'gt-phone-gestures';
+        style.textContent = '@media (pointer: coarse) {' +
+            'html, body { touch-action: pan-y; overflow-x: clip; overscroll-behavior-x: none; }' +
+            '}';
+        doc.head.appendChild(style);
+
+        // Safari also exposes pinch zoom through its own gesture events.
+        function preventPinch(event) {
+            if (doc.defaultView && doc.defaultView.matchMedia('(pointer: coarse)').matches) {
+                event.preventDefault();
+            }
+        }
+        doc.addEventListener('gesturestart', preventPinch, { capture: true, passive: false });
+        doc.addEventListener('gesturechange', preventPinch, { capture: true, passive: false });
+    }
+
     function numericHeight(value) {
         return typeof value === 'number' && isFinite(value) && value > 0 ? value : 0;
     }
@@ -266,6 +285,7 @@
             if (cleaned) return;
             refresh();
             if (attachObservers()) {
+                stabilizePhoneGestures(getIframeDocument(iframe));
                 applyDocumentTitle();
                 return;
             }
@@ -349,6 +369,7 @@
         getIframeBody: getIframeBody,
         measureContentHeight: measureContentHeight,
         applyHeight: applyHeight,
+        stabilizePhoneGestures: stabilizePhoneGestures,
         bindWidgetIframe: bindWidgetIframe,
         createHost: createHost
     };

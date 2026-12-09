@@ -112,12 +112,22 @@
                 return EMPTY_RESPONSE;
             }
             var labels = [];
+            var maybes = [];
             for (var i = 0; i < raw.length; i++) {
-                var item = field.items && field.items[raw[i]];
+                var savedIndex = raw[i];
+                if (!Number.isInteger(savedIndex)) continue;
+                var maybe = savedIndex < 0;
+                var index = maybe ? -savedIndex - 1 : savedIndex;
+                if (maybe && raw.indexOf(index) !== -1) continue;
+                var item = field.items && field.items[index];
                 if (item != null && item !== '') {
-                    var earlier = Array.isArray(field.retiredItemIndexes) && field.retiredItemIndexes.indexOf(raw[i]) !== -1;
-                    labels.push(String(item) + (earlier ? ' (earlier selection)' : ''));
+                    var earlier = Array.isArray(field.retiredItemIndexes) && field.retiredItemIndexes.indexOf(index) !== -1;
+                    var choices = maybe ? maybes : labels;
+                    choices.push(String(item) + (earlier ? ' (earlier selection)' : ''));
                 }
+            }
+            if (maybes.length) {
+                return (labels.length ? 'Yes\n' + labels.join(', ') + '\n\n' : '') + 'Maybe\n' + maybes.join(', ');
             }
             return labels.length ? labels.join(', ') : EMPTY_RESPONSE;
         }

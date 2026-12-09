@@ -362,6 +362,9 @@ assert('service export never mutates selection indexes', JSON.stringify(serviceR
 assert('service export excludes other lesson answers', !serviceExport.body.includes('SYN-excluded'));
 var emptyService = exporter.buildExport({ ...serviceOpts, responses: { [serviceKey]: [] } });
 assert('unselected earlier choices are not introduced to export', !emptyService.body.includes('(earlier selection)'));
+var mixedService = exporter.buildExport({ ...serviceOpts, liveValues: { [serviceKey]: [-1, 1, 14] } });
+assert('service export labels Yes and keeps earlier selections', mixedService.body.includes('Yes\nKids Ministry, Teaching / Bible Study (earlier selection)'));
+assert('service export labels Maybe and supports option index zero', mixedService.body.includes('Maybe\nWelcome Team'));
 var serviceField = exporter.collectLessonExportFields('101', serviceLesson).find(f => f.runtimeId === serviceKey);
 serviceField.retiredItemIndexes.push(0);
 assert('export descriptor does not mutate lesson retirement metadata', !serviceLesson.blocks.find(b => b.type === 'checklist').retiredItemIndexes.includes(0));
