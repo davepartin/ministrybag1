@@ -275,16 +275,19 @@
             flex: 1;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 5px;
         }
 
+        /* House step dots (widgets/widget.md): 7px pills, current 18px wide,
+           seen steps in their own color, steps ahead #D4CFC4. */
         .dot {
-            width: 8px;
-            height: 8px;
+            width: 7px;
+            height: 7px;
             padding: 0;
             border: 0;
             border-radius: 999px;
-            background: rgba(44, 36, 22, 0.20);
+            background: #D4CFC4;
+            cursor: default;
             transition: width 0.25s ease, background 0.25s ease;
         }
 
@@ -293,7 +296,11 @@
         }
 
         .dot.current {
-            width: 20px;
+            width: 18px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .dot { transition: none; }
         }
 
         @keyframes fadeSlide {
@@ -837,7 +844,8 @@
             dot.setAttribute('aria-label', 'Go to ' + s.name);
             if (idx <= step) {
                 dot.classList.add('available');
-                dot.style.background = idx === step ? s.color : hexToRgba(s.color, 0.42);
+                // Stage fills are pale pastels; the darker button color keeps a seen dot visible.
+                dot.style.background = s.button || s.color;
                 dot.addEventListener('click', function () {
                     setStep(idx);
                 });
