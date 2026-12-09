@@ -1,6 +1,6 @@
 # 201-02 Great Exchange widget: 8 steps with step numbers
 
-Claude · December 9, 2026 · claude/201-02-exchange-steps · REVIEW
+Claude · December 9, 2026 · claude/201-02-exchange-steps · DONE (Dave asked to merge; PR #491)
 
 ## Request
 
