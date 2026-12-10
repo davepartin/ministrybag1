@@ -19,8 +19,8 @@ var FRAMES = [
 ];
 var QUESTION_IDS = [
     '203-01-one',
-    '203-01-helped',
     '203-01-circle',
+    '203-01-next',
     '203-01-key',
     '203-01-step',
     '203-01-prayer'
