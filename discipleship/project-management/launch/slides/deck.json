@@ -1,0 +1,22 @@
+{
+  "v": 5,
+  "createdOnFiles": {"v": 1, "at": "2026-12-10T04:39:26Z"},
+  "lists": "css",
+  "format": {"v": 1, "shared": ["project/deck.css"]},
+  "title": "It Starts at One Table",
+  "cover": "cover",
+  "order": ["cover", "walked", "matt28", "command", "disciple", "mark3", "gap", "tim2", "generations", "math", "multiply", "taste", "spaces", "growth", "gt", "courses", "lesson", "yourone", "responses", "scan", "col2", "table"],
+  "sections": {
+    "s1": {"description": "Opening: who walked with you?", "start": "cover"},
+    "s2": {"description": "Jesus’ one command, and how He made disciples: with Him, then sent.", "start": "matt28"},
+    "s3": {"description": "The gap, four generations, and the math of multiplication.", "start": "gap"},
+    "s4": {"description": "You do not need to be an expert: taste, chew, digest; SPACES; God gives the growth.", "start": "taste"},
+    "s5": {"description": "Growing Together, a path you can walk.", "start": "gt"},
+    "s6": {"description": "Who is your one? The ask, the QR code and the close.", "start": "yourone"}
+  },
+  "faces": {
+    "manrope": {"family": "Manrope", "href": "https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap"},
+    "eb-garamond": {"family": "EB Garamond", "href": "https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&display=swap"}
+  },
+  "designSystems": []
+}
