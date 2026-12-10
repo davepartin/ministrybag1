@@ -63,7 +63,7 @@ This project is built on a central design principle drawn from Dave's teaching:
 
 - First pass: taste the truth. A learner goes through a lesson for the first time.
 - Second pass: chew the truth. A learner takes someone else through the same material.
-- Third pass: digest the truth. A learner teaches it two or three times until it becomes part of life.
+- Third pass: digest the truth. The person the learner walked with takes someone else through it. Once someone has been taken through a lesson, they are usually ready to take someone else through it, and the truth becomes part of life as it is passed on.
 
 Lessons should not only help someone receive truth. They should help someone eventually pass it on. Every piece of content should be designed with all three passes in mind.
 
