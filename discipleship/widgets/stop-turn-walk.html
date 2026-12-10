@@ -1,15 +1,22 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Repentance is 180 Degrees</title>
 <style>
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 :root {
   --ink: #2C2416;
-  --muted: #6E6559;
+  --muted: #6E6557;
   --tray: #F6F4EE;
   --border: #EBE5D9;
+  --bg: #F8F6F1;
   --rust: #9B3B2A;
   --rust-dark: #7A2B1D;
   --gold: #A8760A;
@@ -18,50 +25,46 @@
   --sage-dark: #164E37;
   --step-color: #2C2416;
   --step-dark: #2C2416;
-  --card-h: 144px;
-}
-
-*, *::before, *::after {
-  box-sizing: border-box;
+  --card-h: 120px;
 }
 
 body {
-  padding: 0;
-  margin: 0;
   font-family: Georgia, Cambria, serif;
-  background: #F8F6F1;
+  background: var(--bg);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 0;
 }
 
 .widget-outer {
   background: #FFFFFF;
-  border-radius: 0;
-  overflow: hidden;
-  box-shadow: none;
-  border: none;
-  max-width: 100%;
   width: 100%;
+  max-width: 100%;
   margin: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
   position: relative;
 }
 
 @media (min-width: 560px) {
   body {
     padding: 16px;
-    background: #F8F6F1;
+    background: var(--bg);
   }
   .widget-outer {
-    border-radius: 12px;
-    box-shadow: 0 6px 20px rgba(44, 36, 22, 0.08);
-    border: 1px solid var(--border);
     max-width: 460px;
     margin: 0 auto;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 6px 20px rgba(44, 36, 22, 0.08);
   }
 }
 
 .title-bar {
-  background: #2C2416;
+  background: var(--ink);
   padding: 8px 14px;
   display: flex;
   align-items: center;
@@ -74,7 +77,6 @@ body {
   color: #FAF8F3;
   letter-spacing: 0.2px;
   margin: 0;
-  text-align: left;
 }
 
 .course-tag {
@@ -83,16 +85,15 @@ body {
   text-transform: uppercase;
   color: #E5DEC9;
   white-space: nowrap;
-  flex-shrink: 0;
 }
 
 .stage {
   background: #FFFFFF;
-  padding: 6px 6px 2px;
+  padding: 6px 6px 4px;
   border-bottom: 1px solid var(--border);
 }
 
-svg#turn-svg {
+#turn-svg {
   display: block;
   width: 100%;
   height: auto;
@@ -110,92 +111,51 @@ svg#turn-svg {
   opacity: 1;
 }
 
-.dark-veil {
-  opacity: 0.88;
+#dark-zone {
+  opacity: 0.92;
 }
 
-.dark-veil.is-pushed-back {
-  opacity: 0.24;
+#dark-zone.is-receded {
+  opacity: 0.52;
 }
 
-.light-wash {
+#cross-rays {
+  opacity: 0.32;
+}
+
+#cross-rays.is-bright {
+  opacity: 1;
+}
+
+#walk-steps {
   opacity: 0;
 }
 
-.light-wash.is-on {
+#walk-steps.is-on {
   opacity: 1;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .widget-outer:not(.is-instant) .fade-part,
-  .widget-outer:not(.is-instant) .dark-veil,
-  .widget-outer:not(.is-instant) .light-wash {
-    transition: opacity 0.45s ease var(--fade-delay, 0ms);
-  }
-  .widget-outer .step-dot-fill {
-    transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
-  }
-  .widget-outer .nav-btn.primary,
-  .widget-outer .verse-card-bar,
-  .widget-outer .verse-card-title {
-    transition: background-color 0.24s ease, border-color 0.24s ease, color 0.24s ease;
+  .widget-outer:not(.is-instant) #dark-zone,
+  .widget-outer:not(.is-instant) #cross-rays,
+  .widget-outer:not(.is-instant) #walk-steps {
+    transition: opacity 0.45s ease;
   }
 }
 
-.step-strip {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px 5px;
+/* Card & Standard Stepped Nav Bar */
+.card-area {
   background: var(--tray);
-  border-bottom: 1px solid var(--border);
-}
-
-.step-dot {
-  appearance: none;
-  min-width: 28px;
-  min-height: 28px;
-  padding: 4px;
-  border: none;
-  background: transparent;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  border-radius: 50%;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.step-dot-fill {
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  border: 2.4px solid var(--dot-color, var(--ink));
-  background: #FFFFFF;
-  display: block;
-}
-
-.step-dot.passed .step-dot-fill {
-  background: color-mix(in srgb, var(--dot-color, var(--ink)) 22%, #FFFFFF);
-}
-
-.step-dot.active .step-dot-fill {
-  background: var(--dot-color, var(--ink));
-  transform: scale(1.14);
-}
-
-#card-area {
-  background: var(--tray);
-  padding: 7px 12px 10px;
+  padding: 10px 12px 12px;
 }
 
 .verse-card {
   background: #FFFFFF;
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--border);
-  box-shadow: 0 2px 10px rgba(44, 36, 22, 0.05);
+  box-shadow: 0 2px 12px rgba(44, 36, 22, 0.05);
 }
 
 .verse-card-bar {
@@ -204,34 +164,33 @@ svg#turn-svg {
 }
 
 .verse-card-content {
-  padding: 10px 13px;
-  min-height: var(--card-h, 144px);
+  padding: 10px 14px 11px;
+  min-height: var(--card-h, 118px);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  --accent-color: var(--step-dark);
 }
 
 .verse-card-title {
-  font: 700 15.5px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font: 700 15.5px/1.25 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--step-dark);
-  margin: 0 0 5px;
+  margin: 0 0 4px;
 }
 
 .verse-card-quote {
-  font: 400 13.5px/1.38 Georgia, Cambria, serif;
+  font: 400 13.5px/1.4 Georgia, Cambria, serif;
   color: #3D3426;
-  margin: 0 0 6px;
+  margin: 0 0 5px;
 }
 
 .verse-card-text {
-  font: 500 13px/1.38 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font: 600 13px/1.38 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--ink);
   margin: 0;
 }
 
 .verse-card-text.is-start {
-  font: 400 13.5px/1.44 Georgia, Cambria, serif;
+  font: 400 14px/1.44 Georgia, Cambria, serif;
   color: #3D3426;
 }
 
@@ -240,69 +199,110 @@ svg#turn-svg {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  margin-top: 7px;
+  margin-top: 10px;
+}
+
+.step-nav {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.step-count {
+  font: 600 12px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #6B6358;
+  white-space: nowrap;
+}
+
+.dot-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #D4CFC4;
+  cursor: default;
+  flex: none;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.dot.seen {
+  background: var(--dot-color, #1F684A);
+  cursor: pointer;
+}
+
+.dot.current {
+  width: 18px;
+  background: var(--dot-color, #1F684A);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    transition: none;
+  }
 }
 
 .nav-btn {
   appearance: none;
+  flex: none;
   min-height: 44px;
-  min-width: 96px;
-  padding: 10px 14px;
+  padding: 10px 12px;
   border-radius: 10px;
   border: 1.5px solid #D4CFC4;
   background: #FFFFFF;
-  color: var(--ink);
-  font: 700 13.5px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #4D4334;
+  font: 700 13px/1.1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   white-space: nowrap;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   -webkit-tap-highlight-color: transparent;
 }
 
 .nav-btn.primary {
+  min-width: 104px;
   background: var(--step-color);
   border-color: var(--step-color);
   color: #FFFFFF;
 }
 
-.nav-btn.single-begin {
-  margin-left: auto;
+.nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 
-.step-count {
-  font: 600 12px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: var(--muted);
-  text-align: center;
-  white-space: nowrap;
+@media (max-width: 359px) {
+  .nav-bar {
+    gap: 6px;
+  }
+  .nav-btn {
+    padding: 10px 9px;
+    font-size: 12.5px;
+  }
+  .nav-btn.primary {
+    min-width: 96px;
+    padding: 10px 9px;
+  }
+}
+
+button:focus:not(:focus-visible) {
+  outline: none;
 }
 
 button:focus-visible {
   outline: 3px solid #E0A526;
   outline-offset: 2px;
-}
-
-@media (max-width: 395px) {
-  #card-area {
-    padding: 6px 10px 8px;
-  }
-  .verse-card-content {
-    padding: 9px 11px;
-  }
-  .verse-card-title {
-    font-size: 15px;
-  }
-  .verse-card-quote {
-    font-size: 13px;
-  }
-  .verse-card-text {
-    font-size: 12.5px;
-  }
-  .verse-card-text.is-start {
-    font-size: 13px;
-  }
-  .nav-btn {
-    min-width: 88px;
-    padding: 10px 12px;
-  }
 }
 
 #measure {
@@ -322,178 +322,191 @@ button:focus-visible {
   white-space: nowrap;
 }
 </style>
-
-<style>
-/* Series button shade: deeper shades so text passes WCAG AA contrast (4.5 to 1). Browsers without color-mix keep the colors above. */
-.nav-btn.primary { background: color-mix(in srgb, var(--step-color) 80%, #000); border-color: color-mix(in srgb, var(--step-color) 80%, #000); }
-</style>
 </head>
 <body>
 <main class="widget-outer" id="widget" role="region" aria-label="Repentance is 180 Degrees interactive visual">
-  <div class="title-bar">
+  <header class="title-bar">
     <h1>Repentance is 180 Degrees</h1>
     <span class="course-tag">101-07</span>
-  </div>
+  </header>
 
-  <div class="stage">
-    <svg id="turn-svg" viewBox="0 0 380 218" width="100%" role="img" aria-label="Repentance is 180 Degrees" aria-describedby="stw-desc">
+  <section class="stage">
+    <svg id="turn-svg" viewBox="0 0 380 222" width="100%" role="img" aria-label="Repentance is 180 Degrees" aria-describedby="stw-desc">
       <defs>
-        <!-- Black-and-white gradient sky: deep charcoal darkness left -> crisp white light right -->
-        <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#18181A"/>
-          <stop offset="30%" stop-color="#48484A"/>
-          <stop offset="58%" stop-color="#C6C6C8"/>
-          <stop offset="82%" stop-color="#F5F5F5"/>
-          <stop offset="100%" stop-color="#FFFFFF"/>
+        <filter id="marker-ink" x="-4%" y="-4%" width="108%" height="108%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="2" seed="14" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.05" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <!-- Soft whiteboard charcoal shadow wash on the left -->
+        <linearGradient id="darkWash" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#3B352D" stop-opacity="0.34"/>
+          <stop offset="52%" stop-color="#5C5447" stop-opacity="0.16"/>
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
         </linearGradient>
-
-        <!-- Slight distant hill: dark charcoal left -> light silver right -->
-        <linearGradient id="backHillGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#28282B"/>
-          <stop offset="45%" stop-color="#747477"/>
-          <stop offset="80%" stop-color="#DCDCDC"/>
-          <stop offset="100%" stop-color="#F2F2F2"/>
-        </linearGradient>
-
-        <!-- Foreground gentle hills: dark grey left -> bright white right -->
-        <linearGradient id="meadowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#323235"/>
-          <stop offset="36%" stop-color="#848487"/>
-          <stop offset="68%" stop-color="#E0E0E0"/>
-          <stop offset="100%" stop-color="#FBFBFB"/>
-        </linearGradient>
-
-        <!-- One single winding path in pure black-and-white tones -->
-        <linearGradient id="singlePathGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#4C4C4F"/>
-          <stop offset="34%" stop-color="#9A9A9D"/>
-          <stop offset="68%" stop-color="#E0E0E2"/>
-          <stop offset="100%" stop-color="#F8F8F8"/>
-        </linearGradient>
-
-        <!-- Clean white halo behind the right-side cross -->
-        <radialGradient id="lightGlowGrad" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
-          <stop offset="55%" stop-color="#F5F5F5" stop-opacity="0.35"/>
+        <!-- Warm golden dawn glow behind the right-side cross -->
+        <radialGradient id="crossSunGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FCF0C4" stop-opacity="0.95"/>
+          <stop offset="55%" stop-color="#F6DF98" stop-opacity="0.36"/>
           <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
         </radialGradient>
-
-        <!-- Step 3 brightening wash flowing back from the light side across the hills -->
-        <linearGradient id="lightFloodGrad" x1="100%" y1="0%" x2="12%" y2="15%">
-          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.54"/>
-          <stop offset="60%" stop-color="#F5F5F5" stop-opacity="0.28"/>
-          <stop offset="100%" stop-color="#F5F5F5" stop-opacity="0"/>
-        </linearGradient>
-
-        <!-- Left darkness veil (eases slightly on Walk) -->
-        <linearGradient id="darkMaskGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#121214" stop-opacity="0.5"/>
-          <stop offset="60%" stop-color="#202022" stop-opacity="0.18"/>
-          <stop offset="100%" stop-color="#202022" stop-opacity="0"/>
-        </linearGradient>
-
+        <!-- Subtle hand-sketched whiteboard hatching pattern for the Darkness side -->
+        <pattern id="darkHatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
+          <line x1="0" y1="0" x2="0" y2="12" stroke="#4D453B" stroke-width="1.2" opacity="0.22"/>
+        </pattern>
         <clipPath id="stageClip">
-          <rect x="6" y="4" width="368" height="210" rx="10"/>
+          <rect x="6" y="4" width="368" height="212" rx="10"/>
         </clipPath>
       </defs>
 
       <g clip-path="url(#stageClip)">
-        <!-- Simple Darkness-to-Light backdrop -->
-        <rect x="6" y="4" width="368" height="210" fill="url(#skyGrad)"/>
+        <!-- Crisp white whiteboard backdrop -->
+        <rect x="6" y="4" width="368" height="212" fill="#FFFFFF"/>
 
-        <!-- Slight distant hills (no stars, no sun, no trees, no grass) -->
-        <path d="M 6 126 Q 74 108 142 124 Q 214 140 284 114 Q 336 96 374 108 L 374 166 L 6 166 Z" fill="url(#backHillGrad)"/>
-
-        <!-- Clean white light glow on right side (no sun orb) -->
-        <circle cx="328" cy="96" r="88" fill="url(#lightGlowGrad)"/>
-
-        <!-- Slight foreground hills -->
-        <path d="M 6 144 Q 98 130 188 142 Q 274 152 374 122 L 374 214 L 6 214 Z" fill="url(#meadowGrad)"/>
-
-        <!-- Step 3 soft light wash pushing darkness back -->
-        <rect id="light-wash" class="light-wash" x="6" y="4" width="368" height="210" fill="url(#lightFloodGrad)"/>
-
-        <!-- Clean Black-and-White Cross on the right hill -->
-        <g id="hill-cross" transform="translate(328, 126)">
-          <rect x="-3" y="-44" width="6" height="46" rx="1.6" fill="#2A2A2D" stroke="#141416" stroke-width="1.2"/>
-          <rect x="-15" y="-31" width="30" height="5.5" rx="1.6" fill="#2A2A2D" stroke="#141416" stroke-width="1.2"/>
+        <!-- LEFT: Whiteboard-sketched DARKNESS zone (soft wash + diagonal marker hatching + dark hill cloud) -->
+        <g id="dark-zone">
+          <path d="M 6 4 L 164 4 Q 134 106 154 216 L 6 216 Z" fill="url(#darkWash)"/>
+          <path d="M 6 4 L 118 4 Q 90 106 112 216 L 6 216 Z" fill="url(#darkHatch)"/>
+          <!-- Simple hand-sketched shadow cloud on top-left -->
+          <g filter="url(#marker-ink)">
+            <path d="M 24 44 C 16 44 14 35 21 32 C 21 22 35 18 44 24 C 51 17 67 20 69 30 C 78 31 79 44 70 44 Z"
+                  fill="#7A7266" fill-opacity="0.16" stroke="#6E6457" stroke-width="1.7" stroke-linejoin="round" opacity="0.72"/>
+          </g>
         </g>
 
-        <!-- Left darkness veil -->
-        <rect id="dark-veil" class="dark-veil" x="6" y="4" width="210" height="210" fill="url(#darkMaskGrad)"/>
-
-        <!-- ONE CONTINUOUS WINDING PATH (no dotted lines, no road dots) -->
-        <g id="single-path">
-          <path d="M 6 170 C 66 159 124 148 188 140 C 254 132 314 127 374 125 L 374 139 C 314 143 254 152 192 164 C 128 176 70 190 6 204 Z"
-                fill="url(#singlePathGrad)"/>
-          <path d="M 6 170 C 66 159 124 148 188 140 C 254 132 314 127 374 125"
-                fill="none" stroke="#48484A" stroke-width="1.5" stroke-linecap="round" opacity="0.72"/>
-          <path d="M 6 204 C 70 190 128 176 192 164 C 254 152 314 143 374 139"
-                fill="none" stroke="#48484A" stroke-width="1.7" stroke-linecap="round" opacity="0.78"/>
+        <!-- RIGHT: Warm golden sunrise glow & whiteboard rays behind the Cross -->
+        <g id="cross-rays">
+          <circle cx="326" cy="96" r="78" fill="url(#crossSunGlow)"/>
+          <g filter="url(#marker-ink)" stroke="#D99B1C" stroke-width="1.8" stroke-linecap="round" opacity="0.72">
+            <line x1="326" y1="54" x2="326" y2="42"/>
+            <line x1="302" y1="62" x2="293" y2="53"/>
+            <line x1="350" y1="62" x2="359" y2="53"/>
+            <line x1="292" y1="84" x2="280" y2="80"/>
+            <line x1="360" y1="84" x2="370" y2="80"/>
+          </g>
         </g>
 
-        <!-- Step 1 STOP bar & halt mark right on the path (white stop line, black & white badge) -->
-        <g id="stop-mark" class="fade-part">
-          <path id="stop-line" d="M 88 153 L 94 182" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
-          <rect x="64" y="96" width="54" height="22" rx="11" fill="#FFFFFF" stroke="#18181A" stroke-width="1.6"/>
-          <text x="91" y="111" text-anchor="middle" class="svg-sans" font-size="11" font-weight="800" letter-spacing="0.8" fill="#18181A">STOP</text>
+        <!-- Subtle hand-sketched horizon hills -->
+        <g filter="url(#marker-ink)">
+          <path d="M 6 138 Q 92 126 184 138 Q 278 148 374 118 L 374 216 L 6 216 Z" fill="#F5F0E6" opacity="0.72"/>
+          <path d="M 6 138 Q 92 126 184 138 Q 278 148 374 118" fill="none" stroke="#C5BCAE" stroke-width="1.5" stroke-linecap="round"/>
         </g>
 
-        <!-- Step 2 180-degree sweeping rotational arrow on the same path (single white line & arrow) -->
+        <!-- ONE CONTINUOUS HAND-INKED WINDING ROAD (Darkness left <-> Light right) -->
+        <g id="single-path" filter="url(#marker-ink)">
+          <path d="M 6 154 C 68 147 128 140 192 135 C 258 130 316 126 374 124 L 374 140 C 316 144 256 151 194 160 C 130 169 70 177 6 186 Z"
+                fill="#FFFFFF" stroke="none"/>
+          <path d="M 6 154 C 68 147 128 140 192 135 C 258 130 316 126 374 124 L 374 140 C 316 144 256 151 194 160 C 130 169 70 177 6 186 Z"
+                fill="#EFE8DA" opacity="0.6"/>
+          <path d="M 6 154 C 68 147 128 140 192 135 C 258 130 316 126 374 124"
+                fill="none" stroke="#6E6354" stroke-width="2" stroke-linecap="round"/>
+          <path d="M 6 186 C 70 177 130 169 194 160 C 256 151 316 144 374 140"
+                fill="none" stroke="#6E6354" stroke-width="2.1" stroke-linecap="round"/>
+        </g>
+
+        <!-- Ready: subtle sketched drift arrow showing traveler heading left toward darkness -->
+        <g id="drift-cue" class="fade-part" filter="url(#marker-ink)" fill="none" stroke="#6E6457" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 152 153 L 116 158" stroke-dasharray="4 4"/>
+          <polyline points="122,153 115,158 123,162"/>
+        </g>
+
+        <!-- Step 3: Gentle green walking footprints along the road toward the cross -->
+        <g id="walk-steps" fill="#1F684A" opacity="0">
+          <circle cx="144" cy="154" r="2.2" opacity="0.45"/>
+          <circle cx="168" cy="151" r="2.2" opacity="0.55"/>
+          <circle cx="192" cy="147.5" r="2.2" opacity="0.65"/>
+          <circle cx="216" cy="144" r="2.2" opacity="0.75"/>
+          <circle cx="240" cy="141" r="2.2" opacity="0.85"/>
+        </g>
+
+        <!-- Clean hand-inked Calvary Cross on the right hill -->
+        <g id="hill-cross" transform="translate(326, 126)" filter="url(#marker-ink)">
+          <path d="M 0 -46 L 0 2" stroke="#6E4722" stroke-width="6.4" stroke-linecap="round"/>
+          <path d="M -16 -32 L 16 -32" stroke="#6E4722" stroke-width="6" stroke-linecap="round"/>
+          <path d="M 0 -44 L 0 0 M -14 -32 L 14 -32" stroke="#A67644" stroke-width="1.8" stroke-linecap="round"/>
+        </g>
+
+        <!-- Step 1: Crisp crimson STOP line & whiteboard badge -->
+        <g id="stop-mark" class="fade-part" filter="url(#marker-ink)">
+          <path d="M 88 144 L 93 174" stroke="#9B3B2A" stroke-width="3.4" stroke-linecap="round"/>
+          <rect x="64" y="88" width="54" height="23" rx="11.5" fill="#F7E3E5" stroke="#9B3B2A" stroke-width="1.9"/>
+          <text x="91" y="103.5" text-anchor="middle" class="svg-sans" font-size="11.5" font-weight="800" letter-spacing="0.8" fill="#7A2B1D">STOP</text>
+        </g>
+
+        <!-- Step 2: Bold amber-gold 180-degree sweeping U-turn arrow -->
         <g id="turn-arc-group" class="fade-part">
-          <path id="turn-arc-line" d="M 80 126 C 72 86 154 86 146 124"
-                fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
-          <polyline id="turn-arrowhead" points="139,119 146,125 153,118"
-                    fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="92" y="64" width="44" height="22" rx="11" fill="#FFFFFF" stroke="#18181A" stroke-width="1.5"/>
-          <text x="114" y="79" text-anchor="middle" class="svg-sans" font-size="11.5" font-weight="800" letter-spacing="0.4" fill="#18181A">180°</text>
+          <path id="turn-arc-line" d="M 84 118 C 76 74 156 74 148 114"
+                fill="none" stroke="#A8760A" stroke-width="3.2" stroke-linecap="round" filter="url(#marker-ink)"/>
+          <polyline id="turn-arrowhead" points="140,108 148,115 156,107"
+                    fill="none" stroke="#A8760A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="92" y="50" width="48" height="23" rx="11.5" fill="#FCF2D6" stroke="#A8760A" stroke-width="1.8"/>
+          <text x="116" y="65.5" text-anchor="middle" class="svg-sans" font-size="12" font-weight="800" letter-spacing="0.4" fill="#7D5604">180&#176;</text>
         </g>
 
-        <!-- Continuous Traveler Character on the ONE path (short neck, normal 2 straight arms with no bent elbow, crisp black) -->
-        <g id="traveler" transform="translate(170, 155) scale(-1, 1)">
-          <ellipse cx="0" cy="0" rx="8" ry="2.2" fill="#141416" opacity="0.22"/>
-          <circle cx="0" cy="-29.5" r="4.8" fill="#141416"/>
-          <line x1="0" y1="-26" x2="0" y2="-10.5" stroke="#141416" stroke-width="3.2" stroke-linecap="round"/>
-          <!-- Normal straight arms (no bent elbow) -->
-          <path id="t-arm-f" d="M 0 -23.5 L 7.5 -16" fill="none" stroke="#141416" stroke-width="2.5" stroke-linecap="round"/>
-          <path id="t-arm-b" d="M 0 -23.5 L -7 -16" fill="none" stroke="#141416" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M 0 -10.5 L 6 -1" fill="none" stroke="#141416" stroke-width="2.9" stroke-linecap="round"/>
-          <path d="M 0 -10.5 L -6 -1" fill="none" stroke="#141416" stroke-width="2.7" stroke-linecap="round"/>
+        <!-- Expressive whiteboard-drawable traveler silhouette (local coords face clearly RIGHT so scale(-1,1) faces clearly LEFT) -->
+        <g id="traveler" transform="translate(174, 149) scale(-1, 1)" filter="url(#marker-ink)">
+          <ellipse cx="0" cy="0" rx="9.5" ry="2.4" fill="#2C2416" opacity="0.18"/>
+          <!-- Back leg pushing off + front leg striding forward with clear knee bend -->
+          <path d="M -2.5 -13 L -7.5 -6.5 L -10 -1.5" fill="none" stroke="#2C2416" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 1.5 -13 L 6.5 -6.5 L 8.5 -1" fill="none" stroke="#2C2416" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Forward-leaning tunic torso -->
+          <path d="M -3.5 -28 L 4.5 -27.5 L 2 -12 L -5 -12 Z" fill="#2C2416" stroke="#2C2416" stroke-width="1.6" stroke-linejoin="round"/>
+          <!-- Back trailing arm + forward swinging bent arm -->
+          <path d="M -3 -25 L -9.5 -18.5" fill="none" stroke="#2C2416" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M 3.5 -24.5 L 9.5 -19.5 L 13 -22" fill="none" stroke="#2C2416" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Head leaning forward over front shoulder -->
+          <circle cx="3.8" cy="-34.5" r="5" fill="#2C2416"/>
         </g>
 
-        <!-- Simple Labels: DARKNESS vs LIGHT -->
-        <text x="42" y="199" text-anchor="middle" class="svg-sans" font-size="9.5" font-weight="700" letter-spacing="0.9" fill="#FFFFFF" opacity="0.88">DARKNESS</text>
-        <text x="328" y="159" text-anchor="middle" class="svg-sans" font-size="10" font-weight="700" letter-spacing="1.1" fill="#141416">LIGHT</text>
+        <!-- Crisp whiteboard labels: DARKNESS vs LIGHT (both cleanly beneath the road) -->
+        <text x="52" y="203" text-anchor="middle" class="svg-sans" font-size="10.5" font-weight="800" letter-spacing="0.9" fill="#3B352D">DARKNESS</text>
+        <text x="326" y="162" text-anchor="middle" class="svg-sans" font-size="10.5" font-weight="800" letter-spacing="1.1" fill="#7D5604">LIGHT</text>
 
-        <!-- Inner hairline border around framed scene -->
-        <rect x="6" y="4" width="368" height="210" rx="10" fill="none" stroke="#D8D8DA" stroke-width="1"/>
+        <!-- Crisp inner hairline frame -->
+        <rect x="6" y="4" width="368" height="212" rx="10" fill="none" stroke="#E5DEC9" stroke-width="1.2"/>
       </g>
     </svg>
-    <p id="stw-desc" class="sr-only">Visual showing one continuous path between light and darkness, turning 180 degrees on that same path back toward the light.</p>
-  </div>
+    <p id="stw-desc" class="sr-only">Whiteboard scene showing one continuous road between Darkness and Light, where a traveler stops, turns 180 degrees, and walks toward the cross.</p>
+  </section>
 
-  <div class="step-strip" id="step-strip" role="group" aria-label="Steps"></div>
-  <div id="card-area"></div>
-  <div id="status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <section class="card-area" aria-live="polite">
+    <div class="verse-card">
+      <div class="verse-card-bar"></div>
+      <div class="verse-card-content" id="card-content">
+        <p class="verse-card-title" id="card-title"></p>
+        <p class="verse-card-quote" id="card-quote"></p>
+        <p class="verse-card-text" id="card-text"></p>
+      </div>
+    </div>
+
+    <div class="nav-bar">
+      <button type="button" class="nav-btn" id="backBtn" data-control="back">&#8592; Back</button>
+      <div class="step-nav">
+        <span class="step-count" id="stepCount" aria-live="polite">Ready</span>
+        <div class="dot-nav" id="dotNav"></div>
+      </div>
+      <button type="button" class="nav-btn primary" id="nextBtn" data-control="begin">Begin &#8594;</button>
+    </div>
+  </section>
 </main>
+
+<div id="measure" aria-hidden="true"></div>
 
 <script>
 (function () {
+  'use strict';
+
   var el = function (id) { return document.getElementById(id); };
   var outer = el('widget');
   var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var animRaf = null;
-  var step = -1;
-  var pendingFocus = null;
+  var step = -1; // -1 = Ready, 0..2 = Steps 1..3
 
   var INTRO = {
     cardTitle: 'Which Way Are You Going?',
     verse: '',
     text: 'Every follower of Jesus drifts sometimes. Repentance is a 180-degree turn back to Him.',
     color: '#2C2416',
-    dark: '#2C2416',
-    dotLabel: 'Start: Which Way Are You Going?',
-    desc: 'A traveler walks left along one winding path away from the light on the right toward darkness on the left.'
+    dark: '#2C2416'
   };
 
   var stops = [
@@ -502,42 +515,55 @@ button:focus-visible {
       verse: '"I acknowledged my sin to you, and I did not cover my iniquity; I said, \'I will confess my sins to the LORD\'..." (Psalm 32:5)',
       text: 'Stop heading into the dark. Admit your sin to God.',
       color: '#9B3B2A',
-      dark: '#7A2B1D',
-      dotLabel: 'Step 1: Stop',
-      desc: 'Step 1, Stop: The traveler halts at a Stop mark on the path right before stepping further into darkness.'
+      dark: '#7A2B1D'
     },
     {
       cardTitle: 'Turn',
       verse: '"Repent therefore, and turn back, that your sins may be wiped out..." (Acts 3:19)',
       text: 'Turn away from your sin and back toward God.',
       color: '#A8760A',
-      dark: '#7D5604',
-      dotLabel: 'Step 2: Turn',
-      desc: 'Step 2, Turn: On that same path, a 180-degree turn rotates the traveler away from the darkness to face the light.'
+      dark: '#7D5604'
     },
     {
       cardTitle: 'Walk',
       verse: '"...walk in the light, as he is in the light... and the blood of Jesus his Son cleanses us from all sin." (1 John 1:7)',
       text: 'Walk forward forgiven into the light.',
       color: '#1F684A',
-      dark: '#164E37',
-      dotLabel: 'Step 3: Walk',
-      desc: 'Step 3, Walk: Light brightens the hills and single path as the traveler walks forward toward the light.'
+      dark: '#164E37'
     }
   ];
 
+  var TOTAL = stops.length;
   var turnArcLine = el('turn-arc-line');
   var LEN_ARC = turnArcLine.getTotalLength();
   turnArcLine.style.strokeDasharray = LEN_ARC;
 
   var traveler = el('traveler');
+  var cardTitle = el('card-title');
+  var cardQuote = el('card-quote');
+  var cardText = el('card-text');
+  var backBtn = el('backBtn');
+  var nextBtn = el('nextBtn');
+  var stepCount = el('stepCount');
+  var dotNav = el('dotNav');
 
-  function setFade(id, mode, delayMs) {
-    var node = el(id);
-    if (!node) return;
-    node.classList.remove('is-on');
-    if (mode === 'on') node.classList.add('is-on');
-    node.style.setProperty('--fade-delay', (delayMs || 0) + 'ms');
+  // Build 3 standard 7px/18px pill dots
+  var dotBtns = [];
+  for (var i = 0; i < TOTAL; i++) {
+    (function (idx) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'dot';
+      dot.style.setProperty('--dot-color', stops[idx].color);
+      dot.setAttribute('aria-label', 'Go to step ' + (idx + 1));
+      dot.addEventListener('click', function () {
+        if (idx < step) {
+          goTo(idx, true);
+        }
+      });
+      dotNav.appendChild(dot);
+      dotBtns.push(dot);
+    })(i);
   }
 
   function stopAnim() {
@@ -578,238 +604,145 @@ button:focus-visible {
     var isTurn = targetStep === 1;
     var isWalk = targetStep === 2;
 
-    el('dark-veil').classList.toggle('is-pushed-back', isWalk);
-    el('light-wash').classList.toggle('is-on', isWalk);
-
-    setFade('stop-mark', isStop ? 'on' : 'off', 0);
-    setFade('turn-arc-group', isTurn ? 'on' : 'off', 0);
+    el('dark-zone').classList.toggle('is-receded', isWalk);
+    el('cross-rays').classList.toggle('is-bright', isWalk);
+    el('drift-cue').classList.toggle('is-on', isStart);
+    el('walk-steps').classList.toggle('is-on', isWalk);
+    el('stop-mark').classList.toggle('is-on', isStop);
+    el('turn-arc-group').classList.toggle('is-on', isTurn);
 
     el('turn-arrowhead').setAttribute('opacity', isTurn ? '1' : '0');
     turnArcLine.style.strokeDashoffset = isTurn ? 0 : LEN_ARC;
 
-    // Ground coordinates follow the single path smoothly:
-    // Start (170, 155) -> Stop (114, 166) -> Turn in place (114, 166) -> Walk closer to cross (274, 140)
     if (isStart) {
-      setTravelerPos(170, 155, -1);
+      setTravelerPos(174, 149, -1);
     } else if (isStop) {
       if (!isInst && prevStep === -1) {
-        setTravelerPos(170, 155, -1);
+        setTravelerPos(174, 149, -1);
         runTween(620, function (k) {
-          var px = 170 + (114 - 170) * k;
-          var py = 155 + (166 - 155) * k;
-          setTravelerPos(px, py, -1);
+          setTravelerPos(174 + (116 - 174) * k, 149 + (158 - 149) * k, -1);
         });
       } else {
-        setTravelerPos(114, 166, -1);
+        setTravelerPos(116, 158, -1);
       }
     } else if (isTurn) {
       if (!isInst) {
         el('turn-arrowhead').setAttribute('opacity', '0');
         turnArcLine.style.strokeDashoffset = LEN_ARC;
         runTween(780, function (k) {
-          var dash = (LEN_ARC * (1 - k)).toFixed(1);
-          turnArcLine.style.strokeDashoffset = dash;
+          turnArcLine.style.strokeDashoffset = (LEN_ARC * (1 - k)).toFixed(1);
           if (k > 0.85) el('turn-arrowhead').setAttribute('opacity', Math.min((k - 0.85) / 0.15, 1).toFixed(2));
           var flip = -1 + 2 * k;
           if (Math.abs(flip) < 0.08) flip = flip < 0 ? -0.08 : 0.08;
-          setTravelerPos(114, 166, flip);
+          setTravelerPos(116, 158, flip);
         }, function () {
           turnArcLine.style.strokeDashoffset = 0;
           el('turn-arrowhead').setAttribute('opacity', '1');
-          setTravelerPos(114, 166, 1);
+          setTravelerPos(116, 158, 1);
         });
       } else {
-        setTravelerPos(114, 166, 1);
+        setTravelerPos(116, 158, 1);
       }
     } else if (isWalk) {
       if (!isInst && prevStep === 1) {
-        setTravelerPos(114, 166, 1);
-        runTween(760, function (k) {
-          var px = 114 + (274 - 114) * k;
-          var py = 166 + (140 - 166) * k;
-          setTravelerPos(px, py, 1);
+        setTravelerPos(116, 158, 1);
+        runTween(920, function (k) {
+          setTravelerPos(116 + (272 - 116) * k, 158 + (137.5 - 158) * k, 1);
         });
       } else {
-        setTravelerPos(274, 140, 1);
+        setTravelerPos(272, 137.5, 1);
       }
     }
-
-    var stateObj = isStart ? INTRO : stops[targetStep];
-    el('stw-desc').textContent = stateObj.desc;
   }
 
-  function makeCard(spec) {
-    var vc = document.createElement('div');
-    vc.className = 'verse-card';
-    var bar = document.createElement('div');
-    bar.className = 'verse-card-bar';
-    bar.style.background = spec.color;
-    vc.appendChild(bar);
+  function render(instant, prevStep) {
+    var cur = step === -1 ? INTRO : stops[step];
+    var isIntro = step === -1;
+    var isLast = step === TOTAL - 1;
 
-    var content = document.createElement('div');
-    content.className = 'verse-card-content';
-    content.style.setProperty('--accent-color', spec.dark || spec.color);
+    document.documentElement.style.setProperty('--step-color', cur.color);
+    document.documentElement.style.setProperty('--step-dark', cur.dark);
 
-    var title = document.createElement('h2');
-    title.className = 'verse-card-title';
-    title.style.color = spec.dark || spec.color;
-    title.textContent = spec.cardTitle;
-    content.appendChild(title);
-
-    if (spec.verse) {
-      var quote = document.createElement('p');
-      quote.className = 'verse-card-quote';
-      quote.textContent = spec.verse;
-      content.appendChild(quote);
-    }
-
-    var text = document.createElement('p');
-    text.className = spec.verse ? 'verse-card-text' : 'verse-card-text is-start';
-    text.textContent = spec.text;
-    content.appendChild(text);
-
-    vc.appendChild(content);
-    return vc;
-  }
-
-  function fitCards() {
-    var area = el('card-area');
-    var cs = getComputedStyle(area);
-    var innerW = area.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    var m = document.createElement('div');
-    m.id = 'measure';
-    m.style.width = Math.max(innerW, 240) + 'px';
-    document.documentElement.style.setProperty('--card-h', '0px');
-    var max = 0;
-    [INTRO].concat(stops).forEach(function (spec) {
-      m.appendChild(makeCard(spec));
-    });
-    document.body.appendChild(m);
-    m.querySelectorAll('.verse-card-content').forEach(function (node) {
-      max = Math.max(max, node.offsetHeight);
-    });
-    document.body.removeChild(m);
-    document.documentElement.style.setProperty('--card-h', Math.max(max, 128) + 'px');
-  }
-
-  var strip = el('step-strip');
-  var dots = [];
-
-  function addDot(idx, label, color) {
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'step-dot';
-    btn.style.setProperty('--dot-color', color);
-    btn.setAttribute('aria-label', label);
-    btn.setAttribute('aria-pressed', 'false');
-    var fill = document.createElement('span');
-    fill.className = 'step-dot-fill';
-    btn.appendChild(fill);
-    btn.addEventListener('click', function () {
-      go(idx, false);
-    });
-    strip.appendChild(btn);
-    dots.push({ btn: btn, step: idx });
-  }
-
-  addDot(-1, INTRO.dotLabel, INTRO.color);
-  stops.forEach(function (s, i) {
-    addDot(i, s.dotLabel, s.color);
-  });
-
-  function updateDots() {
-    dots.forEach(function (d) {
-      var isCurrent = d.step === step;
-      var isPassed = d.step < step;
-      d.btn.classList.toggle('active', isCurrent);
-      d.btn.classList.toggle('passed', isPassed);
-      d.btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
-    });
-  }
-
-  function makeBtn(label, control, cls, onClick) {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = cls;
-    b.setAttribute('data-control', control);
-    b.textContent = label;
-    b.addEventListener('click', onClick);
-    return b;
-  }
-
-  function applyFocus() {
-    if (!pendingFocus) return;
-    var target = document.querySelector('[data-control="' + pendingFocus + '"]');
-    pendingFocus = null;
-    if (target) target.focus();
-  }
-
-  function go(nextStep, instant, focusControl) {
-    var prevStep = step;
-    step = nextStep;
-    pendingFocus = focusControl || null;
-
-    var spec = step === -1 ? INTRO : stops[step];
-    document.documentElement.style.setProperty('--step-color', spec.color);
-    document.documentElement.style.setProperty('--step-dark', spec.dark || spec.color);
+    cardTitle.textContent = cur.cardTitle;
+    cardQuote.textContent = cur.verse;
+    cardQuote.style.display = cur.verse ? '' : 'none';
+    cardText.textContent = cur.text;
+    cardText.className = 'verse-card-text' + (isIntro ? ' is-start' : '');
 
     paintVisual(step, instant, prevStep);
 
-    var cardArea = el('card-area');
-    cardArea.innerHTML = '';
-    cardArea.appendChild(makeCard(spec));
+    dotBtns.forEach(function (dot, idx) {
+      var isSeen = idx < step;
+      var isCurrent = idx === step;
+      dot.className = 'dot' + (isSeen ? ' seen' : '') + (isCurrent ? ' current' : '');
+      if (isCurrent) dot.setAttribute('aria-current', 'step');
+      else dot.removeAttribute('aria-current');
+    });
 
-    var nav = document.createElement('div');
-    nav.className = 'nav-bar';
-
-    if (step === -1) {
-      var count0 = document.createElement('span');
-      count0.className = 'step-count';
-      count0.textContent = 'Ready';
-      nav.appendChild(count0);
-      nav.appendChild(makeBtn('Begin \u2192', 'begin', 'nav-btn primary begin-btn single-begin', function () {
-        go(0, false, 'next');
-      }));
-      el('status').textContent = INTRO.cardTitle;
-    } else {
-      nav.appendChild(makeBtn('\u2190 Back', 'back', 'nav-btn', function () {
-        go(step - 1, false, step === 0 ? 'begin' : 'back');
-      }));
-      var count = document.createElement('span');
-      count.className = 'step-count';
-      count.textContent = (step + 1) + ' of ' + stops.length;
-      nav.appendChild(count);
-      if (step < stops.length - 1) {
-        nav.appendChild(makeBtn('Next \u2192', 'next', 'nav-btn primary', function () {
-          go(step + 1, false, 'next');
-        }));
-      } else {
-        nav.appendChild(makeBtn('\u21BB Start Over', 'restart', 'nav-btn primary', function () {
-          go(-1, false, 'begin');
-        }));
-      }
-      el('status').textContent = 'Step ' + (step + 1) + ' of ' + stops.length + ': ' + spec.cardTitle;
-    }
-
-    cardArea.appendChild(nav);
-    updateDots();
-    applyFocus();
+    backBtn.disabled = isIntro;
+    backBtn.style.visibility = isIntro ? 'hidden' : 'visible';
+    stepCount.textContent = isIntro ? 'Ready' : 'Step ' + (step + 1) + ' of ' + TOTAL;
+    nextBtn.textContent = isIntro ? 'Begin \u2192' : (isLast ? '\u21BB Start Over' : 'Next \u2192');
+    nextBtn.setAttribute('data-control', isIntro ? 'begin' : (isLast ? 'restart' : 'next'));
   }
 
-  go(-1, true, null);
-  fitCards();
+  function goTo(target, instant) {
+    var prev = step;
+    step = target;
+    render(instant, prev);
+  }
 
-  var resizeTimer = null;
-  var lastWidth = window.innerWidth;
-  window.addEventListener('resize', function () {
-    if (window.innerWidth === lastWidth) return;
-    lastWidth = window.innerWidth;
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(fitCards, 150);
+  backBtn.addEventListener('click', function () {
+    if (step > -1) goTo(step - 1, true);
   });
+
+  nextBtn.addEventListener('click', function () {
+    if (step >= TOTAL - 1) goTo(-1, true);
+    else goTo(step + 1, false);
+  });
+
+  function fitCards() {
+    var area = document.querySelector('.card-area');
+    var measure = el('measure');
+    if (!area || !area.clientWidth || !measure) return;
+    measure.style.width = (area.clientWidth - 24) + 'px';
+    document.documentElement.style.setProperty('--card-h', '0px');
+    var all = [INTRO].concat(stops);
+    var maxH = 0;
+    all.forEach(function (it, idx) {
+      measure.innerHTML = '<div class="verse-card"><div class="verse-card-content" style="min-height:0">' +
+        '<p class="verse-card-title">' + it.cardTitle + '</p>' +
+        (it.verse ? '<p class="verse-card-quote">' + it.verse + '</p>' : '') +
+        '<p class="verse-card-text' + (idx === 0 ? ' is-start' : '') + '">' + it.text + '</p>' +
+        '</div></div>';
+      var h = measure.querySelector('.verse-card-content').offsetHeight;
+      if (h > maxH) maxH = h;
+    });
+    measure.innerHTML = '';
+    document.documentElement.style.setProperty('--card-h', Math.max(Math.ceil(maxH), 112) + 'px');
+    postHeight();
+  }
+
+  function postHeight() {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'gt-widget-height', height: Math.ceil(outer.getBoundingClientRect().height) }, '*');
+    }
+  }
+
+  var lastW = window.innerWidth;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth !== lastW) {
+      lastW = window.innerWidth;
+      fitCards();
+    }
+  });
+
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(fitCards);
   }
+
+  render(true, -1);
+  fitCards();
 })();
 </script>
 </body>

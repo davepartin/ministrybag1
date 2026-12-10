@@ -33,22 +33,23 @@ function ck(label,ok){checks++;assert.ok(ok,label);}
      ck(tag+' '+label+' no overflow',await frame.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)&&await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     }
     await inspect('intro');
-    await frame.locator('[data-control="overview"]').click();await inspect('overview');
-    await frame.locator('[data-control="return"]').click();
-    ck(tag+' overview returns to intro',await frame.locator('[data-control="begin"]').count()===1);
+    ck(tag+' Ready label on intro',await frame.locator('#stepCount').textContent()==='Ready');
+    ck(tag+' 4 pill dots',await frame.locator('.dot-nav .dot').count()===4);
     await frame.locator('[data-control="begin"]').click();
     for(let i=0;i<4;i++){
      await inspect('step '+i);
-     ck(tag+' active named dot '+i,await frame.locator('.step-dot').nth(i+1).getAttribute('aria-pressed')==='true'&&!!await frame.locator('.step-dot').nth(i+1).getAttribute('aria-label'));
+     ck(tag+' step label '+i,(await frame.locator('#stepCount').textContent()).trim()==='Step '+(i+1)+' of 4');
+     ck(tag+' active named dot '+i,await frame.locator('.dot-nav .dot').nth(i).getAttribute('aria-current')==='step'&&!!await frame.locator('.dot-nav .dot').nth(i).getAttribute('aria-label'));
      if(i<3)await frame.locator('[data-control="next"]').click();
     }
     await frame.locator('[data-control="back"]').click();
-    ck(tag+' Back',await frame.locator('.step-dot').nth(3).getAttribute('aria-pressed')==='true');
-    await frame.locator('.step-dot').nth(2).focus();await page.keyboard.press('Space');
-    ck(tag+' keyboard dot',await frame.locator('.step-dot').nth(2).getAttribute('aria-pressed')==='true');
-    await frame.locator('.step-dot').last().click();
+    ck(tag+' Back',await frame.locator('.dot-nav .dot').nth(2).getAttribute('aria-current')==='step');
+    await frame.locator('.dot-nav .dot').nth(1).focus();await page.keyboard.press('Space');
+    ck(tag+' keyboard seen dot',await frame.locator('.dot-nav .dot').nth(1).getAttribute('aria-current')==='step');
+    await frame.locator('[data-control="next"]').click();
+    await frame.locator('[data-control="next"]').click();
     await frame.locator('[data-control="restart"]').click();
-    ck(tag+' Start Over',await frame.locator('[data-control="begin"]').count()===1);
+    ck(tag+' Start Over',await frame.locator('[data-control="begin"]').count()===1&&await frame.locator('#stepCount').textContent()==='Ready');
     if(motion==='reduce')ck(tag+' reduced-motion transitions',await frame.locator('#link-a').evaluate(e=>getComputedStyle(e).transitionDuration==='0s'));
     // Normal movement lasts 800ms; measure idle only after it finishes.
     await page.waitForTimeout(motion==='reduce'?100:1200);

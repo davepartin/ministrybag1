@@ -127,29 +127,31 @@ function ck(label, cond) {
             hdr.tagColor === 'rgb(229, 222, 201)'
         );
 
-        const dotCount = await frame.locator('.step-dot').count();
-        ck(tag + ' 7 clickable step dots', dotCount === 7);
+        const dotCount = await frame.locator('.dot-nav .dot').count();
+        ck(tag + ' 6 step pill dots', dotCount === 6);
+        ck(tag + ' Ready label on intro', (await frame.locator('#stepCount').textContent()).trim() === 'Ready');
 
         const cardHeight = () =>
           frame.locator('.verse-card').evaluate(el => Math.round(el.getBoundingClientRect().height));
         const h0 = await cardHeight();
+        const navH0 = await frame.locator('.nav-bar').evaluate(el => Math.round(el.getBoundingClientRect().height));
         const checkFit = async label => {
           const fit = await frame.evaluate(() => {
             const card = document.querySelector('.verse-card');
             const nav = document.querySelector('.nav-bar');
+            const dots = [...document.querySelectorAll('.dot-nav .dot')];
             return {
               cardHeight: card.getBoundingClientRect().height,
+              navHeight: Math.round(nav.getBoundingClientRect().height),
               contentFits: card.scrollHeight <= card.clientHeight + 1,
               navFits: nav.getBoundingClientRect().bottom <= innerHeight + 2,
-              dots: [...document.querySelectorAll('.step-dot')].every(d => {
-                const r = d.getBoundingClientRect();
-                return r.width >= 28 && r.height >= 28;
-              })
+              dotsOk: dots.length === 6 && dots.every(d => Math.round(d.getBoundingClientRect().height) === 7)
             };
           });
           ck(tag + ' ' + label + ' stable card height', Math.abs(fit.cardHeight - h0) <= 1);
+          ck(tag + ' ' + label + ' stable nav height', Math.abs(fit.navHeight - navH0) <= 1);
           ck(tag + ' ' + label + ' card/nav fit iframe', fit.contentFits && fit.navFits);
-          ck(tag + ' ' + label + ' dot touch targets', fit.dots);
+          ck(tag + ' ' + label + ' standard 7px pill dots', fit.dotsOk);
         };
         await checkFit('intro');
         for (const q of questions) {
@@ -208,17 +210,24 @@ function ck(label, cond) {
         await page.waitForTimeout(waitStep);
         ck(tag + ' Back returns to Believe', (await frame.locator('.verse-card-title').textContent()).includes('Believe'));
 
-        // Direct step dot jump check + Start Over
-        await frame.locator('.step-dot').nth(1).focus();
-        await frame.locator('.step-dot').nth(1).press('Space');
+        // Direct seen step dot jump check + Start Over
+        await frame.locator('.dot-nav .dot').nth(0).focus();
+        await frame.locator('.dot-nav .dot').nth(0).press('Space');
         await page.waitForTimeout(waitStep);
-        ck(tag + ' step dot jumps to Path', (await frame.locator('.verse-card-title').textContent()).includes('Path of Jesus'));
+        ck(tag + ' seen dot jumps to Path', (await frame.locator('.verse-card-title').textContent()).includes('Path of Jesus'));
+        ck(tag + ' Step 1 of 6 label', (await frame.locator('#stepCount').textContent()).trim() === 'Step 1 of 6');
 
-        await frame.locator('.step-dot').last().click();
+        // Advance back to Step 6 and Start Over
+        for (let k = 0; k < 5; k++) {
+          await frame.locator('[data-control="next"]').click();
+          await page.waitForTimeout(60);
+        }
         await page.waitForTimeout(waitStep);
+        ck(tag + ' Step 6 of 6 label', (await frame.locator('#stepCount').textContent()).trim() === 'Step 6 of 6');
         await frame.locator('[data-control="restart"]').click();
         await page.waitForTimeout(200);
         ck(tag + ' Start Over resets to Intro', (await frame.locator('.verse-card-title').textContent()).includes('Getting Back on the Path'));
+        ck(tag + ' Start Over resets label to Ready', (await frame.locator('#stepCount').textContent()).trim() === 'Ready');
 
         // Layout fit & idle stability
         const frameOverflow = await frame.evaluate(

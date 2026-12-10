@@ -34,6 +34,7 @@ function ck(label, cond) {
     );
 
     const cases = [
+      { width: 320, motion: 'no-preference' },
       { width: 375, motion: 'no-preference' },
       { width: 390, motion: 'no-preference' },
       { width: 1280, motion: 'no-preference' },
@@ -116,66 +117,78 @@ function ck(label, cond) {
             hdr.tagColor === 'rgb(229, 222, 201)'
         );
 
-        const dotCount = await frame.locator('.step-dot').count();
-        ck(tag + ' 5 clickable step dots', dotCount === 5);
+        const dotCount = await frame.locator('#dotNav .dot').count();
+        const stripCount = await frame.locator('.step-strip').count();
+        ck(tag + ' 4 standard pill dots in nav-bar and no separate strip', dotCount === 4 && stripCount === 0);
+
+        const navH0 = await frame.locator('.nav-bar').evaluate(el => Math.round(el.getBoundingClientRect().height));
+        ck(tag + ' single-line 44px nav row', navH0 >= 44 && navH0 <= 46);
+        ck(tag + ' Ready label on intro', (await frame.locator('#stepCount').textContent()).trim() === 'Ready');
 
         const cardHeight = () =>
           frame.locator('.verse-card').evaluate(el => Math.round(el.getBoundingClientRect().height));
         const h0 = await cardHeight();
         ck(tag + ' intro card visible', (await frame.locator('.verse-card-title').textContent()).includes('Identifying with Jesus'));
         ck(tag + ' intro fits on phone screen', (await frame.locator('.widget-outer').evaluate(el => el.getBoundingClientRect().height)) <= 640);
-        ck(tag + ' black figure color + removed middle line/equals/captions', (await frame.locator('#you-fig circle').getAttribute('fill')) === '#1C1915' && (await frame.locator('#center-divider').count()) === 0 && (await frame.locator('#link-badge').count()) === 0 && (await frame.locator('#cap-left').count()) === 0);
+        ck(tag + ' warm-black figure color + clean panels', (await frame.locator('#you-fig circle').getAttribute('fill')) === '#2C2416' && (await frame.locator('#center-divider').count()) === 0 && (await frame.locator('#link-badge').count()) === 0 && (await frame.locator('#cap-left').count()) === 0);
         await snap('0-intro');
 
         const waitStep = c.motion === 'reduce' ? 60 : 700;
 
         // Step 1: Death
-        await frame.locator('#btn-next').click();
+        await frame.locator('#nextBtn').click();
         await page.waitForTimeout(waitStep);
+        ck(tag + ' step 1 label', (await frame.locator('#stepCount').textContent()).trim() === 'Step 1 of 4');
         ck(tag + ' step 1 Death', (await frame.locator('.verse-card-title').textContent()).includes('Crucified with Christ'));
         ck(tag + ' step 1 cross glow and Jesus on cross', (await frame.locator('#cross-glow').getAttribute('opacity')) === '1' && await frame.locator('#jesus-cross').evaluate(el => el.classList.contains('is-on')));
-        ck(tag + ' step 1 waist-deep touching pastor', (await frame.locator('#you-fig').getAttribute('transform')).includes('translate(81,215)'));
+        ck(tag + ' step 1 waist-deep touching pastor', (await frame.locator('#you-fig').getAttribute('transform')).includes('translate(81,211)'));
         await snap('1-death');
 
         // Step 2: Burial
-        await frame.locator('#btn-next').click();
+        await frame.locator('#nextBtn').click();
         await page.waitForTimeout(waitStep);
+        ck(tag + ' step 2 label', (await frame.locator('#stepCount').textContent()).trim() === 'Step 2 of 4');
         ck(tag + ' step 2 Burial', (await frame.locator('.verse-card-title').textContent()).includes('Buried with Him'));
-        ck(tag + ' step 2 stone rolled over tomb', (await frame.locator('#tomb-stone').getAttribute('transform')).includes('translate(266,139)'));
-        ck(tag + ' step 2 bent back under water + ripples', (await frame.locator('#you-fig').getAttribute('transform')).includes('rotate(-65)') && await frame.locator('#water-ripples').evaluate(el => el.classList.contains('is-on')));
+        ck(tag + ' step 2 stone rolled over tomb', (await frame.locator('#tomb-stone').getAttribute('transform')).includes('translate(268,138)'));
+        ck(tag + ' step 2 bent back under water + ripples', (await frame.locator('#you-fig').getAttribute('transform')).includes('rotate(-66)') && await frame.locator('#water-ripples').evaluate(el => el.classList.contains('is-on')));
         await snap('2-burial');
 
         // Step 3: Resurrection
-        await frame.locator('#btn-next').click();
+        await frame.locator('#nextBtn').click();
         await page.waitForTimeout(waitStep);
+        ck(tag + ' step 3 label', (await frame.locator('#stepCount').textContent()).trim() === 'Step 3 of 4');
         ck(tag + ' step 3 Resurrection', (await frame.locator('.verse-card-title').textContent()).includes('Raised with Christ'));
-        ck(tag + ' step 3 stone open + risen white-robed Jesus', (await frame.locator('#tomb-stone').getAttribute('transform')).includes('translate(297,139)') && await frame.locator('#jesus-risen-front').evaluate(el => el.classList.contains('is-on')));
-        ck(tag + ' separate Baptism/Jesus headers + compact viewBox + no SVG title tooltip', (await frame.locator('#baptism-svg').getAttribute('viewBox')) === '0 0 380 245' && (await frame.locator('#baptism-svg title').count()) === 0);
+        ck(tag + ' step 3 stone open + risen white-robed Jesus', (await frame.locator('#tomb-stone').getAttribute('transform')).includes('translate(299,138)') && await frame.locator('#jesus-risen-front').evaluate(el => el.classList.contains('is-on')));
+        ck(tag + ' separate Baptism/Jesus headers + compact viewBox + no SVG title tooltip', (await frame.locator('#baptism-svg').getAttribute('viewBox')) === '0 0 380 242' && (await frame.locator('#baptism-svg title').count()) === 0);
         await snap('3-resurrection');
 
         // Step 4: New Life
-        await frame.locator('#btn-next').click();
+        await frame.locator('#nextBtn').click();
         await page.waitForTimeout(waitStep);
         const hFinal = await cardHeight();
+        const navHFinal = await frame.locator('.nav-bar').evaluate(el => Math.round(el.getBoundingClientRect().height));
+        ck(tag + ' step 4 label and constant navH', (await frame.locator('#stepCount').textContent()).trim() === 'Step 4 of 4' && navHFinal === navH0);
         ck(tag + ' step 4 New Life', (await frame.locator('.verse-card-title').textContent()).includes('Old Has Gone, New Has Come'));
         ck(tag + ' card height locked across all steps', Math.abs(h0 - hFinal) <= 1);
-        ck(tag + ' step 4 black kneeling worshipper + Jesus turned toward man', (await frame.locator('#you-kneel circle').getAttribute('fill')) === '#1C1915' && await frame.locator('#you-kneel').evaluate(el => el.classList.contains('is-on')) && await frame.locator('#jesus-risen-turned').evaluate(el => el.classList.contains('is-on')));
+        ck(tag + ' step 4 warm-black kneeling worshipper + Jesus turned toward man + bridge glow', (await frame.locator('#you-kneel circle').getAttribute('fill')) === '#2C2416' && await frame.locator('#you-kneel').evaluate(el => el.classList.contains('is-on')) && await frame.locator('#jesus-risen-turned').evaluate(el => el.classList.contains('is-on')) && (await frame.locator('#bridge-glow').getAttribute('opacity')) === '1');
         await snap('4-newlife');
 
-        // Back button + dot jump + Start Over check
-        await frame.locator('#btn-back').click();
+        // Back button + seen dot jump + Start Over check
+        await frame.locator('#backBtn').click();
         await page.waitForTimeout(waitStep);
         ck(tag + ' Back returns to Resurrection', (await frame.locator('.verse-card-title').textContent()).includes('Raised with Christ'));
 
-        await frame.locator('.step-dot').nth(2).click();
+        await frame.locator('#dotNav .dot').nth(1).click();
         await page.waitForTimeout(waitStep);
-        ck(tag + ' step dot jumps to Burial', (await frame.locator('.verse-card-title').textContent()).includes('Buried with Him'));
+        ck(tag + ' seen dot jumps back to Burial', (await frame.locator('.verse-card-title').textContent()).includes('Buried with Him'));
 
-        await frame.locator('.step-dot').last().click();
-        await page.waitForTimeout(waitStep);
-        await frame.locator('#btn-next').click();
+        await frame.locator('#nextBtn').click();
+        await page.waitForTimeout(120);
+        await frame.locator('#nextBtn').click();
+        await page.waitForTimeout(120);
+        await frame.locator('#nextBtn').click();
         await page.waitForTimeout(200);
-        ck(tag + ' Start Over resets to Intro', (await frame.locator('.verse-card-title').textContent()).includes('Identifying with Jesus'));
+        ck(tag + ' Start Over resets to Ready', (await frame.locator('.verse-card-title').textContent()).includes('Identifying with Jesus') && (await frame.locator('#stepCount').textContent()).trim() === 'Ready');
 
         // The placeholder two-ordinances.html widget was removed from 202-10 at Dave's direction (Nov 16)
         const twoOrdCount = await lesson.locator('iframe[src*="widgets/two-ordinances.html"]').count();
