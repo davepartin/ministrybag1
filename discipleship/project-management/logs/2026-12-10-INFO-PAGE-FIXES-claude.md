@@ -1,6 +1,6 @@
 # INFO-PAGE-FIXES (Claude)
 
-Status: REVIEW
+Status: DONE
 
 ## Request
 
@@ -30,3 +30,5 @@ favicon.ico: restored from 2420372 (Dave's tree icon). It was deleted in 693198b
 ## Checks
 
 qa_foundation; lesson export 214; search pages current. At 160, 320, 390 and 1280 px: no sideways scroll, lesson codes on one line, Start buttons go to /#101-01 (which opens Lesson 1), targets 44px, slider shows 1,023, no console errors or failed requests, header 65px at 320 to 1280. /favicon.ico returns 200.
+
+Dave approved ("Approve and merge") on 2026-12-10; merged through PR #520.
