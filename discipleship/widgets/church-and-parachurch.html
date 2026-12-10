@@ -13,27 +13,10 @@
 
 :root {
   --ink: #2C2416;
-  --muted: #6E6559;
+  --muted: #6B6358;
   --tray: #F6F4EE;
   --border: #EBE5D9;
-  --paper: #FFFFFF;
-
-  --gold: #A8760A;
-  --gold-dark: #7D5604;
-  --gold-wash: #FCF2D6;
-
-  --sage: #1F684A;
-  --sage-dark: #164E37;
-  --sage-wash: #E1F1E9;
-
-  --blue: #2A5B7C;
-  --blue-dark: #1E435C;
-  --blue-wash: #E2EEF6;
-
-  --plum: #5F4684;
-  --plum-dark: #473366;
-  --plum-wash: #EDE7F6;
-
+  --bg: #F8F6F1;
   --step-color: #2C2416;
   --step-dark: #2C2416;
   --card-h: 120px;
@@ -41,7 +24,7 @@
 
 body {
   font-family: Georgia, Cambria, serif;
-  background: #F8F6F1;
+  background: var(--bg);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
   margin: 0;
@@ -49,7 +32,7 @@ body {
 }
 
 .widget-outer {
-  background: var(--paper);
+  background: #FFFFFF;
   width: 100%;
   max-width: 100%;
   margin: 0;
@@ -63,19 +46,19 @@ body {
 @media (min-width: 560px) {
   body {
     padding: 16px;
-    background: #F8F6F1;
+    background: var(--bg);
   }
   .widget-outer {
     max-width: 460px;
     margin: 0 auto;
-    border-radius: 16px;
+    border-radius: 12px;
     border: 1px solid var(--border);
     box-shadow: 0 6px 20px rgba(44, 36, 22, 0.08);
   }
 }
 
 .title-bar {
-  background: var(--ink);
+  background: #2C2416;
   padding: 8px 14px;
   display: flex;
   align-items: center;
@@ -90,62 +73,31 @@ body {
   margin: 0;
 }
 
-.course-tag {
+.title-bar .course-tag {
   font: 600 11px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   letter-spacing: 0.9px;
   text-transform: uppercase;
   color: #E5DEC9;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .stage {
-  background: var(--paper);
-  padding: 6px 8px 4px;
-  border-bottom: 1px solid var(--border);
+  background: #FFFFFF;
+  padding: 6px 6px 4px;
 }
 
 #cp-svg {
   display: block;
   width: 100%;
   height: auto;
+  overflow: visible;
 }
 
-.svg-church-label {
-  font: 700 11px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  fill: #1E435C;
-  letter-spacing: 0.6px;
+.svg-sans {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-.svg-in {
-  font: 800 9.5px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  fill: #1E435C;
-  letter-spacing: 0.55px;
-}
-
-.svg-out {
-  font: 800 9.5px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  fill: #473366;
-  letter-spacing: 0.5px;
-}
-
-.svg-big-title {
-  font: 800 12.5px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  fill: #473366;
-  letter-spacing: 0.8px;
-}
-
-.svg-big-sub {
-  font: 600 10px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  fill: #5F4684;
-}
-
-.svg-mini-arrow {
-  font: 800 10.5px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  fill: #473366;
-  letter-spacing: 0.65px;
-}
-
-/* Compositor-only zoom-out scene transitions */
 .scene {
   opacity: 0;
   pointer-events: none;
@@ -154,11 +106,11 @@ body {
 }
 
 .scene.is-zoomed-in {
-  transform: scale(1.15);
+  transform: scale(1.12);
 }
 
 .scene.is-zoomed-out {
-  transform: scale(0.85);
+  transform: scale(0.88);
 }
 
 .scene.is-active {
@@ -176,7 +128,7 @@ body {
 
 .pop {
   opacity: 0;
-  transform: scale(0.92);
+  transform: scale(0.94);
   transform-box: fill-box;
   transform-origin: center;
 }
@@ -198,409 +150,419 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
   .scene {
-    transition: opacity 0.48s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.45s ease, transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .lay {
-    transition: opacity 0.44s ease;
+    transition: opacity 0.42s ease;
   }
   .pop {
-    transition: opacity 0.42s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.4s ease, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .drive {
-    transition: opacity 0.46s ease 0.1s, transform 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
-  }
-  .step-dot-fill {
-    transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
-  }
-  .nav-btn.primary,
-  .verse-card-bar,
-  .card-heading {
-    transition: background-color 0.24s ease, border-color 0.24s ease, color 0.24s ease;
+    transition: opacity 0.44s ease 0.08s, transform 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
   }
 }
 
-.step-strip {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px 5px;
-  background: var(--tray);
-  border-bottom: 1px solid var(--border);
-}
-
-.step-dot {
-  appearance: none;
-  min-width: 28px;
-  min-height: 28px;
-  padding: 4px;
-  border: none;
-  background: transparent;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  border-radius: 50%;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.step-dot-fill {
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  border: 2.4px solid var(--dot-color, var(--ink));
-  background: var(--paper);
-  display: block;
-}
-
-.step-dot.passed .step-dot-fill {
-  background: color-mix(in srgb, var(--dot-color, var(--ink)) 22%, #FFFFFF);
-}
-
-.step-dot.active .step-dot-fill {
-  background: var(--dot-color, var(--ink));
-  transform: scale(1.14);
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .lay,
+  .pop,
+  .drive,
+  .dot {
+    transition: none !important;
+  }
 }
 
 .card-area {
   background: var(--tray);
-  padding: 7px 12px 10px;
+  border-top: 1px solid var(--border);
+  padding: 10px 12px 12px;
 }
 
 .verse-card {
-  background: var(--paper);
-  border-radius: 10px;
+  background: #FFFFFF;
+  border-radius: 12px;
   overflow: hidden;
-  border: 1px solid var(--border);
-  box-shadow: 0 2px 10px rgba(44, 36, 22, 0.05);
+  border: 1px solid #EAE3D5;
+  box-shadow: 0 2px 12px rgba(44, 36, 22, 0.05);
 }
 
 .verse-card-bar {
   height: 4px;
   background: var(--step-color);
+  transition: background-color 0.25s ease;
 }
 
 .verse-card-content {
-  padding: 9px 13px;
-  min-height: var(--card-h, 120px);
+  padding: 10px 15px 12px;
+  min-height: var(--card-h);
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
+  gap: 5px;
 }
 
-.card-heading {
-  font: 700 15px/1.22 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+.verse-card-title {
+  font: 700 16px/1.25 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--step-dark);
-  margin: 0 0 4px;
+  margin: 0;
 }
 
-.card-verse {
-  font: 13.5px/1.36 Georgia, Cambria, serif;
+.verse-card-verse {
+  font-family: Georgia, Cambria, serif;
+  font-size: 14px;
+  line-height: 1.4;
   color: #3D3426;
   margin: 0;
 }
 
 .verse-ref {
-  font: 600 11.5px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: var(--muted);
+  font: 600 12px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #6B6358;
   white-space: nowrap;
 }
 
-.card-note {
-  display: block;
-  margin-top: 5px;
-  font: 12.5px/1.36 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+.verse-card-note {
+  font: 400 13.5px/1.4 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: #4A4238;
+  margin: 2px 0 0;
 }
 
+/* Standard widgets/widget.md Step Label and Dots nav */
 .nav-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  margin-top: 7px;
+  margin-top: 10px;
+}
+
+.step-nav {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.step-count {
+  font: 600 12px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #6B6358;
+  white-space: nowrap;
+}
+
+.dot-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #D4CFC4;
+  cursor: default;
+  flex: none;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.dot.seen {
+  background: var(--dot-color, #2A5B7C);
+  cursor: pointer;
+}
+
+.dot.current {
+  width: 18px;
+  background: var(--dot-color, #2A5B7C);
 }
 
 .nav-btn {
   appearance: none;
+  flex: none;
   min-height: 44px;
-  min-width: 96px;
-  padding: 10px 14px;
+  padding: 10px 12px;
   border-radius: 10px;
   border: 1.5px solid #D4CFC4;
-  background: var(--paper);
-  color: var(--ink);
-  font: 700 13.5px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #FFFFFF;
+  color: #4D4334;
+  font: 700 13px/1.1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  white-space: nowrap;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   -webkit-tap-highlight-color: transparent;
 }
 
 .nav-btn.primary {
-  background: var(--step-color);
-  border-color: var(--step-color);
+  min-width: 104px;
+  background: #1F684A;
+  border-color: #1F684A;
   color: #FFFFFF;
 }
 
 .nav-btn:disabled {
-  opacity: 0.36;
+  opacity: 0.35;
   cursor: default;
 }
 
+@media (max-width: 380px) {
+  .nav-bar {
+    gap: 5px;
+  }
+  .nav-btn {
+    padding: 10px 9px;
+    font-size: 12.5px;
+  }
+  .nav-btn.primary {
+    min-width: 90px;
+    padding: 10px 9px;
+  }
+  .dot-nav {
+    gap: 4px;
+  }
+}
+
 button:focus-visible {
-  outline: 3px solid #E0A526;
+  outline: 3px solid #2A6F9E;
   outline-offset: 2px;
 }
 
-.step-count {
-  font: 600 12px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: var(--muted);
-  text-align: center;
+#measure {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
-@media (max-width: 395px) {
-  .card-area {
-    padding: 6px 10px 8px;
-  }
-  .verse-card-content {
-    padding: 8px 11px;
-  }
-  .card-heading {
-    font-size: 14.5px;
-  }
-  .card-verse {
-    font-size: 13px;
-  }
-  .nav-btn {
-    min-width: 88px;
-    padding: 10px 12px;
-  }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
-
-.visually-hidden:where(:not(:focus-within, :active)) {
-  position: absolute !important;
-  clip-path: inset(50%) !important;
-  overflow: hidden !important;
-  width: 1px !important;
-  height: 1px !important;
-  margin: -1px !important;
-  padding: 0 !important;
-  border: 0 !important;
-  white-space: nowrap !important;
-}
-</style>
-
-<style>
-/* Series button shade: deeper shades so text passes WCAG AA contrast (4.5 to 1). Browsers without color-mix keep the colors above. */
-.nav-btn.primary { background: color-mix(in srgb, var(--step-color) 80%, #000); border-color: color-mix(in srgb, var(--step-color) 80%, #000); }
 </style>
 </head>
 <body>
-<main class="widget-outer" id="widget" aria-label="Interactive Church and Parachurch diagram for 203-09">
+<main class="widget-outer" id="widget" role="region" aria-label="Interactive Church and Parachurch diagram for 203-09">
   <header class="title-bar">
     <h1>Church and Parachurch</h1>
     <span class="course-tag lesson-code">203-09</span>
   </header>
 
-  <div class="stage">
-    <svg id="cp-svg" viewBox="0 0 440 246" width="100%" role="img" aria-labelledby="cp-svg-title cp-svg-desc">
+  <section class="stage">
+    <svg id="cp-svg" viewBox="0 0 440 248" width="100%" role="img" aria-labelledby="cp-svg-title cp-svg-desc">
       <title id="cp-svg-title">Church and Parachurch</title>
-      <desc id="cp-svg-desc">Simple diagram moving from one local church house with a cross on top, zooming out to churches feeding one focused parachurch arrow, then zooming out further to multiple churches and parachurch arrows.</desc>
+      <desc id="cp-svg-desc">Diagram moving from one local church house with a cross on top, zooming out to churches feeding one focused parachurch arrow, then zooming out further to multiple churches and parachurch arrows.</desc>
 
       <defs>
-        <!-- Clean Church House with Cross on Top -->
+        <filter id="marker-ink" filterUnits="userSpaceOnUse" x="0" y="0" width="440" height="248">
+          <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="2" seed="63" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.95" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <radialGradient id="kingdomGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FAE6A7" stop-opacity="0.58"/>
+          <stop offset="65%" stop-color="#FCF3D8" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+        </radialGradient>
+
+        <!-- Hand-inked Small Church House Icon (unfiltered inside defs; parent applies filter cleanly) -->
         <g id="church-icon">
-          <line x1="0" y1="-26" x2="0" y2="-14" stroke="#1E435C" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="-5" y1="-21.5" x2="5" y2="-21.5" stroke="#1E435C" stroke-width="2.3" stroke-linecap="round"/>
-          <path d="M -18 -2 L 0 -15 L 18 -2 L 15 -2 L 15 15 L -15 15 L -15 -2 Z"
-                fill="#E2EEF6" stroke="#2A5B7C" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M -4 15 L -4 6.5 A 4 4 0 0 1 4 6.5 L 4 15 Z"
-                fill="#FFFFFF" stroke="#2A5B7C" stroke-width="1.3"/>
+          <line x1="0" y1="-27" x2="0" y2="-14" stroke="#1E435C" stroke-width="2.6" stroke-linecap="round"/>
+          <line x1="-5.5" y1="-22" x2="5.5" y2="-22" stroke="#1E435C" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M -20 -2 L 0 -16 L 20 -2 L 16 -2 L 16 16 L -16 16 L -16 -2 Z" fill="#DDECF6" stroke="#2A5B7C" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M -4.5 16 L -4.5 6.5 A 4.5 4.5 0 0 1 4.5 6.5 L 4.5 16 Z" fill="#FFFFFF" stroke="#2A5B7C" stroke-width="1.5"/>
         </g>
 
-        <!-- Thick inward blue block arrow for Step 1 -->
+        <!-- Clean whiteboard inward arrow shape -->
         <g id="in-arrow">
-          <path d="M 0 -11 L 74 -11 L 74 -16.5 L 98 0 L 74 16.5 L 74 11 L 0 11 Z"
-                fill="#FFFFFF" stroke="#2A5B7C" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M 2.5 -8.5 L 76.5 -8.5 L 76.5 -12.6 L 93.5 0 L 76.5 12.6 L 76.5 8.5 L 2.5 8.5 Z"
-                fill="none" stroke="#2A5B7C" stroke-width="0.8" opacity="0.32" stroke-linejoin="round"/>
+          <path d="M 0 -11.5 L 74 -11.5 L 74 -17 L 98 0 L 74 17 L 74 11.5 L 0 11.5 Z" fill="#FFFFFF" stroke="#2A5B7C" stroke-width="2.2" stroke-linejoin="round"/>
         </g>
 
-        <!-- Thick outward purple block arrow for Step 1 (matches Parachurch arrow style) -->
+        <!-- Clean whiteboard outward arrow shape -->
         <g id="out-arrow">
-          <path d="M 0 -12 L 90 -12 L 90 -18 L 118 0 L 90 18 L 90 12 L 0 12 Z"
-                fill="#EDE7F6" stroke="#5F4684" stroke-width="2.1" stroke-linejoin="round"/>
-          <path d="M 2.5 -9.4 L 92.5 -9.4 L 92.5 -14 L 113 0 L 92.5 14 L 92.5 9.4 L 2.5 9.4 Z"
-                fill="none" stroke="#705598" stroke-width="0.85" opacity="0.45" stroke-linejoin="round"/>
+          <path d="M 0 -12.5 L 92 -12.5 L 92 -18.5 L 120 0 L 92 18.5 L 92 12.5 L 0 12.5 Z" fill="#EDE5F7" stroke="#5F4684" stroke-width="2.2" stroke-linejoin="round"/>
         </g>
 
-        <!-- Clean Parachurch Arrow for wide view -->
+        <!-- Medium Parachurch arrow for wide view -->
         <g id="para-arrow-med">
-          <path d="M 0 -16 L 96 -16 L 96 -24.5 L 136 0 L 96 24.5 L 96 16 L 0 16 Z"
-                fill="#EDE7F6" stroke="#5F4684" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M 3 -13 L 99 -13 L 99 -19.5 L 130 0 L 99 19.5 L 99 13 L 3 13 Z"
-                fill="none" stroke="#705598" stroke-width="0.95" opacity="0.45" stroke-linejoin="round"/>
+          <path d="M 0 -16 L 94 -16 L 94 -24 L 134 0 L 94 24 L 94 16 L 0 16 Z" fill="#EDE5F7" stroke="#5F4684" stroke-width="2.4" stroke-linejoin="round"/>
         </g>
       </defs>
 
-      <!-- SCENE 1 (Start & Step 1): ONE LOCAL CHURCH -->
+      <!-- SCENE 1 (Ready & Step 1): ONE LOCAL CHURCH -->
       <g id="scene-closeup" class="scene is-active">
-        <!-- Hero Church House with Cross on Top -->
-        <line x1="220" y1="14" x2="220" y2="40" stroke="#1E435C" stroke-width="3.4" stroke-linecap="round"/>
-        <line x1="209" y1="24" x2="231" y2="24" stroke="#1E435C" stroke-width="3" stroke-linecap="round"/>
-        <path d="M 118 102 L 220 38 L 322 102 L 308 102 L 308 226 L 132 226 L 132 102 Z"
-              fill="#E2EEF6" stroke="#2A5B7C" stroke-width="2.5" stroke-linejoin="round"/>
-        <text x="220" y="214" text-anchor="middle" class="svg-church-label">LOCAL CHURCH</text>
+        <!-- Soft grounded earth baseline -->
+        <line x1="94" y1="228" x2="346" y2="228" stroke="#DED6C6" stroke-width="2.4" stroke-linecap="round" filter="url(#marker-ink)"/>
 
-        <!-- Step 1: Thick block arrows with purpose titles written inside -->
+        <!-- Warm hand-inked Hero Local Church House -->
+        <g filter="url(#marker-ink)">
+          <!-- Steeple Cross -->
+          <line x1="220" y1="12" x2="220" y2="39" stroke="#1E435C" stroke-width="3.6" stroke-linecap="round"/>
+          <line x1="208" y1="22" x2="232" y2="22" stroke="#1E435C" stroke-width="3.2" stroke-linecap="round"/>
+          <!-- Roof overhang + body -->
+          <path d="M 114 102 L 220 37 L 326 102 L 310 102 L 310 227 L 130 227 L 130 102 Z" fill="#E3EFF8" stroke="#2A5B7C" stroke-width="2.7" stroke-linejoin="round"/>
+          <!-- Subtle warm roof ridge highlight -->
+          <path d="M 124 96 L 220 42 L 316 96" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.65" stroke-linecap="round"/>
+          <!-- Welcoming arched church doorway at bottom -->
+          <path d="M 205 227 L 205 204 A 15 15 0 0 1 235 204 L 235 227 Z" fill="#FFFFFF" stroke="#2A5B7C" stroke-width="2"/>
+          <line x1="220" y1="189" x2="220" y2="227" stroke="#2A5B7C" stroke-width="1.4" opacity="0.55"/>
+        </g>
+        <text x="220" y="182" text-anchor="middle" class="svg-sans" font-size="11.5" font-weight="800" letter-spacing="0.8" fill="#1E435C">LOCAL CHURCH</text>
+
+        <!-- Step 1: Inward blue arrows + Outward plum arrows -->
         <g id="closeup-arrows" class="pop">
-          <!-- 2 thick inward blue block arrows inside the church -->
-          <g transform="translate(172, 100)">
-            <use href="#in-arrow"/>
-            <text x="41" y="3.5" text-anchor="middle" class="svg-in">WORSHIP</text>
+          <g filter="url(#marker-ink)">
+            <g transform="translate(171, 96)"><use href="#in-arrow"/></g>
+            <g transform="translate(269, 148) rotate(180)"><use href="#in-arrow"/></g>
+            <g transform="translate(148, 120) rotate(190)"><use href="#out-arrow"/></g>
+            <g transform="translate(148, 178) rotate(170)"><use href="#out-arrow"/></g>
+            <g transform="translate(292, 138)"><use href="#out-arrow"/></g>
           </g>
-
-          <g transform="translate(268, 162) rotate(180)">
-            <use href="#in-arrow"/>
-            <text transform="translate(41, 0) rotate(180)" x="0" y="3.5" text-anchor="middle" class="svg-in">CARE</text>
-          </g>
-
-          <!-- 3 thick outward purple block arrows crossing the walls -->
-          <g transform="translate(150, 126) rotate(192)">
-            <use href="#out-arrow"/>
-            <text transform="translate(49, 0) rotate(180)" x="0" y="3.5" text-anchor="middle" class="svg-out">SCHOOLS</text>
-          </g>
-
-          <g transform="translate(150, 184) rotate(168)">
-            <use href="#out-arrow"/>
-            <text transform="translate(49, 0) rotate(180)" x="0" y="3.5" text-anchor="middle" class="svg-out">NEIGHBORS</text>
-          </g>
-
-          <g transform="translate(290, 146)">
-            <use href="#out-arrow"/>
-            <text x="49" y="3.5" text-anchor="middle" class="svg-out">OUTREACH</text>
-          </g>
+          <!-- Crisp unfiltered labels inside arrows -->
+          <text x="213" y="99.5" text-anchor="middle" class="svg-sans" font-size="10.5" font-weight="800" letter-spacing="0.5" fill="#1E435C">WORSHIP</text>
+          <text x="227" y="151.5" text-anchor="middle" class="svg-sans" font-size="10.5" font-weight="800" letter-spacing="0.5" fill="#1E435C">CARE</text>
+          <text x="98" y="114.5" text-anchor="middle" transform="rotate(10 98 114.5)" class="svg-sans" font-size="10.5" font-weight="800" letter-spacing="0.4" fill="#473366">SCHOOLS</text>
+          <text x="98" y="190.5" text-anchor="middle" transform="rotate(-10 98 190.5)" class="svg-sans" font-size="10.5" font-weight="800" letter-spacing="0.4" fill="#473366">NEIGHBORS</text>
+          <text x="342" y="141.5" text-anchor="middle" class="svg-sans" font-size="10.5" font-weight="800" letter-spacing="0.4" fill="#473366">OUTREACH</text>
         </g>
       </g>
 
       <!-- SCENE 2 (Step 2): ZOOM OUT 1 - CHURCHES FEED ONE PARACHURCH ARROW -->
       <g id="scene-zoom1" class="scene is-zoomed-in">
         <!-- 3 Local Churches on the left -->
-        <g transform="translate(82, 62) scale(1.12)"><use href="#church-icon"/></g>
-        <g transform="translate(64, 130) scale(1.16)"><use href="#church-icon"/></g>
-        <g transform="translate(90, 198) scale(1.1)"><use href="#church-icon"/></g>
+        <g filter="url(#marker-ink)">
+          <g transform="translate(76, 60) scale(1.12)"><use href="#church-icon"/></g>
+          <g transform="translate(56, 128) scale(1.16)"><use href="#church-icon"/></g>
+          <g transform="translate(82, 198) scale(1.1)"><use href="#church-icon"/></g>
+        </g>
 
-        <!-- 3 simple feeder curves into the big Parachurch arrow -->
-        <g id="zoom1-feeders" class="lay">
-          <path d="M 104 64 Q 152 72 192 108" fill="none" stroke="#5F4684" stroke-width="2.2" stroke-dasharray="4.5 4" stroke-linecap="round"/>
-          <path d="M 88 130 Q 140 128 190 126" fill="none" stroke="#5F4684" stroke-width="2.4" stroke-dasharray="4.5 4" stroke-linecap="round"/>
-          <path d="M 112 194 Q 156 182 192 146" fill="none" stroke="#5F4684" stroke-width="2.2" stroke-dasharray="4.5 4" stroke-linecap="round"/>
+        <!-- 3 hand-inked feeder curves into the big Parachurch arrow -->
+        <g id="zoom1-feeders" class="lay" filter="url(#marker-ink)" fill="none" stroke="#5F4684" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round">
+          <path d="M 100 62 Q 148 70 188 106"/>
+          <path d="M 82 128 Q 134 127 186 126"/>
+          <path d="M 106 196 Q 152 184 188 146"/>
         </g>
 
         <!-- ONE BIG PARACHURCH ARROW -->
         <g id="zoom1-arrow" class="drive">
-          <path d="M 196 92 L 348 92 L 348 66 L 424 126 L 348 186 L 348 160 L 196 160 Z"
-                fill="#EDE7F6" stroke="#5F4684" stroke-width="2.6" stroke-linejoin="round"/>
-          <path d="M 200 96 L 352 96 L 352 74.5 L 417 126 L 352 177.5 L 352 156 L 200 156 Z"
-                fill="none" stroke="#705598" stroke-width="1.05" opacity="0.48" stroke-linejoin="round"/>
-          <text x="292" y="123" text-anchor="middle" class="svg-big-title">PARACHURCH</text>
-          <text x="292" y="139" text-anchor="middle" class="svg-big-sub">One focus</text>
+          <g filter="url(#marker-ink)">
+            <path d="M 192 90 L 348 90 L 348 64 L 424 126 L 348 188 L 348 162 L 192 162 Z" fill="#EDE5F7" stroke="#5F4684" stroke-width="2.8" stroke-linejoin="round"/>
+          </g>
+          <text x="290" y="122" text-anchor="middle" class="svg-sans" font-size="14" font-weight="800" letter-spacing="0.8" fill="#473366">PARACHURCH</text>
+          <text x="290" y="140" text-anchor="middle" class="svg-sans" font-size="11.5" font-weight="600" fill="#5F4684">One focus</text>
         </g>
       </g>
 
-      <!-- SCENE 3 (Step 3 & Step 4): ZOOM OUT MORE - MANY CHURCHES + ARROWS GOING DIFFERENT DIRECTIONS -->
+      <!-- SCENE 3 (Step 3 & Step 4): ZOOM OUT MORE - 5 LOCAL CHURCHES FUELING 3 FOCUSED PARACHURCH ARROWS -->
       <g id="scene-zoom2" class="scene is-zoomed-in">
-        <!-- Simple clean feeder lines connecting all 5 churches to the 3 arrows -->
-        <g id="zoom2-feeders">
-          <path d="M 214 54 Q 192 60 172 78" fill="none" stroke="#9B86B8" stroke-width="1.7" stroke-dasharray="4 3.5"/>
-          <path d="M 244 60 Q 268 78 282 110" fill="none" stroke="#9B86B8" stroke-width="1.7" stroke-dasharray="4 3.5"/>
-          <path d="M 167 115 Q 164 100 167 89" fill="none" stroke="#9B86B8" stroke-width="1.7" stroke-dasharray="4 3.5"/>
-          <path d="M 176 142 Q 174 156 174 168" fill="none" stroke="#9B86B8" stroke-width="1.7" stroke-dasharray="4 3.5"/>
-          <path d="M 250 124 Q 266 122 280 120" fill="none" stroke="#9B86B8" stroke-width="1.7" stroke-dasharray="4 3.5"/>
-          <path d="M 224 196 Q 200 192 178 180" fill="none" stroke="#9B86B8" stroke-width="1.7" stroke-dasharray="4 3.5"/>
-          <path d="M 314 176 Q 296 154 286 130" fill="none" stroke="#9B86B8" stroke-width="1.7" stroke-dasharray="4 3.5"/>
+        <!-- Step 4 Warm Kingdom Glow behind the whole partnership network -->
+        <ellipse id="zoom2-halo" class="lay" cx="225" cy="126" rx="195" ry="110" fill="url(#kingdomGlow)"/>
+
+        <!-- Clean woven partnership lines: every church feeds 2+ focused ministries -->
+        <g id="zoom2-feeders" filter="url(#marker-ink)" fill="none" stroke="#9B86B8" stroke-width="1.9" stroke-dasharray="4.5 3.5" stroke-linecap="round">
+          <path d="M 76 44 Q 162 32 246 44"/>
+          <path d="M 76 52 Q 176 74 246 114"/>
+          <path d="M 142 74 Q 194 62 246 56"/>
+          <path d="M 142 84 Q 194 102 246 120"/>
+          <path d="M 72 126 Q 160 126 246 126"/>
+          <path d="M 72 132 Q 162 158 246 190"/>
+          <path d="M 142 168 Q 194 150 246 132"/>
+          <path d="M 142 178 Q 194 188 246 196"/>
+          <path d="M 76 206 Q 162 218 246 208"/>
+          <path d="M 76 198 Q 176 178 246 138"/>
         </g>
 
-        <!-- Step 4 Gold glow on all feeder lines -->
-        <g id="zoom2-gold" class="lay">
-          <path d="M 214 54 Q 192 60 172 78" fill="none" stroke="#C48F10" stroke-width="2.2" stroke-dasharray="4 3.5"/>
-          <path d="M 244 60 Q 268 78 282 110" fill="none" stroke="#C48F10" stroke-width="2.2" stroke-dasharray="4 3.5"/>
-          <path d="M 167 115 Q 164 100 167 89" fill="none" stroke="#C48F10" stroke-width="2.2" stroke-dasharray="4 3.5"/>
-          <path d="M 176 142 Q 174 156 174 168" fill="none" stroke="#C48F10" stroke-width="2.2" stroke-dasharray="4 3.5"/>
-          <path d="M 250 124 Q 266 122 280 120" fill="none" stroke="#C48F10" stroke-width="2.2" stroke-dasharray="4 3.5"/>
-          <path d="M 224 196 Q 200 192 178 180" fill="none" stroke="#C48F10" stroke-width="2.2" stroke-dasharray="4 3.5"/>
-          <path d="M 314 176 Q 296 154 286 130" fill="none" stroke="#C48F10" stroke-width="2.2" stroke-dasharray="4 3.5"/>
+        <!-- Step 4 Golden partnership lines lighting up the whole kingdom network -->
+        <g id="zoom2-gold" class="lay" filter="url(#marker-ink)" fill="none" stroke="#C48F10" stroke-width="2.5" stroke-dasharray="5 3.5" stroke-linecap="round">
+          <path d="M 76 44 Q 162 32 246 44"/>
+          <path d="M 76 52 Q 176 74 246 114"/>
+          <path d="M 142 74 Q 194 62 246 56"/>
+          <path d="M 142 84 Q 194 102 246 120"/>
+          <path d="M 72 126 Q 160 126 246 126"/>
+          <path d="M 72 132 Q 162 158 246 190"/>
+          <path d="M 142 168 Q 194 150 246 132"/>
+          <path d="M 142 178 Q 194 188 246 196"/>
+          <path d="M 76 206 Q 162 218 246 208"/>
+          <path d="M 76 198 Q 176 178 246 138"/>
         </g>
 
-        <!-- 5 Local Church Houses scattered across the center -->
-        <g transform="translate(228, 54) scale(0.86)"><use href="#church-icon"/></g>
-        <g transform="translate(178, 126) scale(0.88)"><use href="#church-icon"/></g>
-        <g transform="translate(236, 124) scale(0.86)"><use href="#church-icon"/></g>
-        <g transform="translate(238, 198) scale(0.86)"><use href="#church-icon"/></g>
-        <g transform="translate(324, 186) scale(0.88)"><use href="#church-icon"/></g>
+        <!-- 5 Hand-inked Local Churches in a balanced sending cluster on the left -->
+        <g filter="url(#marker-ink)">
+          <g transform="translate(58, 44) scale(0.84)"><use href="#church-icon"/></g>
+          <g transform="translate(124, 78) scale(0.84)"><use href="#church-icon"/></g>
+          <g transform="translate(54, 126) scale(0.86)"><use href="#church-icon"/></g>
+          <g transform="translate(124, 174) scale(0.84)"><use href="#church-icon"/></g>
+          <g transform="translate(58, 208) scale(0.84)"><use href="#church-icon"/></g>
+        </g>
 
-        <!-- 3 Big Parachurch Arrows going different directions around the screen -->
+        <!-- 3 Crisp Horizontal Parachurch Arrows advancing forward on the right -->
         <g id="zoom2-arrows" class="pop">
-          <!-- STUDENTS pointing up-left -->
-          <g transform="translate(168, 82) rotate(200)">
-            <use href="#para-arrow-med"/>
-            <text transform="translate(52, 0) rotate(180)" x="0" y="4" text-anchor="middle" class="svg-mini-arrow">STUDENTS</text>
+          <g filter="url(#marker-ink)">
+            <path d="M 248 36 L 382 36 L 382 26 L 424 52 L 382 78 L 382 68 L 248 68 Z" fill="#EDE5F7" stroke="#5F4684" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M 248 110 L 382 110 L 382 100 L 424 126 L 382 152 L 382 142 L 248 142 Z" fill="#EDE5F7" stroke="#5F4684" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M 248 184 L 382 184 L 382 174 L 424 200 L 382 226 L 382 216 L 248 216 Z" fill="#EDE5F7" stroke="#5F4684" stroke-width="2.4" stroke-linejoin="round"/>
           </g>
-          <!-- MISSIONS pointing up-right -->
-          <g transform="translate(284, 118) rotate(-15)">
-            <use href="#para-arrow-med"/>
-            <text x="52" y="4" text-anchor="middle" class="svg-mini-arrow">MISSIONS</text>
-          </g>
-          <!-- RELIEF pointing down-left -->
-          <g transform="translate(172, 174) rotate(162)">
-            <use href="#para-arrow-med"/>
-            <text transform="translate(52, 0) rotate(180)" x="0" y="4" text-anchor="middle" class="svg-mini-arrow">RELIEF</text>
-          </g>
+          <!-- Crisp horizontal unfiltered labels -->
+          <text x="326" y="56" text-anchor="middle" class="svg-sans" font-size="12" font-weight="800" letter-spacing="0.7" fill="#473366">STUDENTS</text>
+          <text x="326" y="130" text-anchor="middle" class="svg-sans" font-size="12" font-weight="800" letter-spacing="0.7" fill="#473366">MISSIONS</text>
+          <text x="326" y="204" text-anchor="middle" class="svg-sans" font-size="12" font-weight="800" letter-spacing="0.7" fill="#473366">RELIEF</text>
         </g>
       </g>
     </svg>
-  </div>
-
-  <div class="step-strip" id="step-strip" role="group" aria-label="Church and Parachurch steps"></div>
-
-  <section class="card-area" aria-label="Teaching note and navigation">
-    <div class="verse-card">
-      <div class="verse-card-bar" id="card-bar"></div>
-      <div class="verse-card-content" id="card-content">
-        <h2 class="card-heading" id="card-heading"></h2>
-        <p class="card-verse" id="card-verse"><span id="verse-text"></span><span class="verse-ref" id="verse-ref"></span></p>
-        <p class="card-note" id="card-note"></p>
-      </div>
-    </div>
-    <div class="nav-bar">
-      <button type="button" class="nav-btn" id="prev-btn">&larr; Back</button>
-      <span class="step-count" id="step-count"></span>
-      <button type="button" class="nav-btn primary" id="next-btn">Begin &rarr;</button>
-    </div>
   </section>
 
-  <p class="visually-hidden" id="status" aria-live="polite"></p>
+  <section class="card-area" aria-live="polite">
+    <div class="verse-card">
+      <div class="verse-card-bar" id="cardBar"></div>
+      <div class="verse-card-content" id="cardContent">
+        <h2 class="verse-card-title" id="cardTitle"></h2>
+        <p class="verse-card-verse" id="cardVerse"></p>
+        <p class="verse-card-note" id="cardNote"></p>
+      </div>
+    </div>
+
+    <div class="nav-bar">
+      <button type="button" class="nav-btn" id="prev-btn" data-control="back">&#8592; Back</button>
+      <div class="step-nav">
+        <span class="step-count" id="step-count" aria-live="polite">Ready</span>
+        <div class="dot-nav" id="dotNav"></div>
+      </div>
+      <button type="button" class="nav-btn primary" id="next-btn" data-control="begin">Begin &#8594;</button>
+    </div>
+  </section>
+  <p class="sr-only" id="status" aria-live="polite"></p>
 </main>
+
+<div id="measure" aria-hidden="true"></div>
 
 <script>
 (function () {
   'use strict';
 
+  var INTRO = {
+    heading: 'Start with the Local Church',
+    verse: '',
+    ref: '',
+    note: 'God works through local churches and focused parachurch ministries. It begins inside the local church.',
+    accent: '#2C2416',
+    accentDark: '#2C2416',
+    scene: 'scene-closeup',
+    on: [],
+    desc: 'One clean Local Church house with a cross on top.'
+  };
+
   var STEPS = [
     {
-      heading: 'Start with the Local Church',
-      dotLabel: 'Start: The Local Church',
-      verse: '"And there are varieties of service, but the same Lord."',
-      ref: '1 Corinthians 12:5',
-      note: 'God works through local churches and focused parachurch ministries. It begins inside the local church.',
-      accent: '#2C2416',
-      accentDark: '#2C2416',
-      scene: 'scene-closeup',
-      on: [],
-      desc: 'One clean Local Church house with a cross on top.'
-    },
-    {
       heading: 'The Church: Many Ministries',
-      dotLabel: 'Step 1: The Church',
       verse: '"To equip the saints for the work of ministry, for building up the body of Christ."',
       ref: 'Ephesians 4:12',
       note: 'A local church carries many ministries: caring inward for its family and stepping outward into its community.',
@@ -612,9 +574,8 @@ button:focus-visible {
     },
     {
       heading: 'One Focused Ministry',
-      dotLabel: 'Step 2: One Focused Ministry',
-      verse: '"And how are they to preach unless they are sent?"',
-      ref: 'Romans 10:15',
+      verse: '',
+      ref: '',
       note: 'People from local churches unite to feed a focused parachurch ministry, mission agency, or Christian nonprofit.',
       accent: '#5F4684',
       accentDark: '#473366',
@@ -624,136 +585,164 @@ button:focus-visible {
     },
     {
       heading: 'Many Focused Ministries',
-      dotLabel: 'Step 3: Many Focused Ministries',
-      verse: '"We ought to support people like these, that we may be fellow workers for the truth."',
-      ref: '3 John 8',
-      note: 'Churches everywhere send people to fuel multiple focused ministries reaching students, missions, and relief.',
+      verse: '',
+      ref: '',
+      note: 'Churches everywhere send people to fuel focused ministries of all kinds, from reaching students and serving the vulnerable to global missions and dozens more.',
       accent: '#1F684A',
       accentDark: '#164E37',
       scene: 'scene-zoom2',
       on: ['zoom2-arrows'],
-      desc: 'Five local church houses connected to three big purple Parachurch arrows pointing in different directions across the screen for Students, Missions, and Relief.'
+      desc: 'Five local church houses connected to three big purple Parachurch arrows pointing forward for Students, Missions, and Relief.'
     },
     {
-      heading: 'The Goodness of Both',
-      dotLabel: 'Step 4: The Goodness of Both',
+      heading: 'Working for the Kingdom',
       verse: '"Seek first the kingdom of God and his righteousness."',
       ref: 'Matthew 6:33',
       note: 'Serve the broad life of a local church, or join a focused parachurch ministry coming alongside churches. Both serve His kingdom.',
       accent: '#A8760A',
       accentDark: '#7D5604',
       scene: 'scene-zoom2',
-      on: ['zoom2-arrows', 'zoom2-gold'],
+      on: ['zoom2-arrows', 'zoom2-gold', 'zoom2-halo'],
       desc: 'Local church houses and focused Parachurch arrows linked by golden lines, working together for God\'s kingdom.'
     }
   ];
 
   var SCENES = ['scene-closeup', 'scene-zoom1', 'scene-zoom2'];
-  var LAYERS = ['closeup-arrows', 'zoom1-feeders', 'zoom1-arrow', 'zoom2-arrows', 'zoom2-gold'];
+  var LAYERS = ['closeup-arrows', 'zoom1-feeders', 'zoom1-arrow', 'zoom2-arrows', 'zoom2-gold', 'zoom2-halo'];
+  var TOTAL = STEPS.length;
+  var step = -1;
 
-  var current = 0;
-  var svgDesc = document.getElementById('cp-svg-desc');
-  var stripEl = document.getElementById('step-strip');
-  var cardContent = document.getElementById('card-content');
-  var headingEl = document.getElementById('card-heading');
-  var verseText = document.getElementById('verse-text');
-  var verseRef = document.getElementById('verse-ref');
-  var noteEl = document.getElementById('card-note');
-  var prevBtn = document.getElementById('prev-btn');
-  var nextBtn = document.getElementById('next-btn');
-  var countEl = document.getElementById('step-count');
-  var statusEl = document.getElementById('status');
-  var dots = [];
+  function el(id) { return document.getElementById(id); }
 
-  STEPS.forEach(function (st, idx) {
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'step-dot';
-    btn.style.setProperty('--dot-color', st.accent);
-    btn.setAttribute('aria-label', st.dotLabel);
-    btn.setAttribute('aria-pressed', 'false');
-    var fill = document.createElement('span');
-    fill.className = 'step-dot-fill';
-    btn.appendChild(fill);
-    btn.addEventListener('click', function () { goTo(idx, true); });
-    stripEl.appendChild(btn);
-    dots.push(btn);
-  });
+  var svgDesc = el('cp-svg-desc');
+  var cardBar = el('cardBar');
+  var cardTitle = el('cardTitle');
+  var cardVerse = el('cardVerse');
+  var cardNote = el('cardNote');
+  var backBtn = el('prev-btn');
+  var nextBtn = el('next-btn');
+  var stepCount = el('step-count');
+  var dotNav = el('dotNav');
+  var statusEl = el('status');
 
-  function applyCard(st) {
-    headingEl.textContent = st.heading;
-    verseText.textContent = st.verse + ' ';
-    verseRef.textContent = st.ref;
-    noteEl.textContent = st.note;
+  var dotBtns = [];
+  for (var i = 0; i < TOTAL; i++) {
+    (function (idx) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'dot';
+      dot.style.setProperty('--dot-color', STEPS[idx].accent);
+      dot.setAttribute('aria-label', 'Go to step ' + (idx + 1));
+      dot.addEventListener('click', function () {
+        if (idx < step) {
+          step = idx;
+          render(true);
+        }
+      });
+      dotNav.appendChild(dot);
+      dotBtns.push(dot);
+    })(i);
   }
 
-  function applyScene(st) {
-    var activeIdx = SCENES.indexOf(st.scene);
-    SCENES.forEach(function (id, i) {
-      var el = document.getElementById(id);
-      if (!el) return;
-      el.classList.toggle('is-active', i === activeIdx);
-      el.classList.toggle('is-zoomed-out', i < activeIdx);
-      el.classList.toggle('is-zoomed-in', i > activeIdx);
+  function render(announce) {
+    var isIntro = step === -1;
+    var isLast = step === TOTAL - 1;
+    var cur = isIntro ? INTRO : STEPS[step];
+
+    document.documentElement.style.setProperty('--step-color', cur.accent);
+    document.documentElement.style.setProperty('--step-dark', cur.accentDark);
+    cardBar.style.background = cur.accent;
+    cardTitle.textContent = cur.heading;
+    cardVerse.textContent = '';
+    if (cur.verse) {
+      cardVerse.style.display = '';
+      cardVerse.appendChild(document.createTextNode(cur.verse + ' '));
+      var refSpan = document.createElement('span');
+      refSpan.className = 'verse-ref';
+      refSpan.textContent = cur.ref;
+      cardVerse.appendChild(refSpan);
+    } else {
+      cardVerse.style.display = 'none';
+    }
+    cardNote.textContent = cur.note;
+    svgDesc.textContent = cur.desc;
+
+    var activeIdx = SCENES.indexOf(cur.scene);
+    SCENES.forEach(function (id, idx) {
+      var node = el(id);
+      if (!node) return;
+      node.classList.toggle('is-active', idx === activeIdx);
+      node.classList.toggle('is-zoomed-out', idx < activeIdx);
+      node.classList.toggle('is-zoomed-in', idx > activeIdx);
     });
     LAYERS.forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) el.classList.toggle('is-on', st.on.indexOf(id) !== -1);
+      var node = el(id);
+      if (node) node.classList.toggle('is-on', cur.on.indexOf(id) !== -1);
     });
-    svgDesc.textContent = st.desc;
+
+    dotBtns.forEach(function (dot, idx) {
+      var isSeen = idx < step;
+      var isCur = idx === step;
+      dot.className = 'dot' + (isSeen ? ' seen' : '') + (isCur ? ' current' : '');
+      if (isCur) dot.setAttribute('aria-current', 'step');
+      else dot.removeAttribute('aria-current');
+    });
+
+    backBtn.disabled = isIntro;
+    backBtn.style.visibility = isIntro ? 'hidden' : 'visible';
+    stepCount.textContent = isIntro ? 'Ready' : ('Step ' + (step + 1) + ' of ' + TOTAL);
+    nextBtn.textContent = isLast ? '\u21BB Start Over' : (isIntro ? 'Begin \u2192' : 'Next \u2192');
+    nextBtn.setAttribute('data-control', isLast ? 'restart' : (isIntro ? 'begin' : 'next'));
+
+    if (announce) {
+      statusEl.textContent = (isIntro ? 'Ready' : ('Step ' + (step + 1) + ' of ' + TOTAL)) + ': ' + cur.heading;
+    }
   }
 
-  function goTo(idx, announce) {
-    current = Math.max(0, Math.min(STEPS.length - 1, idx));
-    var st = STEPS[current];
-    document.documentElement.style.setProperty('--step-color', st.accent);
-    document.documentElement.style.setProperty('--step-dark', st.accentDark);
-    applyScene(st);
-    applyCard(st);
-    dots.forEach(function (btn, i) {
-      btn.classList.toggle('active', i === current);
-      btn.classList.toggle('passed', i < current);
-      btn.setAttribute('aria-pressed', i === current ? 'true' : 'false');
-    });
-    prevBtn.disabled = current === 0;
-    nextBtn.textContent = current === 0 ? 'Begin \u2192' : (current === STEPS.length - 1 ? '\u21BB Start Over' : 'Next \u2192');
-    var label = current === 0 ? 'Start' : ('Step ' + current + ' of ' + (STEPS.length - 1));
-    countEl.textContent = label;
-    if (announce) statusEl.textContent = label + ': ' + st.heading;
-  }
-
-  prevBtn.addEventListener('click', function () { if (current > 0) goTo(current - 1, true); });
-  nextBtn.addEventListener('click', function () { goTo(current === STEPS.length - 1 ? 0 : current + 1, true); });
-
-  var lastW = window.innerWidth;
-  var measuredW = 0;
-  function fitCardHeight() {
-    var w = cardContent.clientWidth;
-    if (w > 0 && w === measuredW) return;
-    measuredW = w;
-    var tallest = 0;
-    document.documentElement.style.setProperty('--card-h', '0px');
-    STEPS.forEach(function (st) {
-      applyCard(st);
-      tallest = Math.max(tallest, cardContent.offsetHeight);
-    });
-    applyCard(STEPS[current]);
-    document.documentElement.style.setProperty('--card-h', Math.max(112, tallest) + 'px');
-  }
-
-  var resizeTimer = null;
-  window.addEventListener('resize', function () {
-    if (window.innerWidth === lastW) return;
-    lastW = window.innerWidth;
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(fitCardHeight, 140);
+  backBtn.addEventListener('click', function () {
+    if (step > -1) {
+      step -= 1;
+      render(true);
+    }
   });
 
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(fitCardHeight);
+  nextBtn.addEventListener('click', function () {
+    if (step >= TOTAL - 1) step = -1;
+    else step += 1;
+    render(true);
+  });
+
+  function fitCards() {
+    var area = document.querySelector('.card-area');
+    var measure = el('measure');
+    if (!area || !area.clientWidth || !measure) return;
+    measure.style.width = (area.clientWidth - 24) + 'px';
+    document.documentElement.style.setProperty('--card-h', '0px');
+    var all = [INTRO].concat(STEPS);
+    var maxH = 0;
+    all.forEach(function (it) {
+      measure.innerHTML = '<div class="verse-card"><div class="verse-card-content" style="min-height:0">' +
+        '<h2 class="verse-card-title">' + it.heading + '</h2>' +
+        (it.verse ? '<p class="verse-card-verse">' + it.verse + ' <span class="verse-ref">' + it.ref + '</span></p>' : '') +
+        '<p class="verse-card-note">' + it.note + '</p></div></div>';
+      var h = measure.querySelector('.verse-card-content').offsetHeight;
+      if (h > maxH) maxH = h;
+    });
+    measure.innerHTML = '';
+    document.documentElement.style.setProperty('--card-h', Math.max(Math.ceil(maxH), 116) + 'px');
   }
-  goTo(0, false);
-  fitCardHeight();
+
+  var lastW = window.innerWidth;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth !== lastW) {
+      lastW = window.innerWidth;
+      fitCards();
+    }
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCards);
+
+  render(false);
+  fitCards();
 })();
 </script>
 </body>

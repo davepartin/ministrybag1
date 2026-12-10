@@ -26,6 +26,9 @@
   --gold: #946B06;
   --gold-dark: #7A5804;
   --water: #2A7FA8;
+  --step-color: #2C2416;
+  --step-dark: #2C2416;
+  --card-h: 118px;
 }
 
 body {
@@ -46,6 +49,7 @@ body {
   border: none;
   border-radius: 0;
   box-shadow: none;
+  position: relative;
 }
 
 @media (min-width: 560px) {
@@ -56,7 +60,7 @@ body {
   .widget-outer {
     max-width: 460px;
     margin: 0 auto;
-    border-radius: 12px;
+    border-radius: 16px;
     border: 1px solid var(--border);
     box-shadow: 0 6px 20px rgba(44, 36, 22, 0.08);
   }
@@ -76,6 +80,7 @@ body {
   color: #FAF8F3;
   letter-spacing: 0.2px;
   text-align: left;
+  margin: 0;
 }
 
 .course-tag {
@@ -88,7 +93,8 @@ body {
 
 .stage {
   background: #FFFFFF;
-  padding: 6px 6px 0;
+  padding: 8px 6px 6px;
+  border-bottom: 1px solid var(--border);
 }
 
 #baptism-svg {
@@ -103,7 +109,7 @@ body {
 
 .fade-part {
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.4s ease;
 }
 
 .fade-part.is-on {
@@ -112,20 +118,21 @@ body {
 
 #new-bank-wash,
 #cross-glow,
-#tomb-glow {
-  transition: opacity 0.45s ease;
+#tomb-glow,
+#bridge-glow {
+  transition: opacity 0.5s ease;
 }
 
 #you-fig {
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
 }
 
 #tomb-stone {
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 #baptizer-arms {
-  transition: transform 0.45s ease;
+  transition: transform 0.5s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -133,69 +140,28 @@ body {
   #new-bank-wash,
   #cross-glow,
   #tomb-glow,
+  #bridge-glow,
   #you-fig,
   #tomb-stone,
   #baptizer-arms,
-  .step-dot-fill,
+  .dot,
   .nav-btn {
     transition: none;
   }
 }
 
-.step-strip {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 12px 6px;
+/* Card & Standard Stepped Nav Bar */
+.card-area {
   background: var(--tray);
-  border-top: 1px solid var(--border);
-}
-
-.step-dot {
-  appearance: none;
-  border: 0;
-  background: transparent;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  border-radius: 50%;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.step-dot-fill {
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  border: 2.4px solid var(--dot-color, var(--ink));
-  background: #FFFFFF;
-  display: block;
-}
-
-.step-dot.passed .step-dot-fill {
-  background: color-mix(in srgb, var(--dot-color, var(--ink)) 22%, #FFFFFF);
-}
-
-.step-dot.active .step-dot-fill {
-  background: var(--dot-color, var(--ink));
-  transform: scale(1.14);
-}
-
-#card-area {
-  background: var(--tray);
-  padding: 6px 12px 10px;
+  padding: 10px 12px 12px;
 }
 
 .verse-card {
   background: #FFFFFF;
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--border);
-  box-shadow: 0 2px 10px rgba(44, 36, 22, 0.05);
+  box-shadow: 0 2px 12px rgba(44, 36, 22, 0.05);
 }
 
 .verse-card-bar {
@@ -204,12 +170,11 @@ body {
 }
 
 .verse-card-content {
-  padding: 9px 13px;
+  padding: 10px 14px 11px;
   min-height: var(--card-h, 118px);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  --accent-color: var(--step-dark);
 }
 
 .verse-card-title {
@@ -225,7 +190,7 @@ body {
 }
 
 .verse-card-text b {
-  color: var(--accent-color, var(--ink));
+  color: var(--step-dark);
   font-weight: 700;
 }
 
@@ -240,62 +205,104 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  margin-top: 7px;
+  margin-top: 10px;
+}
+
+.step-nav {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.step-count {
+  font: 600 12px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #6B6358;
+  white-space: nowrap;
+}
+
+.dot-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #D4CFC4;
+  cursor: default;
+  flex: none;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.dot.seen {
+  background: var(--dot-color, #1D6B3F);
+  cursor: pointer;
+}
+
+.dot.current {
+  width: 18px;
+  background: var(--dot-color, #1D6B3F);
 }
 
 .nav-btn {
   appearance: none;
+  flex: none;
   min-height: 44px;
-  min-width: 96px;
-  padding: 10px 14px;
+  padding: 10px 12px;
   border-radius: 10px;
   border: 1.5px solid #D4CFC4;
   background: #FFFFFF;
   color: #4D4334;
-  font: 600 13.5px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font: 700 13px/1.1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  white-space: nowrap;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   -webkit-tap-highlight-color: transparent;
 }
 
 .nav-btn.primary {
+  min-width: 104px;
   background: var(--step-color, var(--ink));
   border-color: var(--step-color, var(--ink));
   color: #FFFFFF;
 }
 
-.nav-btn.ghost {
-  visibility: hidden;
-  pointer-events: none;
+.nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 
-.step-count {
-  font: 600 12.5px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: var(--muted);
-  text-align: center;
+@media (max-width: 359px) {
+  .nav-bar {
+    gap: 6px;
+  }
+  .nav-btn {
+    padding: 10px 9px;
+    font-size: 12.5px;
+  }
+  .nav-btn.primary {
+    min-width: 96px;
+    padding: 10px 9px;
+  }
+}
+
+button:focus:not(:focus-visible) {
+  outline: none;
 }
 
 button:focus-visible {
   outline: 3px solid #E0A526;
   outline-offset: 2px;
-}
-
-@media (max-width: 395px) {
-  #card-area {
-    padding: 5px 10px 8px;
-  }
-  .verse-card-content {
-    padding: 8px 11px;
-  }
-  .verse-card-title {
-    font-size: 14.5px;
-  }
-  .verse-card-text {
-    font-size: 13px;
-  }
-  .nav-btn {
-    min-width: 88px;
-    padding: 10px 12px;
-  }
 }
 
 #measure {
@@ -324,221 +331,262 @@ button:focus-visible {
   </div>
 
   <div class="stage">
-    <svg id="baptism-svg" viewBox="0 0 380 245" width="100%" role="img" aria-label="Baptism" aria-describedby="bap-desc">
+    <svg id="baptism-svg" viewBox="0 0 380 242" width="100%" role="img" aria-label="Baptism" aria-describedby="bap-desc">
       <defs>
+        <!-- Subtle organic whiteboard-marker texture -->
+        <filter id="marker-ink" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.038" numOctaves="2" seed="11" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.05" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
         <radialGradient id="crossGlowGrad" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#9B3B2A" stop-opacity="0.3"/>
-          <stop offset="55%" stop-color="#E0A526" stop-opacity="0.16"/>
+          <stop offset="0%" stop-color="#9B3B2A" stop-opacity="0.26"/>
+          <stop offset="58%" stop-color="#E0A526" stop-opacity="0.14"/>
           <stop offset="100%" stop-color="#E0A526" stop-opacity="0"/>
         </radialGradient>
         <radialGradient id="tombGlowGrad" cx="50%" cy="55%" r="55%">
-          <stop offset="0%" stop-color="#FAF0C8" stop-opacity="0.98"/>
-          <stop offset="45%" stop-color="#F3D98B" stop-opacity="0.62"/>
+          <stop offset="0%" stop-color="#FCF0C6" stop-opacity="0.95"/>
+          <stop offset="50%" stop-color="#F2D785" stop-opacity="0.48"/>
           <stop offset="100%" stop-color="#E0A526" stop-opacity="0"/>
         </radialGradient>
         <radialGradient id="jesusHaloGrad" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#FFF5D1" stop-opacity="0.95"/>
-          <stop offset="55%" stop-color="#F3D98B" stop-opacity="0.45"/>
+          <stop offset="0%" stop-color="#FFF4CC" stop-opacity="0.95"/>
+          <stop offset="58%" stop-color="#F2D785" stop-opacity="0.4"/>
           <stop offset="100%" stop-color="#E0A526" stop-opacity="0"/>
         </radialGradient>
-        <clipPath id="tombStoneClip">
-          <circle cx="0" cy="0" r="18.5"/>
-        </clipPath>
+        <radialGradient id="bridgeGlowGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#F6DF98" stop-opacity="0.58"/>
+          <stop offset="55%" stop-color="#F2D785" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="#F2D785" stop-opacity="0"/>
+        </radialGradient>
         <clipPath id="leftPanelClip">
-          <rect x="10" y="37" width="168" height="200" rx="8"/>
+          <rect x="10" y="34" width="170" height="200" rx="10"/>
         </clipPath>
         <clipPath id="rightPanelClip">
-          <rect x="202" y="37" width="168" height="200" rx="8"/>
+          <rect x="200" y="34" width="170" height="200" rx="10"/>
         </clipPath>
       </defs>
 
-      <!-- Clean Separate Panel Headers -->
+      <!-- Clean Whiteboard Column Headers -->
       <g id="column-headers">
-        <rect x="38" y="6" width="112" height="23" rx="11.5" fill="#EBF4F9" stroke="#C5DFEC" stroke-width="1"/>
-        <text class="svg-sans" x="94" y="21.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2A7FA8">Baptism</text>
+        <rect x="42" y="4" width="106" height="22" rx="11" fill="#EBF4F9" stroke="#C2DCEB" stroke-width="1.1"/>
+        <text class="svg-sans" x="95" y="19" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2A6D91">Baptism</text>
 
-        <rect x="230" y="6" width="112" height="23" rx="11.5" fill="#F5EFE3" stroke="#DFD4BE" stroke-width="1"/>
-        <text class="svg-sans" x="286" y="21.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6F4C24">Jesus</text>
+        <rect x="232" y="4" width="106" height="22" rx="11" fill="#F5EFE3" stroke="#DDD1BA" stroke-width="1.1"/>
+        <text class="svg-sans" x="285" y="19" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6F4C24">Jesus</text>
       </g>
 
-      <!-- ===================== LEFT PANEL (SEPARATE): BAPTISM ===================== -->
-      <rect x="10" y="37" width="168" height="200" rx="8" fill="#FFFFFF" stroke="#E5DEC9" stroke-width="1.2"/>
-      <g id="baptism-side" clip-path="url(#leftPanelClip)">
-        <!-- Shallow earth banks & pool contained inside left panel (x=10..178) -->
-        <path d="M 10 175 L 34 193 L 42 217 L 110 217 L 118 193 L 142 171 L 178 169 L 178 237 L 10 237 Z" fill="#EAE2D2"/>
+      <!-- ===================== LEFT PANEL: BAPTISM ===================== -->
+      <rect x="10" y="34" width="170" height="200" rx="10" fill="#FFFFFF" stroke="#E5DEC9" stroke-width="1.3"/>
+      <g id="baptism-side" clip-path="url(#leftPanelClip)" filter="url(#marker-ink)">
+        <!-- Warm earth banks with natural curved river basin (not an angular trapezoid) -->
+        <path d="M 10 172 Q 26 174 36 189 Q 48 214 78 214 Q 108 214 120 188 Q 134 168 152 167 L 180 166 L 180 234 L 10 234 Z"
+              fill="#EFE8DA"/>
 
-        <!-- Fixed shallow water basin back fill (y=193..217) -->
-        <polygon points="34,193 118,193 110,217 42,217" fill="#D5ECF6"/>
+        <!-- Soft Studio Wash green bloom on right bank for Resurrection & New Life (Steps 3-4) -->
+        <path id="new-bank-wash"
+              d="M 110 214 Q 120 188 134 168 Q 145 166 180 166 L 180 234 L 110 234 Z"
+              fill="#DCEEE2" opacity="0"/>
 
-        <!-- Green bloom overlay on right terrace for Resurrection & New Life -->
-        <path id="new-bank-wash" d="M 110 217 L 118 193 L 142 171 L 178 169 L 178 237 L 110 237 Z" fill="#D8ECDC" opacity="0"/>
+        <!-- Gentle river water back-fill inside curved basin -->
+        <path d="M 35 188 Q 78 186 121 188 Q 112 214 78 214 Q 44 214 35 188 Z"
+              fill="#D9EEF8"/>
 
-        <!-- Crisp bank contour inside left panel -->
-        <path d="M 10 175 L 34 193 L 42 217 L 110 217 L 118 193 L 142 171 L 178 169" fill="none" stroke="#8C8375" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Hand-inked bank contour line -->
+        <path d="M 10 172 Q 26 174 36 189 Q 48 214 78 214 Q 108 214 120 188 Q 134 168 152 167 L 180 166"
+              fill="none" stroke="#8C8272" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 
-        <!-- Fixed Pastor / Baptizer standing waist-deep in shallow water at x=97, y=215 -->
-        <g id="baptizer" transform="translate(97,215)">
-          <line x1="-3.5" y1="-15" x2="-4" y2="-1" stroke="#4A6B8B" stroke-width="3.8" stroke-linecap="round"/>
-          <line x1="3.5" y1="-15" x2="4" y2="-1" stroke="#4A6B8B" stroke-width="3.8" stroke-linecap="round"/>
-          <line x1="0" y1="-33" x2="0" y2="-15" stroke="#4A6B8B" stroke-width="4.8" stroke-linecap="round"/>
-          <circle cx="0" cy="-39.5" r="5.3" fill="#4A6B8B"/>
-          <g id="baptizer-arms" transform="translate(0,-29)">
-            <line x1="0" y1="0" x2="-18.5" y2="-1" stroke="#4A6B8B" stroke-width="3.2" stroke-linecap="round"/>
-            <line x1="0" y1="0" x2="-16.5" y2="5.5" stroke="#4A6B8B" stroke-width="3.2" stroke-linecap="round"/>
+        <!-- Pastor / Baptizer: clean whiteboard-drawable slate-blue silhouette standing waist-deep -->
+        <g id="baptizer" transform="translate(99,211)">
+          <!-- Legs in water -->
+          <path d="M -3.5 -14 L -4.2 -1 M 3.5 -14 L 4.2 -1" stroke="#3E617E" stroke-width="3.2" stroke-linecap="round"/>
+          <!-- Simple sketched robe/tunic torso -->
+          <path d="M -5.5 -32 Q 0 -34 5.5 -32 L 7.2 -13 Q 0 -11.5 -7.2 -13 Z"
+                fill="#E2EEF6" stroke="#3E617E" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Head -->
+          <circle cx="0" cy="-39" r="5.2" fill="#F8F5EE" stroke="#3E617E" stroke-width="2"/>
+          <!-- Supporting arms reaching left to hold/lower/raise the believer -->
+          <g id="baptizer-arms" transform="translate(-4,-28)">
+            <path d="M 0 0 Q -9 -1 -17 -2" fill="none" stroke="#3E617E" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M 0 3 Q -8 5 -15 6" fill="none" stroke="#3E617E" stroke-width="2.4" stroke-linecap="round"/>
           </g>
         </g>
 
-        <!-- Hero Person Being Baptized: black (#1C1915), shorter neck, upright/leaning/bending pose -->
-        <g id="you-fig" transform="translate(22,177)">
-          <g stroke="#FFFFFF" stroke-width="1.5" paint-order="stroke" stroke-linejoin="round" stroke-linecap="round">
-            <circle cx="0" cy="-34" r="5.3" fill="#1C1915"/>
-            <line x1="0" y1="-29.5" x2="0" y2="-15" stroke="#1C1915" stroke-width="4.8"/>
-            <line x1="0" y1="-27" x2="-6" y2="-18.5" stroke="#1C1915" stroke-width="3.2"/>
-            <line x1="0" y1="-27" x2="7" y2="-19.5" stroke="#1C1915" stroke-width="3.2"/>
-            <line x1="0" y1="-15" x2="-4.5" y2="-1" stroke="#1C1915" stroke-width="3.5"/>
-            <line x1="0" y1="-15" x2="4.5" y2="-1" stroke="#1C1915" stroke-width="3.5"/>
+        <!-- Hero Believer ("You"): clean whiteboard-drawable warm-black silhouette -->
+        <g id="you-fig" transform="translate(23,174)">
+          <!-- Subtle white halo so figure stays crisp against pastor or bank -->
+          <g stroke="#FFFFFF" stroke-width="2.2" paint-order="stroke" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Legs -->
+            <path d="M -3.2 -13 L -4.2 -1 M 3.2 -13 L 4.2 -1" stroke="#2C2416" stroke-width="3"/>
+            <!-- Simple tapered tunic silhouette -->
+            <path d="M -5 -28 Q 0 -30 5 -28 L 6.5 -12 Q 0 -11 -6.5 -12 Z"
+                  fill="#2C2416" stroke="#2C2416" stroke-width="1.6"/>
+            <!-- Gentle curved arms -->
+            <path d="M -5 -26 Q -9 -21 -6.5 -16" fill="none" stroke="#2C2416" stroke-width="2.6"/>
+            <path d="M 5 -26 Q 9 -21 7.5 -16" fill="none" stroke="#2C2416" stroke-width="2.6"/>
+            <!-- Head -->
+            <circle cx="0" cy="-34.5" r="5" fill="#2C2416" stroke="#2C2416" stroke-width="1.2"/>
           </g>
         </g>
 
-        <!-- Same Baptized Person KNEELING & bowing to worship Jesus (Slide 4, black #1C1915, shorter neck) -->
-        <g id="you-kneel" class="fade-part" transform="translate(155,170)">
-          <g stroke="#FFFFFF" stroke-width="1.5" paint-order="stroke" stroke-linejoin="round" stroke-linecap="round">
-            <!-- Lower shin & foot resting behind on the bank -->
-            <line x1="-13" y1="-1" x2="-1" y2="-1" stroke="#1C1915" stroke-width="3.6"/>
-            <!-- Thigh rising up to hip -->
-            <line x1="-1" y1="-1" x2="-7" y2="-11" stroke="#1C1915" stroke-width="3.8"/>
-            <!-- Torso bowing forward toward Jesus -->
-            <line x1="-7" y1="-11" x2="-0.5" y2="-22" stroke="#1C1915" stroke-width="4.8"/>
-            <!-- Head bowed cleanly onto shoulders (shorter neck) -->
-            <circle cx="2.6" cy="-25.4" r="5.1" fill="#1C1915"/>
-            <!-- Arms extended forward in surrender/worship -->
-            <line x1="-1" y1="-19" x2="8.5" y2="-15.5" stroke="#1C1915" stroke-width="3.2"/>
-            <line x1="-1" y1="-19" x2="7.5" y2="-12" stroke="#1C1915" stroke-width="3.2"/>
+        <!-- Step 4: Same Believer KNEELING & bowing toward Risen Jesus across the divider -->
+        <g id="you-kneel" class="fade-part" transform="translate(154,167)">
+          <g stroke="#FFFFFF" stroke-width="2" paint-order="stroke" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Kneeling lower leg resting along the bank -->
+            <path d="M -14 -1.5 L -2 -1.5" stroke="#2C2416" stroke-width="3.2"/>
+            <!-- Bent knee/thigh + bowed torso silhouette facing right -->
+            <path d="M -2 -1.5 L -8 -11 Q -6 -21 0 -24 L 4 -18 L -1 -10 Z"
+                  fill="#2C2416" stroke="#2C2416" stroke-width="1.8"/>
+            <!-- Head bowed gently forward -->
+            <circle cx="4.2" cy="-25.5" r="4.8" fill="#2C2416" stroke="#2C2416" stroke-width="1.2"/>
+            <!-- Open hands reaching forward in worship toward Jesus -->
+            <path d="M 1.5 -18 Q 7 -17 11 -14.5" fill="none" stroke="#2C2416" stroke-width="2.5"/>
+            <path d="M 0.5 -15 Q 6 -13 10 -11" fill="none" stroke="#2C2416" stroke-width="2.2"/>
           </g>
         </g>
 
-        <!-- Translucent water overlay layered ON TOP of waist-deep / submerged bodies -->
-        <polygon points="34,193 118,193 110,217 42,217" fill="#A9D5EA" opacity="0.55"/>
-        <path d="M 34 193 Q 55 190.5 76 193 Q 97 195.5 118 193" fill="none" stroke="#2A7FA8" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- Translucent water overlay on top of waist-deep / submerged bodies -->
+        <path d="M 35 188 Q 78 186 121 188 Q 112 214 78 214 Q 44 214 35 188 Z"
+              fill="#A6D4EA" opacity="0.52"/>
+        <!-- Hand-sketched water surface wave -->
+        <path d="M 35 188 Q 56 185.5 78 188 Q 100 190.5 121 188"
+              fill="none" stroke="#2A7FA8" stroke-width="2.1" stroke-linecap="round"/>
+        <path d="M 48 197 Q 68 195 88 197" fill="none" stroke="#2A7FA8" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
 
-        <!-- Burial surface ripples (Slide 2) -->
+        <!-- Gentle burial ripples when lowered under water (Step 2) -->
         <g id="water-ripples" class="fade-part" fill="none" stroke="#2A7FA8" stroke-linecap="round">
-          <path d="M 48 188 Q 65 184 82 188" stroke-width="1.7"/>
-          <path d="M 55 183 Q 70 180 84 183" stroke-width="1.3" opacity="0.72"/>
+          <path d="M 46 182 Q 65 178 84 182" stroke-width="1.7"/>
+          <path d="M 54 176.5 Q 68 173.5 82 176.5" stroke-width="1.3" opacity="0.72"/>
         </g>
       </g>
-      <rect x="10" y="37" width="168" height="200" rx="8" fill="none" stroke="#E5DEC9" stroke-width="1.2"/>
+      <rect x="10" y="34" width="170" height="200" rx="10" fill="none" stroke="#E5DEC9" stroke-width="1.3"/>
 
-      <!-- ===================== RIGHT PANEL (SEPARATE): JESUS ===================== -->
-      <rect x="202" y="37" width="168" height="200" rx="8" fill="#FFFFFF" stroke="#E5DEC9" stroke-width="1.2"/>
-      <g id="jesus-side" clip-path="url(#rightPanelClip)">
-        <!-- Warm crimson-amber glow behind Cross on RIGHT (Slide 1) -->
-        <circle id="cross-glow" cx="340" cy="95" r="36" fill="url(#crossGlowGrad)" opacity="0"/>
+      <!-- ===================== RIGHT PANEL: JESUS ===================== -->
+      <rect x="200" y="34" width="170" height="200" rx="10" fill="#FFFFFF" stroke="#E5DEC9" stroke-width="1.3"/>
+      <g id="jesus-side" clip-path="url(#rightPanelClip)" filter="url(#marker-ink)">
+        <!-- Warm crimson-amber glow behind Cross (Step 1) -->
+        <circle id="cross-glow" cx="338" cy="95" r="38" fill="url(#crossGlowGrad)" opacity="0"/>
 
-        <!-- Golden sunrise glow behind Tomb doorway (Slides 3-4, clipped cleanly inside right panel) -->
-        <circle id="tomb-glow" cx="266" cy="125" r="52" fill="url(#tombGlowGrad)" opacity="0"/>
+        <!-- Golden sunrise glow behind Open Tomb (Steps 3-4) -->
+        <circle id="tomb-glow" cx="268" cy="126" r="54" fill="url(#tombGlowGrad)" opacity="0"/>
 
-        <!-- Separate higher hillside completely contained inside right panel (x=202..370) -->
-        <path d="M 202 157 Q 214 155 232 155 L 298 154 Q 338 141 370 159 L 370 237 L 202 237 Z" fill="#EAE2D2"/>
-        <path d="M 202 157 Q 214 155 232 155 L 298 154 Q 338 141 370 159" fill="none" stroke="#8C8375" stroke-width="2" stroke-linecap="round"/>
+        <!-- Curved hillside ground -->
+        <path d="M 200 156 Q 222 153 246 153 L 300 152 Q 336 140 370 157 L 370 234 L 200 234 Z" fill="#EFE8DA"/>
+        <path d="M 200 156 Q 222 153 246 153 L 300 152 Q 336 140 370 157"
+              fill="none" stroke="#8C8272" stroke-width="2" stroke-linecap="round"/>
 
-        <!-- Monumental Stone Tomb Rock Mound on LEFT of Jesus' hillside (x=232..300, base y=155, crest y=105) -->
+        <!-- Hand-sketched Stone Tomb Mound -->
         <g id="tomb-mound">
-          <path d="M 232 155 C 235 120 248 105 266 105 C 284 105 296 120 300 155 Z" fill="#C9C0B0" stroke="#7A7162" stroke-width="1.9" stroke-linejoin="round"/>
-          <!-- Layered rock facet shading -->
-          <path d="M 239 153 C 242 126 252 111 266 111 C 279 111 288 126 291 153 Z" fill="#BFB5A4" opacity="0.55"/>
-          <path d="M 245 116 Q 264 108 283 118" fill="none" stroke="#DFD7C8" stroke-width="1.8" stroke-linecap="round"/>
-          <!-- Inset arched stone rim + dark tomb doorway -->
-          <path d="M 255 155 L 255 137 A 11 11 0 0 1 277 137 L 277 155" fill="none" stroke="#8C8375" stroke-width="1.6"/>
-          <path id="tomb-mouth" d="M 257 155 L 257 137 A 9 9 0 0 1 275 137 L 275 155 Z" fill="#2C2416"/>
-          <!-- Golden light streaming from empty tomb & radiating softly above rock crest (Slides 3-4) -->
+          <path d="M 234 153 C 238 119 251 104 268 104 C 285 104 297 119 301 153 Z"
+                fill="#D5CCB9" stroke="#7A7060" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Simple whiteboard rock contour lines -->
+          <path d="M 245 117 Q 266 109 286 118" fill="none" stroke="#EAE3D4" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M 241 138 Q 246 126 254 120" fill="none" stroke="#A89E8C" stroke-width="1.3" stroke-linecap="round" opacity="0.65"/>
+          <!-- Dark arched doorway -->
+          <path id="tomb-mouth" d="M 258 153 L 258 135 A 10 10 0 0 1 278 135 L 278 153 Z"
+                fill="#2C2416" stroke="#7A7060" stroke-width="1.5"/>
+          <!-- Golden sunrise light inside & radiating from open tomb (Steps 3-4) -->
           <g id="tomb-rays" class="fade-part">
-            <path d="M 258.5 153 L 258.5 137.5 A 7.5 7.5 0 0 1 273.5 137.5 L 273.5 153 Z" fill="#F6DF98" opacity="0.94"/>
-            <line x1="266" y1="100" x2="266" y2="90" stroke="#E0A526" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
-            <line x1="252" y1="103" x2="245" y2="94" stroke="#E0A526" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
-            <line x1="280" y1="103" x2="287" y2="94" stroke="#E0A526" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+            <path d="M 259.5 151.5 L 259.5 135.5 A 8.5 8.5 0 0 1 276.5 135.5 L 276.5 151.5 Z" fill="#F9E39E" opacity="0.94"/>
+            <path d="M 268 98 L 268 88 M 253 102 L 246 93 M 283 102 L 290 93"
+                  stroke="#D99B1C" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
           </g>
         </g>
 
-        <!-- Rolling Stone: r=18.5 seals doorway completely at (266,139) on Slide 2, parked open beside tomb at (297,139) -->
-        <g id="tomb-stone" transform="translate(297,139)">
-          <circle cx="0" cy="0" r="18.5" fill="#B5AC9C" stroke="#7A7162" stroke-width="1.9"/>
-          <g clip-path="url(#tombStoneClip)">
-            <path d="M -18.5 8 Q -2 17.5 16.5 6 L 19.5 19.5 L -19.5 19.5 Z" fill="#9A9181"/>
-            <path d="M -12.5 -8 A 14.5 14.5 0 0 1 8.5 -12.5" fill="none" stroke="#CCC4B5" stroke-width="1.7" stroke-linecap="round"/>
-          </g>
+        <!-- Rolling Stone: seals doorway at (268,138) on Step 2; rolled open at (299,138) -->
+        <g id="tomb-stone" transform="translate(299,138)">
+          <circle cx="0" cy="0" r="18" fill="#C4BA9F" stroke="#7A7060" stroke-width="2"/>
+          <path d="M -11 -7 A 13 13 0 0 1 8 -11" fill="none" stroke="#E5DEC9" stroke-width="1.7" stroke-linecap="round"/>
+          <path d="M -9 9 Q 0 13 10 7" fill="none" stroke="#9B917E" stroke-width="1.6" stroke-linecap="round"/>
         </g>
 
-        <!-- White-Robed Risen Jesus standing on left side of tomb in RIGHT panel (Slides 3-4) -->
-        <g id="jesus-risen" transform="translate(220,155)">
-          <!-- Step 3: Jesus comes out of the tomb facing forward -->
+        <!-- Risen Jesus: clean whiteboard-drawable white-robed figure on left edge of right panel -->
+        <g id="jesus-risen" transform="translate(221,154)">
+          <!-- Step 3: Standing forward outside the open tomb -->
           <g id="jesus-risen-front" class="fade-part">
-            <circle cx="0" cy="-38" r="21" fill="url(#jesusHaloGrad)"/>
-            <circle cx="0" cy="-42" r="7.5" fill="none" stroke="#E0A526" stroke-width="1.5" opacity="0.88"/>
-            <line x1="0" y1="-30" x2="-9.5" y2="-23" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-            <line x1="0" y1="-30" x2="-9.5" y2="-23" stroke="#7A7060" stroke-width="1.4" stroke-linecap="round" opacity="0.5"/>
-            <line x1="0" y1="-30" x2="8.5" y2="-24" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-            <line x1="0" y1="-30" x2="8.5" y2="-24" stroke="#7A7060" stroke-width="1.4" stroke-linecap="round" opacity="0.5"/>
-            <path d="M -5.5 -34 L 5.5 -34 L 8.8 0 L -8.8 0 Z" fill="#FFFFFF" stroke="#7A7060" stroke-width="1.5" stroke-linejoin="round"/>
-            <path d="M -4 -33 L 4.5 -16 L 1 0" fill="none" stroke="#DDD6C7" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="0" cy="-42" r="5.2" fill="#E6BC94" stroke="#7D5229" stroke-width="1.2"/>
-            <path d="M -4.2 -44.2 A 4.8 4.8 0 0 1 4.2 -44.2" fill="none" stroke="#8A5A2B" stroke-width="1.9" stroke-linecap="round"/>
-            <path d="M -3.8 -40.5 A 4.5 4.5 0 0 0 3.8 -40.5 L 2.8 -37.2 Q 0 -35.6 -2.8 -37.2 Z" fill="#7A5129"/>
+            <circle cx="0" cy="-35" r="22" fill="url(#jesusHaloGrad)"/>
+            <!-- Graceful robe silhouette -->
+            <path d="M -6 -32 Q 0 -34 6 -32 L 9.5 0 Q 0 1.5 -9.5 0 Z"
+                  fill="#FFFFFF" stroke="#6E6352" stroke-width="1.9" stroke-linejoin="round"/>
+            <!-- Subtle robe drape line -->
+            <path d="M -3.5 -30 Q 1 -18 -1 0" fill="none" stroke="#D5CCB9" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- Calm open arms -->
+            <path d="M -5.5 -29 Q -11 -25 -13 -21" fill="none" stroke="#6E6352" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M 5.5 -29 Q 11 -25 13 -21" fill="none" stroke="#6E6352" stroke-width="2.1" stroke-linecap="round"/>
+            <!-- Head & warm subtle golden halo ring -->
+            <circle cx="0" cy="-40" r="7.8" fill="none" stroke="#E0A526" stroke-width="1.4" opacity="0.8"/>
+            <circle cx="0" cy="-40" r="5" fill="#F8F3E8" stroke="#6E6352" stroke-width="1.8"/>
           </g>
 
-          <!-- Step 4: Surprise reveal - Jesus turns toward the kneeling man bowing across on his bank -->
+          <!-- Step 4: THE SPARK - Jesus turns warmly left with welcoming arms toward the kneeling believer -->
           <g id="jesus-risen-turned" class="fade-part">
-            <circle cx="-1" cy="-38" r="21" fill="url(#jesusHaloGrad)"/>
-            <circle cx="-1.5" cy="-42" r="7.5" fill="none" stroke="#E0A526" stroke-width="1.5" opacity="0.88"/>
-            <path d="M -5 -34 L 4.5 -34 L 7.5 0 L -10 0 Z" fill="#FFFFFF" stroke="#7A7060" stroke-width="1.5" stroke-linejoin="round"/>
-            <path d="M -3.5 -33 L -1.5 -16 L -5.5 0" fill="none" stroke="#DDD6C7" stroke-width="1.5" stroke-linecap="round"/>
-            <!-- Both welcoming arms extending toward the kneeling man across the divider with clean panel margin -->
-            <line x1="-1.5" y1="-29" x2="-11" y2="-23" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-            <line x1="-1.5" y1="-29" x2="-11" y2="-23" stroke="#7A7060" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/>
-            <line x1="-0.5" y1="-26" x2="-9.5" y2="-19" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
-            <line x1="-0.5" y1="-26" x2="-9.5" y2="-19" stroke="#7A7060" stroke-width="1.3" stroke-linecap="round" opacity="0.5"/>
-            <!-- 3/4 turned head facing left toward kneeling believer -->
-            <circle cx="-1.5" cy="-42" r="5.1" fill="#E6BC94" stroke="#7D5229" stroke-width="1.2"/>
-            <path d="M -4.2 -46.2 C 1.2 -47.2 4.6 -44.2 3.8 -39" fill="none" stroke="#8A5A2B" stroke-width="2" stroke-linecap="round"/>
-            <path d="M -5.8 -40.5 Q -4.4 -36.5 -1 -37.2 Q -3.2 -39 -5.8 -40.5 Z" fill="#7A5129"/>
+            <circle cx="-1" cy="-35" r="22" fill="url(#jesusHaloGrad)"/>
+            <!-- Turned robe silhouette leaning gently left -->
+            <path d="M -5.5 -32 Q 0 -34 5 -32 L 8 0 Q -1 1.5 -10 0 Z"
+                  fill="#FFFFFF" stroke="#6E6352" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M -3 -30 Q -2 -18 -5.5 0" fill="none" stroke="#D5CCB9" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- Both welcoming arms reaching left across the divider toward the kneeling believer -->
+            <path d="M -4 -28 Q -10 -25 -15 -22" fill="none" stroke="#6E6352" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M -3 -24 Q -9 -21 -14 -18" fill="none" stroke="#6E6352" stroke-width="2" stroke-linecap="round"/>
+            <!-- Head turned left & golden halo -->
+            <circle cx="-1.5" cy="-40" r="7.8" fill="none" stroke="#E0A526" stroke-width="1.4" opacity="0.85"/>
+            <circle cx="-1.5" cy="-40" r="5" fill="#F8F3E8" stroke="#6E6352" stroke-width="1.8"/>
           </g>
         </g>
 
-        <!-- Properly Proportioned Calvary Cross on RIGHT side of Jesus' hillside (x=340, y=75..146) -->
+        <!-- Clean hand-inked Calvary Cross on the right hill -->
         <g id="calvary-cross">
-          <line x1="340" y1="75" x2="340" y2="146" stroke="#8A5A2B" stroke-width="7.2" stroke-linecap="round"/>
-          <line x1="319" y1="94" x2="361" y2="94" stroke="#8A5A2B" stroke-width="6.8" stroke-linecap="round"/>
-          <line x1="340" y1="77" x2="340" y2="144" stroke="#A87644" stroke-width="2" stroke-linecap="round"/>
-          <line x1="321" y1="94" x2="359" y2="94" stroke="#A87644" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M 338 72 L 338 145" stroke="#7A4F26" stroke-width="6.6" stroke-linecap="round"/>
+          <path d="M 318 92 L 358 92" stroke="#7A4F26" stroke-width="6.2" stroke-linecap="round"/>
+          <path d="M 338 74 L 338 143 M 320 92 L 356 92" stroke="#A67646" stroke-width="1.8" stroke-linecap="round"/>
         </g>
 
-        <!-- Jesus on the Cross (Slide 1: Death) - warm skin tone, small beard, crown of thorns -->
+        <!-- Step 1: Simple, reverent whiteboard figure of Jesus on the Cross -->
         <g id="jesus-cross" class="fade-part">
-          <line x1="322" y1="94" x2="358" y2="94" stroke="#7D5229" stroke-width="4.4" stroke-linecap="round"/>
-          <line x1="322" y1="94" x2="358" y2="94" stroke="#E6BC94" stroke-width="2.9" stroke-linecap="round"/>
-          <line x1="340" y1="89.5" x2="340" y2="94" stroke="#E6BC94" stroke-width="2.6"/>
-          <path d="M 337 93 L 343 93 L 342 112 L 338 112 Z" fill="#E6BC94" stroke="#7D5229" stroke-width="0.9" stroke-linejoin="round"/>
-          <path d="M 338 116 L 342 116 L 341.2 129 L 338.8 129 Z" fill="#E6BC94" stroke="#7D5229" stroke-width="0.9" stroke-linejoin="round"/>
-          <path d="M 336.8 108 L 343.2 108 L 342.8 117 L 337.2 117 Z" fill="#FFFFFF" stroke="#B8AF9F" stroke-width="0.8" stroke-linejoin="round"/>
-          <circle cx="340" cy="85" r="4.6" fill="#E6BC94" stroke="#7D5229" stroke-width="1.1"/>
-          <path d="M 336 84.2 A 4.4 4.4 0 0 1 344 84.2" fill="none" stroke="#8A5A2B" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M 336.5 86 A 4 4 0 0 0 343.5 86 L 342.4 89 Q 340 90.6 337.6 89 Z" fill="#6F4923"/>
-          <path d="M 335.1 82.6 Q 340 80.4 344.9 82.6" fill="none" stroke="#4D361A" stroke-width="1.4" stroke-linecap="round"/>
-          <path d="M 335.5 81.6 Q 340 83.4 344.5 81.6" fill="none" stroke="#4D361A" stroke-width="1.1" stroke-linecap="round"/>
-          <line x1="336.3" y1="81.2" x2="335.2" y2="79.6" stroke="#3D2912" stroke-width="1.1" stroke-linecap="round"/>
-          <line x1="340" y1="80.6" x2="340" y2="78.8" stroke="#3D2912" stroke-width="1.1" stroke-linecap="round"/>
-          <line x1="343.7" y1="81.2" x2="344.8" y2="79.6" stroke="#3D2912" stroke-width="1.1" stroke-linecap="round"/>
+          <!-- Outstretched arms with warm contrast against timber crossbeam -->
+          <path d="M 321 92 L 355 92" stroke="#5C3B1E" stroke-width="4.4" stroke-linecap="round"/>
+          <path d="M 322 92 L 354 92" stroke="#F5ECE0" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Simple torso & legs -->
+          <path d="M 338 89 L 338 128" stroke="#5C3B1E" stroke-width="4.8" stroke-linecap="round"/>
+          <path d="M 338 90 L 338 127" stroke="#F5ECE0" stroke-width="2.4" stroke-linecap="round"/>
+          <!-- White sash -->
+          <path d="M 334.8 108 L 341.2 108 L 340.6 117 L 335.4 117 Z" fill="#FFFFFF" stroke="#7A6B58" stroke-width="1.1"/>
+          <!-- Bowed head -->
+          <circle cx="338" cy="83.5" r="4.5" fill="#F8F3E8" stroke="#5C3B1E" stroke-width="1.8"/>
         </g>
       </g>
-      <rect x="202" y="37" width="168" height="200" rx="8" fill="none" stroke="#E5DEC9" stroke-width="1.2"/>
+      <rect x="200" y="34" width="170" height="200" rx="10" fill="none" stroke="#E5DEC9" stroke-width="1.3"/>
+
+      <!-- Step 4: Subtle warm golden connection across the divider between kneeling You and welcoming Jesus -->
+      <g id="bridge-glow" opacity="0" pointer-events="none">
+        <ellipse cx="190" cy="144" rx="34" ry="22" fill="url(#bridgeGlowGrad)"/>
+      </g>
     </svg>
   </div>
 
-  <div class="step-strip" id="step-strip" role="group" aria-label="Baptism steps"></div>
-  <div id="card-area" aria-live="polite"></div>
-  <p class="sr-only" id="bap-desc">Two separate framed scenes showing your baptism pool on the left and Jesus' tomb and cross on the right.</p>
-  <p class="sr-only" id="status" aria-live="polite"></p>
+  <div class="card-area">
+    <div class="verse-card">
+      <div class="verse-card-bar"></div>
+      <div class="verse-card-content" id="card-content">
+        <p class="verse-card-title" id="card-title"></p>
+        <p class="verse-card-text" id="card-text"></p>
+        <p class="verse-card-ref" id="card-ref"></p>
+      </div>
+    </div>
+
+    <div class="nav-bar">
+      <button type="button" class="nav-btn" id="backBtn">&#8592; Back</button>
+      <div class="step-nav">
+        <span class="step-count" id="stepCount" aria-live="polite">Ready</span>
+        <div class="dot-nav" id="dotNav"></div>
+      </div>
+      <button type="button" class="nav-btn primary" id="nextBtn">Begin &#8594;</button>
+    </div>
+  </div>
+
+  <p class="sr-only" id="bap-desc">Two framed scenes showing your baptism on the left and Jesus' cross and tomb on the right.</p>
 </main>
+
+<div id="measure" aria-hidden="true"></div>
 
 <script>
 (function () {
@@ -548,75 +596,83 @@ button:focus-visible {
   var INTRO = {
     color: INK,
     dark: INK,
-    dotLabel: 'Start: Identifying with Jesus',
     cardTitle: 'Identifying with Jesus',
     verse: 'Baptism does not save you. It is the outward picture of an inner reality: choosing to identify with Jesus in His death, burial, and resurrection.',
     ref: '',
-    capLeft: '',
-    capRight: '',
     desc: 'Side-by-side scene showing your baptism pool on the left and Jesus\' tomb and cross on higher ground on the right.'
   };
 
   var stops = [
     {
       id: 'death',
-      dotLabel: 'Step 1: Death - Crucified with Christ',
       cardTitle: '1. Death: Crucified with Christ',
       color: '#9B3B2A',
       dark: '#822F21',
       verse: 'Jesus died on the cross for your sin. Standing in the water declares your old life ended with Him: <b>"I have been crucified with Christ."</b>',
       ref: 'Galatians 2:20  |  Romans 6:6',
-      capLeft: 'Old Self Dies in Water',
-      capRight: 'Christ Died on the Cross',
-      desc: 'Left: you stand waist-deep in the water beside the pastor. Right: Jesus hangs on the cross on the right hill.'
+      desc: 'Left: you stand waist-deep in the water beside the pastor. Right: Jesus hangs on the cross on the hill.'
     },
     {
       id: 'burial',
-      dotLabel: 'Step 2: Burial - Buried with Him',
       cardTitle: '2. Burial: Buried with Him',
       color: '#4A6B8B',
       dark: '#385570',
       verse: 'Just as Jesus\' body was sealed in the tomb, bending back under the water pictures burying your old life: <b>"We were buried therefore with him by baptism into death."</b>',
       ref: 'Romans 6:4  |  Colossians 2:12',
-      capLeft: 'Lowered Under Water',
-      capRight: 'Buried in the Tomb',
       desc: 'Left: you bend backward beneath the water with the pastor supporting you. Right: the cross is empty and the stone rolls shut across the tomb.'
     },
     {
       id: 'resurrection',
-      dotLabel: 'Step 3: Resurrection - Raised with Christ',
       cardTitle: '3. Resurrection: Raised with Christ',
       color: '#1D6B3F',
       dark: '#165531',
       verse: 'God rolled the stone away and raised Jesus from the dead. Rising out of the water pictures rising with Him so <b>"we too might walk in newness of life."</b>',
       ref: 'Romans 6:4  |  Colossians 3:1',
-      capLeft: 'Raised Out of Water',
-      capRight: 'Jesus Raised to Life',
-      desc: 'Left: you rise from the water onto the bank. Right: the stone rolls open and white-robed Jesus rises from the tomb on higher ground.'
+      desc: 'Left: you rise from the water onto the green bank. Right: the stone rolls open and risen Jesus stands outside the empty tomb.'
     },
     {
       id: 'newlife',
-      dotLabel: 'Step 4: New Life - Old Has Gone, New Has Come',
       cardTitle: '4. New Life: Old Has Gone, New Has Come',
       color: '#946B06',
       dark: '#7A5804',
       verse: '<b>"The old has passed away; behold, the new has come."</b> You bow before the risen Savior: you no longer live for yourself, because <b>Christ lives in you</b>.',
       ref: '2 Corinthians 5:17  |  Galatians 2:20',
-      capLeft: 'Kneeling Before Jesus',
-      capRight: 'Risen Savior & New Life',
-      desc: 'Left: you kneel on the green bank right of the pool, facing across the line toward the white-robed risen Jesus standing outside the open tomb.'
+      desc: 'Left: you kneel on the green bank facing across toward the right panel. Right: risen Jesus turns toward you with open welcoming arms.'
     }
   ];
 
-  var step = -1;
-  var pendingFocus = null;
-  var reduceQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var step = -1; // -1 = Ready, 0..3 = Steps 1..4
+  var TOTAL = stops.length;
+
+  var cardTitle = document.getElementById('card-title');
+  var cardText = document.getElementById('card-text');
+  var cardRef = document.getElementById('card-ref');
+  var backBtn = document.getElementById('backBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var stepCount = document.getElementById('stepCount');
+  var dotNav = document.getElementById('dotNav');
 
   function el(id) { return document.getElementById(id); }
+  function setClass(id, on) { var n = el(id); if (n) n.classList.toggle('is-on', !!on); }
 
-  function setClass(id, on) {
-    var node = el(id);
-    if (node) node.classList.toggle('is-on', !!on);
+  // Build 4 standard 7px/18px pill dots
+  var dotBtns = [];
+  for (var i = 0; i < TOTAL; i++) {
+    (function (idx) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'dot';
+      dot.style.setProperty('--dot-color', stops[idx].color);
+      dot.setAttribute('aria-label', 'Go to step ' + (idx + 1));
+      dot.addEventListener('click', function () {
+        if (idx < step) {
+          step = idx;
+          render();
+        }
+      });
+      dotNav.appendChild(dot);
+      dotBtns.push(dot);
+    })(i);
   }
 
   function applyScene(idx) {
@@ -625,36 +681,35 @@ button:focus-visible {
     var arms = el('baptizer-arms');
     var stone = el('tomb-stone');
 
-    // Baptized person keeps ONE consistent black color (#1C1915) across all steps
     if (idx < 0) {
       fig.style.opacity = '1';
-      fig.setAttribute('transform', 'translate(22,177) rotate(0)');
-      arms.setAttribute('transform', 'translate(0,-29) rotate(0)');
-      stone.setAttribute('transform', 'translate(297,139) rotate(0)');
+      fig.setAttribute('transform', 'translate(23,174) rotate(0)');
+      arms.setAttribute('transform', 'translate(-4,-28) rotate(0)');
+      stone.setAttribute('transform', 'translate(299,138) rotate(0)');
     } else if (idx === 0) {
-      // 1. Death: standing waist-deep leaning toward pastor so they touch/overlap; Jesus on Cross
+      // 1. Death: standing waist-deep beside pastor; Jesus on Cross
       fig.style.opacity = '1';
-      fig.setAttribute('transform', 'translate(81,215) rotate(9)');
-      arms.setAttribute('transform', 'translate(0,-29) rotate(-4)');
-      stone.setAttribute('transform', 'translate(297,139) rotate(0)');
+      fig.setAttribute('transform', 'translate(81,211) rotate(8)');
+      arms.setAttribute('transform', 'translate(-4,-28) rotate(-4)');
+      stone.setAttribute('transform', 'translate(299,138) rotate(0)');
     } else if (idx === 1) {
-      // 2. Burial: lowered backwards under water right in pastor's arms so they touch/overlap; stone sealed
+      // 2. Burial: lowered backward beneath water; stone rolls shut
       fig.style.opacity = '1';
-      fig.setAttribute('transform', 'translate(93,213) rotate(-65)');
-      arms.setAttribute('transform', 'translate(0,-29) rotate(-42)');
-      stone.setAttribute('transform', 'translate(266,139) rotate(-95)');
+      fig.setAttribute('transform', 'translate(92,209) rotate(-66)');
+      arms.setAttribute('transform', 'translate(-4,-28) rotate(-38)');
+      stone.setAttribute('transform', 'translate(268,138) rotate(-95)');
     } else if (idx === 2) {
-      // 3. Resurrection: rising up onto bank cleanly; stone open & white-robed Jesus rises on right side
+      // 3. Resurrection: rising onto green bank; stone rolls open & Jesus rises
       fig.style.opacity = '1';
-      fig.setAttribute('transform', 'translate(125,185) rotate(4)');
-      arms.setAttribute('transform', 'translate(0,-30) rotate(14)');
-      stone.setAttribute('transform', 'translate(297,139) rotate(12)');
+      fig.setAttribute('transform', 'translate(127,181) rotate(4)');
+      arms.setAttribute('transform', 'translate(-4,-28) rotate(-52)');
+      stone.setAttribute('transform', 'translate(299,138) rotate(12)');
     } else {
-      // 4. New Life: kneeling & bowing on bank to worship Risen Jesus turning across
+      // 4. New Life: kneeling toward Risen Jesus turning warmly across the divider
       fig.style.opacity = '0';
-      fig.setAttribute('transform', 'translate(153,170) rotate(0)');
-      arms.setAttribute('transform', 'translate(0,-29) rotate(10)');
-      stone.setAttribute('transform', 'translate(297,139) rotate(12)');
+      fig.setAttribute('transform', 'translate(152,167) rotate(0)');
+      arms.setAttribute('transform', 'translate(-4,-28) rotate(-56)');
+      stone.setAttribute('transform', 'translate(299,138) rotate(12)');
     }
 
     setClass('you-kneel', idx === 3);
@@ -667,128 +722,74 @@ button:focus-visible {
     setClass('tomb-rays', idx >= 2);
     setClass('jesus-risen-front', idx === 2);
     setClass('jesus-risen-turned', idx === 3);
+    el('bridge-glow').setAttribute('opacity', idx === 3 ? '1' : '0');
 
     el('bap-desc').textContent = data.desc;
   }
 
-  function renderDots() {
-    var strip = el('step-strip');
-    strip.innerHTML = '';
-
-    var items = [{ color: INK, label: INTRO.dotLabel, idx: -1 }];
-    for (var i = 0; i < stops.length; i++) {
-      items.push({ color: stops[i].color, label: stops[i].dotLabel, idx: i });
-    }
-
-    for (var j = 0; j < items.length; j++) {
-      var item = items[j];
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'step-dot';
-      if (item.idx === step) btn.classList.add('active');
-      else if (step >= 0 && item.idx >= 0 && item.idx < step) btn.classList.add('passed');
-      btn.style.setProperty('--dot-color', item.color);
-      btn.setAttribute('aria-label', item.label);
-      btn.setAttribute('aria-pressed', item.idx === step ? 'true' : 'false');
-      (function (targetIdx) {
-        btn.addEventListener('click', function () { goTo(targetIdx); });
-      })(item.idx);
-
-      var fill = document.createElement('span');
-      fill.className = 'step-dot-fill';
-      fill.setAttribute('aria-hidden', 'true');
-      btn.appendChild(fill);
-      strip.appendChild(btn);
-    }
-  }
-
-  function buildCardMarkup(d) {
-    return '<div class="verse-card" style="--step-color:' + d.color + ';--step-dark:' + d.dark + '">'
-      + '<div class="verse-card-bar"></div>'
-      + '<div class="verse-card-content">'
-      + '<p class="verse-card-title">' + d.cardTitle + '</p>'
-      + '<p class="verse-card-text">' + d.verse + '</p>'
-      + (d.ref ? '<p class="verse-card-ref">' + d.ref + '</p>' : '')
-      + '</div></div>';
-  }
-
-  function renderCard() {
-    var area = el('card-area');
+  function render() {
     var data = step < 0 ? INTRO : stops[step];
     var isIntro = step < 0;
-    var isLast = step === stops.length - 1;
+    var isLast = step === TOTAL - 1;
 
-    var backHtml = isIntro
-      ? '<button type="button" class="nav-btn ghost" disabled aria-hidden="true" tabindex="-1">Back</button>'
-      : '<button type="button" class="nav-btn" id="btn-back">&#8592; Back</button>';
+    document.documentElement.style.setProperty('--step-color', data.color);
+    document.documentElement.style.setProperty('--step-dark', data.dark);
 
-    var countText = isIntro ? 'Ready' : (step + 1) + ' of ' + stops.length;
+    cardTitle.textContent = data.cardTitle;
+    cardText.innerHTML = data.verse;
+    cardRef.textContent = data.ref;
+    cardRef.style.display = data.ref ? '' : 'none';
 
-    var nextHtml = isIntro
-      ? '<button type="button" class="nav-btn primary" id="btn-next" style="--step-color:' + data.color + '">Begin &#8594;</button>'
-      : (isLast
-          ? '<button type="button" class="nav-btn primary" id="btn-next" style="--step-color:' + data.color + '">&#8635; Start Over</button>'
-          : '<button type="button" class="nav-btn primary" id="btn-next" style="--step-color:' + data.color + '">Next &#8594;</button>');
+    applyScene(step);
 
-    area.innerHTML = buildCardMarkup(data)
-      + '<div class="nav-bar">' + backHtml + '<span class="step-count">' + countText + '</span>' + nextHtml + '</div>';
-
-    var backBtn = el('btn-back');
-    if (backBtn) {
-      backBtn.addEventListener('click', function () {
-        pendingFocus = 'back';
-        goTo(step - 1);
-      });
-    }
-
-    var nextBtn = el('btn-next');
-    nextBtn.addEventListener('click', function () {
-      pendingFocus = 'next';
-      if (isLast) goTo(-1);
-      else goTo(step + 1);
+    dotBtns.forEach(function (dot, idx) {
+      var isSeen = idx < step;
+      var isCurrent = idx === step;
+      dot.className = 'dot' + (isSeen ? ' seen' : '') + (isCurrent ? ' current' : '');
+      if (isCurrent) dot.setAttribute('aria-current', 'step');
+      else dot.removeAttribute('aria-current');
     });
 
-    if (pendingFocus) {
-      var target = pendingFocus === 'back' ? backBtn : nextBtn;
-      pendingFocus = null;
-      if (target) target.focus();
-    }
-
-    el('status').textContent = (isIntro ? 'Intro: ' : 'Step ' + (step + 1) + ' of ' + stops.length + ': ') + data.cardTitle;
+    backBtn.disabled = isIntro;
+    backBtn.style.visibility = isIntro ? 'hidden' : 'visible';
+    stepCount.textContent = isIntro ? 'Ready' : 'Step ' + (step + 1) + ' of ' + TOTAL;
+    nextBtn.textContent = isIntro ? 'Begin \u2192' : (isLast ? '\u21BB Start Over' : 'Next \u2192');
   }
 
-  function fitCards() {
-    var outer = el('widget');
-    var measure = el('measure');
-    if (!measure) {
-      measure = document.createElement('div');
-      measure.id = 'measure';
-      document.body.appendChild(measure);
+  backBtn.addEventListener('click', function () {
+    if (step > -1) {
+      step -= 1;
+      render();
     }
-    var width = Math.min(outer.clientWidth || 436, 460) - 24;
-    if (width < 200) width = 320;
-    measure.style.width = width + 'px';
+  });
+
+  nextBtn.addEventListener('click', function () {
+    if (step >= TOTAL - 1) step = -1;
+    else step += 1;
+    render();
+  });
+
+  function fitCards() {
+    var area = document.querySelector('.card-area');
+    var measure = el('measure');
+    if (!area || !area.clientWidth || !measure) return;
+    var w = area.clientWidth - 24;
+    measure.style.width = w + 'px';
+    document.documentElement.style.setProperty('--card-h', '0px');
 
     var all = [INTRO].concat(stops);
     var maxH = 0;
-    for (var i = 0; i < all.length; i++) {
-      measure.innerHTML = buildCardMarkup(all[i]).replace('min-height: var(--card-h, 118px)', 'min-height: 0');
-      var content = measure.querySelector('.verse-card-content');
-      if (content) content.style.minHeight = '0px';
-      var h = content ? content.offsetHeight : 0;
+    all.forEach(function (d) {
+      measure.innerHTML = '<div class="verse-card"><div class="verse-card-content" style="min-height:0">' +
+        '<p class="verse-card-title">' + d.cardTitle + '</p>' +
+        '<p class="verse-card-text">' + d.verse + '</p>' +
+        (d.ref ? '<p class="verse-card-ref">' + d.ref + '</p>' : '') +
+        '</div></div>';
+      var h = measure.querySelector('.verse-card-content').offsetHeight;
       if (h > maxH) maxH = h;
-    }
-    if (maxH > 0) {
-      document.documentElement.style.setProperty('--card-h', Math.ceil(maxH) + 'px');
-    }
+    });
     measure.innerHTML = '';
-  }
-
-  function goTo(target) {
-    step = target;
-    applyScene(step);
-    renderDots();
-    renderCard();
+    document.documentElement.style.setProperty('--card-h', Math.max(Math.ceil(maxH), 108) + 'px');
   }
 
   var lastW = window.innerWidth;
@@ -799,12 +800,12 @@ button:focus-visible {
     }
   });
 
-  if (reduceQuery && reduceQuery.matches) {
-    document.documentElement.classList.add('reduced-motion');
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(fitCards);
   }
 
+  render();
   fitCards();
-  goTo(-1);
 })();
 </script>
 </body>

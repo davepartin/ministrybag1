@@ -1,831 +1,723 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Roots of Discipline</title>
-    <style>
-
-        :root {
-            --green: #1A6B55;
-            --soft-green: #D4F2E8;
-            --charcoal: #2C2416;
-            --ink: #2F2A21;
-            --paper: #FFFFFF;
-            --cream: #F5F1E6;
-            --scene-sky: #F1F4E4;
-            --border: #E7DECE;
-            --muted: #766D60;
-            --shadow: 0 10px 26px rgba(44, 36, 22, 0.10);
-        }
-
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
-
-        html, body {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            max-width: 100%;
-            overflow-x: hidden;
-        }
-
-        body {
-            background: #F8F6F1;
-            color: var(--ink);
-            font-family: 'Inter', 'Trebuchet MS', sans-serif;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        button {
-            font: inherit;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .widget {
-            width: 100%;
-            max-width: 460px;
-            margin: 0 auto;
-            overflow: hidden;
-            background: #FAF8F1;
-        }
-
-        @media (max-width: 559px) {
-            .widget {
-                width: min(100vw, 413px);
-                max-width: min(100vw, 413px);
-            }
-        }
-
-        @media (min-width: 560px) {
-            body {
-                padding: 16px;
-            }
-
-            .widget {
-                border: 1px solid #E8DFD0;
-                border-radius: 18px;
-                box-shadow: var(--shadow);
-            }
-        }
-
-        .title-bar {
-            background: #211D14;
-            padding: 7px 14px 8px;
-            text-align: center;
-        }
-
-        .title-bar h1 {
-            margin: 0;
-            color: #FBF8F1;
-            font-size: 17px;
-            font-weight: 900;
-            letter-spacing: 0.09em;
-            line-height: 1.15;
-        }
-
-        .scene-wrap {
-            position: relative;
-            overflow: hidden;
-            height: 330px;
-            background: var(--scene-sky);
-            border-bottom: 1px solid #E5DCCB;
-        }
-
-        #scene {
-            position: absolute;
-            top: 0;
-            left: 50%;
-            width: 100%;
-            height: 330px;
-            transform: translateX(-50%);
-            transform-origin: top center;
-        }
-
-        .scene-svg {
-            display: block;
-            width: 100%;
-            height: 100%;
-        }
-
-        .intro-overlay {
-            position: absolute;
-            inset: 0;
-            z-index: 12;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 22px;
-            background: linear-gradient(180deg, rgba(241, 244, 228, 0.20), rgba(241, 244, 228, 0.78));
-            pointer-events: none;
-            text-align: center;
-        }
-
-        .intro-card {
-            max-width: 320px;
-            padding: 18px 18px 16px;
-            border: 1px solid rgba(226, 217, 200, 0.9);
-            border-radius: 18px;
-            background: rgba(255, 255, 255, 0.88);
-            box-shadow: 0 14px 32px rgba(44, 36, 22, 0.10);
-            backdrop-filter: blur(4px);
-        }
-
-        .intro-verse {
-            margin: 0 0 8px;
-            color: var(--charcoal);
-            font-family: 'Playfair Display', Georgia, serif;
-            font-size: 17px;
-            font-weight: 600;
-            line-height: 1.35;
-        }
-
-        .intro-ref {
-            margin: 0;
-            color: var(--green);
-            font-size: 11px;
-            font-weight: 900;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-        }
-
-        .card-area {
-            background: #FAF8F1;
-            padding: 8px 12px 8px;
-        }
-
-        .verse-card {
-            overflow: hidden;
-            border: 1px solid #E8DFD0;
-            border-radius: 14px;
-            background: var(--paper);
-            box-shadow: 0 7px 18px rgba(44, 36, 22, 0.07);
-            animation: fadeSlide 0.3s ease both;
-        }
-
-        .verse-bar {
-            height: 4px;
-            background: var(--card-color, var(--green));
-        }
-
-        .verse-content {
-            height: 112px;
-            padding: 10px 16px;
-            overflow: hidden;
-        }
-
-        .verse-title {
-            margin: 0 0 4px;
-            color: var(--card-color, var(--green));
-            font-family: 'Inter', 'Trebuchet MS', sans-serif;
-            font-size: 15px;
-            font-weight: 800;
-            letter-spacing: 0.01em;
-            line-height: 1.24;
-        }
-
-        .verse-text {
-            margin: 0;
-            color: #3E3529;
-            font-family: Georgia, Cambria, serif;
-            font-size: 12.7px;
-            line-height: 1.36;
-        }
-
-        .verse-text b {
-            color: var(--card-color, var(--green));
-            font-weight: 700;
-        }
-
-        .card-note {
-            display: block;
-            margin-top: 5px;
-            color: #5A4F42;
-        }
-
-        .verse-ref {
-            margin: 5px 0 0;
-            color: var(--card-color, var(--green));
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 0.01em;
-        }
-
-        .nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-top: 10px;
-            padding: 0 2px;
-        }
-
-        .nav-btn {
-            min-width: 76px;
-            padding: 8px 13px;
-            border: 1.5px solid rgba(44, 36, 22, 0.14);
-            border-radius: 11px;
-            background: #FFFFFF;
-            color: var(--charcoal);
-            cursor: pointer;
-            font-size: 12px;
-            font-weight: 800;
-            transition: transform 0.18s ease, background 0.18s ease;
-        }
-
-        .nav-btn:active {
-            transform: translateY(1px);
-        }
-
-        .nav-btn.primary {
-            min-width: 98px;
-            border-color: transparent;
-            background: var(--card-color, var(--green));
-            color: #FFFFFF;
-            box-shadow: 0 5px 13px rgba(44, 36, 22, 0.14);
-        }
-
-        .nav-btn.hidden {
-            visibility: hidden;
-        }
-
-        .dots {
-            display: flex;
-            flex: 1;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-        }
-
-        /* House step dots (widgets/widget.md): 7px pills, current 18px wide,
-           seen steps in their own color, steps ahead #D4CFC4. */
-        .dot {
-            width: 7px;
-            height: 7px;
-            padding: 0;
-            border: 0;
-            border-radius: 999px;
-            background: #D4CFC4;
-            cursor: default;
-            transition: width 0.25s ease, background 0.25s ease;
-        }
-
-        .dot.available {
-            cursor: pointer;
-        }
-
-        .dot.current {
-            width: 18px;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .dot { transition: none; }
-        }
-
-        @keyframes fadeSlide {
-            from {
-                opacity: 0;
-                transform: translateY(6px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @media (max-width: 340px) {
-            .verse-content {
-                height: 118px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                scroll-behavior: auto !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-    
-        /* ---- A-standard chrome: matches three-spaces, wheel, shape, covenant-triangle, starting-gun, mission-map ---- */
-        button { font-family: 'Trebuchet MS', sans-serif; -webkit-tap-highlight-color: transparent; }
-        button:focus-visible { outline: 3px solid #2C2416; outline-offset: 2px; }
-        .title-bar { background: #1D6B3F; padding: 10px 16px; text-align: center; }
-        .title-bar h1 { font-size: 19px; font-weight: 700; color: #FFFFFF; margin: 0; line-height: 1.2; font-family: 'Trebuchet MS', 'Inter', sans-serif; letter-spacing: 0; text-transform: none; }
-        .title-bar p { display: none; }
-        .card-area { background-color: #F6F4EE; border-top: 1px solid #EBE5D9; padding: 8px 12px 10px; }
-        .verse-card { border-radius: 12px; border: none; box-shadow: 0 2px 14px rgba(44,36,22,0.06); background: #FFFFFF; }
-        .verse-content { height: auto; min-height: var(--card-h, 112px); overflow: visible; padding: 10px 16px; }
-        .verse-title { font-family: 'Trebuchet MS', sans-serif; font-size: 16px; font-weight: 700; line-height: 1.3; letter-spacing: 0; margin: 0 0 4px; }
-        .verse-text { font-family: Georgia, Cambria, serif; font-size: 15px; line-height: 1.4; color: #3D3426; }
-        .card-note { margin-top: 4px; }
-        .verse-ref { font-family: 'Trebuchet MS', sans-serif; font-size: 13px; font-weight: 400; color: #6B6358; margin: 4px 0 0; letter-spacing: 0; }
-        .nav { gap: 8px; margin-top: 10px; }
-        .nav-btn { min-width: 112px; min-height: 44px; padding: 10px 12px; border: 1.5px solid #D4CFC4; border-radius: 10px; background: transparent; color: #5A4E3C; font-size: 14px; font-weight: 600; font-family: 'Trebuchet MS', sans-serif; text-align: center; }
-        .nav-btn.primary { background: #1D6B3F !important; color: #FFFFFF; border: none; box-shadow: none !important; }
-        .nav-btn[disabled], .nav-btn:disabled { opacity: 0.35; }
-        #measure { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; }
-        /* "Step 2 of 5" above the dots, so a mentor can name the step. */
-        .step-nav { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; }
-        .step-nav .dots, .step-nav .dot-nav { flex: none; }
-        .step-count { font: 600 12px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #6B6358; white-space: nowrap; }
-        .verse-ref-inline { font-size: 13px; font-weight: 400; color: #6B6358; }
-    </style>
-
-    <style>
-        /* Series title bar: dark bar, title left, lesson code right (matches every other Growing Together widget). */
-        .title-bar { background: #2C2416; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
-        .title-bar h1 { font: 600 17px/1.15 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #FAF8F3; margin: 0; letter-spacing: 0.2px; text-align: left; }
-        .title-bar .course-tag { font: 600 11px/1 system-ui, -apple-system, sans-serif; letter-spacing: 0.9px; text-transform: uppercase; color: #E5DEC9; white-space: nowrap; flex-shrink: 0; }
-    </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roots of Discipline</title>
 <style>
-/* Series text shade: deeper shades so text passes WCAG AA contrast (4.5 to 1). Browsers without color-mix keep the colors above. */
-.verse-title, .verse-text b, .verse-ref { color: color-mix(in srgb, var(--card-color) 72%, #000); }
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-        /* Keep "↻ Start Over" on one line on the narrowest phones, so the
-           nav row stays one line tall on every step (widgets/widget.md). */
-        .nav-btn.nav-btn { white-space: nowrap; }
-        @media (max-width: 380px) {
-            .nav-btn.nav-btn { min-width: 84px; padding-left: 10px; padding-right: 10px; }
-        }
+:root {
+  --ink: #2C2416;
+  --muted: #6E6557;
+  --tray: #F6F4EE;
+  --border: #EBE5D9;
+  --bg: #F8F6F1;
+  --step-color: #5A4E3C;
+  --step-dark: #42382A;
+  --card-h: 120px;
+}
+
+body {
+  font-family: Georgia, Cambria, serif;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 0;
+}
+
+.widget-outer {
+  background: #FFFFFF;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  position: relative;
+}
+
+@media (min-width: 560px) {
+  body {
+    padding: 16px;
+    background: var(--bg);
+  }
+  .widget-outer {
+    max-width: 460px;
+    margin: 0 auto;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 6px 20px rgba(44, 36, 22, 0.08);
+  }
+}
+
+.title-bar {
+  background: var(--ink);
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.title-bar h1 {
+  font: 600 17px/1.15 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #FAF8F3;
+  letter-spacing: 0.2px;
+  margin: 0;
+}
+
+.course-tag {
+  font: 600 11px/1 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: #E5DEC9;
+  white-space: nowrap;
+}
+
+.stage {
+  background: #FFFFFF;
+  padding: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+#roots-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Root growth animation */
+.root-branch {
+  opacity: 0;
+}
+
+.root-branch.visible {
+  opacity: 1;
+}
+
+.root-branch.past {
+  opacity: 0.84;
+}
+
+.root-stroke {
+  stroke-dasharray: 280;
+  stroke-dashoffset: 280;
+}
+
+.root-branch.visible .root-stroke {
+  stroke-dashoffset: 0;
+}
+
+.root-label {
+  opacity: 0;
+  cursor: pointer;
+}
+
+.root-label.visible {
+  opacity: 1;
+}
+
+.root-label.past {
+  opacity: 0.86;
+}
+
+.root-label-text {
+  font: 700 13.5px/1.1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  paint-order: stroke;
+  stroke: #FAF7F0;
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+}
+
+.canopy-leaf,
+.canopy-fruit {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.75);
+}
+
+.canopy-leaf.bloom,
+.canopy-fruit.bloom {
+  opacity: 1;
+  transform: scale(1);
+}
+
+#heart-glow {
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root-branch {
+    transition: opacity 0.35s ease;
+  }
+  .root-stroke {
+    transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .root-label {
+    transition: opacity 0.4s ease 0.25s;
+  }
+  .canopy-leaf,
+  .canopy-fruit {
+    transition: opacity 0.5s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #heart-glow {
+    transition: opacity 0.5s ease;
+  }
+}
+
+/* Card & Standard Stepped Nav Bar */
+.card-area {
+  background: var(--tray);
+  padding: 10px 12px 12px;
+}
+
+.verse-card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 12px rgba(44, 36, 22, 0.05);
+}
+
+.verse-card-bar {
+  height: 4px;
+  background: var(--step-color);
+}
+
+.verse-card-content {
+  padding: 10px 14px 11px;
+  min-height: var(--card-h, 118px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.verse-title {
+  font: 700 15.5px/1.25 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--step-dark);
+  margin: 0 0 4px;
+}
+
+.verse-text {
+  font: 400 14px/1.42 Georgia, Cambria, serif;
+  color: #3D3426;
+  margin: 0;
+}
+
+.verse-text b {
+  color: var(--step-dark);
+  font-weight: 700;
+}
+
+.card-note {
+  display: block;
+  margin-top: 4px;
+  color: #544A3C;
+  font: 400 13px/1.38 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.verse-ref {
+  font: 600 11.5px/1.3 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--muted);
+  margin: 5px 0 0;
+}
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.step-nav {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.step-count {
+  font: 600 12px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #6B6358;
+  white-space: nowrap;
+}
+
+.dot-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #D4CFC4;
+  cursor: default;
+  flex: none;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.dot.seen {
+  background: var(--dot-color, #1F684A);
+  cursor: pointer;
+}
+
+.dot.current {
+  width: 18px;
+  background: var(--dot-color, #1F684A);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    transition: none;
+  }
+}
+
+.nav-btn {
+  appearance: none;
+  flex: none;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #D4CFC4;
+  background: #FFFFFF;
+  color: #4D4334;
+  font: 700 13px/1.1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-btn.primary {
+  min-width: 104px;
+  background: #1D6B3F;
+  border-color: #1D6B3F;
+  color: #FFFFFF;
+}
+
+.nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (max-width: 359px) {
+  .nav-bar {
+    gap: 6px;
+  }
+  .nav-btn {
+    padding: 10px 9px;
+    font-size: 12.5px;
+  }
+  .nav-btn.primary {
+    min-width: 96px;
+    padding: 10px 9px;
+  }
+}
+
+button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+button:focus-visible {
+  outline: 3px solid #E0A526;
+  outline-offset: 2px;
+}
+
+#measure {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
 </style>
 </head>
 <body>
-<main class="widget" aria-label="Five spiritual disciplines as roots growing deep into a gospel heart">
-    <header class="title-bar">
-        <h1>Roots of Discipline</h1>
-        <span class="course-tag lesson-code">201-04</span>
-    </header>
+<main class="widget-outer" id="widget" aria-label="Five spiritual disciplines as roots growing deep into a gospel heart">
+  <header class="title-bar">
+    <h1>Roots of Discipline</h1>
+    <span class="course-tag">201-04</span>
+  </header>
 
-    <section class="scene-wrap" aria-label="A wide tree trunk with five wavy roots growing down through soil marked Gospel Heart">
-        <div id="scene"></div>
-    </section>
+  <section class="stage">
+    <svg id="roots-svg" viewBox="0 0 440 310" width="100%" role="img" aria-labelledby="svg-title svg-desc">
+      <title id="svg-title">Roots of Discipline</title>
+      <desc id="svg-desc">A whiteboard-style tree above ground with five branching roots reaching down into a Gospel Heart soil layer.</desc>
 
-    <section class="card-area" id="cardArea" aria-live="polite"></section>
+      <defs>
+        <filter id="marker-ink" x="-4%" y="-4%" width="108%" height="108%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="2" seed="9" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.1" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <linearGradient id="soil-wash" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#F6F0E4"/>
+          <stop offset="55%" stop-color="#ECE2CE"/>
+          <stop offset="100%" stop-color="#E2D4BA"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Warm paper sky above ground (y=0..98) -->
+      <rect x="0" y="0" width="440" height="98" fill="#FFFFFF"/>
+
+      <!-- Unified warm Studio Wash earth cross-section below ground (the ENTIRE soil is Gospel Heart) -->
+      <rect x="0" y="98" width="440" height="212" fill="url(#soil-wash)"/>
+
+      <!-- Subtle hand-sketched soil strata lines -->
+      <g filter="url(#marker-ink)" fill="none" stroke="#C7BBA6" stroke-linecap="round">
+        <path d="M 18 164 Q 120 159 220 164 Q 320 169 422 162" stroke-width="1.1" opacity="0.42"/>
+        <path d="M 24 234 Q 130 239 220 233 Q 315 228 416 235" stroke-width="1.1" opacity="0.38"/>
+      </g>
+
+      <!-- Big, clean background typography filling the entire soil: GOSPEL / HEART -->
+      <g id="gospel-heart-bg" pointer-events="none" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="900" fill="#B5A182">
+        <text x="220" y="196" font-size="74" letter-spacing="4" opacity="0.34">GOSPEL</text>
+        <text x="220" y="274" font-size="74" letter-spacing="6" opacity="0.34">HEART</text>
+      </g>
+
+      <!-- Hand-inked ground line + grass tufts -->
+      <g filter="url(#marker-ink)">
+        <path d="M 0 98 Q 110 94 220 98 Q 330 102 440 97" fill="none" stroke="#6E5D46" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M 52 96 L 49 90 M 56 96 L 58 89 M 382 97 L 380 90 M 386 97 L 390 91" stroke="#4D7C5F" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+      </g>
+
+      <!-- WHITEBOARD TREE ABOVE GROUND (greens & bears fruit as the 5 roots go deep!) -->
+      <g id="tree-above" filter="url(#marker-ink)">
+        <!-- Base sketched canopy outline (always visible) -->
+        <path d="M 176 58 C 166 44 178 24 198 26 C 206 14 234 14 242 26 C 262 24 274 44 264 58 C 268 72 252 80 236 76 C 228 80 212 80 204 76 C 188 80 172 72 176 58 Z"
+              fill="#F3F7F0" stroke="#4D7C5F" stroke-width="2.1" stroke-linejoin="round"/>
+
+        <!-- 5 progressive leafy wash clusters that bloom as Steps 1..5 are equipped -->
+        <circle class="canopy-leaf" id="leaf-0" cx="192" cy="54" r="18" fill="#D5ECDD" opacity="0.85"/>
+        <circle class="canopy-leaf" id="leaf-1" cx="212" cy="36" r="20" fill="#C7E6D3" opacity="0.88"/>
+        <circle class="canopy-leaf" id="leaf-2" cx="242" cy="40" r="19" fill="#D5ECDD" opacity="0.88"/>
+        <circle class="canopy-leaf" id="leaf-3" cx="248" cy="59" r="17" fill="#C7E6D3" opacity="0.85"/>
+        <circle class="canopy-leaf" id="leaf-4" cx="220" cy="55" r="20" fill="#BFE2CD" opacity="0.85"/>
+
+        <!-- Simple warm fruit dots blooming on Steps 3..5 -->
+        <circle class="canopy-fruit" id="fruit-0" cx="196" cy="46" r="3.8" fill="#E6B23C" stroke="#8C6206" stroke-width="1.2"/>
+        <circle class="canopy-fruit" id="fruit-1" cx="224" cy="32" r="3.8" fill="#E6B23C" stroke="#8C6206" stroke-width="1.2"/>
+        <circle class="canopy-fruit" id="fruit-2" cx="244" cy="50" r="3.8" fill="#E6B23C" stroke="#8C6206" stroke-width="1.2"/>
+        <circle class="canopy-fruit" id="fruit-3" cx="212" cy="60" r="3.8" fill="#E6B23C" stroke="#8C6206" stroke-width="1.2"/>
+
+        <!-- Re-ink crisp canopy outline on top of leaf washes -->
+        <path d="M 176 58 C 166 44 178 24 198 26 C 206 14 234 14 242 26 C 262 24 274 44 264 58 C 268 72 252 80 236 76 C 228 80 212 80 204 76 C 188 80 172 72 176 58 Z"
+              fill="none" stroke="#2D6A4F" stroke-width="2.1" stroke-linejoin="round"/>
+
+        <!-- Grounded tree trunk tapering cleanly into the ground -->
+        <path d="M 208 66 Q 212 84 202 99 L 238 99 Q 228 84 232 66"
+              fill="#EDE2CF" stroke="#6E5236" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 218 71 Q 217 85 215 97 M 224 73 Q 225 85 227 96"
+              fill="none" stroke="#9C8060" stroke-width="1.3" stroke-linecap="round" opacity="0.6"/>
+      </g>
+
+      <!-- =========================================================
+           FIVE ORGANIC BRANCHING ROOTS (growing deep through the Gospel Heart soil)
+           ========================================================= -->
+      <g filter="url(#marker-ink)">
+        <!-- 1. Prayer (Far left - Gold #A8760A) -->
+        <g class="root-branch" id="root-0">
+          <path class="root-stroke" d="M 205 99 C 165 118 112 138 76 180 C 58 202 58 238 74 274"
+                fill="none" stroke="#A8760A" stroke-width="4.2" stroke-linecap="round"/>
+          <path class="root-stroke" d="M 116 148 Q 92 152 72 148 M 66 220 Q 50 234 44 252 M 66 248 Q 84 262 98 282"
+                fill="none" stroke="#A8760A" stroke-width="2" stroke-linecap="round" opacity="0.78"/>
+        </g>
+
+        <!-- 2. The Word (Mid left - Sage #1F684A) -->
+        <g class="root-branch" id="root-1">
+          <path class="root-stroke" d="M 213 99 C 188 134 160 168 150 218 C 144 246 148 270 156 292"
+                fill="none" stroke="#1F684A" stroke-width="4.4" stroke-linecap="round"/>
+          <path class="root-stroke" d="M 164 176 Q 142 190 130 204 M 148 238 Q 134 256 126 276 M 151 262 Q 168 272 178 288"
+                fill="none" stroke="#1F684A" stroke-width="2" stroke-linecap="round" opacity="0.78"/>
+        </g>
+
+        <!-- 3. Fellowship (Center taproot - Warm Earth #8B5A2B) -->
+        <g class="root-branch" id="root-2">
+          <path class="root-stroke" d="M 220 99 C 216 144 228 186 220 228 C 215 256 220 276 220 294"
+                fill="none" stroke="#8B5A2B" stroke-width="4.5" stroke-linecap="round"/>
+          <path class="root-stroke" d="M 221 164 Q 204 180 196 196 M 222 204 Q 238 218 248 234 M 218 258 Q 206 274 200 288"
+                fill="none" stroke="#8B5A2B" stroke-width="2" stroke-linecap="round" opacity="0.78"/>
+        </g>
+
+        <!-- 4. Stewardship (Mid right - Slate Blue #2A5B7C) -->
+        <g class="root-branch" id="root-3">
+          <path class="root-stroke" d="M 227 99 C 252 134 280 168 290 218 C 296 246 292 270 284 292"
+                fill="none" stroke="#2A5B7C" stroke-width="4.4" stroke-linecap="round"/>
+          <path class="root-stroke" d="M 276 176 Q 298 190 310 204 M 292 238 Q 306 256 314 276 M 289 262 Q 272 272 262 288"
+                fill="none" stroke="#2A5B7C" stroke-width="2" stroke-linecap="round" opacity="0.78"/>
+        </g>
+
+        <!-- 5. Fighting Sin (Far right - Plum #5F4684) -->
+        <g class="root-branch" id="root-4">
+          <path class="root-stroke" d="M 235 99 C 275 118 328 138 364 180 C 382 202 382 238 366 274"
+                fill="none" stroke="#5F4684" stroke-width="4.2" stroke-linecap="round"/>
+          <path class="root-stroke" d="M 324 148 Q 348 152 368 148 M 374 220 Q 390 234 396 252 M 374 248 Q 356 262 342 282"
+                fill="none" stroke="#5F4684" stroke-width="2" stroke-linecap="round" opacity="0.78"/>
+        </g>
+      </g>
+
+      <!-- CRISP HORIZONTAL PHONE-LEGIBLE ROOT LABELS (zero rotated text, zero overlap!) -->
+      <g class="root-label" id="label-0" data-idx="0">
+        <text x="64" y="136" text-anchor="middle" class="root-label-text" fill="#7D5604">Prayer</text>
+      </g>
+      <g class="root-label" id="label-1" data-idx="1">
+        <text x="122" y="226" text-anchor="middle" class="root-label-text" fill="#164E37">The Word</text>
+      </g>
+      <g class="root-label" id="label-2" data-idx="2">
+        <text x="220" y="152" text-anchor="middle" class="root-label-text" fill="#68411C">Fellowship</text>
+      </g>
+      <g class="root-label" id="label-3" data-idx="3">
+        <text x="314" y="226" text-anchor="middle" class="root-label-text" fill="#1E435C">Stewardship</text>
+      </g>
+      <g class="root-label" id="label-4" data-idx="4">
+        <text x="372" y="136" text-anchor="middle" class="root-label-text" fill="#473366">Fighting Sin</text>
+      </g>
+    </svg>
+  </section>
+
+  <section class="card-area" aria-live="polite">
+    <div class="verse-card">
+      <div class="verse-card-bar"></div>
+      <div class="verse-card-content" id="card-content">
+        <h2 class="verse-title" id="card-title"></h2>
+        <p class="verse-text" id="card-text"></p>
+        <p class="verse-ref" id="card-ref"></p>
+      </div>
+    </div>
+
+    <div class="nav-bar">
+      <button type="button" class="nav-btn" id="backBtn">&#8592; Back</button>
+      <div class="step-nav">
+        <span class="step-count" id="stepCount" aria-live="polite">Ready</span>
+        <div class="dot-nav" id="dotNav"></div>
+      </div>
+      <button type="button" class="nav-btn primary" id="nextBtn">Begin &#8594;</button>
+    </div>
+  </section>
 </main>
+
+<div id="measure" aria-hidden="true"></div>
 
 <script>
 (function () {
-    var NS = 'http://www.w3.org/2000/svg';
-    var W = 460;
-    var H = 330;
-    var step = -1;
-    var baseColor = '#5A4E3C';
-    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  'use strict';
 
-    var roots = [
-        {
-            name: 'Prayer',
-            color: '#B39336',
-            tip: { x: 70, y: 240, r: 12 },
-            labelPos: { x: 91, y: 163, angle: -50, size: 18.75 },
-            path: 'M 160 68 C 132 94, 113 119, 94 151 C 79 176, 73 211, 70 240',
-            title: 'Prayer',
-            verse: '"<b>Praying at all times</b> in the Spirit..."',
-            note: 'Prayer is not how you climb to God. It is how you walk home.',
-            ref: 'Ephesians 6:18'
-        },
-        {
-            name: 'The Word',
-            color: '#2F7A63',
-            tip: { x: 126, y: 285, r: 12 },
-            labelPos: { x: 151, y: 188, angle: -72, size: 18 },
-            path: 'M 196 70 C 174 102, 166 128, 154 164 C 143 199, 143 236, 126 285',
-            title: 'The Word',
-            verse: '"I have <b>stored up your word</b> in my heart..."',
-            note: 'God\'s voice is what keeps you green in a dry year.',
-            ref: 'Psalm 119:11'
-        },
-        {
-            name: 'Fellowship',
-            color: '#8B6A4B',
-            tip: { x: 230, y: 285, r: 12 },
-            labelPos: { x: 230, y: 202, angle: 90, size: 18 },
-            path: 'M 230 70 C 224 108, 238 143, 229 181 C 220 219, 235 240, 230 285',
-            title: 'Fellowship',
-            verse: '"Let us <b>stir up one another</b> to love and good works..."',
-            note: 'No one was ever meant to follow Jesus alone.',
-            ref: 'Hebrews 10:24-25'
-        },
-        {
-            name: 'Stewardship',
-            color: '#6B7787',
-            tip: { x: 334, y: 280, r: 12 },
-            labelPos: { x: 309, y: 188, angle: 72, size: 17.25 },
-            path: 'M 264 70 C 286 102, 294 128, 306 164 C 317 199, 317 232, 334 280',
-            title: 'Stewardship',
-            verse: '"<b>God loves a cheerful giver.</b>"',
-            note: 'Generosity begins when you stop pretending you are the owner.',
-            ref: '2 Corinthians 9:7'
-        },
-        {
-            name: 'Fighting Sin',
-            color: '#816199',
-            tip: { x: 390, y: 240, r: 12 },
-            labelPos: { x: 369, y: 163, angle: 50, size: 17.25 },
-            path: 'M 300 68 C 328 94, 347 119, 366 151 C 381 176, 387 211, 390 240',
-            title: 'Fighting Sin',
-            verse: '"Abstain from the <b>passions of the flesh</b>..."',
-            note: 'You fight sin by running to Jesus, not by trying harder.',
-            ref: '1 Peter 2:11'
+  var INTRO = {
+    title: 'A Gospel Heart',
+    color: '#5A4E3C',
+    dark: '#3D3426',
+    verse: 'In the parable of the sower, the good soil is a heart the gospel has softened and fed. Paul says you are rooted in Him. Roots that go down into a gospel heart find Jesus there, and the deeper they run, the steadier and more fruitful you become.',
+    note: '',
+    ref: ''
+  };
+
+  var ROOTS = [
+    {
+      title: 'Prayer',
+      color: '#A8760A',
+      dark: '#7D5604',
+      verse: '"<b>Praying at all times</b> in the Spirit..."',
+      note: 'Prayer is not how you climb to God. It is how you walk home.',
+      ref: 'Ephesians 6:18'
+    },
+    {
+      title: 'The Word',
+      color: '#1F684A',
+      dark: '#164E37',
+      verse: '"I have <b>stored up your word</b> in my heart..."',
+      note: 'God\'s voice is what keeps you green in a dry year.',
+      ref: 'Psalm 119:11'
+    },
+    {
+      title: 'Fellowship',
+      color: '#8B5A2B',
+      dark: '#68411C',
+      verse: '"Let us <b>stir up one another</b> to love and good works..."',
+      note: 'No one was ever meant to follow Jesus alone.',
+      ref: 'Hebrews 10:24-25'
+    },
+    {
+      title: 'Stewardship',
+      color: '#2A5B7C',
+      dark: '#1E435C',
+      verse: '"<b>God loves a cheerful giver.</b>"',
+      note: 'Generosity begins when you stop pretending you are the owner.',
+      ref: '2 Corinthians 9:7'
+    },
+    {
+      title: 'Fighting Sin',
+      color: '#5F4684',
+      dark: '#473366',
+      verse: '"Abstain from the <b>passions of the flesh</b>..."',
+      note: 'You fight sin by running to Jesus, not by trying harder.',
+      ref: '1 Peter 2:11'
+    }
+  ];
+
+  var step = -1; // -1 = Ready, 0..4 = Steps 1..5
+  var TOTAL = ROOTS.length;
+
+  var cardTitle = document.getElementById('card-title');
+  var cardText = document.getElementById('card-text');
+  var cardRef = document.getElementById('card-ref');
+  var backBtn = document.getElementById('backBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var stepCount = document.getElementById('stepCount');
+  var dotNav = document.getElementById('dotNav');
+
+  // Build 5 standard 7px/18px pill dots
+  var dotBtns = [];
+  for (var i = 0; i < TOTAL; i++) {
+    (function (idx) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'dot';
+      dot.style.setProperty('--dot-color', ROOTS[idx].color);
+      dot.setAttribute('aria-label', 'Go to step ' + (idx + 1));
+      dot.addEventListener('click', function () {
+        if (idx < step) {
+          step = idx;
+          render();
         }
-    ];
+      });
+      dotNav.appendChild(dot);
+      dotBtns.push(dot);
 
-    function svgEl(tag, attrs) {
-        var el = document.createElementNS(NS, tag);
-        Object.keys(attrs || {}).forEach(function (key) {
-            el.setAttribute(key, attrs[key]);
-        });
-        return el;
-    }
-
-    function hexToRgba(hex, alpha) {
-        var clean = hex.replace('#', '');
-        var num = parseInt(clean, 16);
-        var r = (num >> 16) & 255;
-        var g = (num >> 8) & 255;
-        var b = num & 255;
-        return 'rgba(' + r + ', ' + g + ', ' + b + ', ' + alpha + ')';
-    }
-
-    function currentColor() {
-        return step === -1 ? baseColor : roots[step].color;
-    }
-
-    function animateStroke(path, delay) {
-        if (reducedMotion || !path.getTotalLength) return;
-        var len = path.getTotalLength();
-        path.setAttribute('stroke-dasharray', len);
-        path.setAttribute('stroke-dashoffset', len);
-        path.style.transition = 'stroke-dashoffset 1100ms ease';
-        window.setTimeout(function () {
-            path.setAttribute('stroke-dashoffset', '0');
-        }, delay || 100);
-    }
-
-    function buildBackdrop(svg) {
-        var defs = svgEl('defs', {});
-
-        var soil = svgEl('linearGradient', { id: 'soil', x1: '0', y1: '0', x2: '0', y2: '1' });
-        soil.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#85613B' }));
-        soil.appendChild(svgEl('stop', { offset: '54%', 'stop-color': '#5C3D20' }));
-        soil.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#33200F' }));
-        defs.appendChild(soil);
-
-        svg.appendChild(defs);
-
-        // The top band is only about 20 percent of the visual: ground, grass, and trunk.
-        svg.appendChild(svgEl('rect', { x: 0, y: 0, width: W, height: 66, fill: '#F0EBD7' }));
-        svg.appendChild(svgEl('path', {
-            d: 'M 0 56 C 70 48, 138 53, 214 52 C 292 51, 370 56, 460 50 L 460 66 L 0 66 Z',
-            fill: '#B9C49B',
-            opacity: '0.92'
-        }));
-        svg.appendChild(svgEl('rect', { x: 0, y: 66, width: W, height: H - 66, fill: 'url(#soil)' }));
-        svg.appendChild(svgEl('path', {
-            d: 'M 0 66 C 82 70, 148 62, 226 66 C 312 70, 383 63, 460 67',
-            stroke: '#4F321B',
-            'stroke-width': 4,
-            fill: 'none',
-            opacity: '0.68'
-        }));
-
-        var watermarkTop = svgEl('text', {
-            x: 230,
-            y: 164,
-            'text-anchor': 'middle',
-            'font-family': 'Inter, Trebuchet MS, sans-serif',
-            'font-size': 66,
-            'font-weight': 900,
-            fill: '#F8F0DD',
-            opacity: '0.18',
-            'letter-spacing': '0.03em'
-        });
-        watermarkTop.textContent = 'Gospel';
-        svg.appendChild(watermarkTop);
-
-        var watermarkBottom = svgEl('text', {
-            x: 230,
-            y: 232,
-            'text-anchor': 'middle',
-            'font-family': 'Inter, Trebuchet MS, sans-serif',
-            'font-size': 66,
-            'font-weight': 900,
-            fill: '#F8F0DD',
-            opacity: '0.18',
-            'letter-spacing': '0.03em'
-        });
-        watermarkBottom.textContent = 'Heart';
-        svg.appendChild(watermarkBottom);
-
-        svg.appendChild(svgEl('path', { d: 'M 0 138 C 92 132, 198 142, 282 136 C 358 131, 416 137, 460 134', stroke: '#3F2814', 'stroke-width': 1, fill: 'none', opacity: '0.28' }));
-        svg.appendChild(svgEl('path', { d: 'M 0 238 C 110 232, 208 243, 312 236 C 380 232, 424 237, 460 235', stroke: '#25170B', 'stroke-width': 1, fill: 'none', opacity: '0.34' }));
-
-        // Pebbles scattered through soil
-        var pebbles = [
-            [42, 108, 2.6, '#3F2C1A'],
-            [108, 128, 3.2, '#3F2C1A'],
-            [186, 112, 2.4, '#46311E'],
-            [292, 122, 3.0, '#3F2C1A'],
-            [358, 142, 2.7, '#46311E'],
-            [78, 214, 3.4, '#2E1F0E'],
-            [200, 260, 2.9, '#2E1F0E'],
-            [338, 222, 3.1, '#2E1F0E'],
-            [394, 286, 2.5, '#2E1F0E']
-        ];
-        pebbles.forEach(function (p) {
-            svg.appendChild(svgEl('ellipse', {
-                cx: p[0],
-                cy: p[1],
-                rx: p[2],
-                ry: p[2] * 0.7,
-                fill: p[3],
-                opacity: '0.55'
-            }));
-        });
-
-        // Grass tufts at ground line
-        for (var i = 4; i < W; i += 11) {
-            var h = 5 + (i % 3);
-            svg.appendChild(svgEl('path', {
-                d: 'M ' + i + ' 66 L ' + (i + 2) + ' ' + (66 - h) + ' L ' + (i + 4) + ' 66',
-                stroke: '#7C9856',
-                'stroke-width': 1.2,
-                fill: 'none',
-                'stroke-linecap': 'round'
-            }));
-        }
-    }
-
-    function buildTree(svg) {
-        // A simple line-drawn trunk emerging from the grass line.
-        var trunkPath = 'M 189 -90 L 271 -90 C 271 -35, 282 22, 319 74 C 282 64, 178 64, 141 74 C 178 22, 189 -35, 189 -90 Z';
-        svg.appendChild(svgEl('path', {
-            d: trunkPath,
-            fill: '#FFFFFF',
-            stroke: '#1F1B14',
-            'stroke-width': 2.2,
-            'stroke-linejoin': 'round'
-        }));
-
-        // Bark detail
-        [
-            'M 198 -78 C 198 -32, 188 26, 163 70',
-            'M 219 -82 C 216 -24, 212 28, 202 66',
-            'M 241 -82 C 244 -24, 248 28, 258 66',
-            'M 262 -78 C 262 -32, 272 26, 297 70'
-        ].forEach(function (d) {
-            svg.appendChild(svgEl('path', {
-                d: d,
-                stroke: '#1F1B14',
-                'stroke-width': 1.4,
-                fill: 'none',
-                opacity: '0.62',
-                'stroke-linecap': 'round'
-            }));
-        });
-    }
-
-    function buildRoots(svg) {
-        for (var i = 0; i <= step; i++) {
-            var outline = svgEl('path', {
-                d: roots[i].path,
-                fill: 'none',
-                stroke: '#1F1B14',
-                'stroke-width': 24,
-                'stroke-linecap': 'round',
-                'stroke-linejoin': 'round'
-            });
-            svg.appendChild(outline);
-
-            var root = svgEl('path', {
-                d: roots[i].path,
-                fill: 'none',
-                stroke: '#FFFFFF',
-                'stroke-width': 20,
-                'stroke-linecap': 'round',
-                'stroke-linejoin': 'round',
-                opacity: '0.98'
-            });
-            svg.appendChild(root);
-
-            if (i === step) {
-                animateStroke(outline, 70);
-                animateStroke(root, 90);
-            }
-        }
-    }
-
-    function buildRootLabels(svg) {
-        roots.forEach(function (root, idx) {
-            if (idx > step) return;
-            var lbl = root.labelPos;
-            var label = svgEl('text', {
-                x: lbl.x,
-                y: lbl.y,
-                'text-anchor': 'middle',
-                'dominant-baseline': 'middle',
-                'font-family': 'Inter, Trebuchet MS, sans-serif',
-                'font-size': lbl.size,
-                'font-weight': 900,
-                fill: '#1F1B14',
-                stroke: 'rgba(255, 255, 255, 0.86)',
-                'stroke-width': 4,
-                'paint-order': 'stroke fill',
-                'letter-spacing': '0.01em',
-                transform: 'rotate(' + lbl.angle + ' ' + lbl.x + ' ' + lbl.y + ')'
-            });
-            label.textContent = root.name;
-            svg.appendChild(label);
-        });
-    }
-
-    function buildIntro(container) {
-        var overlay = document.createElement('div');
-        overlay.className = 'intro-overlay';
-        overlay.innerHTML =
-            '<div class="intro-card">' +
-                '<p class="intro-verse">"Rooted and built up in him and established in the faith."</p>' +
-                '<p class="intro-ref">Colossians 2:7 ESV</p>' +
-            '</div>';
-        container.appendChild(overlay);
-    }
-
-    function buildScene() {
-        var scene = document.getElementById('scene');
-        scene.innerHTML = '';
-
-        var svg = svgEl('svg', {
-            class: 'scene-svg',
-            viewBox: '0 0 ' + W + ' ' + H,
-            role: 'img',
-            'aria-label': 'A white line-drawn trunk with five white roots forming one at a time into soil marked Gospel Heart'
-        });
-
-        buildBackdrop(svg);
-        buildRoots(svg);
-        buildTree(svg);
-        buildRootLabels(svg);
-        scene.appendChild(svg);
-    }
-
-    function buildCard() {
-        var area = document.getElementById('cardArea');
-        var color = currentColor();
-        area.innerHTML = '';
-        area.style.setProperty('--card-color', color);
-
-        var card = document.createElement('div');
-        card.className = 'verse-card';
-        card.innerHTML = '<div class="verse-bar"></div>';
-
-        var content = document.createElement('div');
-        content.className = 'verse-content';
-
-        var title = document.createElement('h2');
-        title.className = 'verse-title';
-        var text = document.createElement('p');
-        text.className = 'verse-text';
-
-        if (step === -1) {
-            title.textContent = 'A Gospel Heart';
-            text.innerHTML = 'In the parable of the sower, the good soil is a heart the gospel has softened and fed. Paul says you are rooted in Him. Roots that go down into a gospel heart find Jesus there, and the deeper they run, the steadier and more fruitful you become.';
-            content.appendChild(title);
-            content.appendChild(text);
-        } else {
-            var s = roots[step];
-            title.textContent = s.title;
-            text.innerHTML = s.verse + '<span class="card-note">' + s.note + '</span>';
-            content.appendChild(title);
-            content.appendChild(text);
-
-            var ref = document.createElement('p');
-            ref.className = 'verse-ref';
-            ref.textContent = s.ref;
-            content.appendChild(ref);
-        }
-
-        card.appendChild(content);
-        area.appendChild(card);
-        area.appendChild(buildNav());
-    }
-
-    function buildNav() {
-        var nav = document.createElement('div');
-        nav.className = 'nav';
-
-        var back = document.createElement('button');
-        back.type = 'button';
-        back.className = 'nav-btn' + (step === -1 ? ' hidden' : '');
-        back.innerHTML = '&larr; Back';
-        back.addEventListener('click', function () {
-            if (step > -1) {
-                step -= 1;
-                render();
-            }
-        });
-        nav.appendChild(back);
-
-        var dots = document.createElement('div');
-        dots.className = 'dots';
-        roots.forEach(function (root, idx) {
-            var dot = document.createElement('button');
-            dot.type = 'button';
-            dot.className = 'dot';
-            dot.setAttribute('aria-label', 'Go to ' + root.title);
-            if (idx <= step) {
-                dot.classList.add('available');
-                dot.style.background = root.color;
-                dot.addEventListener('click', function () {
-                    step = idx;
-                    render();
-                });
-            }
-            if (idx === step) dot.classList.add('current');
-            dots.appendChild(dot);
-        });
-        // "Step 2 of 5" above the dots, so a mentor can name the step.
-        var stepNav = document.createElement('div');
-        stepNav.className = 'step-nav';
-        var stepCount = document.createElement('span');
-        stepCount.className = 'step-count';
-        stepCount.textContent = step === -1 ? 'Ready' : 'Step ' + (step + 1) + ' of ' + roots.length;
-        stepNav.appendChild(stepCount);
-        stepNav.appendChild(dots);
-        nav.appendChild(stepNav);
-
-        var next = document.createElement('button');
-        next.type = 'button';
-        next.className = 'nav-btn primary';
-        next.style.background = currentColor();
-        if (step === -1) {
-            next.innerHTML = 'Begin &rarr;';
-        } else if (step === roots.length - 1) {
-            next.innerHTML = '&#8635; Start Over';
-        } else {
-            next.innerHTML = 'Next &rarr;';
-        }
-        next.addEventListener('click', function () {
-            if (step === -1) {
-                step = 0;
-            } else if (step === roots.length - 1) {
-                step = -1;
-            } else {
-                step += 1;
-            }
+      var lbl = document.getElementById('label-' + idx);
+      if (lbl) {
+        lbl.addEventListener('click', function () {
+          if (idx <= step) {
+            step = idx;
             render();
+          }
         });
-        nav.appendChild(next);
+      }
+    })(i);
+  }
 
-        return nav;
+  function render() {
+    var cur = step === -1 ? INTRO : ROOTS[step];
+    var isIntro = step === -1;
+    var isLast = step === TOTAL - 1;
+
+    document.documentElement.style.setProperty('--step-color', cur.color);
+    document.documentElement.style.setProperty('--step-dark', cur.dark);
+
+    cardTitle.textContent = cur.title;
+    cardText.innerHTML = cur.note
+      ? cur.verse + '<span class="card-note">' + cur.note + '</span>'
+      : cur.verse;
+    cardRef.textContent = cur.ref;
+    cardRef.style.display = cur.ref ? '' : 'none';
+
+    for (var idx = 0; idx < TOTAL; idx++) {
+      var rEl = document.getElementById('root-' + idx);
+      var lEl = document.getElementById('label-' + idx);
+      var leafEl = document.getElementById('leaf-' + idx);
+      var isVis = step >= idx;
+      var isPast = step > idx;
+
+      if (rEl) {
+        rEl.classList.toggle('visible', isVis);
+        rEl.classList.toggle('past', isPast);
+      }
+      if (lEl) {
+        lEl.classList.toggle('visible', isVis);
+        lEl.classList.toggle('past', isPast);
+      }
+      if (leafEl) {
+        leafEl.classList.toggle('bloom', isVis);
+      }
     }
 
-    function render() {
-        document.documentElement.style.setProperty('--card-color', currentColor());
-        buildScene();
-        buildCard();
+    // Warm fruit blooms on Steps 3..5 (indices 2..4)
+    for (var fi = 0; fi < 4; fi++) {
+      var fEl = document.getElementById('fruit-' + fi);
+      if (fEl) {
+        fEl.classList.toggle('bloom', step >= 2 && (fi < (step - 1) * 2));
+      }
     }
 
+    dotBtns.forEach(function (dot, idx) {
+      var isSeen = idx < step;
+      var isCurrent = idx === step;
+      dot.className = 'dot' + (isSeen ? ' seen' : '') + (isCurrent ? ' current' : '');
+      if (isCurrent) dot.setAttribute('aria-current', 'step');
+      else dot.removeAttribute('aria-current');
+    });
+
+    backBtn.disabled = isIntro;
+    backBtn.style.visibility = isIntro ? 'hidden' : 'visible';
+    stepCount.textContent = isIntro ? 'Ready' : 'Step ' + (step + 1) + ' of ' + TOTAL;
+    nextBtn.textContent = isIntro ? 'Begin \u2192' : (isLast ? '\u21BB Start Over' : 'Next \u2192');
+  }
+
+  backBtn.addEventListener('click', function () {
+    if (step > -1) {
+      step -= 1;
+      render();
+    }
+  });
+
+  nextBtn.addEventListener('click', function () {
+    if (step >= TOTAL - 1) step = -1;
+    else step += 1;
     render();
-    window.gtCards = [{ title: 'A Gospel Heart', text: 'In the parable of the sower, the good soil is a heart the gospel has softened and fed. Paul says you are rooted in Him. Roots that go down into a gospel heart find Jesus there, and the deeper they run, the steadier and more fruitful you become.' }].concat(roots.map(function (s) { return { title: s.title, text: s.verse + '<span class="card-note">' + s.note + '</span>', ref: s.ref }; }));
-}());
+  });
 
-// Size every card to the tallest step so the buttons never move (A-standard pattern).
-function gtFitCards(items) {
+  function fitCards() {
     var area = document.querySelector('.card-area');
-    if (!area || !area.clientWidth) return;
-    var cs = getComputedStyle(area);
-    var w = area.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    var m = document.createElement('div'), max = 0;
-    m.id = 'measure'; m.style.width = w + 'px';
+    var measure = document.getElementById('measure');
+    if (!area || !area.clientWidth || !measure) return;
+    measure.style.width = (area.clientWidth - 24) + 'px';
     document.documentElement.style.setProperty('--card-h', '0px');
+    var items = [INTRO].concat(ROOTS);
+    var maxH = 0;
     items.forEach(function (it) {
-        m.insertAdjacentHTML('beforeend', '<div class="verse-card"><div class="verse-content">' +
-            '<h2 class="verse-title">' + (it.title || '') + '</h2>' +
-            '<p class="verse-text">' + (it.text || '') + '</p>' +
-            (it.ref ? '<p class="verse-ref">' + it.ref + '</p>' : '') + '</div></div>');
+      measure.innerHTML = '<div class="verse-card"><div class="verse-card-content" style="min-height:0">' +
+        '<h2 class="verse-title">' + it.title + '</h2>' +
+        '<p class="verse-text">' + (it.note ? it.verse + '<span class="card-note">' + it.note + '</span>' : it.verse) + '</p>' +
+        (it.ref ? '<p class="verse-ref">' + it.ref + '</p>' : '') +
+        '</div></div>';
+      var h = measure.querySelector('.verse-card-content').offsetHeight;
+      if (h > maxH) maxH = h;
     });
-    document.body.appendChild(m);
-    m.querySelectorAll('.verse-content').forEach(function (c) { max = Math.max(max, c.offsetHeight); });
-    document.body.removeChild(m);
-    document.documentElement.style.setProperty('--card-h', Math.max(max, 112) + 'px');
-}
-// Refit only when the width changes. The page briefly resizes this frame's height to measure it,
-// and refitting on that would start a measure-resize loop that jolts the page while scrolling.
-function gtWatchWidth(fn) {
-    var rt = null, lastWidth = window.innerWidth;
-    window.addEventListener('resize', function () {
-        if (window.innerWidth === lastWidth) return;
-        lastWidth = window.innerWidth;
-        clearTimeout(rt); rt = setTimeout(fn, 150);
-    });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fn);
-}
-function gtFit() { gtFitCards(window.gtCards || []); }
-gtFit(); gtWatchWidth(gtFit);
+    measure.innerHTML = '';
+    document.documentElement.style.setProperty('--card-h', Math.max(Math.ceil(maxH), 112) + 'px');
+  }
+
+  var lastW = window.innerWidth;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth !== lastW) {
+      lastW = window.innerWidth;
+      fitCards();
+    }
+  });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(fitCards);
+  }
+
+  render();
+  fitCards();
+})();
 </script>
 </body>
 </html>

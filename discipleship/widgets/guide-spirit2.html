@@ -1,971 +1,696 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Holy Spirit, the GUIDE</title>
-    <style>
-
-        :root {
-            --green: #1A6B55;
-            --soft-green: #D4F2E8;
-            --charcoal: #2C2416;
-            --ink: #2F2A21;
-            --paper: #FFFFFF;
-            --cream: #F5F1E6;
-            --scene: #EEF2DE;
-            --trail: #D9C99D;
-            --trail-dark: #B7A373;
-            --border: #E7DECE;
-            --muted: #766D60;
-            --shadow: 0 10px 26px rgba(44, 36, 22, 0.10);
-        }
-
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
-
-        html, body {
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            background: transparent;
-            color: var(--ink);
-            font-family: 'Inter', 'Trebuchet MS', sans-serif;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        button {
-            font: inherit;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .widget {
-            width: 100%;
-            max-width: 460px;
-            margin: 0 auto;
-            overflow: hidden;
-            background: #FAF8F1;
-        }
-
-        @media (min-width: 560px) {
-            body {
-                padding: 16px;
-            }
-
-            .widget {
-                border: 1px solid #E8DFD0;
-                border-radius: 18px;
-                box-shadow: var(--shadow);
-            }
-        }
-
-        .title-bar {
-            background: #211D14;
-            padding: 7px 14px 8px;
-            text-align: center;
-        }
-
-        .title-bar h1 {
-            margin: 0;
-            color: #FBF8F1;
-            font-size: 17px;
-            font-weight: 900;
-            letter-spacing: 0.09em;
-            line-height: 1.15;
-        }
-
-        .scene-wrap {
-            position: relative;
-            overflow: hidden;
-            height: 330px;
-            background: var(--scene);
-            border-bottom: 1px solid #E5DCCB;
-        }
-
-        #scene {
-            position: absolute;
-            top: -30px;
-            left: 50%;
-            width: 119.05%;
-            height: 430px;
-            transform: translateX(-50%) scale(0.84);
-            transform-origin: top center;
-        }
-
-        .scene-svg {
-            display: block;
-            width: 100%;
-            height: 100%;
-        }
-
-        .stop-pills {
-            position: absolute;
-            left: 12px;
-            right: 12px;
-            bottom: 24px;
-            z-index: 8;
-            height: 230px;
-            pointer-events: none;
-        }
-
-        .stop-pill {
-            position: absolute;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 0;
-            height: 36px;
-            padding: 0 11px;
-            border: 2px solid var(--pill-color);
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.94);
-            box-shadow: 0 5px 13px rgba(44, 36, 22, 0.10);
-            color: #3D352B;
-            font-size: 15px;
-            font-weight: 800;
-            white-space: nowrap;
-            opacity: 0;
-            transform: translateY(8px);
-            transition: opacity 0.38s ease, transform 0.38s ease;
-        }
-
-        .stop-pill.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .stop-pill:nth-child(1) {
-            left: 0;
-            top: 0;
-            width: 148px;
-            z-index: 1;
-        }
-
-        .stop-pill:nth-child(2) {
-            left: 42px;
-            top: 47px;
-            width: 184px;
-            z-index: 2;
-        }
-
-        .stop-pill:nth-child(3) {
-            left: 84px;
-            top: 94px;
-            width: 168px;
-            z-index: 3;
-        }
-
-        .stop-pill:nth-child(4) {
-            left: 162px;
-            top: 141px;
-            width: 136px;
-            z-index: 4;
-        }
-
-        .stop-pill:nth-child(5) {
-            left: 236px;
-            top: 188px;
-            width: 148px;
-            z-index: 5;
-        }
-
-        .intro-overlay {
-            position: absolute;
-            inset: 0;
-            z-index: 12;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 22px;
-            background: linear-gradient(180deg, rgba(238, 242, 222, 0.20), rgba(238, 242, 222, 0.72));
-            pointer-events: none;
-            text-align: center;
-        }
-
-        .intro-card {
-            max-width: 320px;
-            padding: 18px 18px 16px;
-            border: 1px solid rgba(226, 217, 200, 0.9);
-            border-radius: 18px;
-            background: rgba(255, 255, 255, 0.86);
-            box-shadow: 0 14px 32px rgba(44, 36, 22, 0.10);
-            backdrop-filter: blur(4px);
-        }
-
-        .intro-verse {
-            margin: 0 0 8px;
-            color: var(--charcoal);
-            font-family: 'Playfair Display', Georgia, serif;
-            font-size: 17px;
-            font-weight: 600;
-            line-height: 1.35;
-        }
-
-        .intro-ref {
-            margin: 0;
-            color: var(--green);
-            font-size: 11px;
-            font-weight: 900;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-        }
-
-        .card-area {
-            background: #FAF8F1;
-            padding: 8px 12px 8px;
-        }
-
-        .verse-card {
-            overflow: hidden;
-            border: 1px solid #E8DFD0;
-            border-radius: 14px;
-            background: var(--paper);
-            box-shadow: 0 7px 18px rgba(44, 36, 22, 0.07);
-            animation: fadeSlide 0.3s ease both;
-        }
-
-        .verse-bar {
-            height: 4px;
-            background: var(--card-color, var(--green));
-        }
-
-        .verse-content {
-            height: 112px;
-            padding: 10px 16px;
-            overflow: hidden;
-        }
-
-        .verse-title {
-            margin: 0 0 4px;
-            color: var(--card-color, var(--green));
-            font-family: 'Inter', 'Trebuchet MS', sans-serif;
-            font-size: 15px;
-            font-weight: 800;
-            letter-spacing: 0.01em;
-            line-height: 1.24;
-        }
-
-        .verse-text {
-            margin: 0;
-            color: #3E3529;
-            font-family: Georgia, Cambria, serif;
-            font-size: 12.7px;
-            line-height: 1.36;
-        }
-
-        .verse-text b {
-            color: var(--card-color, var(--green));
-            font-weight: 700;
-        }
-
-        .card-note {
-            display: block;
-            margin-top: 5px;
-            color: #5A4F42;
-        }
-
-        .verse-ref {
-            margin: 5px 0 0;
-            color: var(--card-color, var(--green));
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 0.01em;
-        }
-
-        .nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-top: 10px;
-            padding: 0 2px;
-        }
-
-        .nav-btn {
-            min-width: 76px;
-            padding: 8px 13px;
-            border: 1.5px solid rgba(44, 36, 22, 0.14);
-            border-radius: 11px;
-            background: #FFFFFF;
-            color: var(--charcoal);
-            cursor: pointer;
-            font-size: 12px;
-            font-weight: 800;
-            transition: transform 0.18s ease, background 0.18s ease;
-        }
-
-        .nav-btn:active {
-            transform: translateY(1px);
-        }
-
-        .nav-btn.primary {
-            min-width: 98px;
-            border-color: transparent;
-            background: var(--card-color, var(--green));
-            color: #FFFFFF;
-            box-shadow: 0 5px 13px rgba(44, 36, 22, 0.14);
-        }
-
-        .nav-btn.hidden {
-            visibility: hidden;
-        }
-
-        .dots {
-            display: flex;
-            flex: 1;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-        }
-
-        /* House step dots (widgets/widget.md): 7px pills, current 18px wide,
-           seen steps in their own color, steps ahead #D4CFC4. */
-        .dot {
-            width: 7px;
-            height: 7px;
-            padding: 0;
-            border: 0;
-            border-radius: 999px;
-            background: #D4CFC4;
-            cursor: default;
-            transition: width 0.25s ease, background 0.25s ease;
-        }
-
-        .dot.available {
-            cursor: pointer;
-        }
-
-        .dot.current {
-            width: 18px;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .dot { transition: none; }
-        }
-
-        @keyframes fadeSlide {
-            from {
-                opacity: 0;
-                transform: translateY(6px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @media (max-width: 340px) {
-            .scene-wrap {
-                height: 306px;
-            }
-
-            #scene {
-                top: -30px;
-                width: 127%;
-                transform: translateX(-50%) scale(0.79);
-            }
-
-            .stop-pills {
-                left: 8px;
-                right: 8px;
-                bottom: 22px;
-                height: 208px;
-            }
-
-            .stop-pill {
-                height: 32px;
-                padding: 0 8px;
-                font-size: 11px;
-                transform: translateY(8px);
-            }
-
-            .stop-pill.visible {
-                transform: translateY(0);
-            }
-
-            .stop-pill:nth-child(1) {
-                left: 0;
-                top: 0;
-                width: 126px;
-            }
-
-            .stop-pill:nth-child(2) {
-                left: 34px;
-                top: 44px;
-                width: 158px;
-            }
-
-            .stop-pill:nth-child(3) {
-                left: 68px;
-                top: 88px;
-                width: 148px;
-            }
-
-            .stop-pill:nth-child(4) {
-                left: 138px;
-                top: 132px;
-                width: 120px;
-            }
-
-            .stop-pill:nth-child(5) {
-                left: 206px;
-                top: 176px;
-                width: 132px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                scroll-behavior: auto !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-    
-        /* ---- A-standard chrome: matches three-spaces, wheel, shape, covenant-triangle, starting-gun, mission-map ---- */
-        button { font-family: 'Trebuchet MS', sans-serif; -webkit-tap-highlight-color: transparent; }
-        button:focus-visible { outline: 3px solid #2C2416; outline-offset: 2px; }
-        .title-bar { background: #1D6B3F; padding: 10px 16px; text-align: center; }
-        .title-bar h1 { font-size: 19px; font-weight: 700; color: #FFFFFF; margin: 0; line-height: 1.2; font-family: 'Trebuchet MS', 'Inter', sans-serif; letter-spacing: 0; text-transform: none; }
-        .title-bar p { display: none; }
-        .card-area { background-color: #F6F4EE; border-top: 1px solid #EBE5D9; padding: 8px 12px 10px; }
-        .verse-card { border-radius: 12px; border: none; box-shadow: 0 2px 14px rgba(44,36,22,0.06); background: #FFFFFF; }
-        .verse-content { height: auto; min-height: var(--card-h, 112px); overflow: visible; padding: 10px 16px; }
-        .verse-title { font-family: 'Trebuchet MS', sans-serif; font-size: 16px; font-weight: 700; line-height: 1.3; letter-spacing: 0; margin: 0 0 4px; }
-        .verse-text { font-family: Georgia, Cambria, serif; font-size: 15px; line-height: 1.4; color: #3D3426; }
-        .card-note { margin-top: 4px; }
-        .verse-ref { font-family: 'Trebuchet MS', sans-serif; font-size: 13px; font-weight: 400; color: #6B6358; margin: 4px 0 0; letter-spacing: 0; }
-        .nav { gap: 8px; margin-top: 10px; }
-        .nav-btn { min-width: 112px; min-height: 44px; padding: 10px 12px; border: 1.5px solid #D4CFC4; border-radius: 10px; background: transparent; color: #5A4E3C; font-size: 14px; font-weight: 600; font-family: 'Trebuchet MS', sans-serif; text-align: center; }
-        .nav-btn.primary { background: #1D6B3F !important; color: #FFFFFF; border: none; box-shadow: none !important; }
-        .nav-btn[disabled], .nav-btn:disabled { opacity: 0.35; }
-        #measure { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; }
-        /* "Step 2 of 5" above the dots, so a mentor can name the step. */
-        .step-nav { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; }
-        .step-nav .dots, .step-nav .dot-nav { flex: none; }
-        .step-count { font: 600 12px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #6B6358; white-space: nowrap; }
-        .verse-ref-inline { font-size: 13px; font-weight: 400; color: #6B6358; }
-    </style>
-
-    <style>
-        /* Series title bar: dark bar, title left, lesson code right (matches every other Growing Together widget). */
-        .title-bar { background: #2C2416; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
-        .title-bar h1 { font: 600 17px/1.15 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #FAF8F3; margin: 0; letter-spacing: 0.2px; text-align: left; }
-        .title-bar .course-tag { font: 600 11px/1 system-ui, -apple-system, sans-serif; letter-spacing: 0.9px; text-transform: uppercase; color: #E5DEC9; white-space: nowrap; flex-shrink: 0; }
-    </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Holy Spirit, the GUIDE</title>
 <style>
-/* Series text shade: deeper shades so text passes WCAG AA contrast (4.5 to 1). Browsers without color-mix keep the colors above. */
-.verse-title, .verse-text b, .verse-ref { color: color-mix(in srgb, var(--card-color) 72%, #000); }
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-        /* Keep "↻ Start Over" on one line on the narrowest phones, so the
-           nav row stays one line tall on every step (widgets/widget.md). */
-        .nav-btn.nav-btn { white-space: nowrap; }
-        @media (max-width: 380px) {
-            .nav-btn.nav-btn { min-width: 84px; padding-left: 10px; padding-right: 10px; }
-        }
+:root {
+  --ink: #2C2416;
+  --muted: #6E6557;
+  --tray: #F6F4EE;
+  --border: #EBE5D9;
+  --bg: #F8F6F1;
+  --step-color: #5A4E3C;
+  --step-dark: #3D3426;
+  --card-h: 118px;
+}
+
+body {
+  font-family: Georgia, Cambria, serif;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 0;
+}
+
+.widget-outer {
+  background: #FFFFFF;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  position: relative;
+}
+
+@media (min-width: 560px) {
+  body {
+    padding: 16px;
+    background: var(--bg);
+  }
+  .widget-outer {
+    max-width: 460px;
+    margin: 0 auto;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 6px 20px rgba(44, 36, 22, 0.08);
+  }
+}
+
+.title-bar {
+  background: var(--ink);
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.title-bar h1 {
+  font: 600 17px/1.15 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #FAF8F3;
+  letter-spacing: 0.2px;
+  margin: 0;
+}
+
+.course-tag {
+  font: 600 11px/1 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: #E5DEC9;
+  white-space: nowrap;
+}
+
+.stage {
+  background: #FFFFFF;
+  padding: 4px 4px 2px;
+  border-bottom: 1px solid var(--border);
+}
+
+#guide-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Trail segment progressive draw */
+.trail-seg {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  opacity: 0;
+}
+
+.trail-seg.active {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+
+/* Milestone node states */
+.stop-node {
+  cursor: pointer;
+}
+
+.stop-circle {
+  fill: #FAF8F3;
+  stroke: #CFC8BA;
+  stroke-width: 2;
+}
+
+.stop-letter {
+  font: 800 16px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  fill: #A59D8F;
+}
+
+.stop-node.reached .stop-circle {
+  fill: var(--stop-wash);
+  stroke: var(--stop-color);
+  stroke-width: 2.5;
+}
+
+.stop-node.reached .stop-letter {
+  fill: var(--stop-dark);
+}
+
+.stop-node.current .stop-circle {
+  fill: var(--stop-color);
+  stroke: var(--stop-dark);
+  stroke-width: 2.6;
+}
+
+.stop-node.current .stop-letter {
+  fill: #FFFFFF;
+}
+
+.stop-halo {
+  opacity: 0;
+  fill: none;
+  stroke: var(--stop-color);
+  stroke-width: 1.8;
+  stroke-dasharray: 4 3;
+}
+
+.stop-node.current .stop-halo {
+  opacity: 0.55;
+}
+
+.stop-label {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stop-label.visible {
+  opacity: 1;
+}
+
+.stop-label.past {
+  opacity: 0.85;
+}
+
+.stop-label-text {
+  font: 700 13.5px/1.15 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  paint-order: stroke;
+  stroke: #FFFFFF;
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trail-seg {
+    transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  }
+  .stop-circle,
+  .stop-letter,
+  .stop-halo {
+    transition: fill 0.3s ease, stroke 0.3s ease, opacity 0.35s ease;
+  }
+  .stop-label {
+    transition: opacity 0.38s ease 0.15s;
+  }
+}
+
+/* Card & Standard Stepped Nav Bar */
+.card-area {
+  background: var(--tray);
+  padding: 10px 12px 12px;
+}
+
+.verse-card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 12px rgba(44, 36, 22, 0.05);
+}
+
+.verse-card-bar {
+  height: 4px;
+  background: var(--step-color);
+}
+
+.verse-card-content {
+  padding: 10px 14px 11px;
+  min-height: var(--card-h, 118px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.verse-title {
+  font: 700 15.5px/1.25 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--step-dark);
+  margin: 0 0 4px;
+}
+
+.verse-text {
+  font: 400 14px/1.42 Georgia, Cambria, serif;
+  color: #3D3426;
+  margin: 0;
+}
+
+.verse-text b {
+  color: var(--step-dark);
+  font-weight: 700;
+}
+
+.card-note {
+  display: block;
+  margin-top: 4px;
+  color: #544A3C;
+  font: 400 13px/1.38 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.verse-ref {
+  font: 600 11.5px/1.3 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--muted);
+  margin: 5px 0 0;
+}
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.step-nav {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.step-count {
+  font: 600 12px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #6B6358;
+  white-space: nowrap;
+}
+
+.dot-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #D4CFC4;
+  cursor: default;
+  flex: none;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.dot.seen {
+  background: var(--dot-color, #1F684A);
+  cursor: pointer;
+}
+
+.dot.current {
+  width: 18px;
+  background: var(--dot-color, #1F684A);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    transition: none;
+  }
+}
+
+.nav-btn {
+  appearance: none;
+  flex: none;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #D4CFC4;
+  background: #FFFFFF;
+  color: #4D4334;
+  font: 700 13px/1.1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-btn.primary {
+  min-width: 104px;
+  background: #1D6B3F;
+  border-color: #1D6B3F;
+  color: #FFFFFF;
+}
+
+.nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (max-width: 359px) {
+  .nav-bar {
+    gap: 6px;
+  }
+  .nav-btn {
+    padding: 10px 9px;
+    font-size: 12.5px;
+  }
+  .nav-btn.primary {
+    min-width: 96px;
+    padding: 10px 9px;
+  }
+}
+
+button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+button:focus-visible {
+  outline: 3px solid #E0A526;
+  outline-offset: 2px;
+}
+
+#measure {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
 </style>
 </head>
 <body>
-<main class="widget" aria-label="The GUIDE of the Holy Spirit interactive widget">
-    <header class="title-bar">
-        <h1>The Holy Spirit, the GUIDE</h1>
-        <span class="course-tag lesson-code">201-03</span>
-    </header>
+<main class="widget-outer" id="widget" aria-label="The GUIDE of the Holy Spirit interactive widget">
+  <header class="title-bar">
+    <h1>The Holy Spirit, the GUIDE</h1>
+    <span class="course-tag">201-03</span>
+  </header>
 
-    <section class="scene-wrap" aria-label="A trail of five signposts that spell GUIDE">
-        <div id="scene"></div>
-    </section>
+  <section class="stage">
+    <svg id="guide-svg" viewBox="0 0 440 284" width="100%" role="img" aria-labelledby="svg-title svg-desc">
+      <title id="svg-title">The Holy Spirit, the GUIDE</title>
+      <desc id="svg-desc">A whiteboard trail of five milestones spelling G-U-I-D-E showing how the Holy Spirit works in a believer's life.</desc>
 
-    <section class="card-area" id="cardArea" aria-live="polite"></section>
+      <defs>
+        <filter id="marker-ink" x="-4%" y="-4%" width="108%" height="108%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="2" seed="5" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.05" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+      </defs>
+
+      <!-- Subtle whiteboard horizon ridge lines (light & airy, never heavy) -->
+      <g filter="url(#marker-ink)" fill="none" stroke="#DDD6C7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 16 62 L 62 32 L 96 52 L 138 22 L 178 48 L 214 38 L 254 58" stroke-width="1.5" opacity="0.65"/>
+        <path d="M 16 64 Q 130 58 240 64 Q 340 70 424 60" stroke-width="1.2" opacity="0.45"/>
+        <!-- Tiny sketched pine accents on far hill -->
+        <path d="M 382 54 L 382 62 M 378 58 L 382 52 L 386 58" stroke="#BCC6B8" stroke-width="1.3" opacity="0.7"/>
+        <path d="M 396 52 L 396 61 M 392 56 L 396 50 L 400 56" stroke="#BCC6B8" stroke-width="1.3" opacity="0.7"/>
+      </g>
+
+      <!-- Full sketched trail guide (light dotted whiteboard path so the whole journey is visible at Ready) -->
+      <g filter="url(#marker-ink)">
+        <path d="M 56 84 C 110 82 140 100 166 130 C 194 162 224 148 258 148 C 296 148 310 198 338 214 C 362 228 378 232 390 232"
+              fill="none" stroke="#DED7C8" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 7"/>
+
+        <!-- Progressive colored trail segments drawn step by step -->
+        <path id="seg-0" class="trail-seg" d="M 24 84 Q 40 84 56 84"
+              fill="none" stroke="#1F684A" stroke-width="4.2" stroke-linecap="round"/>
+        <path id="seg-1" class="trail-seg" d="M 56 84 C 110 82 140 100 166 130"
+              fill="none" stroke="#8B5A2B" stroke-width="4.2" stroke-linecap="round"/>
+        <path id="seg-2" class="trail-seg" d="M 166 130 C 194 162 224 148 258 148"
+              fill="none" stroke="#2A5B7C" stroke-width="4.2" stroke-linecap="round"/>
+        <path id="seg-3" class="trail-seg" d="M 258 148 C 296 148 310 198 338 214"
+              fill="none" stroke="#A8760A" stroke-width="4.2" stroke-linecap="round"/>
+        <path id="seg-4" class="trail-seg" d="M 338 214 C 362 228 378 232 390 232"
+              fill="none" stroke="#5F4684" stroke-width="4.2" stroke-linecap="round"/>
+      </g>
+
+      <!-- =========================================================
+           FIVE G-U-I-D-E MILESTONES ALONG THE WINDING TRAIL
+           Clean unobstructed labels (zero piled-up pill boxes!)
+           ========================================================= -->
+
+      <!-- G: Glorifies Savior -->
+      <g class="stop-node" id="node-0" style="--stop-color:#1F684A; --stop-dark:#164E37; --stop-wash:#E1F1E9;" transform="translate(56,84)">
+        <circle class="stop-halo" cx="0" cy="0" r="24"/>
+        <circle class="stop-circle" cx="0" cy="0" r="18" filter="url(#marker-ink)"/>
+        <text class="stop-letter" x="0" y="6" text-anchor="middle">G</text>
+      </g>
+      <g class="stop-label" id="lbl-0">
+        <text x="56" y="122" text-anchor="middle" class="stop-label-text" fill="#164E37">Glorifies</text>
+        <text x="56" y="138" text-anchor="middle" class="stop-label-text" fill="#164E37">Savior</text>
+      </g>
+
+      <!-- U: Unites Sinners to God -->
+      <g class="stop-node" id="node-1" style="--stop-color:#8B5A2B; --stop-dark:#68411C; --stop-wash:#F7ECDF;" transform="translate(166,130)">
+        <circle class="stop-halo" cx="0" cy="0" r="24"/>
+        <circle class="stop-circle" cx="0" cy="0" r="18" filter="url(#marker-ink)"/>
+        <text class="stop-letter" x="0" y="6" text-anchor="middle">U</text>
+      </g>
+      <g class="stop-label" id="lbl-1">
+        <text x="166" y="168" text-anchor="middle" class="stop-label-text" fill="#68411C">Unites Sinners</text>
+        <text x="166" y="184" text-anchor="middle" class="stop-label-text" fill="#68411C">to God</text>
+      </g>
+
+      <!-- I: Inspires Scripture -->
+      <g class="stop-node" id="node-2" style="--stop-color:#2A5B7C; --stop-dark:#1E435C; --stop-wash:#E2EEF6;" transform="translate(258,148)">
+        <circle class="stop-halo" cx="0" cy="0" r="24"/>
+        <circle class="stop-circle" cx="0" cy="0" r="18" filter="url(#marker-ink)"/>
+        <text class="stop-letter" x="0" y="6" text-anchor="middle">I</text>
+      </g>
+      <g class="stop-label" id="lbl-2">
+        <text x="274" y="102" text-anchor="middle" class="stop-label-text" fill="#1E435C">Inspires</text>
+        <text x="274" y="118" text-anchor="middle" class="stop-label-text" fill="#1E435C">Scripture</text>
+      </g>
+
+      <!-- D: Directs Steps -->
+      <g class="stop-node" id="node-3" style="--stop-color:#A8760A; --stop-dark:#7D5604; --stop-wash:#FCF2D6;" transform="translate(324,214)">
+        <circle class="stop-halo" cx="0" cy="0" r="24"/>
+        <circle class="stop-circle" cx="0" cy="0" r="18" filter="url(#marker-ink)"/>
+        <text class="stop-letter" x="0" y="6" text-anchor="middle">D</text>
+      </g>
+      <g class="stop-label" id="lbl-3">
+        <text x="292" y="252" text-anchor="middle" class="stop-label-text" fill="#7D5604">Directs Steps</text>
+      </g>
+
+      <!-- E: Eternal Security -->
+      <g class="stop-node" id="node-4" style="--stop-color:#5F4684; --stop-dark:#473366; --stop-wash:#EDE7F6;" transform="translate(390,232)">
+        <circle class="stop-halo" cx="0" cy="0" r="24"/>
+        <circle class="stop-circle" cx="0" cy="0" r="18" filter="url(#marker-ink)"/>
+        <text class="stop-letter" x="0" y="6" text-anchor="middle">E</text>
+      </g>
+      <g class="stop-label" id="lbl-4">
+        <text x="384" y="182" text-anchor="middle" class="stop-label-text" fill="#473366">Eternal</text>
+        <text x="384" y="198" text-anchor="middle" class="stop-label-text" fill="#473366">Security</text>
+      </g>
+    </svg>
+  </section>
+
+  <section class="card-area" aria-live="polite">
+    <div class="verse-card">
+      <div class="verse-card-bar"></div>
+      <div class="verse-card-content" id="card-content">
+        <h2 class="verse-title" id="card-title"></h2>
+        <p class="verse-text" id="card-text"></p>
+        <p class="verse-ref" id="card-ref"></p>
+      </div>
+    </div>
+
+    <div class="nav-bar">
+      <button type="button" class="nav-btn" id="backBtn">&#8592; Back</button>
+      <div class="step-nav">
+        <span class="step-count" id="stepCount" aria-live="polite">Ready</span>
+        <div class="dot-nav" id="dotNav"></div>
+      </div>
+      <button type="button" class="nav-btn primary" id="nextBtn">Begin &#8594;</button>
+    </div>
+  </section>
 </main>
+
+<div id="measure" aria-hidden="true"></div>
 
 <script>
 (function () {
-    var NS = 'http://www.w3.org/2000/svg';
-    var W = 460;
-    var H = 430;
-    var step = -1;
-    var baseColor = '#5A4E3C';
-    var trailYOffset = 34;
-    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  'use strict';
 
-    var stops = [
-        {
-            letter: 'G',
-            color: '#2F7A63',
-            short: 'Glorifies Savior',
-            title: 'Glorifies the Savior',
-            marker: { x: 48, y: 68, stem: 42, r: 21 },
-            path: 'M 17 108 C 28 107, 38 108, 48 110',
-            verse: '"He will <b>glorify me</b>, for he will take what is mine and <b>declare it to you</b>."',
-            note: 'The Spirit always points to Jesus.',
-            ref: 'John 16:14'
-        },
-        {
-            letter: 'U',
-            color: '#8B6A4B',
-            short: 'Unites Sinners to God',
-            title: 'Unites Sinners to God',
-            marker: { x: 154, y: 86, stem: 77, r: 21 },
-            path: 'M 48 110 C 88 108, 124 126, 154 163',
-            verse: '"You have received the <b>Spirit of adoption</b> as sons, by whom we cry, <b>Abba! Father!</b>"',
-            note: 'The Spirit brings you near as God\'s child.',
-            ref: 'Romans 8:15-16'
-        },
-        {
-            letter: 'I',
-            color: '#6B7787',
-            short: 'Inspires Scripture',
-            title: 'Inspires and Illuminates Scripture',
-            marker: { x: 250, y: 146, stem: 42, r: 21 },
-            path: 'M 154 163 C 183 185, 215 188, 250 188',
-            verse: '"Men spoke from God as they were <b>carried along by the Holy Spirit</b>."',
-            note: 'The Spirit who gave Scripture helps you understand it.',
-            ref: '2 Peter 1:21'
-        },
-        {
-            letter: 'D',
-            color: '#B39336',
-            short: 'Directs Steps',
-            title: 'Directs Your Steps',
-            marker: { x: 338, y: 252, stem: 58, r: 23 },
-            path: 'M 250 188 C 284 189, 300 227, 338 310',
-            verse: '"For all who are <b>led by the Spirit of God</b> are sons of God."',
-            note: 'The Spirit walks ahead and leads your next step.',
-            ref: 'Romans 8:14'
-        },
-        {
-            letter: 'E',
-            color: '#816199',
-            short: 'Eternal Security',
-            title: 'Eternal Security',
-            marker: { x: 423, y: 282, stem: 44, r: 23 },
-            path: 'M 338 310 C 370 316, 405 319, 423 326',
-            verse: '"You were <b>sealed with the promised Holy Spirit</b>, who is the <b>guarantee of our inheritance</b>."',
-            note: 'He is God\'s seal and sure promise.',
-            ref: 'Ephesians 1:13-14'
+  var INTRO = {
+    title: 'The Holy Spirit, the GUIDE',
+    color: '#5A4E3C',
+    dark: '#3D3426',
+    verse: '"He will give you another Helper, to be with you forever." (John 14:16)',
+    note: 'Each stop shows one steady work of the Holy Spirit.',
+    ref: ''
+  };
+
+  var STOPS = [
+    {
+      letter: 'G',
+      color: '#1F684A',
+      dark: '#164E37',
+      title: 'Glorifies the Savior',
+      verse: '"He will <b>glorify me</b>, for he will take what is mine and <b>declare it to you</b>."',
+      note: 'The Spirit always points to Jesus.',
+      ref: 'John 16:14'
+    },
+    {
+      letter: 'U',
+      color: '#8B5A2B',
+      dark: '#68411C',
+      title: 'Unites Sinners to God',
+      verse: '"You have received the <b>Spirit of adoption</b> as sons, by whom we cry, <b>Abba! Father!</b>"',
+      note: 'The Spirit brings you near as God\'s child.',
+      ref: 'Romans 8:15-16'
+    },
+    {
+      letter: 'I',
+      color: '#2A5B7C',
+      dark: '#1E435C',
+      title: 'Inspires and Illuminates Scripture',
+      verse: '"Men spoke from God as they were <b>carried along by the Holy Spirit</b>."',
+      note: 'The Spirit who gave Scripture helps you understand it.',
+      ref: '2 Peter 1:21'
+    },
+    {
+      letter: 'D',
+      color: '#A8760A',
+      dark: '#7D5604',
+      title: 'Directs Your Steps',
+      verse: '"For all who are <b>led by the Spirit of God</b> are sons of God."',
+      note: 'The Spirit walks ahead and leads your next step.',
+      ref: 'Romans 8:14'
+    },
+    {
+      letter: 'E',
+      color: '#5F4684',
+      dark: '#473366',
+      title: 'Eternal Security',
+      verse: '"You were <b>sealed with the promised Holy Spirit</b>, who is the <b>guarantee of our inheritance</b>."',
+      note: 'He is God\'s seal and sure promise.',
+      ref: 'Ephesians 1:13-14'
+    }
+  ];
+
+  var step = -1; // -1 = Ready, 0..4 = Steps 1..5
+  var TOTAL = STOPS.length;
+
+  var cardTitle = document.getElementById('card-title');
+  var cardText = document.getElementById('card-text');
+  var cardRef = document.getElementById('card-ref');
+  var backBtn = document.getElementById('backBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var stepCount = document.getElementById('stepCount');
+  var dotNav = document.getElementById('dotNav');
+
+  var dotBtns = [];
+  for (var i = 0; i < TOTAL; i++) {
+    (function (idx) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'dot';
+      dot.style.setProperty('--dot-color', STOPS[idx].color);
+      dot.setAttribute('aria-label', 'Go to step ' + (idx + 1));
+      dot.addEventListener('click', function () {
+        if (idx < step) {
+          step = idx;
+          render();
         }
-    ];
+      });
+      dotNav.appendChild(dot);
+      dotBtns.push(dot);
 
-    var fullTrail = 'M 17 108 C 28 107, 38 108, 48 110 C 88 108, 124 126, 154 163 C 183 185, 215 188, 250 188 C 284 189, 300 227, 338 310 C 370 316, 405 319, 423 326';
-
-    function svgEl(tag, attrs) {
-        var el = document.createElementNS(NS, tag);
-        Object.keys(attrs || {}).forEach(function (key) {
-            el.setAttribute(key, attrs[key]);
-        });
-        return el;
-    }
-
-    function hexToRgba(hex, alpha) {
-        var clean = hex.replace('#', '');
-        var num = parseInt(clean, 16);
-        var r = (num >> 16) & 255;
-        var g = (num >> 8) & 255;
-        var b = num & 255;
-        return 'rgba(' + r + ', ' + g + ', ' + b + ', ' + alpha + ')';
-    }
-
-    function currentColor() {
-        return step === -1 ? baseColor : stops[step].color;
-    }
-
-    function animateStroke(path, delay) {
-        if (reducedMotion || !path.getTotalLength) return;
-        var len = path.getTotalLength();
-        path.setAttribute('stroke-dasharray', len);
-        path.setAttribute('stroke-dashoffset', len);
-        path.style.transition = 'stroke-dashoffset 900ms ease';
-        window.setTimeout(function () {
-            path.setAttribute('stroke-dashoffset', '0');
-        }, delay || 80);
-    }
-
-    function buildBackdrop(svg) {
-        var defs = svgEl('defs', {});
-        var sky = svgEl('linearGradient', { id: 'sky', x1: '0', y1: '0', x2: '0', y2: '1' });
-        sky.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#F1F4E4' }));
-        sky.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#EAE9D5' }));
-        defs.appendChild(sky);
-        svg.appendChild(defs);
-
-        svg.appendChild(svgEl('rect', { x: 0, y: 0, width: W, height: H, fill: 'url(#sky)' }));
-        svg.appendChild(svgEl('circle', { cx: 128, cy: 78, r: 42, fill: '#F5EECF', opacity: '0.38' }));
-
-        svg.appendChild(svgEl('path', {
-            d: 'M 0 137 L 52 94 L 86 126 L 128 72 L 161 111 L 193 96 L 251 151 L 0 151 Z',
-            fill: '#A7B29F',
-            opacity: '0.88'
-        }));
-        svg.appendChild(svgEl('path', {
-            d: 'M 118 72 L 131 91 L 142 78 L 128 72 Z M 80 119 L 89 129 L 101 107 L 86 126 Z',
-            fill: '#F6F4EA',
-            opacity: '0.92'
-        }));
-
-        svg.appendChild(svgEl('path', {
-            d: 'M 0 230 C 70 207, 149 204, 224 212 C 294 220, 363 207, 460 211 L 460 284 L 0 284 Z',
-            fill: '#C9CCAE',
-            opacity: '0.88'
-        }));
-        svg.appendChild(svgEl('path', {
-            d: 'M 82 252 C 150 236, 216 240, 284 252 C 348 263, 403 259, 460 251 L 460 303 L 82 303 Z',
-            fill: '#E7E4D0',
-            opacity: '0.92'
-        }));
-        svg.appendChild(svgEl('path', {
-            d: 'M 198 320 C 260 306, 323 311, 384 328 C 414 337, 438 337, 460 334 L 460 382 L 198 382 Z',
-            fill: '#DADDC0',
-            opacity: '0.74'
-        }));
-        svg.appendChild(svgEl('path', {
-            d: 'M 0 392 C 87 372, 165 379, 235 389 C 320 402, 390 395, 460 384 L 460 430 L 0 430 Z',
-            fill: '#CFD3B2',
-            opacity: '0.86'
-        }));
-
-        drawTinyTree(svg, 49, 163, 0.5);
-        drawTinyTree(svg, 77, 188, 0.47);
-        drawTinyTree(svg, 101, 354, 0.58);
-        drawTinyTree(svg, 144, 359, 0.62);
-        drawTinyTree(svg, 214, 323, 0.56);
-        drawTinyTree(svg, 291, 314, 0.55);
-        drawTinyTree(svg, 333, 329, 0.52);
-        drawTinyTree(svg, 379, 346, 0.48);
-    }
-
-    function drawTinyTree(svg, x, y, scale) {
-        var g = svgEl('g', { transform: 'translate(' + x + ',' + y + ') scale(' + scale + ')', opacity: '0.50' });
-        g.appendChild(svgEl('path', { d: 'M 0 20 L 0 0', stroke: '#5E7657', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
-        g.appendChild(svgEl('path', { d: 'M 0 0 L -7 13 L 7 13 Z', fill: '#5E7657' }));
-        g.appendChild(svgEl('path', { d: 'M 0 -6 L -6 6 L 6 6 Z', fill: '#6F8566' }));
-        g.appendChild(svgEl('path', { d: 'M 0 -12 L -5 -2 L 5 -2 Z', fill: '#7C9172' }));
-        svg.appendChild(g);
-    }
-
-    function buildTrail(svg) {
-        svg.appendChild(svgEl('path', {
-            d: fullTrail,
-            fill: 'none',
-            stroke: 'rgba(89, 73, 43, 0.16)',
-            'stroke-width': 13,
-            'stroke-linecap': 'round',
-            'stroke-linejoin': 'round'
-        }));
-        svg.appendChild(svgEl('path', {
-            d: fullTrail,
-            fill: 'none',
-            stroke: '#D9C99D',
-            'stroke-width': 10,
-            'stroke-linecap': 'round',
-            'stroke-linejoin': 'round'
-        }));
-        svg.appendChild(svgEl('path', {
-            d: fullTrail,
-            fill: 'none',
-            stroke: '#B7A373',
-            'stroke-width': 1.4,
-            'stroke-linecap': 'round',
-            'stroke-dasharray': '2 7',
-            opacity: '0.72'
-        }));
-
-        for (var i = 0; i <= step; i++) {
-            var halo = svgEl('path', {
-                d: stops[i].path,
-                fill: 'none',
-                stroke: hexToRgba(stops[i].color, 0.18),
-                'stroke-width': 15,
-                'stroke-linecap': 'round',
-                'stroke-linejoin': 'round'
-            });
-            svg.appendChild(halo);
-
-            var active = svgEl('path', {
-                d: stops[i].path,
-                fill: 'none',
-                stroke: stops[i].color,
-                'stroke-width': 6,
-                'stroke-linecap': 'round',
-                'stroke-linejoin': 'round'
-            });
-            svg.appendChild(active);
-            if (i === step) animateStroke(active, 90);
-        }
-    }
-
-    function buildSign(svg, stop, isCurrent) {
-        var m = stop.marker;
-        var baseY = m.y + m.stem;
-        var g = svgEl('g', { opacity: isCurrent ? '1' : '0.96' });
-
-        g.appendChild(svgEl('line', {
-            x1: m.x,
-            y1: m.y + m.r,
-            x2: m.x,
-            y2: baseY,
-            stroke: '#6E5B43',
-            'stroke-width': 3,
-            'stroke-linecap': 'round'
-        }));
-        g.appendChild(svgEl('circle', {
-            cx: m.x,
-            cy: baseY,
-            r: 4.5,
-            fill: '#EEF2DE',
-            stroke: stop.color,
-            'stroke-width': 2.5
-        }));
-        g.appendChild(svgEl('circle', {
-            cx: m.x,
-            cy: m.y,
-            r: m.r + 4,
-            fill: hexToRgba(stop.color, 0.14)
-        }));
-        g.appendChild(svgEl('circle', {
-            cx: m.x,
-            cy: m.y,
-            r: m.r,
-            fill: '#F9F7EE',
-            stroke: stop.color,
-            'stroke-width': 2.7
-        }));
-        g.appendChild(svgEl('circle', {
-            cx: m.x,
-            cy: m.y,
-            r: m.r - 5,
-            fill: 'none',
-            stroke: hexToRgba(stop.color, 0.38),
-            'stroke-width': 1.5
-        }));
-
-        var letter = svgEl('text', {
-            x: m.x,
-            y: m.y + 14,
-            'text-anchor': 'middle',
-            'font-family': 'Inter, Trebuchet MS, sans-serif',
-            'font-size': m.r + 16,
-            'font-weight': 900,
-            fill: stop.color
-        });
-        letter.textContent = stop.letter;
-        g.appendChild(letter);
-
-        svg.appendChild(g);
-    }
-
-    function buildSigns(svg) {
-        for (var i = 0; i <= step; i++) {
-            buildSign(svg, stops[i], i === step);
-        }
-    }
-
-    function buildPills(container) {
-        var pills = document.createElement('div');
-        pills.className = 'stop-pills';
-        stops.forEach(function (stop, idx) {
-            var pill = document.createElement('div');
-            pill.className = 'stop-pill';
-            pill.style.setProperty('--pill-color', stop.color);
-            if (idx <= step) pill.classList.add('visible');
-            pill.textContent = stop.short;
-            pills.appendChild(pill);
-        });
-        container.appendChild(pills);
-    }
-
-    function buildIntro(container) {
-        var overlay = document.createElement('div');
-        overlay.className = 'intro-overlay';
-        overlay.innerHTML =
-            '<div class="intro-card">' +
-                '<p class="intro-verse">"I will ask the Father, and he will give you another Helper, to be with you forever."</p>' +
-                '<p class="intro-ref">John 14:16-17 ESV</p>' +
-            '</div>';
-        container.appendChild(overlay);
-    }
-
-    function buildScene() {
-        var scene = document.getElementById('scene');
-        scene.innerHTML = '';
-
-        var svg = svgEl('svg', {
-            class: 'scene-svg',
-            viewBox: '0 0 ' + W + ' ' + H,
-            role: 'img',
-            'aria-label': 'A quiet trail with five signposts spelling GUIDE'
-        });
-
-        buildBackdrop(svg);
-        var trailLayer = svgEl('g', { transform: 'translate(0 ' + trailYOffset + ')' });
-        buildTrail(trailLayer);
-        buildSigns(trailLayer);
-        svg.appendChild(trailLayer);
-        scene.appendChild(svg);
-        buildPills(scene);
-        // The trail is already drawn, so it shows at once; the verse lives in the opening card.
-    }
-
-    function buildCard() {
-        var area = document.getElementById('cardArea');
-        var color = currentColor();
-        area.innerHTML = '';
-        area.style.setProperty('--card-color', color);
-
-        var card = document.createElement('div');
-        card.className = 'verse-card';
-        card.innerHTML = '<div class="verse-bar"></div>';
-
-        var content = document.createElement('div');
-        content.className = 'verse-content';
-
-        var title = document.createElement('h2');
-        title.className = 'verse-title';
-        var text = document.createElement('p');
-        text.className = 'verse-text';
-
-        if (step === -1) {
-            title.textContent = 'The Holy Spirit, the GUIDE';
-            text.innerHTML = '"He will give you another Helper, to be with you forever." (John 14:16)' +
-                '<span class="card-note">Each stop shows one steady work of the Holy Spirit.</span>';
-            content.appendChild(title);
-            content.appendChild(text);
-        } else {
-            var s = stops[step];
-            title.textContent = s.title;
-            text.innerHTML = s.verse + '<span class="card-note">' + s.note + '</span>';
-            content.appendChild(title);
-            content.appendChild(text);
-
-            var ref = document.createElement('p');
-            ref.className = 'verse-ref';
-            ref.textContent = s.ref;
-            content.appendChild(ref);
-        }
-
-        card.appendChild(content);
-        area.appendChild(card);
-        area.appendChild(buildNav());
-    }
-
-    function buildNav() {
-        var nav = document.createElement('div');
-        nav.className = 'nav';
-
-        var back = document.createElement('button');
-        back.type = 'button';
-        back.className = 'nav-btn' + (step === -1 ? ' hidden' : '');
-        back.innerHTML = '&larr; Back';
-        back.addEventListener('click', function () {
-            if (step > -1) {
-                step -= 1;
-                render();
-            }
-        });
-        nav.appendChild(back);
-
-        var dots = document.createElement('div');
-        dots.className = 'dots';
-        stops.forEach(function (stop, idx) {
-            var dot = document.createElement('button');
-            dot.type = 'button';
-            dot.className = 'dot';
-            dot.setAttribute('aria-label', 'Go to ' + stop.title);
-            if (idx <= step) {
-                dot.classList.add('available');
-                dot.style.background = stop.color;
-                dot.addEventListener('click', function () {
-                    step = idx;
-                    render();
-                });
-            }
-            if (idx === step) dot.classList.add('current');
-            dots.appendChild(dot);
-        });
-        // "Step 2 of 5" above the dots, so a mentor can name the step.
-        var stepNav = document.createElement('div');
-        stepNav.className = 'step-nav';
-        var stepCount = document.createElement('span');
-        stepCount.className = 'step-count';
-        stepCount.textContent = step === -1 ? 'Ready' : 'Step ' + (step + 1) + ' of ' + stops.length;
-        stepNav.appendChild(stepCount);
-        stepNav.appendChild(dots);
-        nav.appendChild(stepNav);
-
-        var next = document.createElement('button');
-        next.type = 'button';
-        next.className = 'nav-btn primary';
-        next.style.background = currentColor();
-        if (step === -1) {
-            next.innerHTML = 'Begin &rarr;';
-        } else if (step === stops.length - 1) {
-            next.innerHTML = '&#8635; Start Over';
-        } else {
-            next.innerHTML = 'Next &rarr;';
-        }
-        next.addEventListener('click', function () {
-            if (step === -1) {
-                step = 0;
-            } else if (step === stops.length - 1) {
-                step = -1;
-            } else {
-                step += 1;
-            }
+      var node = document.getElementById('node-' + idx);
+      if (node) {
+        node.addEventListener('click', function () {
+          if (idx <= step) {
+            step = idx;
             render();
+          }
         });
-        nav.appendChild(next);
+      }
+    })(i);
+  }
 
-        return nav;
+  function render() {
+    var cur = step === -1 ? INTRO : STOPS[step];
+    var isIntro = step === -1;
+    var isLast = step === TOTAL - 1;
+
+    document.documentElement.style.setProperty('--step-color', cur.color);
+    document.documentElement.style.setProperty('--step-dark', cur.dark);
+
+    cardTitle.textContent = cur.title;
+    cardText.innerHTML = cur.verse + (cur.note ? '<span class="card-note">' + cur.note + '</span>' : '');
+    cardRef.textContent = cur.ref;
+    cardRef.style.display = cur.ref ? '' : 'none';
+
+    for (var idx = 0; idx < TOTAL; idx++) {
+      var seg = document.getElementById('seg-' + idx);
+      var node = document.getElementById('node-' + idx);
+      var lbl = document.getElementById('lbl-' + idx);
+      var reached = step >= idx;
+      var current = step === idx;
+      var past = step > idx;
+
+      if (seg) seg.classList.toggle('active', reached);
+      if (node) {
+        node.classList.toggle('reached', reached);
+        node.classList.toggle('current', current);
+      }
+      if (lbl) {
+        lbl.classList.toggle('visible', reached);
+        lbl.classList.toggle('past', past);
+      }
     }
 
-    function render() {
-        document.documentElement.style.setProperty('--card-color', currentColor());
-        buildScene();
-        buildCard();
-    }
+    dotBtns.forEach(function (dot, idx) {
+      var isSeen = idx < step;
+      var isCurrent = idx === step;
+      dot.className = 'dot' + (isSeen ? ' seen' : '') + (isCurrent ? ' current' : '');
+      if (isCurrent) dot.setAttribute('aria-current', 'step');
+      else dot.removeAttribute('aria-current');
+    });
 
+    backBtn.disabled = isIntro;
+    backBtn.style.visibility = isIntro ? 'hidden' : 'visible';
+    stepCount.textContent = isIntro ? 'Ready' : 'Step ' + (step + 1) + ' of ' + TOTAL;
+    nextBtn.textContent = isIntro ? 'Begin \u2192' : (isLast ? '\u21BB Start Over' : 'Next \u2192');
+  }
+
+  backBtn.addEventListener('click', function () {
+    if (step > -1) {
+      step -= 1;
+      render();
+    }
+  });
+
+  nextBtn.addEventListener('click', function () {
+    if (step >= TOTAL - 1) step = -1;
+    else step += 1;
     render();
-    window.gtCards = [{ title: 'The Holy Spirit, the GUIDE', text: 'Each stop shows one steady work of the Holy Spirit in the life of a believer.' }].concat(stops.map(function (s) { return { title: s.title, text: s.verse + '<span class="card-note">' + s.note + '</span>', ref: s.ref }; }));
-}());
+  });
 
-// Size every card to the tallest step so the buttons never move (A-standard pattern).
-function gtFitCards(items) {
+  function fitCards() {
     var area = document.querySelector('.card-area');
-    if (!area || !area.clientWidth) return;
-    var cs = getComputedStyle(area);
-    var w = area.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    var m = document.createElement('div'), max = 0;
-    m.id = 'measure'; m.style.width = w + 'px';
+    var measure = document.getElementById('measure');
+    if (!area || !area.clientWidth || !measure) return;
+    measure.style.width = (area.clientWidth - 24) + 'px';
     document.documentElement.style.setProperty('--card-h', '0px');
+    var items = [INTRO].concat(STOPS);
+    var maxH = 0;
     items.forEach(function (it) {
-        m.insertAdjacentHTML('beforeend', '<div class="verse-card"><div class="verse-content">' +
-            '<h2 class="verse-title">' + (it.title || '') + '</h2>' +
-            '<p class="verse-text">' + (it.text || '') + '</p>' +
-            (it.ref ? '<p class="verse-ref">' + it.ref + '</p>' : '') + '</div></div>');
+      measure.innerHTML = '<div class="verse-card"><div class="verse-card-content" style="min-height:0">' +
+        '<h2 class="verse-title">' + it.title + '</h2>' +
+        '<p class="verse-text">' + it.verse + (it.note ? '<span class="card-note">' + it.note + '</span>' : '') + '</p>' +
+        (it.ref ? '<p class="verse-ref">' + it.ref + '</p>' : '') +
+        '</div></div>';
+      var h = measure.querySelector('.verse-card-content').offsetHeight;
+      if (h > maxH) maxH = h;
     });
-    document.body.appendChild(m);
-    m.querySelectorAll('.verse-content').forEach(function (c) { max = Math.max(max, c.offsetHeight); });
-    document.body.removeChild(m);
-    document.documentElement.style.setProperty('--card-h', Math.max(max, 112) + 'px');
-}
-// Refit only when the width changes. The page briefly resizes this frame's height to measure it,
-// and refitting on that would start a measure-resize loop that jolts the page while scrolling.
-function gtWatchWidth(fn) {
-    var rt = null, lastWidth = window.innerWidth;
-    window.addEventListener('resize', function () {
-        if (window.innerWidth === lastWidth) return;
-        lastWidth = window.innerWidth;
-        clearTimeout(rt); rt = setTimeout(fn, 150);
-    });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fn);
-}
-function gtFit() { gtFitCards(window.gtCards || []); }
-gtFit(); gtWatchWidth(gtFit);
+    measure.innerHTML = '';
+    document.documentElement.style.setProperty('--card-h', Math.max(Math.ceil(maxH), 112) + 'px');
+  }
+
+  var lastW = window.innerWidth;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth !== lastW) {
+      lastW = window.innerWidth;
+      fitCards();
+    }
+  });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(fitCards);
+  }
+
+  render();
+  fitCards();
+})();
 </script>
 </body>
 </html>

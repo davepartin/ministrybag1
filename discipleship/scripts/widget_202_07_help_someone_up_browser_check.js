@@ -94,28 +94,36 @@ function createServer() {
       h1: document.querySelector('.title-bar h1').textContent.trim(),
       tag: document.querySelector('.course-tag').textContent.trim(),
       overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
-      cardH: document.getElementById('card-stack').getBoundingClientRect().height,
-      dots: document.querySelectorAll('.step-dot').length,
+      cardH: document.getElementById('cardContent').getBoundingClientRect().height,
+      dots: document.querySelectorAll('.dot-nav .dot').length,
+      label: document.getElementById('step-count').textContent.trim(),
       text: document.body.innerText
     }));
-    assert('direct ' + width + 'px header & 5 dots', d0.h1 === 'Help Someone Up' && d0.tag === '202-07' && d0.dots === 5);
+    assert('direct ' + width + 'px header, Ready label & 4 pill dots', d0.h1 === 'Help Someone Up' && d0.tag === '202-07' && d0.dots === 4 && d0.label === 'Ready');
     assert('direct ' + width + 'px no overflow & no Tap Begin', !d0.overflow && !/tap begin/i.test(d0.text));
     const words = await page.evaluate(() => Array.from(document.querySelectorAll('.word-rest')).map((w) => w.textContent.trim()));
     assert('direct ' + width + 'px rungs spell TIME, TALENTS, TREASURE in full', words.join(',') === 'TIME,TALENTS,TREASURE', words.join(','));
-    const cardText = await page.evaluate(() => Array.from(document.querySelectorAll('.step-card')).map((c) => c.textContent).join(' '));
+    const allCardText = [];
+    const allRefs = [];
+    for (let i = 0; i < 5; i++) {
+      if (i > 0) await page.locator('#next-btn').click();
+      const s = await page.evaluate(() => ({
+        txt: document.getElementById('cardContent').textContent,
+        ref: document.querySelector('#cardContent .verse-ref').textContent.trim()
+      }));
+      allCardText.push(s.txt);
+      allRefs.push(s.ref);
+    }
+    const cardText = allCardText.join(' ');
     assert('direct ' + width + 'px card copy avoids "down to" phrasing', !/\bdown to\b|\bwalk down\b|\bcame down\b/i.test(cardText));
     assert('direct ' + width + 'px card copy keeps steward language (no "your money", "your talents", "your treasure")', !/\byour (money|talents|treasure)\b/i.test(cardText));
-    const refs = await page.evaluate(() => Array.from(document.querySelectorAll('.step-card .verse-ref')).map((r) => r.textContent.trim()));
-    assert('direct ' + width + 'px cards walk through the Parable of the Talents in order (25:14, 16, 17, 20, 21)', refs.join('|') === 'Matthew 25:14|Matthew 25:16|Matthew 25:17|Matthew 25:20|Matthew 25:21', refs.join('|'));
+    assert('direct ' + width + 'px cards walk through the Parable of the Talents in order (25:14, 16, 17, 20, 21)', allRefs.join('|') === 'Matthew 25:14|Matthew 25:16|Matthew 25:17|Matthew 25:20|Matthew 25:21', allRefs.join('|'));
 
-    for (let i = 0; i < 4; i++) {
-      await page.locator('#next-btn').click();
-    }
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(200);
     const dEnd = await page.evaluate(() => ({
       stage: document.getElementById('widget').getAttribute('data-stage'),
       built: document.querySelectorAll('.rung.is-built').length,
-      cardH: document.getElementById('card-stack').getBoundingClientRect().height,
+      cardH: document.getElementById('cardContent').getBoundingClientRect().height,
       nextText: document.getElementById('next-btn').textContent.trim()
     }));
     assert('direct ' + width + 'px reaches Step 4 with 3 rungs built and stable card',
@@ -180,7 +188,7 @@ function createServer() {
     await frame.locator('#gt-focus-modality').waitFor({ state: 'attached', timeout: 10000 });
 
     const initialStorage = await page.evaluate(() => localStorage.getItem('christianFoundationsResponses'));
-    const cardH0 = await frame.locator('#card-stack').evaluate((el) => el.getBoundingClientRect().height);
+    const cardH0 = await frame.locator('#cardContent').evaluate((el) => el.getBoundingClientRect().height);
     const waitStep = cfg.reducedMotion === 'reduce' ? 50 : 280;
 
     let allOk = true;
@@ -190,13 +198,12 @@ function createServer() {
         await page.waitForTimeout(waitStep);
       }
       const snap = await frame.locator('body').evaluate(() => {
-        const cur = document.querySelector('.step-card.is-current');
         return {
-          title: cur ? cur.querySelector('.card-heading').textContent.trim() : '',
-          ref: cur ? cur.querySelector('.verse-ref').textContent.trim() : '',
+          title: document.getElementById('cardTitle').textContent.trim(),
+          ref: document.querySelector('#cardContent .verse-ref').textContent.trim(),
           stage: document.getElementById('widget').getAttribute('data-stage'),
           built: document.querySelectorAll('.rung.is-built').length,
-          cardH: document.getElementById('card-stack').getBoundingClientRect().height,
+          cardH: document.getElementById('cardContent').getBoundingClientRect().height,
           overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
           nextH: document.getElementById('next-btn').getBoundingClientRect().height
         };
@@ -220,20 +227,22 @@ function createServer() {
     await page.waitForTimeout(waitStep);
     assert(cfg.name + ' Back returns to Step 3', (await frame.locator('#step-count').textContent()).trim() === 'Step 3 of 4');
 
-    const lastDot = frame.locator('.step-dot').nth(4);
-    await lastDot.focus();
+    const seenDot = frame.locator('.dot-nav .dot').nth(1);
+    await seenDot.focus();
     await page.keyboard.press('Enter');
     await page.waitForTimeout(waitStep);
-    const kbdOutline = await lastDot.evaluate((el) => getComputedStyle(el).outlineColor);
-    assert(cfg.name + ' keyboard dot selects Step 4 with focus-modality ring',
-      (await frame.locator('#step-count').textContent()).trim() === 'Step 4 of 4' && /42,\s*111,\s*158/.test(kbdOutline),
+    const kbdOutline = await seenDot.evaluate((el) => getComputedStyle(el).outlineColor);
+    assert(cfg.name + ' keyboard seen dot selects Step 2 with focus-modality ring',
+      (await frame.locator('#step-count').textContent()).trim() === 'Step 2 of 4' && /42,\s*111,\s*158/.test(kbdOutline),
       kbdOutline);
 
     await frame.locator('#next-btn').click();
+    await frame.locator('#next-btn').click();
+    await frame.locator('#next-btn').click();
     await page.waitForTimeout(waitStep);
     const ptrOutline = await frame.locator('#next-btn').evaluate((el) => getComputedStyle(el).outlineStyle);
-    assert(cfg.name + ' Start Over resets to Start and pointer click stays quiet',
-      (await frame.locator('#step-count').textContent()).trim() === 'Start' &&
+    assert(cfg.name + ' Start Over resets to Ready and pointer click stays quiet',
+      (await frame.locator('#step-count').textContent()).trim() === 'Ready' &&
       (await frame.locator('#prev-btn').isDisabled()) &&
       ptrOutline === 'none',
       'outline=' + ptrOutline);
@@ -245,7 +254,7 @@ function createServer() {
 
     await page.setViewportSize({ width: cfg.viewport.width, height: cfg.viewport.height - 80 });
     await page.waitForTimeout(220);
-    const cardHAfter = await frame.locator('#card-stack').evaluate((el) => el.getBoundingClientRect().height);
+    const cardHAfter = await frame.locator('#cardContent').evaluate((el) => el.getBoundingClientRect().height);
     assert(cfg.name + ' height-only resize keeps card height stable', Math.abs(cardHAfter - cardH0) < 2);
 
     assert(cfg.name + ' widget writes zero storage & preserves saved answers',

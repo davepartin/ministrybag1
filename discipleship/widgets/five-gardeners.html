@@ -1,1008 +1,852 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Five Farmers, One Field</title>
-    <style>
-
-        :root {
-            --green: #1D6B3F;
-            --charcoal: #2C2416;
-            --marker: #2A2820;
-            --ink: #2F2A21;
-            --paper: #FFFFFF;
-            --board: #FCFAF1;
-            --cream: #FAF6EB;
-            --border: #E7DECE;
-            --muted: #766D60;
-            --inactive: #C1B9A8;
-            --shadow: 0 10px 26px rgba(44, 36, 22, 0.10);
-        }
-
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
-
-        html, body {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            max-width: 100%;
-            overflow-x: hidden;
-        }
-
-        body {
-            background: #F8F6F1;
-            color: var(--ink);
-            font-family: 'Inter', 'Trebuchet MS', sans-serif;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        button {
-            font: inherit;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .widget {
-            width: 100%;
-            max-width: 460px;
-            margin: 0 auto;
-            overflow: hidden;
-            background: var(--board);
-        }
-
-        @media (max-width: 559px) {
-            .widget {
-                width: min(100vw, 413px);
-                max-width: min(100vw, 413px);
-            }
-        }
-
-        @media (min-width: 560px) {
-            body {
-                padding: 16px;
-            }
-
-            .widget {
-                border: 1px solid #E8DFD0;
-                border-radius: 18px;
-                box-shadow: var(--shadow);
-            }
-        }
-
-        .title-bar {
-            background: #211D14;
-            padding: 7px 14px 8px;
-            text-align: center;
-        }
-
-        .title-bar h1 {
-            margin: 0;
-            color: #FBF8F1;
-            font-size: 16px;
-            font-weight: 900;
-            letter-spacing: 0.09em;
-            line-height: 1.15;
-        }
-
-        .title-bar p {
-            margin: 2px 0 0;
-            color: #C9C0AC;
-            font-size: 10.5px;
-            font-weight: 600;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-        }
-
-        .scene-wrap {
-            position: relative;
-            overflow: hidden;
-            height: 290px;
-            background: var(--board);
-            border-bottom: 1px solid #E5DCCB;
-        }
-
-        #scene {
-            position: absolute;
-            top: 0;
-            left: 50%;
-            width: 100%;
-            height: 290px;
-            transform: translateX(-50%);
-            transform-origin: top center;
-        }
-
-        .scene-svg {
-            display: block;
-            width: 100%;
-            height: 100%;
-        }
-
-        .intro-overlay {
-            position: absolute;
-            inset: 0;
-            z-index: 12;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 22px;
-            background: linear-gradient(180deg, rgba(252, 250, 241, 0.30), rgba(252, 250, 241, 0.88));
-            pointer-events: none;
-            text-align: center;
-        }
-
-        .intro-card {
-            max-width: 320px;
-            padding: 16px 18px 14px;
-            border: 1px solid rgba(226, 217, 200, 0.9);
-            border-radius: 16px;
-            background: rgba(255, 255, 255, 0.92);
-            box-shadow: 0 14px 32px rgba(44, 36, 22, 0.10);
-            backdrop-filter: blur(4px);
-        }
-
-        .intro-verse {
-            margin: 0 0 6px;
-            color: var(--charcoal);
-            font-family: 'Inter', 'Trebuchet MS', sans-serif;
-            font-size: 14.5px;
-            font-weight: 600;
-            line-height: 1.4;
-        }
-
-        .intro-ref {
-            margin: 0;
-            color: var(--green);
-            font-size: 10.5px;
-            font-weight: 900;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-        }
-
-        .card-area {
-            background: var(--board);
-            padding: 10px 12px 10px;
-        }
-
-        .verse-card {
-            overflow: hidden;
-            border: 1px solid #E8DFD0;
-            border-radius: 14px;
-            background: var(--paper);
-            box-shadow: 0 7px 18px rgba(44, 36, 22, 0.07);
-            animation: fadeSlide 0.3s ease both;
-        }
-
-        .verse-bar {
-            height: 4px;
-            background: var(--card-color, var(--green));
-        }
-
-        .verse-content {
-            min-height: 116px;
-            padding: 11px 16px 13px;
-        }
-
-        .verse-title {
-            margin: 0 0 5px;
-            color: var(--card-color, var(--green));
-            font-family: 'Inter', 'Trebuchet MS', sans-serif;
-            font-size: 15.5px;
-            font-weight: 800;
-            letter-spacing: 0.01em;
-            line-height: 1.24;
-        }
-
-        .verse-text {
-            margin: 0;
-            color: #3E3529;
-            font-family: Georgia, Cambria, serif;
-            font-size: 13px;
-            line-height: 1.4;
-        }
-
-        .verse-text b {
-            color: var(--card-color, var(--green));
-            font-weight: 700;
-        }
-
-        .card-note {
-            display: block;
-            margin-top: 6px;
-            color: #3E3529;
-        }
-
-        .nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-top: 10px;
-            padding: 0 2px;
-        }
-
-        .nav-btn {
-            min-width: 76px;
-            padding: 8px 13px;
-            border: 1.5px solid rgba(44, 36, 22, 0.14);
-            border-radius: 11px;
-            background: #FFFFFF;
-            color: var(--charcoal);
-            cursor: pointer;
-            font-size: 12px;
-            font-weight: 800;
-            transition: transform 0.18s ease, background 0.18s ease;
-        }
-
-        .nav-btn:active {
-            transform: translateY(1px);
-        }
-
-        .nav-btn.primary {
-            min-width: 98px;
-            border-color: transparent;
-            background: var(--card-color, var(--green));
-            color: #FFFFFF;
-            box-shadow: 0 5px 13px rgba(44, 36, 22, 0.14);
-        }
-
-        .nav-btn.hidden {
-            visibility: hidden;
-        }
-
-        .dots {
-            display: flex;
-            flex: 1;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-        }
-
-        /* House step dots (widgets/widget.md): 7px pills, current 18px wide,
-           seen steps in their own color, steps ahead #D4CFC4. */
-        .dot {
-            width: 7px;
-            height: 7px;
-            padding: 0;
-            border: 0;
-            border-radius: 999px;
-            background: #D4CFC4;
-            cursor: default;
-            transition: width 0.25s ease, background 0.25s ease;
-        }
-
-        .dot.available {
-            cursor: pointer;
-        }
-
-        .dot.current {
-            width: 18px;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .dot { transition: none; }
-        }
-
-        @keyframes fadeSlide {
-            from {
-                opacity: 0;
-                transform: translateY(6px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                scroll-behavior: auto !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-    
-        /* ---- A-standard chrome: matches three-spaces, wheel, shape, covenant-triangle, starting-gun, mission-map ---- */
-        button { font-family: 'Trebuchet MS', sans-serif; -webkit-tap-highlight-color: transparent; }
-        button:focus-visible { outline: 3px solid #2C2416; outline-offset: 2px; }
-        .title-bar { background: #2C2416; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
-        .title-bar h1 { font: 600 17px/1.15 system-ui, -apple-system, sans-serif; color: #FAF8F3; letter-spacing: 0.2px; margin: 0; text-transform: none; }
-        .course-tag { font: 600 11px/1 system-ui, -apple-system, sans-serif; letter-spacing: 0.9px; text-transform: uppercase; color: #E5DEC9; white-space: nowrap; flex-shrink: 0; }
-        .title-bar p { display: none; }
-        .card-area { background-color: #F6F4EE; border-top: 1px solid #EBE5D9; padding: 8px 12px 10px; }
-        .verse-card { border-radius: 12px; border: none; box-shadow: 0 2px 14px rgba(44,36,22,0.06); background: #FFFFFF; }
-        .verse-content { height: auto; min-height: var(--card-h, 112px); overflow: visible; padding: 10px 16px; }
-        .verse-title { font-family: 'Trebuchet MS', sans-serif; font-size: 16px; font-weight: 700; line-height: 1.3; letter-spacing: 0; margin: 0 0 4px; }
-        .verse-text { font-family: Georgia, Cambria, serif; font-size: 15px; line-height: 1.4; color: #3D3426; }
-        .card-note { margin-top: 4px; }
-        .verse-ref { font-family: 'Trebuchet MS', sans-serif; font-size: 13px; font-weight: 400; color: #6B6358; margin: 4px 0 0; letter-spacing: 0; }
-        .nav { gap: 8px; margin-top: 10px; }
-        .nav-btn { min-width: 112px; min-height: 44px; padding: 10px 12px; border: 1.5px solid #D4CFC4; border-radius: 10px; background: transparent; color: #5A4E3C; font-size: 14px; font-weight: 600; font-family: 'Trebuchet MS', sans-serif; text-align: center; }
-        .nav-btn.primary { background: #1D6B3F !important; color: #FFFFFF; border: none; box-shadow: none !important; }
-        .nav-btn[disabled], .nav-btn:disabled { opacity: 0.35; }
-        #measure { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; }
-        /* "Step 2 of 5" above the dots, so a mentor can name the step. */
-        .step-nav { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; }
-        .step-nav .dots, .step-nav .dot-nav { flex: none; }
-        .step-count { font: 600 12px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #6B6358; white-space: nowrap; }
-        .verse-ref-inline { font-size: 13px; font-weight: 400; color: #6B6358; }
-    </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Five Farmers, One Field</title>
 <style>
-/* Series text shade: deeper shades so text passes WCAG AA contrast (4.5 to 1). Browsers without color-mix keep the colors above. */
-.verse-title, .verse-text b, .card-note b { color: color-mix(in srgb, var(--card-color) 68%, #000); }
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-        /* Keep "↻ Start Over" on one line on the narrowest phones, so the
-           nav row stays one line tall on every step (widgets/widget.md). */
-        .nav-btn.nav-btn { white-space: nowrap; }
-        @media (max-width: 380px) {
-            .nav-btn.nav-btn { min-width: 84px; padding-left: 10px; padding-right: 10px; }
-        }
+:root {
+  --ink: #2C2416;
+  --muted: #6B6358;
+  --tray: #F6F4EE;
+  --border: #EBE5D9;
+  --bg: #F8F6F1;
+  --card-color: #2C2416;
+  --card-h: 122px;
+}
+
+body {
+  font-family: Georgia, Cambria, serif;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 0;
+}
+
+.widget-outer {
+  background: #FFFFFF;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  position: relative;
+}
+
+@media (min-width: 560px) {
+  body {
+    padding: 16px;
+    background: var(--bg);
+  }
+  .widget-outer {
+    max-width: 460px;
+    margin: 0 auto;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 6px 24px rgba(44, 36, 22, 0.08);
+  }
+}
+
+.title-bar {
+  background: #2C2416;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.title-bar h1 {
+  font: 600 17px/1.15 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #FAF8F3;
+  letter-spacing: 0.2px;
+  margin: 0;
+}
+
+.title-bar .course-tag {
+  font: 600 11px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: #E5DEC9;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.stage {
+  background: #FFFFFF;
+  padding: 8px 6px 6px;
+}
+
+#field-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.svg-sans {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.layer-fade {
+  opacity: 0;
+  transition: opacity 0.42s ease;
+}
+
+.layer-fade.is-on {
+  opacity: 1;
+}
+
+.badge-group {
+  transition: opacity 0.3s ease;
+}
+
+.badge-halo {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.badge-group.is-active .badge-halo {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer-fade,
+  .badge-group,
+  .badge-halo {
+    transition: none !important;
+  }
+}
+
+.card-area {
+  background: var(--tray);
+  border-top: 1px solid var(--border);
+  padding: 10px 12px 12px;
+}
+
+.verse-card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #EAE3D5;
+  box-shadow: 0 2px 12px rgba(44, 36, 22, 0.05);
+}
+
+.verse-bar {
+  height: 4px;
+  background: var(--card-color);
+  transition: background-color 0.25s ease;
+}
+
+.verse-content {
+  padding: 10px 16px 12px;
+  min-height: var(--card-h);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 5px;
+}
+
+.verse-title {
+  font: 700 16px/1.25 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: color-mix(in srgb, var(--card-color) 72%, #000);
+  margin: 0;
+}
+
+.verse-text {
+  font-family: Georgia, Cambria, serif;
+  font-size: 14.5px;
+  line-height: 1.42;
+  color: #3D3426;
+  margin: 0;
+}
+
+.verse-text b,
+.card-note b {
+  color: color-mix(in srgb, var(--card-color) 72%, #000);
+  font-weight: 700;
+}
+
+.card-note {
+  display: block;
+  margin-top: 5px;
+  color: #3D3426;
+}
+
+/* Standard widgets/widget.md Step Label and Dots nav */
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.step-nav {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.step-count {
+  font: 600 12px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #6B6358;
+  white-space: nowrap;
+}
+
+.dot-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #D4CFC4;
+  cursor: default;
+  flex: none;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.dot.seen {
+  background: var(--dot-color, #1D6B3F);
+  cursor: pointer;
+}
+
+.dot.current {
+  width: 18px;
+  background: var(--dot-color, #1D6B3F);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    transition: none;
+  }
+}
+
+.nav-btn {
+  appearance: none;
+  flex: none;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #D4CFC4;
+  background: #FFFFFF;
+  color: #4D4334;
+  font: 700 13px/1.1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-btn.primary {
+  min-width: 104px;
+  background: #1D6B3F;
+  border-color: #1D6B3F;
+  color: #FFFFFF;
+}
+
+.nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (max-width: 380px) {
+  .nav-bar {
+    gap: 5px;
+  }
+  .nav-btn {
+    padding: 10px 9px;
+    font-size: 12.5px;
+  }
+  .nav-btn.primary {
+    min-width: 90px;
+    padding: 10px 9px;
+  }
+}
+
+button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+button:focus-visible {
+  outline: 3px solid #2C2416;
+  outline-offset: 2px;
+}
+
+#measure {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 </style>
 </head>
 <body>
-<main class="widget" aria-label="A whiteboard-style diagram of five farmers in five columns, each mapped to an APEST gift, with a field below that fills with seeds and then plants as you progress">
-    <header class="title-bar">
-        <h1>Five Farmers, One Field</h1>
-        <span class="course-tag">202-04</span>
-    </header>
+<main class="widget-outer" id="widget" role="region" aria-label="Five Farmers, One Field interactive visual">
+  <header class="title-bar">
+    <h1>Five Farmers, One Field</h1>
+    <span class="course-tag">202-04</span>
+  </header>
 
-    <section class="scene-wrap" aria-label="A whiteboard sketch of five farmers: Plower, Watcher, Planter, Waterer, Pruner, with a field below that gets plowed, watched, planted, watered, and pruned">
-        <div id="scene"></div>
-    </section>
+  <section class="stage">
+    <svg id="field-svg" viewBox="0 0 440 264" width="100%" role="img" aria-label="Five farmers representing the five APEST gifts working together on one shared field" aria-describedby="field-desc">
+      <defs>
+        <filter id="marker-ink" filterUnits="userSpaceOnUse" x="0" y="0" width="440" height="264">
+          <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="2" seed="31" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.0" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <linearGradient id="soilWash" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#F2E7D3"/>
+          <stop offset="100%" stop-color="#E5D5B7"/>
+        </linearGradient>
+        <radialGradient id="watchSunGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FCE7A2" stop-opacity="0.72"/>
+          <stop offset="65%" stop-color="#F7DB88" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
 
-    <section class="card-area" id="cardArea" aria-live="polite"></section>
+      <!-- TOP ROW: 5 Clean Hand-Inked APEST Farmer Badges (populated by JS) -->
+      <g id="farmersTop"></g>
+
+      <!-- ONE SHARED LIVING FIELD BELOW -->
+      <g id="shared-field">
+        <!-- Step 2 (Watcher/Prophet): Warm dawn sun & watchful horizon glow above the field -->
+        <g id="layer-watch" class="layer-fade">
+          <circle cx="220" cy="144" r="62" fill="url(#watchSunGlow)"/>
+          <g filter="url(#marker-ink)" stroke="#C6931E" stroke-linecap="round">
+            <path d="M 206 146 A 14 14 0 0 1 234 146" fill="#FCE9AC" stroke-width="2"/>
+            <line x1="220" y1="126" x2="220" y2="118" stroke-width="1.8"/>
+            <line x1="204" y1="131" x2="198" y2="125" stroke-width="1.8"/>
+            <line x1="236" y1="131" x2="242" y2="125" stroke-width="1.8"/>
+            <line x1="196" y1="142" x2="188" y2="140" stroke-width="1.6"/>
+            <line x1="244" y1="142" x2="252" y2="140" stroke-width="1.6"/>
+          </g>
+        </g>
+
+        <!-- Base warm brown field soil & border (present from Ready so Plower's rows clearly stand out) -->
+        <g filter="url(#marker-ink)">
+          <path d="M 18 158 Q 220 144 422 158 L 422 246 Q 422 254 414 254 L 26 254 Q 18 254 18 246 Z"
+                fill="url(#soilWash)" stroke="#9C6F44" stroke-width="2"/>
+        </g>
+
+        <!-- Ready only: subtle hard-ground surface cracks before the Plower breaks up the soil -->
+        <g id="layer-hardground" class="layer-fade is-on" filter="url(#marker-ink)" fill="none" stroke="#9C6F44" stroke-width="1.3" stroke-linecap="round" opacity="0.42">
+          <path d="M 88 186 L 106 183 L 116 190"/>
+          <path d="M 212 204 L 228 200 L 238 207"/>
+          <path d="M 326 184 L 344 188 L 352 182"/>
+          <path d="M 154 232 L 170 228 L 182 234"/>
+          <path d="M 294 230 L 310 226 L 320 233"/>
+        </g>
+
+        <!-- Step 1 (Plower/Apostle): Breaks up the hard ground into 3 crisp hand-inked plowed furrows -->
+        <g id="layer-plow" class="layer-fade" filter="url(#marker-ink)">
+          <!-- Subtle darker turned-soil band along each furrow -->
+          <path d="M 38 184 Q 220 174 402 184" fill="none" stroke="#D5BC94" stroke-width="9" stroke-linecap="round" opacity="0.65"/>
+          <path d="M 32 212 Q 220 202 408 212" fill="none" stroke="#D5BC94" stroke-width="9" stroke-linecap="round" opacity="0.65"/>
+          <path d="M 38 238 Q 220 229 402 238" fill="none" stroke="#D5BC94" stroke-width="9" stroke-linecap="round" opacity="0.65"/>
+          <!-- Crisp hand-inked furrow lines -->
+          <path d="M 38 184 Q 220 174 402 184" fill="none" stroke="#7E5630" stroke-width="2.2" stroke-linecap="round" opacity="0.88"/>
+          <path d="M 32 212 Q 220 202 408 212" fill="none" stroke="#7E5630" stroke-width="2.3" stroke-linecap="round" opacity="0.9"/>
+          <path d="M 38 238 Q 220 229 402 238" fill="none" stroke="#7E5630" stroke-width="2.3" stroke-linecap="round" opacity="0.9"/>
+        </g>
+
+        <!-- Step 3 (Planter/Evangelist): Scattered seeds tucked into the furrows -->
+        <g id="layer-seeds" class="layer-fade" filter="url(#marker-ink)">
+          <ellipse cx="96"  cy="181" rx="4.2" ry="2.8" fill="#4D7D34" stroke="#355B22" stroke-width="1.1"/>
+          <ellipse cx="178" cy="178" rx="4.2" ry="2.8" fill="#4D7D34" stroke="#355B22" stroke-width="1.1"/>
+          <ellipse cx="262" cy="178" rx="4.2" ry="2.8" fill="#4D7D34" stroke="#355B22" stroke-width="1.1"/>
+          <ellipse cx="344" cy="181" rx="4.2" ry="2.8" fill="#4D7D34" stroke="#355B22" stroke-width="1.1"/>
+          <ellipse cx="136" cy="208" rx="4.2" ry="2.8" fill="#4D7D34" stroke="#355B22" stroke-width="1.1"/>
+          <ellipse cx="220" cy="206" rx="4.2" ry="2.8" fill="#4D7D34" stroke="#355B22" stroke-width="1.1"/>
+          <ellipse cx="304" cy="208" rx="4.2" ry="2.8" fill="#4D7D34" stroke="#355B22" stroke-width="1.1"/>
+          <ellipse cx="176" cy="235" rx="4.2" ry="2.8" fill="#4D7D34" stroke="#355B22" stroke-width="1.1"/>
+          <ellipse cx="264" cy="235" rx="4.2" ry="2.8" fill="#4D7D34" stroke="#355B22" stroke-width="1.1"/>
+        </g>
+
+        <!-- Step 4 (Waterer/Shepherd): Generous unmistakable blue watering shower + young tender sprouts with untrimmed side-twigs -->
+        <g id="layer-water-drops" class="layer-fade" filter="url(#marker-ink)">
+          <!-- Soft sky-blue watering streams angling down from the Waterer badge across the field -->
+          <g fill="none" stroke="#3B7BAE" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 6" opacity="0.62">
+            <path d="M 104 114 Q 98 138 94 166"/>
+            <path d="M 152 108 Q 146 138 140 186"/>
+            <path d="M 278 106 Q 272 136 266 164"/>
+            <path d="M 326 104 Q 318 134 310 184"/>
+            <path d="M 366 112 Q 358 138 350 166"/>
+          </g>
+          <!-- Crisp hand-drawn blue water droplets showering onto the field & rows -->
+          <g fill="#4A8EC2" stroke="#285F8A" stroke-width="1.1">
+            <path d="M 88 122 C 84 128 84 133 88 133 C 92 133 92 128 88 122 Z"/>
+            <path d="M 122 134 C 118 140 118 145 122 145 C 126 145 126 140 122 134 Z"/>
+            <path d="M 164 120 C 160 126 160 131 164 131 C 168 131 168 126 164 120 Z"/>
+            <path d="M 192 140 C 188 146 188 151 192 151 C 196 151 196 146 192 140 Z"/>
+            <path d="M 248 138 C 244 144 244 149 248 149 C 252 149 252 144 248 138 Z"/>
+            <path d="M 284 118 C 280 124 280 129 284 129 C 288 129 288 124 284 118 Z"/>
+            <path d="M 314 132 C 310 138 310 143 314 143 C 318 143 318 138 314 132 Z"/>
+            <path d="M 356 122 C 352 128 352 133 356 133 C 360 133 360 128 356 122 Z"/>
+            <path d="M 106 160 C 103 165 103 169 106 169 C 109 169 109 165 106 160 Z"/>
+            <path d="M 208 164 C 205 169 205 173 208 173 C 211 173 211 169 208 164 Z"/>
+            <path d="M 294 162 C 291 167 291 171 294 171 C 297 171 297 167 294 162 Z"/>
+            <path d="M 152 192 C 149 197 149 201 152 201 C 155 201 155 197 152 192 Z"/>
+            <path d="M 246 194 C 243 199 243 203 246 203 C 249 203 249 199 246 194 Z"/>
+            <path d="M 332 192 C 329 197 329 201 332 201 C 335 201 335 197 332 192 Z"/>
+          </g>
+          <!-- Soft blue moisture puddles soaking around the watered sprouts -->
+          <g fill="#7BB4DC" opacity="0.45">
+            <ellipse cx="96" cy="182" rx="11" ry="2.6"/>
+            <ellipse cx="178" cy="179" rx="11" ry="2.6"/>
+            <ellipse cx="262" cy="179" rx="11" ry="2.6"/>
+            <ellipse cx="344" cy="182" rx="11" ry="2.6"/>
+            <ellipse cx="136" cy="209" rx="12" ry="2.8"/>
+            <ellipse cx="220" cy="207" rx="12" ry="2.8"/>
+            <ellipse cx="304" cy="209" rx="12" ry="2.8"/>
+            <ellipse cx="176" cy="236" rx="12" ry="2.8"/>
+            <ellipse cx="264" cy="236" rx="12" ry="2.8"/>
+          </g>
+        </g>
+
+        <!-- Step 4 young tender leaning sprouts nourished by the rain -->
+        <g id="layer-sprouts" class="layer-fade" filter="url(#marker-ink)"></g>
+
+        <!-- Step 5 (Trainer/Teacher): Hand-inked wooden garden stakes + twine ties guiding every plant straight, tall, and strong -->
+        <g id="layer-trained" class="layer-fade" filter="url(#marker-ink)"></g>
+      </g>
+    </svg>
+    <p id="field-desc" class="sr-only">Five farmers representing Apostle, Prophet, Evangelist, Shepherd, and Teacher working on one shared field as it is plowed, watched, planted, watered, and trained along stakes to grow straight and strong.</p>
+  </section>
+
+  <section class="card-area" aria-live="polite">
+    <div class="verse-card">
+      <div class="verse-bar" id="cardBar"></div>
+      <div class="verse-content" id="cardContent">
+        <h2 class="verse-title" id="cardTitle"></h2>
+        <p class="verse-text" id="cardText"></p>
+      </div>
+    </div>
+
+    <div class="nav-bar">
+      <button type="button" class="nav-btn" id="backBtn">&#8592; Back</button>
+      <div class="step-nav">
+        <span class="step-count" id="stepCount" aria-live="polite">Ready</span>
+        <div class="dot-nav" id="dotNav"></div>
+      </div>
+      <button type="button" class="nav-btn primary" id="nextBtn">Begin &#8594;</button>
+    </div>
+  </section>
 </main>
+
+<div id="measure" aria-hidden="true"></div>
 
 <script>
 (function () {
-    var NS = 'http://www.w3.org/2000/svg';
-    var W = 460;
-    var H = 290;
-    var step = -1;
-    var baseColor = '#5A4E3C';
-    var marker = '#2A2820';
-    var faded = '#B6AC97';
+  'use strict';
 
-    var gardeners = [
-        {
-            apest: 'Apostle',
-            person: 'Plower',
-            color: '#9C6F44',
-            x: 58,
-            title: 'The Plower &rarr; Apostle',
-            verse: 'The Plower <b>breaks up hard ground</b> so something new can grow.',
-            note: 'The <b>Apostle</b> is the sent one, a pioneer who pushes the church into new places and starts what has not yet begun.'
-        },
-        {
-            apest: 'Prophet',
-            person: 'Watcher',
-            color: '#C9A23A',
-            x: 148,
-            title: 'The Watcher &rarr; Prophet',
-            verse: 'The Watcher <b>reads the sky and the soil</b> to know the season, and watches for the enemy who wants to ruin the crop.',
-            note: 'The <b>Prophet</b> listens to God for today, warns the church against the enemy, and calls people back to His heart.'
-        },
-        {
-            apest: 'Evangelist',
-            person: 'Planter',
-            color: '#5C8A3C',
-            x: 232,
-            title: 'The Planter &rarr; Evangelist',
-            verse: 'The Planter <b>scatters seed wide</b> across the prepared ground.',
-            note: 'The <b>Evangelist</b> tells the good news of Jesus, draws people toward Christ, and grows the family of God.'
-        },
-        {
-            apest: 'Shepherd',
-            person: 'Waterer',
-            color: '#4D88B8',
-            x: 314,
-            title: 'The Waterer &rarr; Shepherd',
-            verse: 'The Waterer <b>keeps young plants alive</b> so they do not wither in the heat.',
-            note: 'The <b>Shepherd</b> cares for the flock, protects the hurting, and walks with people so faith stays alive.'
-        },
-        {
-            apest: 'Teacher',
-            person: 'Pruner',
-            color: '#C85A56',
-            x: 400,
-            title: 'The Pruner &rarr; Teacher',
-            verse: 'The Pruner <b>cuts away deadwood</b> so the fruit grows strong.',
-            note: 'The <b>Teacher</b> grounds the church in Scripture, explains truth plainly, and forms people in the Word.'
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var CHARCOAL = '#2C2416';
+
+  var gardeners = [
+    {
+      apest: 'Apostle',
+      person: 'Plower',
+      color: '#9C6F44',
+      wash: '#F5E9D9',
+      x: 52,
+      title: 'The Plower &rarr; Apostle',
+      verse: 'The Plower <b>breaks up hard ground</b> so something new can grow.',
+      note: 'The <b>Apostle</b> is the sent one, a pioneer who pushes the church into new places and starts what has not yet begun.'
+    },
+    {
+      apest: 'Prophet',
+      person: 'Watcher',
+      color: '#B8891E',
+      wash: '#FCF2D4',
+      x: 136,
+      title: 'The Watcher &rarr; Prophet',
+      verse: 'The Watcher <b>reads the sky and the soil</b> to know the season, and watches for the enemy who wants to ruin the crop.',
+      note: 'The <b>Prophet</b> listens to God for today, warns the church against the enemy, and calls people back to His heart.'
+    },
+    {
+      apest: 'Evangelist',
+      person: 'Planter',
+      color: '#3D7A3B',
+      wash: '#E2F1E1',
+      x: 220,
+      title: 'The Planter &rarr; Evangelist',
+      verse: 'The Planter <b>scatters seed wide</b> across the prepared ground.',
+      note: 'The <b>Evangelist</b> tells the good news of Jesus, draws people toward Christ, and grows the family of God.'
+    },
+    {
+      apest: 'Shepherd',
+      person: 'Waterer',
+      color: '#2F6E9C',
+      wash: '#E1EEF7',
+      x: 304,
+      title: 'The Waterer &rarr; Shepherd',
+      verse: 'The Waterer <b>keeps young plants alive</b> so they do not wither in the heat.',
+      note: 'The <b>Shepherd</b> cares for the flock, protects the hurting, and walks with people so faith stays alive.'
+    },
+    {
+      apest: 'Teacher',
+      person: 'Trainer',
+      color: '#B54742',
+      wash: '#F8E3E2',
+      x: 388,
+      title: 'The Trainer &rarr; Teacher',
+      verse: 'The Trainer <b>guides young plants along stakes and a trellis</b> so they grow straight and strong.',
+      note: 'The <b>Teacher</b> grounds the church in Scripture, explains truth plainly, and forms people in the Word.'
+    }
+  ];
+
+  var TOTAL = gardeners.length;
+  var step = -1; // -1 = Ready, 0..4 = Step 1..5
+
+  var el = function (id) { return document.getElementById(id); };
+  var farmersTop = el('farmersTop');
+  var layerHardground = el('layer-hardground');
+  var layerPlow = el('layer-plow');
+  var layerWatch = el('layer-watch');
+  var layerSeeds = el('layer-seeds');
+  var layerWaterDrops = el('layer-water-drops');
+  var layerSprouts = el('layer-sprouts');
+  var layerTrained = el('layer-trained');
+  var cardBar = el('cardBar');
+  var cardTitle = el('cardTitle');
+  var cardText = el('cardText');
+  var backBtn = el('backBtn');
+  var nextBtn = el('nextBtn');
+  var stepCount = el('stepCount');
+  var dotNav = el('dotNav');
+
+  function svgEl(tag, attrs) {
+    var node = document.createElementNS(SVG_NS, tag);
+    for (var k in attrs) node.setAttribute(k, attrs[k]);
+    return node;
+  }
+
+  // Clean 30-second whiteboard icons centered at (0, 0) inside each 21px-radius badge
+  function addIcon(parent, idx, strokeCol) {
+    var g = svgEl('g', { stroke: strokeCol, fill: 'none', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    if (idx === 0) {
+      // Hand plow / hoe breaking soil
+      g.appendChild(svgEl('path', { d: 'M -8 7 L 9 -9' }));
+      g.appendChild(svgEl('path', { d: 'M -10 1 L -4 8 L -11 9 Z', fill: strokeCol, 'fill-opacity': '0.24' }));
+      g.appendChild(svgEl('path', { d: 'M -12 10 L 9 10', 'stroke-width': '1.5', opacity: '0.65' }));
+    } else if (idx === 1) {
+      // Sun peeking over a simple cloud (reading the sky)
+      g.appendChild(svgEl('circle', { cx: '5', cy: '-5', r: '4.2', fill: strokeCol, 'fill-opacity': '0.2' }));
+      g.appendChild(svgEl('path', { d: 'M 5 -11.5 L 5 -13 M 10 -9 L 11.5 -10.5 M 11.5 -4 L 13 -4', 'stroke-width': '1.6' }));
+      g.appendChild(svgEl('path', { d: 'M -10 6 C -13 6 -13 0 -8 0 C -7 -5 1 -5 3 -1 C 8 -1 9 6 4 6 Z', fill: '#FFFFFF' }));
+    } else if (idx === 2) {
+      // Three scattered seed teardrops
+      g.appendChild(svgEl('path', { d: 'M -7 0 C -4 0 -4 5 -7 7 C -10 5 -10 0 -7 0 Z', fill: strokeCol, 'fill-opacity': '0.25' }));
+      g.appendChild(svgEl('path', { d: 'M 0 -7 C 3 -7 3 -2 0 0 C -3 -2 -3 -7 0 -7 Z', fill: strokeCol, 'fill-opacity': '0.25' }));
+      g.appendChild(svgEl('path', { d: 'M 7 1 C 10 1 10 6 7 8 C 4 6 4 1 7 1 Z', fill: strokeCol, 'fill-opacity': '0.25' }));
+    } else if (idx === 3) {
+      // Simple tilted watering can + 2 drops
+      g.appendChild(svgEl('rect', { x: '-4', y: '-5', width: '12', height: '10', rx: '2', fill: strokeCol, 'fill-opacity': '0.18' }));
+      g.appendChild(svgEl('path', { d: 'M -2 -5 C -2 -10 6 -10 6 -5' }));
+      g.appendChild(svgEl('path', { d: 'M -4 0 L -11 -3 L -12 1 L -4 3' }));
+      g.appendChild(svgEl('circle', { cx: '-11', cy: '7', r: '1.3', fill: strokeCol, stroke: 'none' }));
+      g.appendChild(svgEl('circle', { cx: '-7', cy: '9.5', r: '1.3', fill: strokeCol, stroke: 'none' }));
+    } else if (idx === 4) {
+      // Wooden garden stake + guided plant stem + twine tie (Trainer)
+      g.appendChild(svgEl('path', { d: 'M -3 -10 L -3 10', 'stroke-width': '2.4' }));
+      g.appendChild(svgEl('path', { d: 'M 4 10 Q 5 0 2 -8' }));
+      g.appendChild(svgEl('path', { d: 'M -5 1 L 6 1', 'stroke-width': '1.6' }));
+      g.appendChild(svgEl('path', { d: 'M 3 -4 C 9 -6 10 -11 4 -10 C 2 -8 2 -5 3 -4 Z', fill: strokeCol, 'fill-opacity': '0.22', 'stroke-width': '1.6' }));
+      g.appendChild(svgEl('path', { d: 'M -9 10 L 9 10', 'stroke-width': '1.4', opacity: '0.6' }));
+    }
+    parent.appendChild(g);
+    return g;
+  }
+
+  // Build 5 top farmer stations
+  var badgeRefs = [];
+  gardeners.forEach(function (g, idx) {
+    var grp = svgEl('g', { class: 'badge-group' });
+    var apest = svgEl('text', {
+      x: g.x, y: '18',
+      'text-anchor': 'middle',
+      class: 'svg-sans',
+      'font-size': '10.2',
+      'font-weight': '800',
+      'letter-spacing': '0.45',
+      fill: '#9C9283'
+    });
+    apest.textContent = g.apest.toUpperCase();
+    grp.appendChild(apest);
+
+    var person = svgEl('text', {
+      x: g.x, y: '34',
+      'text-anchor': 'middle',
+      class: 'svg-sans',
+      'font-size': '12.5',
+      'font-weight': '700',
+      fill: '#5A5043'
+    });
+    person.textContent = g.person;
+    grp.appendChild(person);
+
+    var cy = 67;
+    var halo = svgEl('circle', {
+      class: 'badge-halo',
+      cx: g.x, cy: cy, r: '25.5',
+      fill: 'none',
+      stroke: g.color,
+      'stroke-width': '1.8',
+      'stroke-dasharray': '4 3.5'
+    });
+    grp.appendChild(halo);
+
+    var circle = svgEl('circle', {
+      cx: g.x, cy: cy, r: '21',
+      fill: '#FAF8F3',
+      stroke: '#D8D1C4',
+      'stroke-width': '2',
+      filter: 'url(#marker-ink)'
+    });
+    grp.appendChild(circle);
+
+    var iconWrap = svgEl('g', { transform: 'translate(' + g.x + ', ' + cy + ')' });
+    var iconG = addIcon(iconWrap, idx, '#9C9283');
+    grp.appendChild(iconWrap);
+
+    farmersTop.appendChild(grp);
+    badgeRefs.push({ grp: grp, apest: apest, person: person, circle: circle, iconG: iconG, data: g });
+  });
+
+  // Build 9 lush whiteboard sprouts + harvest fruit spots across the 3 furrows
+  var plantSpots = [
+    { x: 96,  y: 181, s: 0.92 },
+    { x: 178, y: 178, s: 0.96 },
+    { x: 262, y: 178, s: 0.96 },
+    { x: 344, y: 181, s: 0.92 },
+    { x: 136, y: 208, s: 1.02 },
+    { x: 220, y: 206, s: 1.06 },
+    { x: 304, y: 208, s: 1.02 },
+    { x: 176, y: 235, s: 1.08 },
+    { x: 264, y: 235, s: 1.08 }
+  ];
+
+  plantSpots.forEach(function (p, idx) {
+    var lean = idx % 2 === 0 ? 1 : -1;
+
+    // STEP 4: Small tender young sprouts leaning slightly sideways (alive and watered, not yet guided straight)
+    var sg = svgEl('g', { transform: 'translate(' + p.x + ', ' + p.y + ') scale(' + p.s + ')' });
+    sg.appendChild(svgEl('path', {
+      d: 'M 0 1 Q ' + (lean * 5) + ' -6 ' + (lean * 7) + ' -13',
+      fill: 'none', stroke: '#3B7A4A', 'stroke-width': '2', 'stroke-linecap': 'round'
+    }));
+    sg.appendChild(svgEl('path', {
+      d: 'M ' + (lean * 4) + ' -7 C ' + (lean * 4 - 6) + ' -8 ' + (lean * 4 - 7) + ' -13 ' + (lean * 4 - 1) + ' -14 C ' + (lean * 4 + 1) + ' -11 ' + (lean * 4) + ' -8 ' + (lean * 4) + ' -7 Z',
+      fill: '#D5ECD8', stroke: '#3B7A4A', 'stroke-width': '1.5', 'stroke-linejoin': 'round'
+    }));
+    sg.appendChild(svgEl('path', {
+      d: 'M ' + (lean * 6) + ' -10 C ' + (lean * 6 + 6) + ' -11 ' + (lean * 6 + 7) + ' -16 ' + (lean * 6 + 1) + ' -17 C ' + (lean * 6 - 1) + ' -14 ' + (lean * 6) + ' -11 ' + (lean * 6) + ' -10 Z',
+      fill: '#D5ECD8', stroke: '#3B7A4A', 'stroke-width': '1.5', 'stroke-linejoin': 'round'
+    }));
+    layerSprouts.appendChild(sg);
+
+    // STEP 5: Wooden garden stake + neat crimson twine tie guiding each plant straight, tall, and strong!
+    var tg = svgEl('g', { transform: 'translate(' + p.x + ', ' + p.y + ') scale(' + p.s + ')' });
+    // Hand-inked wooden garden stake driven into the furrow right beside the stem
+    tg.appendChild(svgEl('path', {
+      d: 'M -6.5 2 L -6.5 -29 L -4.2 -31.5 L -2 -29 L -2 2 Z',
+      fill: '#DFC5A0', stroke: '#7A5430', 'stroke-width': '1.35', 'stroke-linejoin': 'round'
+    }));
+    // Tall, straight, thriving green stalk rising cleanly beside the stake
+    tg.appendChild(svgEl('path', {
+      d: 'M 1.5 1 L 1.5 -28',
+      fill: 'none', stroke: '#1F684A', 'stroke-width': '2.5', 'stroke-linecap': 'round'
+    }));
+    // Neat crimson twine ties holding the stem upright to the wooden stake
+    tg.appendChild(svgEl('path', {
+      d: 'M -7.5 -9.5 L 3 -9.5 M -7.5 -20.5 L 3 -20.5',
+      fill: 'none', stroke: '#B54742', 'stroke-width': '2', 'stroke-linecap': 'round'
+    }));
+    // Lush healthy balanced leaves climbing straight up
+    tg.appendChild(svgEl('path', {
+      d: 'M 1.5 -11 C 10 -12 12 -19 4 -20 C 1 -17 1 -13 1.5 -11 Z',
+      fill: '#BBE2C4', stroke: '#1F684A', 'stroke-width': '1.6', 'stroke-linejoin': 'round'
+    }));
+    tg.appendChild(svgEl('path', {
+      d: 'M 1.5 -16 C -7 -17 -13 -22 -5 -24 C -1 -22 1 -18 1.5 -16 Z',
+      fill: '#BBE2C4', stroke: '#1F684A', 'stroke-width': '1.6', 'stroke-linejoin': 'round'
+    }));
+    tg.appendChild(svgEl('path', {
+      d: 'M 1.5 -22 C 9 -23 11 -30 3.5 -31 C 1 -28 1 -24 1.5 -22 Z',
+      fill: '#9CD4A8', stroke: '#1F684A', 'stroke-width': '1.6', 'stroke-linejoin': 'round'
+    }));
+    tg.appendChild(svgEl('path', {
+      d: 'M 1.5 -26 C -4 -28 -5 -33 1 -34 C 3.5 -31 2.5 -28 1.5 -26 Z',
+      fill: '#9CD4A8', stroke: '#1F684A', 'stroke-width': '1.5', 'stroke-linejoin': 'round'
+    }));
+    layerTrained.appendChild(tg);
+  });
+
+  // Build 5 standard 7px/18px pill dots
+  var dotBtns = [];
+  for (var i = 0; i < TOTAL; i++) {
+    (function (idx) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'dot';
+      dot.style.setProperty('--dot-color', gardeners[idx].color);
+      dot.setAttribute('aria-label', 'Go to step ' + (idx + 1));
+      dot.addEventListener('click', function () {
+        if (idx < step) {
+          step = idx;
+          render();
         }
-    ];
+      });
+      dotNav.appendChild(dot);
+      dotBtns.push(dot);
+    })(i);
+  }
 
-    function svgEl(tag, attrs) {
-        var el = document.createElementNS(NS, tag);
-        Object.keys(attrs || {}).forEach(function (key) {
-            el.setAttribute(key, attrs[key]);
-        });
-        return el;
+  function render() {
+    var isIntro = step === -1;
+    var isLast = step === TOTAL - 1;
+    var col = isIntro ? CHARCOAL : gardeners[step].color;
+
+    document.documentElement.style.setProperty('--card-color', col);
+    cardBar.style.background = col;
+
+    // Field progressive transformation across all 5 steps
+    layerHardground.classList.toggle('is-on', step === -1);
+    layerPlow.classList.toggle('is-on', step >= 0);
+    layerWatch.classList.toggle('is-on', step >= 1);
+    layerSeeds.classList.toggle('is-on', step === 2);
+    layerWaterDrops.classList.toggle('is-on', step === 3);
+    layerSprouts.classList.toggle('is-on', step === 3);
+    layerTrained.classList.toggle('is-on', step >= 4);
+
+    badgeRefs.forEach(function (b, idx) {
+      var revealed = idx <= step;
+      var active = idx === step;
+      b.grp.classList.toggle('is-active', active);
+      b.grp.setAttribute('opacity', isIntro ? '0.82' : (revealed ? '1' : '0.45'));
+      b.apest.setAttribute('fill', active ? b.data.color : (revealed ? '#6E6456' : '#A69D8E'));
+      b.person.setAttribute('fill', active ? b.data.color : (revealed ? '#2C2416' : '#7C7365'));
+      b.circle.setAttribute('fill', active ? b.data.wash : (revealed ? '#FFFFFF' : '#FAF8F3'));
+      b.circle.setAttribute('stroke', revealed ? b.data.color : '#D8D1C4');
+      b.circle.setAttribute('stroke-width', active ? '2.5' : '1.9');
+      b.iconG.setAttribute('stroke', revealed ? b.data.color : '#9C9283');
+    });
+
+    if (isIntro) {
+      cardTitle.textContent = 'Five Farmers, One Field';
+      cardText.innerHTML = '"He gave the apostles, the prophets, the evangelists, the shepherds and teachers, to equip the saints for the work of ministry." (Ephesians 4:11-12)<span class="card-note">Step through the five farmers. Each one is a picture of one APEST gift.</span>';
+    } else {
+      var g = gardeners[step];
+      cardTitle.innerHTML = g.title;
+      cardText.innerHTML = g.verse + '<span class="card-note">' + g.note + '</span>';
     }
 
-    function hexToRgba(hex, alpha) {
-        var clean = hex.replace('#', '');
-        var num = parseInt(clean, 16);
-        var r = (num >> 16) & 255;
-        var g = (num >> 8) & 255;
-        var b = num & 255;
-        return 'rgba(' + r + ', ' + g + ', ' + b + ', ' + alpha + ')';
+    dotBtns.forEach(function (dot, idx) {
+      var isSeen = idx < step;
+      var isCur = idx === step;
+      dot.className = 'dot' + (isSeen ? ' seen' : '') + (isCur ? ' current' : '');
+      if (isCur) dot.setAttribute('aria-current', 'step');
+      else dot.removeAttribute('aria-current');
+    });
+
+    backBtn.disabled = isIntro;
+    backBtn.style.visibility = isIntro ? 'hidden' : 'visible';
+    stepCount.textContent = isIntro ? 'Ready' : 'Step ' + (step + 1) + ' of ' + TOTAL;
+    nextBtn.textContent = isLast ? '\u21BB Start Over' : (isIntro ? 'Begin \u2192' : 'Next \u2192');
+  }
+
+  backBtn.addEventListener('click', function () {
+    if (step > -1) {
+      step -= 1;
+      render();
     }
+  });
 
-    function currentColor() {
-        return step === -1 ? baseColor : gardeners[step].color;
-    }
-
-    function colorForStage(stageIdx) {
-        if (stageIdx === step) return gardeners[stageIdx].color;
-        return marker;
-    }
-
-    // ---------- COLUMN HEADERS ----------
-
-    function buildColumnHeaders(svg) {
-        var apestY = 22;
-        var personY = 44;
-
-        gardeners.forEach(function (g, idx) {
-            var active = idx === step;
-
-            // APEST label (sans-serif uppercase, tracked; 30% bigger when active)
-            var apest = svgEl('text', {
-                x: g.x,
-                y: apestY,
-                'text-anchor': 'middle',
-                'font-family': 'Inter, Trebuchet MS, sans-serif',
-                'font-size': active ? 13.5 : 12.5,
-                'font-weight': 800,
-                fill: active ? g.color : faded,
-                'letter-spacing': '0.03em'
-            });
-            apest.textContent = g.apest.toUpperCase();
-            svg.appendChild(apest);
-
-            // Person label (sans-serif, standard weight)
-            var person = svgEl('text', {
-                x: g.x,
-                y: personY,
-                'text-anchor': 'middle',
-                'font-family': 'Inter, Trebuchet MS, sans-serif',
-                'font-size': 14,
-                'font-weight': 700,
-                fill: active ? g.color : marker,
-                opacity: active ? 1 : 0.75,
-                'letter-spacing': '0.02em'
-            });
-            person.textContent = g.person;
-            svg.appendChild(person);
-        });
-    }
-
-    // ---------- ICONS ----------
-
-    function drawPlowIcon(svg, cx, cy, color, active) {
-        var s = active ? 2.4 : 2;
-        var g = svgEl('g', {
-            stroke: color, 'stroke-width': s,
-            'stroke-linecap': 'round', 'stroke-linejoin': 'round',
-            fill: 'none'
-        });
-        // Two handles going up-right from the blade
-        g.appendChild(svgEl('line', { x1: cx - 12, y1: cy + 4, x2: cx + 10, y2: cy - 16 }));
-        g.appendChild(svgEl('line', { x1: cx - 6, y1: cy + 4, x2: cx + 16, y2: cy - 16 }));
-        // Hand grips
-        g.appendChild(svgEl('line', { x1: cx + 10, y1: cy - 16, x2: cx + 14, y2: cy - 19 }));
-        g.appendChild(svgEl('line', { x1: cx + 16, y1: cy - 16, x2: cx + 20, y2: cy - 19 }));
-        // Square plow head
-        g.appendChild(svgEl('rect', {
-            x: cx - 14, y: cy + 4, width: 14, height: 14,
-            fill: active ? color : 'none',
-            stroke: color
-        }));
-        svg.appendChild(g);
-    }
-
-    function drawCloudIcon(svg, cx, cy, color, active) {
-        // Partly sunny: sun peeking out from behind a cloud
-        var s = active ? 2.4 : 2;
-        var g = svgEl('g', {
-            stroke: color, 'stroke-width': s,
-            'stroke-linecap': 'round', 'stroke-linejoin': 'round',
-            fill: 'none'
-        });
-
-        // Sun in upper right
-        var sunCx = cx + 7, sunCy = cy - 12, sunR = 6;
-        g.appendChild(svgEl('circle', {
-            cx: sunCx, cy: sunCy, r: sunR,
-            fill: active ? hexToRgba(color, 0.18) : 'none',
-            stroke: color, 'stroke-width': s
-        }));
-        // Sun rays spreading around the visible portion of the sun
-        // (cloud covers the lower-left, so rays span from upper-left through to lower-right)
-        var rays = [-150, -120, -90, -60, -30, 0, 30];
-        rays.forEach(function (ang) {
-            var rad = (ang * Math.PI) / 180;
-            var x1 = sunCx + Math.cos(rad) * (sunR + 2);
-            var y1 = sunCy + Math.sin(rad) * (sunR + 2);
-            var x2 = sunCx + Math.cos(rad) * (sunR + 7.5);
-            var y2 = sunCy + Math.sin(rad) * (sunR + 7.5);
-            g.appendChild(svgEl('line', {
-                x1: x1, y1: y1, x2: x2, y2: y2,
-                stroke: color, 'stroke-width': s, 'stroke-linecap': 'round'
-            }));
-        });
-
-        // Cloud body in front of sun's lower-left
-        g.appendChild(svgEl('path', {
-            d: 'M ' + (cx - 16) + ' ' + (cy + 6) +
-               ' C ' + (cx - 20) + ' ' + (cy + 3) + ', ' + (cx - 20) + ' ' + (cy - 6) + ', ' + (cx - 11) + ' ' + (cy - 5) +
-               ' C ' + (cx - 9) + ' ' + (cy - 12) + ', ' + (cx + 4) + ' ' + (cy - 11) + ', ' + (cx + 7) + ' ' + (cy - 4) +
-               ' C ' + (cx + 16) + ' ' + (cy - 4) + ', ' + (cx + 17) + ' ' + (cy + 6) + ', ' + (cx + 10) + ' ' + (cy + 6) +
-               ' Z',
-            fill: active ? hexToRgba(color, 0.85) : 'white',
-            stroke: color, 'stroke-width': s
-        }));
-        svg.appendChild(g);
-    }
-
-    function drawSeedIcon(svg, cx, cy, color, active) {
-        // Three seed teardrops
-        var g = svgEl('g', {
-            stroke: color, 'stroke-width': 1.5,
-            'stroke-linecap': 'round', 'stroke-linejoin': 'round',
-            fill: active ? color : 'none'
-        });
-        var seeds = [
-            { x: cx - 10, y: cy + 3, rot: -28 },
-            { x: cx, y: cy - 6, rot: -4 },
-            { x: cx + 11, y: cy + 3, rot: 24 }
-        ];
-        seeds.forEach(function (s) {
-            g.appendChild(svgEl('path', {
-                d: 'M 0 -6 C 4.5 -6, 5 0, 0 6 C -5 0, -4.5 -6, 0 -6 Z',
-                transform: 'translate(' + s.x + ',' + s.y + ') rotate(' + s.rot + ')',
-                fill: active ? color : 'none',
-                stroke: color
-            }));
-        });
-        svg.appendChild(g);
-    }
-
-    function drawWaterIcon(svg, cx, cy, color, active) {
-        // Line-art watering can with D-handle on top, thumb hook on the front (left),
-        // and a long spout with a flared rosette tip. Tilted to pour out to the left.
-        var s = active ? 2.4 : 2;
-        var tilt = -22;
-        var g = svgEl('g', {
-            stroke: color, 'stroke-width': s,
-            'stroke-linecap': 'round', 'stroke-linejoin': 'round',
-            fill: 'none',
-            transform: 'rotate(' + tilt + ' ' + cx + ' ' + cy + ')'
-        });
-        // Can body: rounded rectangle (outline only)
-        g.appendChild(svgEl('rect', {
-            x: cx - 12, y: cy - 9, width: 24, height: 20, rx: 3,
-            fill: 'none', stroke: color, 'stroke-width': s
-        }));
-        // Main carrying handle: D-shape arc over the top
-        g.appendChild(svgEl('path', {
-            d: 'M ' + (cx - 7) + ' ' + (cy - 9) +
-               ' C ' + (cx - 7) + ' ' + (cy - 19) + ', ' +
-               (cx + 5) + ' ' + (cy - 19) + ', ' +
-               (cx + 5) + ' ' + (cy - 9),
-            fill: 'none', stroke: color, 'stroke-width': s
-        }));
-        // Small thumb hook on top-RIGHT (back, opposite side from the spout)
-        g.appendChild(svgEl('path', {
-            d: 'M ' + (cx + 12) + ' ' + (cy - 6) +
-               ' C ' + (cx + 19) + ' ' + (cy - 9) + ', ' +
-               (cx + 19) + ' ' + (cy - 1) + ', ' +
-               (cx + 12) + ' ' + (cy - 1),
-            fill: 'none', stroke: color, 'stroke-width': s
-        }));
-        // Long thin spout with flared rosette tip (single outlined shape)
-        g.appendChild(svgEl('path', {
-            d: 'M ' + (cx - 12) + ' ' + (cy + 3) +
-               ' L ' + (cx - 22) + ' ' + (cy + 5) +
-               ' L ' + (cx - 27) + ' ' + (cy + 1) +
-               ' L ' + (cx - 27) + ' ' + (cy + 14) +
-               ' L ' + (cx - 22) + ' ' + (cy + 12) +
-               ' L ' + (cx - 12) + ' ' + (cy + 9) + ' Z',
-            fill: 'none', stroke: color, 'stroke-width': s
-        }));
-        svg.appendChild(g);
-
-        // Water drops streaming down from the rotated spout opening
-        if (active) {
-            // After -22 deg rotation, flared opening center (cx-27, cy+7.5) lands at:
-            // x' = cx + (-27)*cos(22°) - (7.5)*sin(-22°) ≈ cx - 22
-            // y' = cy + (-27)*sin(-22°) + (7.5)*cos(22°) ≈ cy + 17
-            var tipX = cx - 22;
-            var tipY = cy + 17;
-            var drops = [
-                { x: tipX - 1, y: tipY + 5 },
-                { x: tipX - 3, y: tipY + 10 },
-                { x: tipX + 1, y: tipY + 15 }
-            ];
-            drops.forEach(function (d) {
-                svg.appendChild(svgEl('path', {
-                    d: 'M ' + d.x + ' ' + d.y +
-                       ' C ' + (d.x - 2) + ' ' + (d.y + 2) + ', ' +
-                       (d.x - 2) + ' ' + (d.y + 5) + ', ' +
-                       d.x + ' ' + (d.y + 5) +
-                       ' C ' + (d.x + 2) + ' ' + (d.y + 5) + ', ' +
-                       (d.x + 2) + ' ' + (d.y + 2) + ', ' +
-                       d.x + ' ' + d.y + ' Z',
-                    fill: color,
-                    stroke: 'none',
-                    opacity: 0.78
-                }));
-            });
-        }
-    }
-
-    function drawShearsIcon(svg, cx, cy, color, active) {
-        var s = active ? 2.4 : 2;
-        var g = svgEl('g', {
-            stroke: color, 'stroke-width': s,
-            'stroke-linecap': 'round', 'stroke-linejoin': 'round',
-            fill: 'none'
-        });
-        // Left blade: from right handle area through pivot up to top-left tip
-        g.appendChild(svgEl('path', {
-            d: 'M ' + (cx + 6) + ' ' + (cy + 4) +
-               ' L ' + cx + ' ' + (cy - 1) +
-               ' L ' + (cx - 11) + ' ' + (cy - 16)
-        }));
-        // Right blade
-        g.appendChild(svgEl('path', {
-            d: 'M ' + (cx - 6) + ' ' + (cy + 4) +
-               ' L ' + cx + ' ' + (cy - 1) +
-               ' L ' + (cx + 11) + ' ' + (cy - 16)
-        }));
-        // Pivot
-        g.appendChild(svgEl('circle', {
-            cx: cx, cy: cy - 1, r: 2,
-            fill: color, stroke: color
-        }));
-        // Finger-hole handles (ovals)
-        g.appendChild(svgEl('ellipse', {
-            cx: cx - 9, cy: cy + 12, rx: 6, ry: 4,
-            transform: 'rotate(-18 ' + (cx - 9) + ' ' + (cy + 12) + ')',
-            fill: active ? hexToRgba(color, 0.15) : 'none',
-            stroke: color
-        }));
-        g.appendChild(svgEl('ellipse', {
-            cx: cx + 9, cy: cy + 12, rx: 6, ry: 4,
-            transform: 'rotate(18 ' + (cx + 9) + ' ' + (cy + 12) + ')',
-            fill: active ? hexToRgba(color, 0.15) : 'none',
-            stroke: color
-        }));
-        svg.appendChild(g);
-    }
-
-    var iconDrawFns = [drawPlowIcon, drawCloudIcon, drawSeedIcon, drawWaterIcon, drawShearsIcon];
-
-    function buildIcons(svg) {
-        var iconY = 117;
-        gardeners.forEach(function (g, idx) {
-            if (idx > step) return;
-            var color = colorForStage(idx);
-            var active = idx === step;
-            // Wrap each icon in a group scaled 1.3x around its own center
-            var iconGroup = svgEl('g', {
-                transform: 'translate(' + g.x + ' ' + iconY + ') scale(1.3) translate(' + (-g.x) + ' ' + (-iconY) + ')'
-            });
-            svg.appendChild(iconGroup);
-            iconDrawFns[idx](iconGroup, g.x, iconY, color, active);
-        });
-    }
-
-    // ---------- FIELD ----------
-
-    function drawFieldLines(svg) {
-        // Three closer-spaced hand-drawn field rows
-        var lines = [
-            'M 24 175 C 100 172, 220 178, 340 173 C 380 171, 420 174, 436 173',
-            'M 22 210 C 96 213, 210 207, 322 211 C 370 213, 410 211, 438 212',
-            'M 26 245 C 110 242, 230 248, 320 244 C 380 242, 418 245, 432 244'
-        ];
-        lines.forEach(function (d) {
-            svg.appendChild(svgEl('path', {
-                d: d,
-                fill: 'none',
-                stroke: marker,
-                'stroke-width': 1.8,
-                'stroke-linecap': 'round',
-                opacity: 0.55
-            }));
-        });
-    }
-
-    // Plant/seed positions scattered across rows 2 and 3 of the field
-    // (Row 1 is the top boundary; plants from rows 2 and 3 reach up between rows)
-    var fieldPositions = [
-        { x: 160, y: 210 },
-        { x: 230, y: 210 },
-        { x: 304, y: 210 },
-        { x: 196, y: 245 },
-        { x: 270, y: 245 },
-        { x: 340, y: 245 }
-    ];
-
-    function drawSeedsInField(svg, color) {
-        fieldPositions.forEach(function (p) {
-            svg.appendChild(svgEl('ellipse', {
-                cx: p.x, cy: p.y, rx: 3.6, ry: 2.6,
-                fill: color, stroke: color, 'stroke-width': 1.4
-            }));
-        });
-    }
-
-    function drawPlantsInField(svg, color) {
-        var strokeWidth = color === marker ? 1.8 : 2.2;
-        fieldPositions.forEach(function (p) {
-            var px = p.x, py = p.y;
-            // Seed/bulb at base in soil
-            svg.appendChild(svgEl('circle', {
-                cx: px, cy: py + 4, r: 3,
-                fill: color, stroke: color
-            }));
-            // Stem rising upward
-            svg.appendChild(svgEl('path', {
-                d: 'M ' + px + ' ' + (py + 2) +
-                   ' C ' + (px + 1) + ' ' + (py - 5) + ', ' +
-                   (px - 1) + ' ' + (py - 12) + ', ' +
-                   px + ' ' + (py - 18),
-                fill: 'none',
-                stroke: color,
-                'stroke-width': strokeWidth,
-                'stroke-linecap': 'round'
-            }));
-            // Left leaf
-            svg.appendChild(svgEl('path', {
-                d: 'M ' + px + ' ' + (py - 11) +
-                   ' C ' + (px - 7) + ' ' + (py - 13) + ', ' +
-                   (px - 9) + ' ' + (py - 18) + ', ' +
-                   (px - 3) + ' ' + (py - 18) +
-                   ' C ' + (px - 2) + ' ' + (py - 14) + ', ' +
-                   (px - 1) + ' ' + (py - 12) + ', ' +
-                   px + ' ' + (py - 11) + ' Z',
-                fill: 'none',
-                stroke: color,
-                'stroke-width': strokeWidth,
-                'stroke-linecap': 'round',
-                'stroke-linejoin': 'round'
-            }));
-            // Right leaf
-            svg.appendChild(svgEl('path', {
-                d: 'M ' + px + ' ' + (py - 15) +
-                   ' C ' + (px + 7) + ' ' + (py - 17) + ', ' +
-                   (px + 9) + ' ' + (py - 22) + ', ' +
-                   (px + 3) + ' ' + (py - 22) +
-                   ' C ' + (px + 2) + ' ' + (py - 18) + ', ' +
-                   (px + 1) + ' ' + (py - 16) + ', ' +
-                   px + ' ' + (py - 15) + ' Z',
-                fill: 'none',
-                stroke: color,
-                'stroke-width': strokeWidth,
-                'stroke-linecap': 'round',
-                'stroke-linejoin': 'round'
-            }));
-        });
-    }
-
-    function buildField(svg) {
-        drawFieldLines(svg);
-
-        if (step === 2) {
-            drawSeedsInField(svg, gardeners[2].color);
-        }
-        if (step >= 3) {
-            drawPlantsInField(svg, step === 3 ? gardeners[3].color : marker);
-        }
-    }
-
-    // ---------- BUILD ----------
-
-    function buildDivider(svg) {
-        svg.appendChild(svgEl('line', {
-            x1: 28, y1: 138, x2: 432, y2: 138,
-            stroke: '#D7CCB3',
-            'stroke-width': 1.2,
-            'stroke-dasharray': '3,4',
-            'stroke-linecap': 'round'
-        }));
-    }
-
-    function buildIntro(container) {
-        if (step !== -1) return;
-        var overlay = document.createElement('div');
-        overlay.className = 'intro-overlay';
-        overlay.innerHTML =
-            '<div class="intro-card">' +
-                '<p class="intro-verse">"He gave the apostles, the prophets, the evangelists, the shepherds and teachers, to equip the saints for the work of ministry."</p>' +
-                '<p class="intro-ref">Ephesians 4:11-12</p>' +
-            '</div>';
-        container.appendChild(overlay);
-    }
-
-    function buildScene() {
-        var sceneWrap = document.querySelector('.scene-wrap');
-        var oldOverlay = sceneWrap.querySelector('.intro-overlay');
-        if (oldOverlay) oldOverlay.remove();
-
-        var scene = document.getElementById('scene');
-        scene.innerHTML = '';
-
-        var svg = svgEl('svg', {
-            class: 'scene-svg',
-            viewBox: '0 0 ' + W + ' ' + H,
-            role: 'img',
-            'aria-label': 'A whiteboard sketch of five farmers labeled with APEST gifts and a field below that grows seeds and then plants'
-        });
-
-        buildColumnHeaders(svg);
-        buildIcons(svg);
-        buildField(svg);
-        scene.appendChild(svg);
-
-        // The field and the farmers are already drawn, so they show at once; the verse lives in the opening card.
-    }
-
-    function buildCard() {
-        var area = document.getElementById('cardArea');
-        var color = currentColor();
-        area.innerHTML = '';
-        area.style.setProperty('--card-color', color);
-
-        var card = document.createElement('div');
-        card.className = 'verse-card';
-        card.innerHTML = '<div class="verse-bar"></div>';
-
-        var content = document.createElement('div');
-        content.className = 'verse-content';
-
-        var title = document.createElement('h2');
-        title.className = 'verse-title';
-        var text = document.createElement('p');
-        text.className = 'verse-text';
-
-        if (step === -1) {
-            title.textContent = 'Five Farmers, One Field';
-            text.innerHTML = '"He gave the apostles, the prophets, the evangelists, the shepherds and teachers, to equip the saints for the work of ministry." (Ephesians 4:11-12)' +
-                '<span class="card-note">Step through the five farmers. Each one is a picture of one APEST gift.</span>';
-            content.appendChild(title);
-            content.appendChild(text);
-        } else {
-            var g = gardeners[step];
-            title.innerHTML = g.title;
-            text.innerHTML = g.verse + '<span class="card-note">' + g.note + '</span>';
-            content.appendChild(title);
-            content.appendChild(text);
-        }
-
-        card.appendChild(content);
-        area.appendChild(card);
-        area.appendChild(buildNav());
-    }
-
-    function buildNav() {
-        var nav = document.createElement('div');
-        nav.className = 'nav';
-
-        var back = document.createElement('button');
-        back.type = 'button';
-        back.className = 'nav-btn' + (step === -1 ? ' hidden' : '');
-        back.innerHTML = '&larr; Back';
-        back.addEventListener('click', function () {
-            if (step > -1) {
-                step -= 1;
-                render();
-            }
-        });
-        nav.appendChild(back);
-
-        var dots = document.createElement('div');
-        dots.className = 'dots';
-        gardeners.forEach(function (g, idx) {
-            var dot = document.createElement('button');
-            dot.type = 'button';
-            dot.className = 'dot';
-            dot.setAttribute('aria-label', 'Go to ' + g.person);
-            if (idx <= step) {
-                dot.classList.add('available');
-                dot.style.background = g.color;
-                dot.addEventListener('click', function () {
-                    step = idx;
-                    render();
-                });
-            }
-            if (idx === step) dot.classList.add('current');
-            dots.appendChild(dot);
-        });
-        // "Step 2 of 5" above the dots, so a mentor can name the step.
-        var stepNav = document.createElement('div');
-        stepNav.className = 'step-nav';
-        var stepCount = document.createElement('span');
-        stepCount.className = 'step-count';
-        stepCount.textContent = step === -1 ? 'Ready' : 'Step ' + (step + 1) + ' of ' + gardeners.length;
-        stepNav.appendChild(stepCount);
-        stepNav.appendChild(dots);
-        nav.appendChild(stepNav);
-
-        var next = document.createElement('button');
-        next.type = 'button';
-        next.className = 'nav-btn primary';
-        next.style.background = currentColor();
-        if (step === -1) {
-            next.innerHTML = 'Begin &rarr;';
-        } else if (step === gardeners.length - 1) {
-            next.innerHTML = '&#8635; Start Over';
-        } else {
-            next.innerHTML = 'Next &rarr;';
-        }
-        next.addEventListener('click', function () {
-            if (step === -1) {
-                step = 0;
-            } else if (step === gardeners.length - 1) {
-                step = -1;
-            } else {
-                step += 1;
-            }
-            render();
-        });
-        nav.appendChild(next);
-
-        return nav;
-    }
-
-    function render() {
-        document.documentElement.style.setProperty('--card-color', currentColor());
-        buildScene();
-        buildCard();
-    }
-
+  nextBtn.addEventListener('click', function () {
+    if (step >= TOTAL - 1) step = -1;
+    else step += 1;
     render();
-    window.gtCards = [{ title: 'Five Farmers, One Field', text: 'Jesus gave His Church five kinds of gifts so the whole body could do the work of ministry. Step through five farmers: Plower, Watcher, Planter, Waterer, Pruner. Each one is a picture of one APEST gift.' }].concat(gardeners.map(function (g) { return { title: g.title, text: g.verse + '<span class="card-note">' + g.note + '</span>' }; }));
-}());
+  });
 
-// Size every card to the tallest step so the buttons never move (A-standard pattern).
-function gtFitCards(items) {
+  function fitCards() {
     var area = document.querySelector('.card-area');
-    if (!area || !area.clientWidth) return;
-    var cs = getComputedStyle(area);
-    var w = area.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    var m = document.createElement('div'), max = 0;
-    m.id = 'measure'; m.style.width = w + 'px';
+    var measure = el('measure');
+    if (!area || !area.clientWidth || !measure) return;
+    measure.style.width = (area.clientWidth - 24) + 'px';
     document.documentElement.style.setProperty('--card-h', '0px');
-    items.forEach(function (it) {
-        m.insertAdjacentHTML('beforeend', '<div class="verse-card"><div class="verse-content">' +
-            '<h2 class="verse-title">' + (it.title || '') + '</h2>' +
-            '<p class="verse-text">' + (it.text || '') + '</p>' +
-            (it.ref ? '<p class="verse-ref">' + it.ref + '</p>' : '') + '</div></div>');
+    var all = [{
+      title: 'Five Farmers, One Field',
+      text: '"He gave the apostles, the prophets, the evangelists, the shepherds and teachers, to equip the saints for the work of ministry." (Ephesians 4:11-12)<span class="card-note">Step through the five farmers. Each one is a picture of one APEST gift.</span>'
+    }].concat(gardeners.map(function (g) {
+      return { title: g.title, text: g.verse + '<span class="card-note">' + g.note + '</span>' };
+    }));
+    var maxH = 0;
+    all.forEach(function (it) {
+      measure.innerHTML = '<div class="verse-card"><div class="verse-content" style="min-height:0">' +
+        '<h2 class="verse-title">' + it.title + '</h2>' +
+        '<p class="verse-text">' + it.text + '</p></div></div>';
+      var h = measure.querySelector('.verse-content').offsetHeight;
+      if (h > maxH) maxH = h;
     });
-    document.body.appendChild(m);
-    m.querySelectorAll('.verse-content').forEach(function (c) { max = Math.max(max, c.offsetHeight); });
-    document.body.removeChild(m);
-    document.documentElement.style.setProperty('--card-h', Math.max(max, 112) + 'px');
-}
-// Refit only when the width changes. The page briefly resizes this frame's height to measure it,
-// and refitting on that would start a measure-resize loop that jolts the page while scrolling.
-function gtWatchWidth(fn) {
-    var rt = null, lastWidth = window.innerWidth;
-    window.addEventListener('resize', function () {
-        if (window.innerWidth === lastWidth) return;
-        lastWidth = window.innerWidth;
-        clearTimeout(rt); rt = setTimeout(fn, 150);
-    });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fn);
-}
-function gtFit() { gtFitCards(window.gtCards || []); }
-gtFit(); gtWatchWidth(gtFit);
+    measure.innerHTML = '';
+    document.documentElement.style.setProperty('--card-h', Math.max(Math.ceil(maxH), 116) + 'px');
+    postHeight();
+  }
+
+  function postHeight() {
+    if (window.parent && window.parent !== window) {
+      var outer = el('widget');
+      if (outer) {
+        window.parent.postMessage({ type: 'gt-widget-height', height: Math.ceil(outer.getBoundingClientRect().height) }, '*');
+      }
+    }
+  }
+
+  var lastW = window.innerWidth;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth !== lastW) {
+      lastW = window.innerWidth;
+      fitCards();
+    }
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCards);
+
+  render();
+  fitCards();
+})();
 </script>
 </body>
 </html>

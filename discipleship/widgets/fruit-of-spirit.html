@@ -1,849 +1,785 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Fruit of the Spirit</title>
-    <style>
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: Georgia, Cambria, serif;
-            background: #F8F6F1;
-            color: #2C2416;
-            -webkit-font-smoothing: antialiased;
-            padding: 0;
-            margin: 0;
-        }
-
-        button {
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .widget-outer {
-            background: #FFFFFF;
-            border-radius: 0;
-            overflow: hidden;
-            box-shadow: none;
-            border: none;
-            max-width: 100%;
-            width: 100%;
-            margin: 0;
-            position: relative;
-        }
-
-        @media (min-width: 560px) {
-            body {
-                padding: 16px;
-                background: #F8F6F1;
-            }
-
-            .widget-outer {
-                border-radius: 12px;
-                box-shadow: 0 6px 20px rgba(44, 36, 22, 0.08);
-                border: 1px solid #EBE5D9;
-                max-width: 460px;
-                margin: 0 auto;
-            }
-        }
-
-        .title-bar {
-            background: #2C2416;
-            padding: 6px 14px;
-            text-align: center;
-        }
-
-        .title-bar h1 {
-            font-size: 18px;
-            font-weight: 700;
-            color: #FAF8F3;
-            margin: 0;
-            line-height: 1.15;
-            font-family: 'Trebuchet MS', 'Inter', sans-serif;
-            letter-spacing: 0.1px;
-        }
-
-        .diagram-wrapper {
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            height: 292px;
-        }
-
-        .diagram-container {
-            position: relative;
-            overflow: visible;
-            width: 100%;
-            max-width: 460px;
-        }
-
-        .diagram-label {
-            position: absolute;
-            font-family: 'Trebuchet MS', sans-serif;
-            font-weight: 700;
-            letter-spacing: 0.28px;
-            text-align: center;
-            pointer-events: none;
-            white-space: nowrap;
-            opacity: 0;
-            transform: translateY(6px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        .diagram-label.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .intro-overlay {
-            position: absolute;
-            inset: 0;
-            z-index: 20;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 18px 22px;
-            pointer-events: none;
-        }
-
-        .intro-verse {
-            font-size: 16px;
-            line-height: 1.35;
-            color: #2C2416;
-            font-style: italic;
-            margin: 0 0 8px 0;
-            text-shadow: 0 1px 6px rgba(250, 248, 243, 0.95);
-        }
-
-        .intro-ref {
-            font-size: 12px;
-            color: #9B917F;
-            font-family: 'Trebuchet MS', sans-serif;
-            font-weight: 600;
-            margin: 0;
-        }
-
-        #card-area {
-            background-color: #F6F4EE;
-            border-top: 1px solid #EBE5D9;
-            padding-top: 8px;
-        }
-
-        .verse-card-wrapper {
-            margin: 0 auto;
-            padding: 0 12px 8px;
-        }
-
-        .verse-card {
-            background: #FFFFFF;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 2px 14px rgba(44, 36, 22, 0.06);
-            animation: fadeSlide 0.35s ease;
-        }
-
-        .verse-card-bar {
-            height: 4px;
-        }
-
-        .verse-card-content {
-            padding: 10px 16px;
-            height: 112px;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-        }
-
-        .verse-card-title {
-            font-size: 15px;
-            font-weight: 700;
-            color: #5A4E3C;
-            margin: 0 0 4px 0;
-            line-height: 1.25;
-            font-family: 'Playfair Display', Georgia, serif;
-        }
-
-        .verse-card-text {
-            font-size: 13px;
-            line-height: 1.45;
-            color: #3D3426;
-            margin: 0 0 4px 0;
-            flex-grow: 1;
-        }
-
-        .verse-card-text b {
-            color: var(--accent-color, #2C2416);
-        }
-
-        .verse-card-ref {
-            font-size: 11px;
-            color: var(--accent-color, #9B917F);
-            margin: 0;
-            font-weight: 600;
-            font-family: 'Trebuchet MS', sans-serif;
-        }
-
-        .nav-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 10px;
-            padding: 0 2px;
-        }
-
-        .nav-btn {
-            background: transparent;
-            border: 1.5px solid #D4CFC4;
-            border-radius: 10px;
-            padding: 8px 14px;
-            font-size: 12px;
-            font-family: 'Trebuchet MS', sans-serif;
-            cursor: pointer;
-            font-weight: 600;
-        }
-
-        .nav-btn.primary {
-            color: #fff;
-            border: none;
-        }
-
-        .dot-nav {
-            display: flex;
-            gap: 5px;
-            align-items: center;
-        }
-
-        /* House step dots (widgets/widget.md): 7px pills, current 18px wide,
-           seen steps in their fruit color, steps ahead #D4CFC4. */
-        .dot {
-            width: 7px;
-            height: 7px;
-            padding: 0;
-            border: 0;
-            border-radius: 999px;
-            background: #D4CFC4;
-            cursor: default;
-            transition: width 0.25s ease, background 0.25s ease;
-        }
-
-        .dot.current {
-            width: 18px;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .dot { transition: none; }
-        }
-
-        .orange-svg {
-            display: block;
-            width: 100%;
-            height: 100%;
-        }
-
-        @keyframes fadeSlide {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes sliceIn {
-            from {
-                opacity: 0;
-                transform: scale(0.965);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-    
-        /* ---- A-standard chrome: matches three-spaces, wheel, shape, covenant-triangle, starting-gun, mission-map ---- */
-        button { font-family: 'Trebuchet MS', sans-serif; -webkit-tap-highlight-color: transparent; }
-        button:focus-visible { outline: 3px solid #2C2416; outline-offset: 2px; }
-        .title-bar { background: #1D6B3F; padding: 10px 16px; text-align: center; }
-        .title-bar h1 { font-size: 19px; font-weight: 700; color: #FFFFFF; margin: 0; line-height: 1.2; font-family: 'Trebuchet MS', 'Inter', sans-serif; letter-spacing: 0; }
-        .title-bar p { display: none; }
-        #card-area { background-color: #F6F4EE; border-top: 1px solid #EBE5D9; padding-top: 8px; }
-        .verse-card-wrapper { margin: 0 auto; padding: 0 12px 10px; max-width: 460px; }
-        .verse-card-content { padding: 10px 16px; height: auto; min-height: var(--card-h, 112px); overflow: visible; justify-content: flex-start; }
-        .verse-card-title { font-family: 'Trebuchet MS', sans-serif; font-size: 16px; font-weight: 700; line-height: 1.3; margin: 0 0 4px; }
-        .verse-card-text { font-size: 15px; line-height: 1.4; color: #3D3426; margin: 0; flex-grow: 0; }
-        .verse-card-ref { font-family: 'Trebuchet MS', sans-serif; font-size: 13px; font-weight: 400; color: #6B6358; margin: 4px 0 0; }
-        .nav-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding: 0 2px; gap: 8px; }
-        .nav-btn { background: transparent; border: 1.5px solid #D4CFC4; border-radius: 10px; padding: 10px 12px; min-height: 44px; min-width: 112px; text-align: center; font-size: 14px; font-weight: 600; color: #5A4E3C; cursor: pointer; font-family: 'Trebuchet MS', sans-serif; }
-        .nav-btn.primary { color: #FFFFFF; border: none; background: #1D6B3F !important; box-shadow: none !important; }
-        .nav-btn[disabled] { opacity: 0.35; cursor: default; }
-        .begin-btn { background: #1D6B3F; color: #FFFFFF; border: none; border-radius: 10px; padding: 12px 28px; min-height: 44px; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: none; font-family: 'Trebuchet MS', sans-serif; }
-        .overview-btn { background: transparent; border: 1.5px solid #D4CFC4; border-radius: 10px; padding: 10px 16px; min-height: 44px; font-size: 14px; color: #5A4E3C; cursor: pointer; font-weight: 600; }
-        .dot-nav { flex: 1; justify-content: center; }
-        #measure { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; }
-        /* "Step 2 of 5" above the dots, so a mentor can name the step. */
-        .step-nav { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; }
-        .step-nav .dots, .step-nav .dot-nav { flex: none; }
-        .step-count { font: 600 12px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #6B6358; white-space: nowrap; }
-            /* nine dots: keep both buttons and the dots inside a 375px phone */
-        .nav-bar .nav-btn { min-width: 100px; }
-        .dot-nav { gap: 4px; }
-    </style>
-
-    <style>
-        /* Series title bar: dark bar, title left, lesson code right (matches every other Growing Together widget). */
-        .title-bar { background: #2C2416; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
-        .title-bar h1 { font: 600 17px/1.15 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #FAF8F3; margin: 0; letter-spacing: 0.2px; text-align: left; }
-        .title-bar .course-tag { font: 600 11px/1 system-ui, -apple-system, sans-serif; letter-spacing: 0.9px; text-transform: uppercase; color: #E5DEC9; white-space: nowrap; flex-shrink: 0; }
-    </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Fruit of the Spirit</title>
 <style>
-/* Series text shade: deeper shades so text passes WCAG AA contrast (4.5 to 1). Browsers without color-mix keep the colors above. */
-.verse-card-text b { color: color-mix(in srgb, var(--accent-color) 60%, #000); }
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-        /* Keep "↻ Start Over" on one line on the narrowest phones, so the
-           nav row stays one line tall on every step (widgets/widget.md). */
-        .nav-btn.nav-btn { white-space: nowrap; }
-        @media (max-width: 380px) {
-            .nav-btn.nav-btn { min-width: 84px; padding-left: 10px; padding-right: 10px; }
-        }
+:root {
+  --ink: #2C2416;
+  --muted: #6B6358;
+  --tray: #F6F4EE;
+  --border: #EBE5D9;
+  --bg: #F8F6F1;
+  --accent-color: #2C2416;
+  --card-h: 112px;
+}
+
+body {
+  font-family: Georgia, Cambria, serif;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 0;
+}
+
+.widget-outer {
+  background: #FFFFFF;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  position: relative;
+}
+
+@media (min-width: 560px) {
+  body {
+    padding: 16px;
+    background: var(--bg);
+  }
+  .widget-outer {
+    max-width: 460px;
+    margin: 0 auto;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 6px 24px rgba(44, 36, 22, 0.08);
+  }
+}
+
+.title-bar {
+  background: #2C2416;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.title-bar h1 {
+  font: 600 17px/1.15 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #FAF8F3;
+  letter-spacing: 0.2px;
+  margin: 0;
+}
+
+.title-bar .course-tag {
+  font: 600 11px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: #E5DEC9;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.stage {
+  background: #FFFFFF;
+  padding: 6px 6px 4px;
+}
+
+#orange-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.svg-sans {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.slice-fill,
+.slice-rind,
+.slice-halo,
+.leader-line,
+.label-text,
+.orange-glow {
+  transition: opacity 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slice-fill,
+  .slice-rind,
+  .slice-halo,
+  .leader-line,
+  .label-text,
+  .orange-glow {
+    transition: none !important;
+  }
+}
+
+.card-area {
+  background: var(--tray);
+  border-top: 1px solid var(--border);
+  padding: 10px 12px 12px;
+}
+
+.verse-card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #EAE3D5;
+  box-shadow: 0 2px 12px rgba(44, 36, 22, 0.05);
+}
+
+.verse-card-bar {
+  height: 4px;
+  background: var(--accent-color);
+  transition: background-color 0.25s ease;
+}
+
+.verse-card-content {
+  padding: 10px 16px 12px;
+  min-height: var(--card-h);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 5px;
+}
+
+.verse-card-title {
+  font: 700 16px/1.25 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--accent-color);
+  margin: 0;
+}
+
+.verse-card-text {
+  font-family: Georgia, Cambria, serif;
+  font-size: 14.5px;
+  line-height: 1.44;
+  color: #3D3426;
+  margin: 0;
+}
+
+.verse-card-text b {
+  color: color-mix(in srgb, var(--accent-color) 62%, #000);
+}
+
+/* Standard widgets/widget.md Step Label and Dots nav */
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.step-nav {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.step-count {
+  font: 600 12px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #6B6358;
+  white-space: nowrap;
+}
+
+.dot-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #D4CFC4;
+  cursor: default;
+  flex: none;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.dot.seen {
+  background: var(--dot-color, #D97522);
+  cursor: pointer;
+}
+
+.dot.current {
+  width: 18px;
+  background: var(--dot-color, #D97522);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    transition: none;
+  }
+}
+
+.nav-btn {
+  appearance: none;
+  flex: none;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #D4CFC4;
+  background: #FFFFFF;
+  color: #4D4334;
+  font: 700 13px/1.1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-btn.primary {
+  min-width: 102px;
+  background: #1D6B3F;
+  border-color: #1D6B3F;
+  color: #FFFFFF;
+}
+
+.nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (max-width: 380px) {
+  .nav-bar {
+    gap: 5px;
+  }
+  .nav-btn {
+    padding: 10px 8px;
+    font-size: 12.5px;
+  }
+  .nav-btn.primary {
+    min-width: 88px;
+    padding: 10px 8px;
+  }
+  .dot-nav {
+    gap: 3px;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+  }
+  .dot.current {
+    width: 14px;
+  }
+}
+
+button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+button:focus-visible {
+  outline: 3px solid #2C2416;
+  outline-offset: 2px;
+}
+
+#measure {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 </style>
 </head>
 <body>
+<main class="widget-outer" id="widget" role="region" aria-label="The Fruit of the Spirit interactive visual">
+  <header class="title-bar">
+    <h1>The Fruit of the Spirit</h1>
+    <span class="course-tag lesson-code">201-09</span>
+  </header>
 
-<div class="widget-outer">
-    <div class="title-bar">
-        <h1>The Fruit of the Spirit</h1>
-        <span class="course-tag lesson-code">201-09</span>
+  <section class="stage">
+    <svg id="orange-svg" viewBox="0 0 400 256" width="100%" role="img" aria-label="One hand-sketched orange with nine segments inside" aria-describedby="fruit-desc">
+      <defs>
+        <filter id="marker-ink" filterUnits="userSpaceOnUse" x="0" y="0" width="400" height="256">
+          <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="2" seed="11" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.05" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <radialGradient id="orangeHaloGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FCE09B" stop-opacity="0.72"/>
+          <stop offset="58%" stop-color="#F7C977" stop-opacity="0.24"/>
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="citrusWash" cx="50%" cy="48%" r="60%">
+          <stop offset="0%" stop-color="#F7A73B"/>
+          <stop offset="72%" stop-color="#EE8521"/>
+          <stop offset="100%" stop-color="#E26D12"/>
+        </radialGradient>
+        <radialGradient id="citrusActive" cx="50%" cy="48%" r="62%">
+          <stop offset="0%" stop-color="#FBB846"/>
+          <stop offset="68%" stop-color="#F17E14"/>
+          <stop offset="100%" stop-color="#D95B0A"/>
+        </radialGradient>
+      </defs>
+
+      <!-- Warm golden glow behind the whole orange on Step 10 -->
+      <circle id="orangeGlow" class="orange-glow" cx="200" cy="128" r="108" fill="url(#orangeHaloGlow)" opacity="0"/>
+
+      <!-- Hand-inked stem + citrus leaf sitting on top of the orange -->
+      <g id="stem-leaf" filter="url(#marker-ink)">
+        <path d="M 200 47 C 199 35 203 24 210 18" fill="none" stroke="#6E5536" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M 205 29 C 221 17 240 20 247 33 C 232 41 215 39 205 29 Z" fill="#DCEBD3" stroke="#4D7A47" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M 208 29 Q 226 27 242 32" fill="none" stroke="#4D7A47" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+      </g>
+
+      <!-- Base sketched orange rind & pale pith outline (shows ONE whole orange from Ready) -->
+      <g id="orange-base" filter="url(#marker-ink)">
+        <!-- Outer rind outline -->
+        <circle cx="200" cy="128" r="80" fill="#FFFDF8" stroke="#D9CBB5" stroke-width="2.4"/>
+        <!-- Soft cream pith ring -->
+        <circle cx="200" cy="128" r="73" fill="#FAF6EE" stroke="#E5DAC8" stroke-width="1.2"/>
+      </g>
+
+      <!-- Segments, active rind arcs, pith center, leaders, and clean horizontal outside labels -->
+      <g id="segments-layer"></g>
+      <g id="center-pith" filter="url(#marker-ink)">
+        <circle cx="200" cy="128" r="14" fill="#FFFBF2" stroke="#E2D3BC" stroke-width="1.4"/>
+        <circle id="innerCore" cx="200" cy="128" r="8.5" fill="#EFE5D4" stroke="#D6B994" stroke-width="1.2"/>
+      </g>
+      <g id="leaders-layer"></g>
+      <g id="labels-layer"></g>
+
+      <!-- Bottom caption for Ready only -->
+      <text id="stage-caption" x="200" y="242" text-anchor="middle" class="svg-sans" font-size="11.5" font-weight="700" letter-spacing="0.4" fill="#8C8272"></text>
+    </svg>
+    <p id="fruit-desc" class="sr-only">One hand-sketched orange divided into nine segments for Love, Joy, Peace, Patience, Kindness, Goodness, Faithfulness, Gentleness, and Self-Control.</p>
+  </section>
+
+  <section class="card-area" aria-live="polite">
+    <div class="verse-card">
+      <div class="verse-card-bar" id="cardBar"></div>
+      <div class="verse-card-content" id="cardContent">
+        <h2 class="verse-card-title" id="cardTitle"></h2>
+        <p class="verse-card-text" id="cardText"></p>
+      </div>
     </div>
 
-    <div class="diagram-wrapper">
-        <div class="diagram-container" id="diagram"></div>
+    <div class="nav-bar">
+      <button type="button" class="nav-btn" id="backBtn">&#8592; Back</button>
+      <div class="step-nav">
+        <span class="step-count" id="stepCount" aria-live="polite">Ready</span>
+        <div class="dot-nav" id="dotNav"></div>
+      </div>
+      <button type="button" class="nav-btn primary" id="nextBtn">Begin &#8594;</button>
     </div>
+  </section>
+</main>
 
-    <div id="card-area"></div>
-</div>
+<div id="measure" aria-hidden="true"></div>
 
 <script>
-var fruits = [
+(function () {
+  'use strict';
+
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var CHARCOAL = '#2C2416';
+  var FINALE_COLOR = '#D97522';
+
+  var CX = 200;
+  var CY = 128;
+  var INNER_R = 16;
+  var OUTER_R = 71;
+  var RIND_R = 77.5;
+  var SLICE_ANGLE = 40;
+  // Start at 0 deg (12 o'clock) going clockwise so 4 wedges sit right, 1 sits dead-bottom (6 o'clock), and 4 sit left!
+  var START_ANGLE = 0;
+
+  var fruits = [
     {
-        id: 'love',
-        title: 'Love',
-        wedgeLabel: ['Love'],
-        color: '#D96A3A',
-        definition: 'Selfless, sacrificial commitment to another\'s good, even at cost to yourself.',
-        line: 'It crosses boundaries, absorbs cost, and moves toward the person everyone else walks past.'
+      id: 'love',
+      title: 'Love',
+      color: '#D96A3A',
+      side: 'right', lx: 298, ly: 58,
+      definition: 'Selfless, sacrificial commitment to another\'s good, even at cost to yourself.',
+      line: 'It crosses boundaries, absorbs cost, and moves toward the person everyone else walks past.'
     },
     {
-        id: 'joy',
-        title: 'Joy',
-        wedgeLabel: ['Joy'],
-        color: '#F08A2A',
-        definition: 'Deep delight rooted in God, unshaken by circumstances.',
-        line: 'It holds steady when the circumstance says otherwise, because it is anchored in Someone who does not change.'
+      id: 'joy',
+      title: 'Joy',
+      color: '#E68222',
+      side: 'right', lx: 304, ly: 102,
+      definition: 'Deep delight rooted in God, unshaken by circumstances.',
+      line: 'It holds steady when the circumstance says otherwise, because it is anchored in Someone who does not change.'
     },
     {
-        id: 'peace',
-        title: 'Peace',
-        wedgeLabel: ['Peace'],
-        color: '#F5A53A',
-        definition: 'Inner calm that guards heart and mind, even in storms.',
-        line: 'It is not the absence of the storm but the presence of the One who can speak it quiet.'
+      id: 'peace',
+      title: 'Peace',
+      color: '#DF9422',
+      side: 'right', lx: 304, ly: 148,
+      definition: 'Inner calm that guards heart and mind, even in storms.',
+      line: 'It is not the absence of the storm but the presence of the One who can speak it quiet.'
     },
     {
-        id: 'patience',
-        title: 'Patience',
-        wedgeLabel: ['Patience'],
-        color: '#E5B247',
-        definition: 'Steady endurance with others, slow to anger and quick to forgive.',
-        line: 'It trusts God in the detour and refuses to believe the delay means He has forgotten.'
+      id: 'patience',
+      title: 'Patience',
+      color: '#CC9428',
+      side: 'right', lx: 296, ly: 192,
+      definition: 'Steady endurance with others, slow to anger and quick to forgive.',
+      line: 'It trusts God in the detour and refuses to believe the delay means He has forgotten.'
     },
     {
-        id: 'kindness',
-        title: 'Kindness',
-        wedgeLabel: ['Kindness'],
-        color: '#D58F35',
-        definition: 'Active goodness poured out, especially on the undeserving.',
-        line: 'It looks for the person who least deserves tenderness and offers it anyway.'
+      id: 'kindness',
+      title: 'Kindness',
+      color: '#CE8126',
+      side: 'bottom', lx: 200, ly: 242,
+      definition: 'Active goodness poured out, especially on the undeserving.',
+      line: 'It looks for the person who least deserves tenderness and offers it anyway.'
     },
     {
-        id: 'goodness',
-        title: 'Goodness',
-        wedgeLabel: ['Goodness'],
-        color: '#C66F24',
-        definition: 'Moral integrity that chooses what is right and moves you toward good works.',
-        line: 'It steps into the mess of someone\'s life and does something beautiful there.'
+      id: 'goodness',
+      title: 'Goodness',
+      color: '#C66F24',
+      side: 'left', lx: 104, ly: 192,
+      definition: 'Moral integrity that chooses what is right and moves you toward good works.',
+      line: 'It steps into the mess of someone\'s life and does something beautiful there.'
     },
     {
-        id: 'faithfulness',
-        title: 'Faithfulness',
-        wedgeLabel: ['Faithfulness'],
-        color: '#B95B1D',
-        definition: 'Loyal trust that keeps its word, come what may.',
-        line: 'It keeps showing up long after the feeling fades, because the promise still holds.'
+      id: 'faithfulness',
+      title: 'Faithfulness',
+      color: '#B95B1D',
+      side: 'left', lx: 96, ly: 148,
+      definition: 'Loyal trust that keeps its word, come what may.',
+      line: 'It keeps showing up long after the feeling fades, because the promise still holds.'
     },
     {
-        id: 'gentleness',
-        title: 'Gentleness',
-        wedgeLabel: ['Gentleness'],
-        color: '#D97A28',
-        definition: 'Humble strength that handles others with tender care.',
-        line: 'It has the power to crush and chooses instead to kneel and serve.'
+      id: 'gentleness',
+      title: 'Gentleness',
+      color: '#D67422',
+      side: 'left', lx: 96, ly: 102,
+      definition: 'Humble strength that handles others with tender care.',
+      line: 'It has the power to crush and chooses instead to kneel and serve.'
     },
     {
-        id: 'self-control',
-        title: 'Self-Control',
-        wedgeLabel: ['Self-', 'Control'],
-        color: '#E8640A',
-        definition: 'Disciplined mastery over desires, freeing you to love God and others well.',
-        line: 'It protects what God is growing by refusing to let lesser appetites run the show.'
+      id: 'self-control',
+      title: 'Self-Control',
+      color: '#D85E0E',
+      side: 'left', lx: 102, ly: 58,
+      definition: 'Disciplined mastery over desires, freeing you to love God and others well.',
+      line: 'It protects what God is growing by refusing to let lesser appetites run the show.'
     }
-];
+  ];
 
-var step = -1;
-var W = 350;
-var H = 320;
-var CX = 175;
-var CY = 144;
-var OUTER_R = 112;
-var INNER_R = 30;
-var CORE_R = 17;
-var START_ANGLE = -110;
-var SLICE_ANGLE = 40;
-var UNREVEALED = 'rgba(232, 224, 208, 0.55)';
-var RIND = '#C96010';
-var CHARCOAL = '#2C2416';
-var SVG_NS = 'http://www.w3.org/2000/svg';
+  var TOTAL = fruits.length + 1; // 9 segments + closing screen = 10 counted steps
+  var step = -1;
 
-function svgEl(tag, attrs) {
-    var el = document.createElementNS(SVG_NS, tag);
-    for (var k in attrs) el.setAttribute(k, attrs[k]);
-    return el;
-}
+  var el = function (id) { return document.getElementById(id); };
+  var segmentsLayer = el('segments-layer');
+  var leadersLayer = el('leaders-layer');
+  var labelsLayer = el('labels-layer');
+  var orangeGlow = el('orangeGlow');
+  var innerCore = el('innerCore');
+  var stageCaption = el('stage-caption');
+  var cardBar = el('cardBar');
+  var cardTitle = el('cardTitle');
+  var cardText = el('cardText');
+  var backBtn = el('backBtn');
+  var nextBtn = el('nextBtn');
+  var stepCount = el('stepCount');
+  var dotNav = el('dotNav');
 
-function polar(cx, cy, r, angle) {
-    var rad = (angle - 90) * Math.PI / 180;
-    return {
-        x: cx + r * Math.cos(rad),
-        y: cy + r * Math.sin(rad)
-    };
-}
+  function svgEl(tag, attrs) {
+    var node = document.createElementNS(SVG_NS, tag);
+    for (var k in attrs) node.setAttribute(k, attrs[k]);
+    return node;
+  }
 
-function slicePath(cx, cy, innerR, outerR, startAngle, endAngle) {
-    var outerStart = polar(cx, cy, outerR, startAngle);
-    var outerEnd = polar(cx, cy, outerR, endAngle);
-    var innerEnd = polar(cx, cy, innerR, endAngle);
-    var innerStart = polar(cx, cy, innerR, startAngle);
-    var largeArc = endAngle - startAngle <= 180 ? '0' : '1';
+  function polar(cx, cy, r, angleDeg) {
+    var rad = (angleDeg - 90) * Math.PI / 180;
+    return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+  }
 
+  function wedgePath(cx, cy, rIn, rOut, a0, a1) {
+    var gap = 1.6;
+    var s0 = a0 + gap;
+    var s1 = a1 - gap;
+    var p0 = polar(cx, cy, rOut, s0);
+    var p1 = polar(cx, cy, rOut, s1);
+    var p2 = polar(cx, cy, rIn, s1);
+    var p3 = polar(cx, cy, rIn, s0);
     return [
-        'M', outerStart.x, outerStart.y,
-        'A', outerR, outerR, 0, largeArc, 1, outerEnd.x, outerEnd.y,
-        'L', innerEnd.x, innerEnd.y,
-        'A', innerR, innerR, 0, largeArc, 0, innerStart.x, innerStart.y,
-        'Z'
+      'M', p0.x.toFixed(1), p0.y.toFixed(1),
+      'A', rOut, rOut, 0, 0, 1, p1.x.toFixed(1), p1.y.toFixed(1),
+      'L', p2.x.toFixed(1), p2.y.toFixed(1),
+      'A', rIn, rIn, 0, 0, 0, p3.x.toFixed(1), p3.y.toFixed(1),
+      'Z'
     ].join(' ');
-}
+  }
 
-function rindArcPath(cx, cy, radius, startAngle, endAngle) {
-    var a = polar(cx, cy, radius, startAngle);
-    var b = polar(cx, cy, radius, endAngle);
-    var largeArc = endAngle - startAngle <= 180 ? '0' : '1';
-    return ['M', a.x, a.y, 'A', radius, radius, 0, largeArc, 1, b.x, b.y].join(' ');
-}
+  function arcPath(cx, cy, r, a0, a1) {
+    var p0 = polar(cx, cy, r, a0);
+    var p1 = polar(cx, cy, r, a1);
+    return ['M', p0.x.toFixed(1), p0.y.toFixed(1), 'A', r, r, 0, 0, 1, p1.x.toFixed(1), p1.y.toFixed(1)].join(' ');
+  }
 
-function wedgeLabelPosition(index) {
-    var mid = START_ANGLE + (index * SLICE_ANGLE) + (SLICE_ANGLE / 2);
-    var pos = polar(CX, CY, 81, mid);
-    if (index === 6) {
-        pos.y += 5;
-        pos.x += 7;
-    } else if (index === 7) {
-        pos.y += 5;
-        pos.x -= 3;
-    }
-    return pos;
-}
+  // Build all 9 segments, rind arcs, subtle pulp highlights, leaders, and clean outside labels once
+  var refs = [];
+  fruits.forEach(function (f, idx) {
+    var a0 = START_ANGLE + idx * SLICE_ANGLE;
+    var a1 = a0 + SLICE_ANGLE;
+    var mid = a0 + SLICE_ANGLE / 2;
 
-function addWedgeLabel(parent, fruit, index, animateIn) {
-    var pos = wedgeLabelPosition(index);
-    var text = svgEl('text', {
-        x: pos.x,
-        y: pos.y,
-        fill: '#FFF9F0',
-        'font-family': 'Trebuchet MS, sans-serif',
-        'font-size': fruit.wedgeLabel.length > 1 ? '11.5' : (fruit.wedgeLabel[0].length > 8 ? '11.5' : '13'),
-        'font-weight': '700',
-        'text-anchor': 'middle',
-        'dominant-baseline': 'middle',
-        'paint-order': 'stroke',
-        stroke: 'rgba(145, 70, 18, 0.35)',
-        'stroke-width': '0.55',
-        'stroke-linejoin': 'round',
-        opacity: '0.95'
-    });
-
-    for (var i = 0; i < fruit.wedgeLabel.length; i++) {
-        var span = svgEl('tspan', {
-            x: pos.x,
-            dy: i === 0 ? (fruit.wedgeLabel.length > 1 ? '-0.35em' : '0') : '1.05em'
-        });
-        span.textContent = fruit.wedgeLabel[i];
-        text.appendChild(span);
-    }
-
-    if (animateIn) {
-        text.style.opacity = '0';
-        text.style.transition = 'opacity 0.35s ease 0.18s';
-        setTimeout(function() {
-            text.style.opacity = '0.95';
-        }, 40);
-    }
-
-    parent.appendChild(text);
-}
-
-function animateSlice(group) {
-    group.style.opacity = '0';
-    group.style.transformOrigin = CX + 'px ' + CY + 'px';
-    group.style.transformBox = 'fill-box';
-    group.style.transform = 'scale(0.965)';
-    group.style.animation = 'sliceIn 0.42s ease forwards';
-}
-
-function createOrangeSvg() {
-    var svg = svgEl('svg', {
-        viewBox: '0 0 ' + W + ' ' + H,
-        width: '100%',
-        height: '100%',
-        class: 'orange-svg',
-        'aria-hidden': 'true'
-    });
-
-    var defs = svgEl('defs', {});
-    var gradient = svgEl('radialGradient', {
-        id: 'orangeFill',
-        cx: '50%',
-        cy: '48%',
-        r: '65%'
-    });
-    gradient.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#E8640A' }));
-    gradient.appendChild(svgEl('stop', { offset: '65%', 'stop-color': '#F07B20' }));
-    gradient.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#F4891A' }));
-    defs.appendChild(gradient);
-
-    var glow = svgEl('filter', { id: 'orangeGlow', x: '-30%', y: '-30%', width: '160%', height: '160%' });
-    glow.appendChild(svgEl('feDropShadow', {
-        dx: '0',
-        dy: '0',
-        stdDeviation: '5',
-        'flood-color': '#F4891A',
-        'flood-opacity': '0.4'
-    }));
-    defs.appendChild(glow);
-
-    svg.appendChild(defs);
-
-    var wholeOrange = svgEl('g', {});
-    if (step >= fruits.length) {
-        wholeOrange.setAttribute('filter', 'url(#orangeGlow)');
-    }
-
-    wholeOrange.appendChild(svgEl('circle', {
-        cx: CX,
-        cy: CY,
-        r: OUTER_R + 7,
-        fill: 'none',
-        stroke: 'rgba(201, 96, 16, 0.14)',
-        'stroke-width': 10
+    // 1. Faint unrevealed pencil segment outline
+    segmentsLayer.appendChild(svgEl('path', {
+      d: wedgePath(CX, CY, INNER_R, OUTER_R, a0, a1),
+      fill: '#F7F2E7',
+      stroke: '#DDD2BF',
+      'stroke-width': '1.2',
+      'stroke-linejoin': 'round',
+      filter: 'url(#marker-ink)'
     }));
 
-    for (var i = 0; i < fruits.length; i++) {
-        var start = START_ANGLE + (i * SLICE_ANGLE);
-        var end = start + SLICE_ANGLE;
+    // 2. Revealed juicy orange segment + subtle whiteboard pulp highlight arc
+    var fillGroup = svgEl('g', { class: 'slice-fill', opacity: '0', filter: 'url(#marker-ink)' });
+    var sliceShape = svgEl('path', {
+      d: wedgePath(CX, CY, INNER_R, OUTER_R, a0, a1),
+      fill: 'url(#citrusWash)',
+      stroke: '#FFF9F0',
+      'stroke-width': '1.6',
+      'stroke-linejoin': 'round'
+    });
+    fillGroup.appendChild(sliceShape);
+    // Subtle sunlit inner highlight arc near outer edge of segment
+    fillGroup.appendChild(svgEl('path', {
+      d: arcPath(CX, CY, OUTER_R - 8, a0 + 8, a1 - 8),
+      fill: 'none',
+      stroke: '#FFF6E0',
+      'stroke-width': '2',
+      'stroke-linecap': 'round',
+      opacity: '0.55'
+    }));
+    segmentsLayer.appendChild(fillGroup);
 
-        var unrevealedPath = svgEl('path', {
-            d: slicePath(CX, CY, INNER_R, OUTER_R, start, end),
-            fill: UNREVEALED,
-            stroke: '#FFF8EC',
-            'stroke-width': 1.4,
-            'stroke-linejoin': 'round'
-        });
-        wholeOrange.appendChild(unrevealedPath);
+    // 3. Hand-inked orange rind arc for this segment
+    var rindArc = svgEl('path', {
+      class: 'slice-rind',
+      d: arcPath(CX, CY, RIND_R, a0 + 1.2, a1 - 1.2),
+      fill: 'none',
+      stroke: '#CE6212',
+      'stroke-width': '6.5',
+      'stroke-linecap': 'round',
+      opacity: '0',
+      filter: 'url(#marker-ink)'
+    });
+    segmentsLayer.appendChild(rindArc);
 
-        if (i <= step || step >= fruits.length) {
-            var revealedGroup = svgEl('g', {});
-            var revealedSlice = svgEl('path', {
-                d: slicePath(CX, CY, INNER_R, OUTER_R, start, end),
-                fill: 'url(#orangeFill)',
-                stroke: '#FFF7EE',
-                'stroke-width': 1.4,
-                'stroke-linejoin': 'round'
-            });
-            revealedGroup.appendChild(revealedSlice);
-            revealedGroup.appendChild(svgEl('path', {
-                d: rindArcPath(CX, CY, OUTER_R, start + 0.8, end - 0.8),
-                fill: 'none',
-                stroke: RIND,
-                'stroke-width': 8,
-                'stroke-linecap': 'round',
-                opacity: '0.95'
-            }));
+    // 4. Current-step dashed emphasis arc just outside the rind
+    var haloArc = svgEl('path', {
+      class: 'slice-halo',
+      d: arcPath(CX, CY, RIND_R + 7.5, a0 + 3, a1 - 3),
+      fill: 'none',
+      stroke: f.color,
+      'stroke-width': '2',
+      'stroke-dasharray': '4 3.5',
+      'stroke-linecap': 'round',
+      opacity: '0'
+    });
+    segmentsLayer.appendChild(haloArc);
 
-            if (i === step && step >= 0 && step < fruits.length) {
-                animateSlice(revealedGroup);
-            }
-            wholeOrange.appendChild(revealedGroup);
-            addWedgeLabel(wholeOrange, fruits[i], i, i === step && step >= 0 && step < fruits.length);
+    // 5. Crisp leader line from outside the rind to horizontal margin label
+    var pRim = polar(CX, CY, RIND_R + 6, mid);
+    var leaderD;
+    if (f.side === 'right') {
+      var bendX = Math.max(pRim.x + 12, f.lx - 18);
+      leaderD = 'M ' + pRim.x.toFixed(1) + ' ' + pRim.y.toFixed(1) + ' L ' + bendX.toFixed(1) + ' ' + f.ly + ' L ' + (f.lx - 6) + ' ' + f.ly;
+    } else if (f.side === 'left') {
+      var bendXL = Math.min(pRim.x - 12, f.lx + 18);
+      leaderD = 'M ' + pRim.x.toFixed(1) + ' ' + pRim.y.toFixed(1) + ' L ' + bendXL.toFixed(1) + ' ' + f.ly + ' L ' + (f.lx + 6) + ' ' + f.ly;
+    } else {
+      leaderD = 'M ' + CX + ' ' + (CY + RIND_R + 7).toFixed(1) + ' L ' + CX + ' ' + (f.ly - 14);
+    }
+    var leader = svgEl('path', {
+      class: 'leader-line',
+      d: leaderD,
+      fill: 'none',
+      stroke: f.color,
+      'stroke-width': '1.5',
+      'stroke-linecap': 'round',
+      'stroke-linejoin': 'round',
+      opacity: '0'
+    });
+    leadersLayer.appendChild(leader);
+
+    // 6. Crisp horizontal outside label
+    var anchor = f.side === 'right' ? 'start' : (f.side === 'left' ? 'end' : 'middle');
+    var lbl = svgEl('text', {
+      class: 'svg-sans label-text',
+      x: f.lx,
+      y: f.side === 'bottom' ? f.ly : (f.ly + 4.5),
+      'text-anchor': anchor,
+      'font-size': '13.5',
+      'font-weight': '700',
+      fill: '#3D3426',
+      opacity: '0'
+    });
+    lbl.textContent = f.title;
+    labelsLayer.appendChild(lbl);
+
+    refs.push({ fillGroup: fillGroup, sliceShape: sliceShape, rindArc: rindArc, haloArc: haloArc, leader: leader, lbl: lbl });
+  });
+
+  // Build 10 standard 7px/18px pill dots (9 segments + closing screen)
+  var dotBtns = [];
+  for (var i = 0; i < TOTAL; i++) {
+    (function (idx) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'dot';
+      dot.style.setProperty('--dot-color', idx < fruits.length ? fruits[idx].color : FINALE_COLOR);
+      dot.setAttribute('aria-label', 'Go to step ' + (idx + 1));
+      dot.addEventListener('click', function () {
+        if (idx < step) {
+          step = idx;
+          render();
         }
-    }
+      });
+      dotNav.appendChild(dot);
+      dotBtns.push(dot);
+    })(i);
+  }
 
-    wholeOrange.appendChild(svgEl('circle', {
-        cx: CX,
-        cy: CY,
-        r: CORE_R + 7,
-        fill: '#FFF8EE',
-        stroke: 'rgba(255,255,255,0.9)',
-        'stroke-width': 2
-    }));
-    wholeOrange.appendChild(svgEl('circle', {
-        cx: CX,
-        cy: CY,
-        r: CORE_R,
-        fill: step >= 0 ? '#F6D4B4' : 'rgba(232, 224, 208, 0.7)',
-        stroke: step >= 0 ? '#D38B4B' : 'rgba(201, 171, 132, 0.55)',
-        'stroke-width': 1.5
-    }));
-
-    svg.appendChild(wholeOrange);
-
-    svg.appendChild(svgEl('path', {
-        d: 'M 189 51 C 191 37 199 31 208 35 C 215 38 216 47 213 57',
-        transform: 'translate(3 -11)', // sits on the larger rind
-        fill: 'none',
-        stroke: '#7D8C54',
-        'stroke-width': 3.8,
-        'stroke-linecap': 'round',
-        opacity: step >= 0 ? '0.9' : '0.35'
-    }));
-    svg.appendChild(svgEl('path', {
-        d: 'M 219 48 C 234 47 247 55 253 67 C 239 73 225 71 213 60 C 212 55 214 51 219 48 Z',
-        transform: 'translate(3 -11)', // sits on the larger rind
-        fill: step >= 0 ? 'rgba(125, 140, 84, 0.16)' : 'rgba(125, 140, 84, 0.04)',
-        stroke: '#7D8C54',
-        'stroke-width': 2.4,
-        'stroke-linejoin': 'round',
-        opacity: step >= 0 ? '0.9' : '0.35'
-    }));
-
-    return svg;
-}
-
-function renderDiagram() {
-    var diagram = document.getElementById('diagram');
-    diagram.innerHTML = '';
-
-    var svg = createOrangeSvg();
-    diagram.appendChild(svg);
-
-    if (step === -1 || step >= fruits.length) {
-        var label = document.createElement('div');
-        label.className = 'diagram-label visible';
-        label.style.left = '50%';
-        label.style.top = '244px';
-        label.style.transform = 'translateX(-50%)';
-        label.style.fontSize = '12px';
-        label.style.color = step >= fruits.length ? '#D97522' : '#9B917F';
-        label.textContent = step >= fruits.length ? 'One fruit, formed by the Spirit' : 'One fruit, nine expressions';
-        diagram.appendChild(label);
-    }
-
-    if (step >= 0 && step < fruits.length) {
-        var current = document.createElement('div');
-        current.className = 'diagram-label visible';
-        current.style.left = '50%';
-        current.style.top = '240px';
-        current.style.transform = 'translateX(-50%)';
-        current.style.fontSize = '22px';
-        current.style.fontWeight = '700';
-        current.style.letterSpacing = '0.2px';
-        current.style.color = fruits[step].color;
-        current.textContent = fruits[step].title;
-        diagram.appendChild(current);
-    }
-
-    if (false) { // retired cover card: the fruit is already drawn, so it shows at once
-        var overlay = document.createElement('div');
-        overlay.className = 'intro-overlay';
-        overlay.innerHTML = '<div>' +
-            '<p class="intro-verse">"The fruit of the Spirit is love,<br>joy, peace..."</p>' +
-            '<p class="intro-ref">Galatians 5:22-23</p>' +
-            '</div>';
-        diagram.appendChild(overlay);
-    }
-}
-
-function currentColor() {
+  function currentColor() {
     if (step === -1) return CHARCOAL;
-    if (step >= fruits.length) return '#D97522';
+    if (step >= fruits.length) return FINALE_COLOR;
     return fruits[step].color;
-}
+  }
 
-function renderCard() {
-    var cardArea = document.getElementById('card-area');
-    cardArea.innerHTML = '';
+  function render() {
+    var isIntro = step === -1;
+    var isFinale = step >= fruits.length;
+    var col = currentColor();
 
-    var wrapper = document.createElement('div');
-    wrapper.className = 'verse-card-wrapper';
+    document.documentElement.style.setProperty('--accent-color', col);
+    cardBar.style.background = col;
+    orangeGlow.setAttribute('opacity', isFinale ? '1' : '0');
+    innerCore.setAttribute('fill', step >= 0 ? '#F7CFA2' : '#EFE5D4');
+    innerCore.setAttribute('stroke', step >= 0 ? '#D4853B' : '#D6B994');
 
-    var card = document.createElement('div');
-    card.className = 'verse-card';
-
-    var bar = document.createElement('div');
-    bar.className = 'verse-card-bar';
-    bar.style.background = currentColor();
-    card.appendChild(bar);
-
-    var content = document.createElement('div');
-    content.className = 'verse-card-content';
-    content.style.setProperty('--accent-color', currentColor());
-
-    var title = document.createElement('h2');
-    title.className = 'verse-card-title';
-
-    var text = document.createElement('p');
-    text.className = 'verse-card-text';
-
-    if (step === -1) {
-        title.textContent = 'The Fruit of the Spirit';
-        title.style.color = CHARCOAL;
-        text.innerHTML = '"The fruit of the Spirit is love, joy, peace..." (Galatians 5:22) The Spirit does not grow nine separate fruits in you. He grows one whole fruit with nine expressions.';
-    } else if (step >= fruits.length) {
-        title.textContent = 'A Life Formed by the Spirit';
-        title.style.color = '#A3581A';
-        text.innerHTML = 'As you stay close to Jesus, His Spirit grows this fruit in you. What He begins, He keeps growing, making your life look more like Jesus.';
-    } else {
-        var fruit = fruits[step];
-        title.textContent = fruit.title;
-        text.innerHTML = fruit.definition + ' <b>' + fruit.line + '</b>';
-    }
-
-    content.appendChild(title);
-    content.appendChild(text);
-    card.appendChild(content);
-    wrapper.appendChild(card);
-    wrapper.appendChild(buildNav(currentColor()));
-    cardArea.appendChild(wrapper);
-}
-
-function buildNav(color) {
-    var nav = document.createElement('div');
-    nav.className = 'nav-bar';
-
-    var backBtn = document.createElement('button');
-    backBtn.className = 'nav-btn';
-    backBtn.textContent = '\u2190 Back';
-    if (step === -1) {
-        backBtn.style.visibility = 'hidden';
-    } else {
-        backBtn.addEventListener('click', function() {
-            step -= 1;
-            render();
-        });
-    }
-    nav.appendChild(backBtn);
-
-    var dots = document.createElement('div');
-    dots.className = 'dot-nav';
-    // One dot per counted step: the nine fruit plus the closing screen.
-    for (var i = 0; i <= fruits.length; i++) {
-        (function(idx) {
-            var d = document.createElement('button');
-            d.type = 'button';
-            d.className = 'dot' + (step === idx ? ' current' : '');
-            d.setAttribute('aria-label', 'Go to step ' + (idx + 1));
-            if (step === idx) d.setAttribute('aria-current', 'step');
-            if (idx <= step) {
-                d.style.background = idx < fruits.length ? fruits[idx].color : '#D97522';
-                d.style.cursor = 'pointer';
-                d.addEventListener('click', function() {
-                    step = idx;
-                    render();
-                });
-            } else {
-                d.disabled = true;
-            }
-            dots.appendChild(d);
-        })(i);
-    }
-    // "Step 2 of 5" above the dots, so a mentor can name the step.
-    var stepNav = document.createElement('div');
-    stepNav.className = 'step-nav';
-    var stepCount = document.createElement('span');
-    stepCount.className = 'step-count';
-    stepCount.textContent = step === -1 ? 'Ready' : 'Step ' + (step + 1) + ' of ' + (fruits.length + 1);
-    stepNav.appendChild(stepCount);
-    stepNav.appendChild(dots);
-    nav.appendChild(stepNav);
-
-    var nextBtn = document.createElement('button');
-    nextBtn.className = 'nav-btn primary';
-    nextBtn.style.background = color;
-    nextBtn.style.boxShadow = '0 2px 8px ' + color + '33';
-    nextBtn.textContent = step >= fruits.length ? '\u21BB Start Over' : (step === -1 ? 'Begin \u2192' : 'Next \u2192');
-    nextBtn.addEventListener('click', function() {
-        if (step >= fruits.length) {
-            step = -1;
-        } else {
-            step += 1;
-        }
-        render();
+    refs.forEach(function (ref, idx) {
+      var revealed = idx <= step || isFinale;
+      var isCurrent = idx === step && !isFinale;
+      ref.fillGroup.setAttribute('opacity', revealed ? (isCurrent || isFinale ? '1' : '0.84') : '0');
+      ref.sliceShape.setAttribute('fill', isCurrent ? 'url(#citrusActive)' : 'url(#citrusWash)');
+      ref.rindArc.setAttribute('opacity', revealed ? (isCurrent || isFinale ? '0.96' : '0.78') : '0');
+      ref.haloArc.setAttribute('opacity', isCurrent ? '0.95' : '0');
+      ref.leader.setAttribute('opacity', revealed ? (isCurrent || isFinale ? '0.82' : '0.38') : '0');
+      ref.lbl.setAttribute('opacity', revealed ? (isCurrent || isFinale ? '1' : '0.74') : '0');
+      ref.lbl.setAttribute('fill', isCurrent ? fruits[idx].color : (isFinale ? '#3D3426' : '#5A5043'));
+      ref.lbl.setAttribute('font-weight', isCurrent ? '800' : '700');
     });
-    nav.appendChild(nextBtn);
 
-    return nav;
-}
+    stageCaption.textContent = isIntro ? 'One fruit, nine expressions' : '';
 
-function render() {
-    renderDiagram();
-    renderCard();
-}
+    if (isIntro) {
+      cardTitle.textContent = 'The Fruit of the Spirit';
+      cardTitle.style.color = CHARCOAL;
+      cardText.innerHTML = '"The fruit of the Spirit is love, joy, peace..." (Galatians 5:22) The Spirit does not grow nine separate fruits in you. He grows one whole fruit with nine expressions.';
+    } else if (isFinale) {
+      cardTitle.textContent = 'A Life Formed by the Spirit';
+      cardTitle.style.color = '#A3581A';
+      cardText.innerHTML = 'As you stay close to Jesus, His Spirit grows this fruit in you. What He begins, He keeps growing, making your life look more like Jesus.';
+    } else {
+      var f = fruits[step];
+      cardTitle.textContent = f.title;
+      cardTitle.style.color = f.color;
+      cardText.innerHTML = f.definition + ' <b>' + f.line + '</b>';
+    }
 
-render();
+    dotBtns.forEach(function (dot, idx) {
+      var isSeen = idx < step;
+      var isCur = idx === step;
+      dot.className = 'dot' + (isSeen ? ' seen' : '') + (isCur ? ' current' : '');
+      if (isCur) dot.setAttribute('aria-current', 'step');
+      else dot.removeAttribute('aria-current');
+    });
 
-// Size every card to the tallest step so the buttons never move (A-standard pattern).
-function gtFitCards(items) {
-    var area = document.getElementById('card-area');
-    if (!area || !area.clientWidth) return;
-    var m = document.createElement('div'), max = 0;
-    m.id = 'measure'; m.style.width = area.clientWidth + 'px';
+    backBtn.disabled = isIntro;
+    backBtn.style.visibility = isIntro ? 'hidden' : 'visible';
+    stepCount.textContent = isIntro ? 'Ready' : 'Step ' + (step + 1) + ' of ' + TOTAL;
+    nextBtn.textContent = isFinale ? '\u21BB Start Over' : (isIntro ? 'Begin \u2192' : 'Next \u2192');
+  }
+
+  backBtn.addEventListener('click', function () {
+    if (step > -1) {
+      step -= 1;
+      render();
+    }
+  });
+
+  nextBtn.addEventListener('click', function () {
+    if (step >= fruits.length) step = -1;
+    else step += 1;
+    render();
+  });
+
+  function fitCards() {
+    var area = document.querySelector('.card-area');
+    var measure = el('measure');
+    if (!area || !area.clientWidth || !measure) return;
+    measure.style.width = (area.clientWidth - 24) + 'px';
     document.documentElement.style.setProperty('--card-h', '0px');
-    items.forEach(function (it) {
-        m.insertAdjacentHTML('beforeend', '<div class="verse-card-wrapper"><div class="verse-card"><div class="verse-card-content">' +
-            (it.title ? '<h2 class="verse-card-title">' + it.title + '</h2>' : '') +
-            (it.sub ? '<p class="verse-card-subtitle">' + it.sub + '</p>' : '') +
-            (it.text ? '<p class="verse-card-text">' + it.text + '</p>' : '') +
-            (it.ref ? '<p class="verse-card-ref">' + it.ref + '</p>' : '') + '</div></div></div>');
+    var all = [
+      { title: 'The Fruit of the Spirit', text: '"The fruit of the Spirit is love, joy, peace..." (Galatians 5:22) The Spirit does not grow nine separate fruits in you. He grows one whole fruit with nine expressions.' },
+      { title: 'A Life Formed by the Spirit', text: 'As you stay close to Jesus, His Spirit grows this fruit in you. What He begins, He keeps growing, making your life look more like Jesus.' }
+    ].concat(fruits.map(function (f) {
+      return { title: f.title, text: f.definition + ' <b>' + f.line + '</b>' };
+    }));
+    var maxH = 0;
+    all.forEach(function (it) {
+      measure.innerHTML = '<div class="verse-card"><div class="verse-card-content" style="min-height:0">' +
+        '<h2 class="verse-card-title">' + it.title + '</h2>' +
+        '<p class="verse-card-text">' + it.text + '</p></div></div>';
+      var h = measure.querySelector('.verse-card-content').offsetHeight;
+      if (h > maxH) maxH = h;
     });
-    document.body.appendChild(m);
-    m.querySelectorAll('.verse-card-content').forEach(function (c) { max = Math.max(max, c.offsetHeight); });
-    document.body.removeChild(m);
-    document.documentElement.style.setProperty('--card-h', Math.max(max, 112) + 'px');
-}
-// Refit only when the width changes. The page briefly resizes this frame's height to measure it,
-// and refitting on that would start a measure-resize loop that jolts the page while scrolling.
-function gtWatchWidth(fn) {
-    var rt = null, lastWidth = window.innerWidth;
-    window.addEventListener('resize', function () {
-        if (window.innerWidth === lastWidth) return;
-        lastWidth = window.innerWidth;
-        clearTimeout(rt); rt = setTimeout(fn, 150);
-    });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fn);
-}
-function gtFit() { gtFitCards([{ title: 'The Fruit of the Spirit', text: '"The fruit of the Spirit is love, joy, peace..." (Galatians 5:22) The Spirit does not grow nine separate fruits in you. He grows one whole fruit with nine expressions.' }, { title: 'A Life Formed by the Spirit', text: 'As you stay close to Jesus, His Spirit grows this fruit in you. What He begins, He keeps growing, making your life look more like Jesus.' }].concat(fruits.map(function (f) { return { title: f.title, text: f.definition + ' <b>' + f.line + '</b>' }; }))); }
-gtFit(); gtWatchWidth(gtFit);
-</script>
+    measure.innerHTML = '';
+    document.documentElement.style.setProperty('--card-h', Math.max(Math.ceil(maxH), 112) + 'px');
+    postHeight();
+  }
 
+  function postHeight() {
+    if (window.parent && window.parent !== window) {
+      var outer = el('widget');
+      if (outer) {
+        window.parent.postMessage({ type: 'gt-widget-height', height: Math.ceil(outer.getBoundingClientRect().height) }, '*');
+      }
+    }
+  }
+
+  var lastW = window.innerWidth;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth !== lastW) {
+      lastW = window.innerWidth;
+      fitCards();
+    }
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCards);
+
+  render();
+  fitCards();
+})();
+</script>
 </body>
 </html>

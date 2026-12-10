@@ -144,14 +144,15 @@ function ck(label, cond) {
             hdr.tagColor === 'rgb(229, 222, 201)'
         );
 
-        const dotCount = await page.locator('.step-dot').count();
-        ck(tag + ' 4 step dots', dotCount === 4);
+        const dotCount = await page.locator('.dot').count();
+        ck(tag + ' 3 pill step dots', dotCount === 3);
 
         const cardHeight = () =>
           page.locator('.verse-card').evaluate(el => Math.round(el.getBoundingClientRect().height));
         const h0 = await cardHeight();
+        const navH0 = await page.locator('.nav-bar').evaluate(el => Math.round(el.getBoundingClientRect().height));
 
-        const checkStep = async (exp, label) => {
+        const checkStep = async (exp, label, expStepLabel) => {
           const info = await page.evaluate(() => {
             const card = document.querySelector('.verse-card');
             const title = document.querySelector('.verse-card-title');
@@ -159,11 +160,13 @@ function ck(label, cond) {
             const text = document.querySelector('.verse-card-text');
             const widget = document.getElementById('widget');
             const svg = document.getElementById('turn-svg');
+            const nav = document.querySelector('.nav-bar');
+            const stepCount = document.getElementById('stepCount');
             const sr = svg.getBoundingClientRect();
             const wr = widget.getBoundingClientRect();
-            const dotsOk = [...document.querySelectorAll('.step-dot')].every(d => {
+            const dotsOk = [...document.querySelectorAll('.dot')].every(d => {
               const r = d.getBoundingClientRect();
-              return r.width >= 28 && r.height >= 28;
+              return Math.round(r.height) === 7 && (Math.round(r.width) === 7 || Math.round(r.width) === 18);
             });
             const navBtnsOk = [...document.querySelectorAll('.nav-btn')].every(b => {
               const r = b.getBoundingClientRect();
@@ -173,6 +176,8 @@ function ck(label, cond) {
               title: title ? title.textContent.trim() : '',
               quote: quote ? quote.textContent.trim() : '',
               text: text ? text.textContent.trim() : '',
+              stepLabel: stepCount ? stepCount.textContent.trim() : '',
+              navH: nav ? Math.round(nav.getBoundingClientRect().height) : 0,
               cardH: card.getBoundingClientRect().height,
               widgetH: wr.height,
               overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
@@ -184,44 +189,39 @@ function ck(label, cond) {
           ck(tag + ' ' + label + ' exact card title', info.title === exp.title);
           ck(tag + ' ' + label + ' exact verse', info.quote === exp.verse);
           ck(tag + ' ' + label + ' exact text', info.text === exp.text);
+          ck(tag + ' ' + label + ' step label', info.stepLabel === expStepLabel);
+          ck(tag + ' ' + label + ' constant nav height', info.navH === navH0);
           ck(tag + ' ' + label + ' locked card height', Math.abs(info.cardH - h0) <= 1);
           ck(tag + ' ' + label + ' no horizontal overflow', !info.overflowX);
           ck(tag + ' ' + label + ' svg rendered', info.svgVisible);
-          ck(tag + ' ' + label + ' dot touch targets >= 28px', info.dotsOk);
+          ck(tag + ' ' + label + ' 7px/18px pill dots', info.dotsOk);
           ck(tag + ' ' + label + ' nav buttons >= 44px', info.navBtnsOk);
           if (c.width <= 390) {
             ck(tag + ' ' + label + ' compact mobile height <= 590px', info.widgetH <= 590);
           }
         };
 
-        await checkStep(EXPECTED[0], '0-start');
+        await checkStep(EXPECTED[0], '0-start', 'Ready');
         await snap('0-start');
 
-        const waitStep = c.motion === 'reduce' ? 60 : 880;
+        const waitStep = c.motion === 'reduce' ? 60 : 960;
 
-        // Single path without dotted lines/road dots, straight arms, white stop line, B&W scene, LIGHT label
+        // Whiteboard Studio Wash scene checks: continuous road, crimson STOP, amber 180 arrow, DARKNESS/LIGHT labels
         ck(
-          tag + ' single continuous path has no dotted lines or road dots',
-          await page.locator('#single-path').evaluate(el => !el.outerHTML.includes('stroke-dasharray')) &&
-            (await page.locator('#drift-steps, #walk-trail').count()) === 0
+          tag + ' single continuous road has no dashed stroke',
+          await page.locator('#single-path').evaluate(el => !el.outerHTML.includes('stroke-dasharray'))
         );
         ck(
-          tag + ' traveler uses straight 2-arm silhouette with no bent elbow',
-          await page.locator('#t-arm-f').evaluate(el => (el.getAttribute('d').match(/\bL\b/g) || []).length === 1)
+          tag + ' turn arrow uses amber-gold whiteboard ink',
+          (await page.locator('#turn-arc-line').getAttribute('stroke')) === '#A8760A' &&
+            (await page.locator('#turn-arrowhead').getAttribute('stroke')) === '#A8760A'
         );
         ck(
-          tag + ' turn arrow is a single white line with white arrowhead',
-          (await page.locator('#turn-arc-glow').count()) === 0 &&
-            (await page.locator('#turn-arc-line').getAttribute('stroke')) === '#FFFFFF' &&
-            (await page.locator('#turn-arrowhead').getAttribute('stroke')) === '#FFFFFF'
+          tag + ' stop line and badge use crimson ink',
+          await page.locator('#stop-mark').evaluate(el => el.outerHTML.includes('#9B3B2A'))
         );
         ck(
-          tag + ' stop line is white and simplified B&W scene omits extra elements',
-          (await page.locator('#stop-line').getAttribute('stroke')) === '#FFFFFF' &&
-            (await page.locator('#jesus-companion, #night-stars, #dark-silhouette, #refreshing-sprouts, #sun-beams').count()) === 0
-        );
-        ck(
-          tag + ' labels DARKNESS and LIGHT only',
+          tag + ' labels DARKNESS and LIGHT present without GODS LIGHT',
           await page.evaluate(() => {
             const labels = [...document.querySelectorAll('#turn-svg text')].map(n => n.textContent.trim());
             return labels.includes('DARKNESS') && labels.includes('LIGHT') && !labels.includes("GOD'S LIGHT");
@@ -232,13 +232,13 @@ function ck(label, cond) {
         await page.locator('[data-control="begin"]').focus();
         await page.locator('[data-control="begin"]').press('Enter');
         await page.waitForTimeout(waitStep);
-        await checkStep(EXPECTED[1], '1-stop');
+        await checkStep(EXPECTED[1], '1-stop', 'Step 1 of 3');
         await snap('1-stop');
 
         // Next -> Step 2 Turn
         await page.locator('[data-control="next"]').click();
         await page.waitForTimeout(waitStep);
-        await checkStep(EXPECTED[2], '2-turn');
+        await checkStep(EXPECTED[2], '2-turn', 'Step 2 of 3');
         ck(
           tag + ' step 2 Turn faces right',
           await page.locator('#traveler').evaluate(el => /scale\(1(?:\.0+)?,\s*1\)/.test(el.getAttribute('transform')))
@@ -248,7 +248,7 @@ function ck(label, cond) {
         // Next -> Step 3 Walk
         await page.locator('[data-control="next"]').click();
         await page.waitForTimeout(waitStep);
-        await checkStep(EXPECTED[3], '3-walk');
+        await checkStep(EXPECTED[3], '3-walk', 'Step 3 of 3');
         ck(
           tag + ' step 3 traveler walks closer to cross',
           await page.locator('#traveler').evaluate(el => {
@@ -270,16 +270,28 @@ function ck(label, cond) {
         );
         ck(tag + ' zero DOM mutations while idle', idleMutations === 0);
 
-        // Back navigation to Step 2 and Start Over
-        await page.locator('[data-control="back"]').click();
-        await page.waitForTimeout(waitStep);
-        await checkStep(EXPECTED[2], 'back-to-2-turn');
+        // Seen dot jump back to Step 1, then Next -> Turn -> Walk, then Start Over -> Ready
+        await page.locator('.dot').nth(0).click();
+        await page.waitForTimeout(320);
+        await checkStep(EXPECTED[1], 'seen-dot-to-1-stop', 'Step 1 of 3');
 
-        await page.locator('.step-dot').nth(3).click();
+        await page.locator('[data-control="next"]').click();
+        await page.waitForTimeout(waitStep);
+        await checkStep(EXPECTED[2], 'next-to-2-turn', 'Step 2 of 3');
+
+        await page.locator('[data-control="next"]').click();
+        await page.waitForTimeout(waitStep);
+        await checkStep(EXPECTED[3], 'next-to-3-walk', 'Step 3 of 3');
+
+        await page.locator('[data-control="back"]').click();
+        await page.waitForTimeout(320);
+        await checkStep(EXPECTED[2], 'back-to-2-turn', 'Step 2 of 3');
+
+        await page.locator('[data-control="next"]').click();
         await page.waitForTimeout(waitStep);
         await page.locator('[data-control="restart"]').click();
-        await page.waitForTimeout(120);
-        await checkStep(EXPECTED[0], 'restart-to-0-start');
+        await page.waitForTimeout(320);
+        await checkStep(EXPECTED[0], 'restart-to-0-start', 'Ready');
 
         // Height-only resize keeps card height intact
         await page.setViewportSize({ width: c.width, height: c.height - 80 });
