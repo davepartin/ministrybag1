@@ -34,7 +34,7 @@
             --green: #1A6B55;
             --green-dark: #124A3B;
             --green-soft: #E4F2EB;
-            --gold: #A8760A;
+            --gold: #8C6207;
             --c101: #1E6FA0; --c101-bg: #DCEEFB;
             --c201: #1A6B55; --c201-bg: #D4F2E8;
             --c202: #1D6B3F; --c202-bg: #D1EDD9;
@@ -54,7 +54,8 @@
         img { max-width: 100%; height: auto; display: block; }
         a { color: var(--green); }
         h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
-        h1 { font-size: clamp(2.3rem, 6.2vw, 3.9rem); font-weight: 800; letter-spacing: -0.025em; }
+        h1 { font-size: clamp(2.3rem, 6.2vw, 3.9rem); font-weight: 800; letter-spacing: -0.025em; overflow-wrap: break-word; }
+        h2, h3 { overflow-wrap: break-word; }
         h2 { font-size: clamp(1.8rem, 4.2vw, 2.6rem); font-weight: 800; letter-spacing: -0.02em; }
         h3 { font-size: 1.2rem; font-weight: 700; }
         p { margin: 0; }
@@ -68,7 +69,8 @@
         .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
         .skip { position: absolute; left: -9999px; top: 8px; background: #fff; padding: 8px 14px; border-radius: 8px; z-index: 50; }
         .skip:focus { left: 8px; }
-        :focus-visible { outline: 3px solid #E0A526; outline-offset: 3px; }
+        :focus-visible { outline: 3px solid var(--green-dark); outline-offset: 3px; }
+        .command :focus-visible, .one :focus-visible { outline-color: #F5D575; }
 
         /* Buttons */
         .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 12px 22px; border-radius: 14px; font: 700 1rem/1.2 var(--sans); text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: background 0.2s ease, transform 0.2s ease; }
@@ -85,16 +87,16 @@
         /* Top bar */
         .topbar { position: sticky; top: 0; z-index: 20; background: rgba(250, 250, 248, 0.92); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent; transition: border-color 0.2s ease; }
         .topbar.scrolled { border-bottom-color: var(--line); }
-        .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+        .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; min-height: 64px; }
         .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
         .brand img { width: 38px; height: 38px; }
-        .brand span { font: 700 1.08rem/1 var(--display); letter-spacing: -0.01em; white-space: nowrap; }
+        .brand span { font: 700 1.08rem/1.1 var(--display); letter-spacing: -0.01em; white-space: nowrap; }
         .topnav .btn { white-space: nowrap; }
         .short { display: none; }
         .topnav { display: flex; align-items: center; gap: 26px; }
         .topnav a.navlink { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
         .topnav a.navlink:hover { color: var(--ink); }
-        .topnav .btn { min-height: 42px; padding: 8px 16px; font-size: 0.95rem; border-radius: 12px; }
+        .topnav .btn { min-height: 44px; padding: 8px 16px; font-size: 0.95rem; border-radius: 12px; }
         @media (max-width: 820px) { .topnav a.navlink { display: none; } }
         @media (max-width: 370px) { .brand span { font-size: 1rem; } .topnav .long { display: none; } .topnav .short { display: inline; } }
 
@@ -164,7 +166,7 @@
         .multiply-head { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: end; margin-bottom: 26px; }
         .multiply-head p { color: var(--muted); margin-top: 10px; }
         .year-control label { display: block; font-weight: 700; margin-bottom: 8px; }
-        .year-control input { width: 100%; accent-color: var(--green); height: 32px; }
+        .year-control input { width: 100%; accent-color: var(--green); height: 44px; }
         .bars { display: grid; gap: 18px; }
         .bar-row { display: grid; grid-template-columns: 190px 1fr 88px; gap: 14px; align-items: center; }
         .bar-label { font-weight: 700; font-size: 0.98rem; }
@@ -204,7 +206,7 @@
 
         /* Courses */
         .path { background: var(--warm); }
-        .courses { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .courses { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; align-items: start; }
         .course { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; border-top: 6px solid var(--cc); display: flex; flex-direction: column; }
         .course .tag { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px; }
         .course .code { font: 800 1.05rem/1 var(--display); color: var(--cc); background: var(--cb); padding: 9px 11px; border-radius: 10px; }
@@ -213,14 +215,14 @@
         .course .image-word { font-weight: 700; color: var(--cc); font-size: 0.95rem; margin-bottom: 10px; }
         .course p.desc { color: var(--muted); }
         .course details { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
-        .course summary { cursor: pointer; font-weight: 700; color: var(--cc); list-style: none; display: flex; align-items: center; gap: 8px; min-height: 36px; }
+        .course summary { cursor: pointer; font-weight: 700; color: var(--cc); list-style: none; display: flex; align-items: center; gap: 8px; min-height: 44px; }
         .course summary::-webkit-details-marker { display: none; }
         .course summary::before { content: "+"; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--cb); font-weight: 800; line-height: 1; }
         .course details[open] summary::before { content: "\2212"; }
         .course ol { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 2px; }
-        .course ol li a { display: grid; grid-template-columns: 48px 1fr; gap: 6px; padding: 7px 8px; border-radius: 8px; text-decoration: none; color: var(--ink); }
+        .course ol li a { display: grid; grid-template-columns: 64px 1fr; gap: 6px; padding: 7px 8px; border-radius: 8px; text-decoration: none; color: var(--ink); }
         .course ol li a:hover { background: var(--bg); }
-        .course ol .n { font-weight: 700; color: var(--cc); font-variant-numeric: tabular-nums; }
+        .course ol .n { font-weight: 700; color: var(--cc); font-variant-numeric: tabular-nums; white-space: nowrap; }
         .course ol .t small { display: block; color: var(--muted); font-size: 0.86rem; }
         .course.soon { background: #FFFCFB; }
         .soon-badge { font: 700 0.75rem/1 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--c301); background: var(--c301-bg); padding: 6px 9px; border-radius: 999px; }
@@ -260,6 +262,32 @@
         .email-line { overflow-wrap: anywhere; margin-top: 10px; font-size: 0.92rem; color: var(--muted); text-align: center; min-height: 1.4em; }
         .copied { font-size: 0.92rem; color: var(--green); font-weight: 700; text-align: center; min-height: 1.4em; margin-top: 4px; }
         .pastors > *, .rhythm > *, .inside > *, .hero .wrap > *, .command .wrap > * { min-width: 0; }
+        /* Very narrow screens, such as a small phone with text enlarged to 200 percent: shrink padding and pictures so nothing scrolls sideways. */
+        .reasons > *, .ways > *, .courses > *, .responses > *, .steps li > *, .multiply-head > * { min-width: 0; }
+        @media (max-width: 300px) {
+            .wrap, .about-grid { padding-left: 12px; padding-right: 12px; }
+            .topbar .wrap { flex-wrap: wrap; padding-top: 6px; padding-bottom: 6px; }
+            .brand span { white-space: normal; }
+            .card, .course, .response, .multiply { padding: 16px; }
+            .steps li { grid-template-columns: 1fr; padding: 16px; gap: 10px; }
+            .phones { height: auto; display: flex; justify-content: center; }
+            .phones .phone.front { position: relative; left: auto; right: auto; width: 70%; }
+            .phones .phone.back { display: none; }
+            .inside-phones .phone { width: 48%; padding: 5px; border-radius: 20px; }
+            .inside-phones .phone img { border-radius: 16px; }
+            .about-grid { grid-template-columns: 1fr; }
+            .about-grid img { width: 140px; height: 140px; }
+            .bar-row { grid-template-columns: 1fr; }
+            .bar-num { text-align: left; }
+            .course ol li a { grid-template-columns: 1fr; gap: 2px; }
+            .course ol .t { min-width: 0; overflow-wrap: anywhere; }
+            .course .tag { flex-wrap: wrap; }
+            .soon-badge { white-space: normal; }
+            .faq > * { min-width: 0; }
+            .faq details { padding: 0 14px; }
+            .faq summary { overflow-wrap: anywhere; }
+            footer a, footer span { overflow-wrap: anywhere; }
+        }
         .btn { text-align: center; }
         @media (max-width: 900px) { .pastors { grid-template-columns: 1fr; } }
 
@@ -306,7 +334,7 @@
             <a class="navlink" href="#how">How it works</a>
             <a class="navlink" href="#lessons">Lessons</a>
             <a class="navlink" href="#pastors">For pastors</a>
-            <a class="btn btn-primary" href="/lessons/101-01/"><span class="long">Start Lesson 1</span><span class="short">Start</span></a>
+            <a class="btn btn-primary" href="/#101-01"><span class="long">Start Lesson 1</span><span class="short">Start</span></a>
         </nav>
     </div>
 </header>
@@ -319,7 +347,7 @@
                 <h1>Follow Jesus. <span class="soft">Help someone else follow Him.</span></h1>
                 <p class="lede">Growing Together is a simple, Bible-rich path from your first steps with Jesus to helping someone else take theirs. Use it one on one, in a small group, or across your whole church, on any phone.</p>
                 <div class="btn-row">
-                    <a class="btn btn-primary" href="/lessons/101-01/">Start Lesson 1
+                    <a class="btn btn-primary" href="/#101-01">Start Lesson 1
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     <a class="btn btn-ghost" href="#how">See how it works</a>
                 </div>
@@ -331,10 +359,10 @@
             </div>
             <div class="phones" aria-label="Screenshots of a Growing Together lesson on a phone" role="img">
                 <div class="phone front">
-                    <img src="/images/info/phone-lesson-390.webp" srcset="/images/info/phone-lesson-390.webp 390w, /images/info/phone-lesson.webp 780w" sizes="250px" width="390" height="844" alt="" fetchpriority="high">
+                    <img src="/images/info/phone-lesson-390.webp" srcset="/images/info/phone-lesson-390.webp 390w, /images/info/phone-lesson.webp 780w" sizes="250px" width="390" height="844" alt="A Growing Together lesson on a phone: Lesson 2, New Identity in Jesus" fetchpriority="high">
                 </div>
                 <div class="phone back">
-                    <img src="/images/info/phone-diagram-390.webp" srcset="/images/info/phone-diagram-390.webp 390w, /images/info/phone-diagram.webp 780w" sizes="250px" width="390" height="844" alt="">
+                    <img src="/images/info/phone-diagram-390.webp" srcset="/images/info/phone-diagram-390.webp 390w, /images/info/phone-diagram.webp 780w" sizes="250px" width="390" height="844" alt="The Great Exchange diagram on a phone">
                 </div>
             </div>
         </div>
@@ -344,7 +372,7 @@
         <div class="wrap">
             <div>
                 <h2 id="why-heading" class="sr-only">Why discipleship</h2>
-                <blockquote>&ldquo;Go therefore and make disciples of all nations.&rdquo;<cite>Matthew 28:19</cite></blockquote>
+                <blockquote>&ldquo;Go therefore and make disciples of all nations&hellip;&rdquo;<cite>Matthew 28:19</cite></blockquote>
             </div>
             <div>
                 <p>Jesus gave this command to every one of His followers, not only to pastors. Yet many believers were never walked through the basics of following Jesus, and they aren't sure where to start with someone else.</p>
@@ -443,7 +471,7 @@
                     <div class="bar-row">
                         <div class="bar-label">Multiplication<small>Everyone walks with one new person a year</small></div>
                         <div class="bar-track"><div class="bar-fill mult" id="bar-mult" style="width:100%"></div></div>
-                        <div class="bar-num" id="num-mult">1,024</div>
+                        <div class="bar-num" id="num-mult">1,023</div>
                     </div>
                 </div>
                 <p class="foot">&ldquo;I planted, Apollos watered, but God gave the growth.&rdquo; 1 Corinthians 3:6. Changing a heart is God's work. Your part is to make space, open His Word and walk with one person.</p>
@@ -469,7 +497,7 @@
                 <ul class="features">
                     <li>
                         <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg></span>
-                        <div><h3>A Bible story with original art</h3><p>Each lesson opens a story from Scripture with hand-drawn art that helps the truth stick.</p></div>
+                        <div><h3>A Bible story with a picture</h3><p>Most lessons open with a story from Scripture and a sketch-style illustration that helps the truth stick.</p></div>
                     </li>
                     <li>
                         <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
@@ -477,7 +505,7 @@
                     </li>
                     <li>
                         <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="3"/></svg></span>
-                        <div><h3>A diagram you can draw on a napkin</h3><p>Step-by-step diagrams, like The Great Exchange, so you can explain the gospel to someone else in your own words.</p></div>
+                        <div><h3>Step-by-step diagrams</h3><p>Simple diagrams, like The Great Exchange, so you can explain the gospel to someone else in your own words.</p></div>
                     </li>
                     <li>
                         <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z"/></svg></span>
@@ -485,10 +513,10 @@
                     </li>
                     <li>
                         <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-                        <div><h3>A step for this week</h3><p>Every lesson ends with a practice to try, one key thing you learned and a prayer request to share.</p></div>
+                        <div><h3>A step for this week</h3><p>Every lesson ends with a step to take this week, one key thing you learned and a prayer request to share.</p></div>
                     </li>
                 </ul>
-                <p class="small-print">Your answers save on your phone. Sign in with Google or email to keep them on every device. You can email your answers to the person you are meeting with, or print a lesson.</p>
+                <p class="small-print">Your answers save on your phone. Sign in with Google or email to keep them on every device. You can email your answers to the person you are meeting with, or print a lesson from your browser.</p>
             </div>
         </div>
     </section>
@@ -587,7 +615,7 @@
                 <article class="response">
                     <h3>I'll walk with someone.</h3>
                     <p>Go through Lesson 1 yourself, then invite one faithful, available and teachable person to go through it with you.</p>
-                    <a class="btn btn-light" href="/lessons/101-01/">Start Lesson 1</a>
+                    <a class="btn btn-light" href="/#101-01">Start Lesson 1</a>
                 </article>
                 <article class="response">
                     <h3>I'll start now.</h3>
@@ -675,7 +703,7 @@
                 </details>
                 <details>
                     <summary>Can I print a lesson or share my answers?</summary>
-                    <p>Yes. You can print any lesson, and you can email or copy your answers to share with the person you are meeting with.</p>
+                    <p>Yes. You can print any lesson from your browser, and you can email or copy your answers to share with the person you are meeting with.</p>
                 </details>
             </div>
         </div>
@@ -687,7 +715,7 @@
             <h2 id="final-heading">It starts at one table.</h2>
             <p class="lede">Open the first lesson, then invite one person to go through it with you.</p>
             <div class="btn-row">
-                <a class="btn btn-primary" href="/lessons/101-01/">Start Lesson 1</a>
+                <a class="btn btn-primary" href="/#101-01">Start Lesson 1</a>
                 <a class="btn btn-ghost" href="/">Browse all the courses</a>
             </div>
         </div>
@@ -698,7 +726,7 @@
     <div class="wrap">
         <span>Growing Together Discipleship Series &middot; Created by Dave Partin, Neighborhood Church, Overland Park, Kansas</span>
         <a href="/">growingtogetherdiscipleship.com</a>
-        <span class="notice">Unless otherwise noted, Scripture quotations are from the ESV&reg; Bible, copyright &copy; 2001 by Crossway. Used by permission.</span>
+        <span class="notice">Unless otherwise noted, Scripture quotations are from the ESV&reg; Bible (The Holy Bible, English Standard Version&reg;), copyright &copy; 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.</span>
     </div>
 </footer>
 
@@ -720,12 +748,13 @@
     function showYears() {
         var y = Number(range.value);
         var add = y;
-        var mult = Math.pow(2, y);
+        // Count only new people on both sides; the person who started is not counted.
+        var mult = Math.pow(2, y) - 1;
         yearsOut.textContent = y === 1 ? '1 year' : y + ' years';
         numAdd.textContent = add.toLocaleString('en-US');
         numMult.textContent = mult.toLocaleString('en-US');
-        barAdd.style.width = (add / 1024 * 100) + '%';
-        barMult.style.width = (mult / 1024 * 100) + '%';
+        barAdd.style.width = (add / 1023 * 100) + '%';
+        barMult.style.width = (mult / 1023 * 100) + '%';
     }
     range.addEventListener('input', showYears);
     showYears();
@@ -748,7 +777,10 @@
         btn.addEventListener('click', function () {
             var status = document.querySelector('.js-share-status');
             if (navigator.share) {
-                navigator.share({ title: 'Growing Together', text: 'A free discipleship series. Would you go through it with me?', url: pageUrl }).catch(function () {});
+                navigator.share({ title: 'Growing Together', text: 'A free discipleship series. Would you go through it with me?', url: pageUrl }).catch(function (err) {
+                    // A person closing the share sheet is not an error. Anything else falls back to copying the link.
+                    if (!err || err.name !== 'AbortError') copyLink(status);
+                });
             } else { copyLink(status); }
         });
     });
