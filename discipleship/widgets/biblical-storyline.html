@@ -1,706 +1,726 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Biblical Storyline</title>
-    <style>
-
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        :root {
-            --page-bg: #F8F6F1;
-            --card-bg: #FFFFFF;
-            --title-bg: #2C2416;
-            --title-text: #FAF8F3;
-            --subtitle-text: #D4CFC4;
-            --border-color: #EBE5D9;
-            --body-text: #2C2416;
-            --body-soft: #3D3426;
-            --shadow: 0 6px 20px rgba(44, 36, 22, 0.08);
-            --line-color: #5A4E3C;
-            --creation: #4A7C59;
-            --fall: #8A4E42;
-            --redemption: #55697B;
-            --restoration: #B8860B;
-            --card-accent: #5A4E3C;
-        }
-
-        body {
-            font-family: Georgia, Cambria, serif;
-            background: var(--page-bg);
-            color: var(--body-text);
-            -webkit-font-smoothing: antialiased;
-            margin: 0;
-            padding: 0;
-        }
-
-        button {
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .widget-outer {
-            width: 100%;
-            max-width: 100%;
-            background: var(--card-bg);
-            border: none;
-            border-radius: 0;
-            box-shadow: none;
-            overflow: hidden;
-            position: relative;
-        }
-
-        @media (min-width: 560px) {
-            body {
-                padding: 16px;
-            }
-
-            .widget-outer {
-                max-width: 460px;
-                margin: 0 auto;
-                border-radius: 12px;
-                border: 1px solid var(--border-color);
-                box-shadow: var(--shadow);
-            }
-        }
-
-        .title-bar {
-            background: var(--title-bg);
-            padding: 6px 14px;
-            text-align: center;
-        }
-
-        .title-bar h1 {
-            color: var(--title-text);
-            font-family: 'Trebuchet MS', 'Inter', sans-serif;
-            font-size: 18px;
-            font-weight: 700;
-            line-height: 1.15;
-            letter-spacing: 0.1px;
-        }
-
-        .diagram-wrapper {
-            height: 292px;
-            padding-top: 0;
-            display: flex;
-            justify-content: center;
-        }
-
-        .diagram-container {
-            position: relative;
-            width: 100%;
-            max-width: 460px;
-            overflow: hidden;
-        }
-
-        .diagram-title {
-            position: absolute;
-            top: 10px;
-            left: 0;
-            right: 0;
-            text-align: center;
-            font-family: 'Inter', -apple-system, sans-serif;
-            font-size: 17px;
-            font-weight: 600;
-            line-height: 1.15;
-            color: #5A4E3C;
-            letter-spacing: 0.1px;
-            z-index: 4;
-            pointer-events: none;
-        }
-
-        .story-svg {
-            width: 100%;
-            height: 100%;
-            display: block;
-            transform: translateY(28px) scale(0.9);
-            transform-origin: top center;
-        }
-
-        .story-path {
-            fill: none;
-            stroke: var(--line-color);
-            stroke-width: 4;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        .story-path.your-story {
-            stroke-dasharray: 9 7;
-            opacity: 0.76;
-        }
-
-        .story-path.draw-line {
-            animation: none;
-        }
-
-        .story-point {
-            stroke: #FFFFFF;
-            stroke-width: 3;
-        }
-
-        .story-point.creation {
-            fill: var(--creation);
-        }
-
-        .story-point.fall {
-            fill: var(--fall);
-        }
-
-        .story-point.redemption {
-            fill: var(--redemption);
-        }
-
-        .story-point.restoration {
-            fill: var(--restoration);
-        }
-
-        .label-layer {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            transform: translateY(28px) scale(0.9);
-            transform-origin: top center;
-        }
-
-        .story-tag {
-            position: absolute;
-            background: rgba(255, 255, 255, 0.96);
-            border: 1px solid rgba(235, 229, 217, 0.92);
-            border-radius: 12px;
-            box-shadow: 0 6px 18px rgba(44, 36, 22, 0.06);
-            padding: 8px 10px 8px 12px;
-            min-height: 42px;
-            display: flex;
-            align-items: center;
-            animation: fadeTag 0.35s ease;
-        }
-
-        .story-tag::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: 7px;
-            bottom: 7px;
-            width: 4px;
-            border-radius: 4px;
-            background: var(--tag-accent, var(--card-accent));
-        }
-
-        .story-tag span {
-            display: block;
-            font-family: 'Inter', -apple-system, sans-serif;
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--body-soft);
-            line-height: 1.22;
-        }
-
-        .story-tag.creation {
-            --tag-accent: var(--creation);
-        }
-
-        .story-tag.fall {
-            --tag-accent: var(--fall);
-        }
-
-        .story-tag.redemption {
-            --tag-accent: var(--redemption);
-        }
-
-        .story-tag.restoration {
-            --tag-accent: var(--restoration);
-        }
-
-        #card-area {
-            background: #F6F4EE;
-            border-top: 1px solid var(--border-color);
-            padding-top: 8px;
-        }
-
-        .verse-card-wrapper {
-            margin: 0 auto;
-            padding: 0 12px 8px;
-        }
-
-        .verse-card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 2px 14px rgba(44, 36, 22, 0.06);
-            animation: fadeUp 0.35s ease;
-        }
-
-        .verse-card-bar {
-            height: 4px;
-            background: var(--card-accent);
-        }
-
-        .verse-card-content {
-            height: 112px;
-            padding: 10px 16px;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-            gap: 4px;
-        }
-
-        .verse-card-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 12px;
-        }
-
-        .verse-card-title {
-            font-family: 'Playfair Display', Georgia, serif;
-            font-size: 15px;
-            line-height: 1.25;
-            color: #5A4E3C;
-            font-weight: 700;
-            margin: 0;
-        }
-
-        .verse-card-step {
-            font-family: 'Inter', -apple-system, sans-serif;
-            font-size: 10px;
-            font-weight: 600;
-            letter-spacing: 0.3px;
-            color: var(--card-accent);
-            background: rgba(0, 0, 0, 0.03);
-            border-radius: 999px;
-            padding: 3px 8px;
-            white-space: nowrap;
-        }
-
-        .verse-card-text {
-            color: var(--body-soft);
-            font-size: 12px;
-            line-height: 1.38;
-            margin: 0;
-        }
-
-        .nav-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 10px;
-            padding: 0 2px;
-        }
-
-        .nav-btn {
-            border-radius: 10px;
-            padding: 8px 14px;
-            border: 1.5px solid #D4CFC4;
-            background: transparent;
-            color: #2C2416;
-            font-family: 'Inter', -apple-system, sans-serif;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .nav-btn.primary {
-            background: var(--card-accent);
-            border-color: var(--card-accent);
-            color: #FFFFFF;
-            min-width: 118px;
-        }
-
-        .nav-btn:disabled {
-            color: #C8C0B2;
-            border-color: #DED7CC;
-            cursor: default;
-        }
-
-        .dot-nav {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 999px;
-            background: #D8D1C5;
-            border: none;
-            padding: 0;
-            cursor: pointer;
-            transition: width 0.25s ease, background 0.25s ease;
-        }
-
-        .dot.visited {
-            background: color-mix(in srgb, var(--card-accent) 70%, #E4DDD0 30%);
-        }
-
-        .dot.active {
-            width: 20px;
-            background: var(--card-accent);
-        }
-
-        .dot:disabled {
-            cursor: default;
-        }
-
-        @keyframes fadeTag {
-            from {
-                opacity: 0;
-                transform: translateY(5px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(6px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes drawLine {
-            from {
-                stroke-dashoffset: var(--path-length);
-            }
-            to {
-                stroke-dashoffset: 0;
-            }
-        }
-    
-        /* ---- A-standard chrome: matches three-spaces, wheel, shape, covenant-triangle, starting-gun, mission-map ---- */
-        button { font-family: 'Trebuchet MS', sans-serif; -webkit-tap-highlight-color: transparent; }
-        button:focus-visible { outline: 3px solid #2C2416; outline-offset: 2px; }
-        .title-bar { background: #1D6B3F; padding: 10px 16px; text-align: center; }
-        .title-bar h1 { font-size: 19px; font-weight: 700; color: #FFFFFF; margin: 0; line-height: 1.2; font-family: 'Trebuchet MS', 'Inter', sans-serif; letter-spacing: 0; }
-        .title-bar p { display: none; }
-        #card-area { background-color: #F6F4EE; border-top: 1px solid #EBE5D9; padding-top: 8px; }
-        .verse-card-wrapper { margin: 0 auto; padding: 0 12px 10px; max-width: 460px; }
-        .verse-card-content { padding: 10px 16px; height: auto; min-height: var(--card-h, 112px); overflow: visible; justify-content: flex-start; }
-        .verse-card-title { font-family: 'Trebuchet MS', sans-serif; font-size: 16px; font-weight: 700; line-height: 1.3; margin: 0 0 4px; }
-        .verse-card-text { font-size: 15px; line-height: 1.4; color: #3D3426; margin: 0; flex-grow: 0; }
-        .verse-card-ref { font-family: 'Trebuchet MS', sans-serif; font-size: 13px; font-weight: 400; color: #6B6358; margin: 4px 0 0; }
-        .nav-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding: 0 2px; gap: 8px; }
-        .nav-btn { background: transparent; border: 1.5px solid #D4CFC4; border-radius: 10px; padding: 10px 12px; min-height: 44px; min-width: 112px; text-align: center; font-size: 14px; font-weight: 600; color: #5A4E3C; cursor: pointer; font-family: 'Trebuchet MS', sans-serif; }
-        .nav-btn.primary { color: #FFFFFF; border: none; background: #1D6B3F !important; box-shadow: none !important; }
-        .nav-btn[disabled] { opacity: 0.35; cursor: default; }
-        .begin-btn { background: #1D6B3F; color: #FFFFFF; border: none; border-radius: 10px; padding: 12px 28px; min-height: 44px; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: none; font-family: 'Trebuchet MS', sans-serif; }
-        .overview-btn { background: transparent; border: 1.5px solid #D4CFC4; border-radius: 10px; padding: 10px 16px; min-height: 44px; font-size: 14px; color: #5A4E3C; cursor: pointer; font-weight: 600; }
-        .dot-nav { flex: 1; justify-content: center; }
-        #measure { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; }
-        .verse-card-step { font-size: 12px; font-family: 'Trebuchet MS', sans-serif; white-space: nowrap; }
-        .verse-card-meta .verse-card-title { margin-bottom: 4px; }
-        .story-tag span { font-family: 'Trebuchet MS', sans-serif; font-size: 13.5px; line-height: 1.2; }
-    </style>
-
-    <style>
-        /* Series title bar: dark bar, title left, lesson code right (matches every other Growing Together widget). */
-        .title-bar { background: #2C2416; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
-        .title-bar h1 { font: 600 17px/1.15 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #FAF8F3; margin: 0; letter-spacing: 0.2px; text-align: left; }
-        .title-bar .course-tag { font: 600 11px/1 system-ui, -apple-system, sans-serif; letter-spacing: 0.9px; text-transform: uppercase; color: #E5DEC9; white-space: nowrap; flex-shrink: 0; }
-    </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Biblical Storyline</title>
 <style>
-/* Series text shade: deeper shades so text passes WCAG AA contrast (4.5 to 1). Browsers without color-mix keep the colors above. */
-.verse-card-step { color: color-mix(in srgb, var(--card-accent) 75%, #000); }
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --ink: #2C2416;
+  --muted: #6B6358;
+  --tray: #F6F4EE;
+  --border: #EBE5D9;
+  --bg: #F8F6F1;
+  --creation: #3D7350;
+  --fall: #9B3B2A;
+  --redemption: #2E5D7E;
+  --restoration: #B8860B;
+  --card-accent: #5A4E3C;
+  --card-h: 116px;
+}
+
+body {
+  font-family: Georgia, Cambria, serif;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 0;
+}
+
+.widget-outer {
+  background: #FFFFFF;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  position: relative;
+}
+
+@media (min-width: 560px) {
+  body {
+    padding: 16px;
+    background: var(--bg);
+  }
+  .widget-outer {
+    max-width: 460px;
+    margin: 0 auto;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 6px 24px rgba(44, 36, 22, 0.08);
+  }
+}
+
+.title-bar {
+  background: #2C2416;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.title-bar h1 {
+  font: 600 17px/1.15 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #FAF8F3;
+  letter-spacing: 0.2px;
+  margin: 0;
+}
+
+.title-bar .course-tag {
+  font: 600 11px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: #E5DEC9;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.stage {
+  background: #FFFFFF;
+  padding: 8px 6px 4px;
+}
+
+.stage-heading {
+  text-align: center;
+  font: 700 14.5px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--card-accent);
+  letter-spacing: 0.15px;
+  margin-bottom: 2px;
+  transition: color 0.25s ease;
+}
+
+#story-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.svg-sans {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.story-line {
+  fill: none;
+  stroke: #5A4E3C;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.3s ease;
+}
+
+.story-line-future {
+  fill: none;
+  stroke: #B8860B;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-dasharray: 6.5 6;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.story-line-future.is-on {
+  opacity: 0.92;
+}
+
+.note-group {
+  transition: opacity 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-heading,
+  .story-line,
+  .story-line-future,
+  .note-group {
+    transition: none !important;
+  }
+}
+
+.card-area {
+  background: var(--tray);
+  border-top: 1px solid var(--border);
+  padding: 10px 12px 12px;
+}
+
+.verse-card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #EAE3D5;
+  box-shadow: 0 2px 12px rgba(44, 36, 22, 0.05);
+}
+
+.verse-card-bar {
+  height: 4px;
+  background: var(--card-accent);
+  transition: background-color 0.25s ease;
+}
+
+.verse-card-content {
+  padding: 10px 16px 12px;
+  min-height: var(--card-h);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 5px;
+}
+
+.verse-card-title {
+  font: 700 16px/1.25 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--card-accent);
+  margin: 0;
+}
+
+.verse-card-text {
+  font-family: Georgia, Cambria, serif;
+  font-size: 14.5px;
+  line-height: 1.44;
+  color: #3D3426;
+  margin: 0;
+}
+
+/* Standard widgets/widget.md Step Label and Dots nav */
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.step-nav {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.step-count {
+  font: 600 12px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #6B6358;
+  white-space: nowrap;
+}
+
+.dot-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #D4CFC4;
+  cursor: default;
+  flex: none;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.dot.seen {
+  background: var(--dot-color, #4A7C59);
+  cursor: pointer;
+}
+
+.dot.current {
+  width: 18px;
+  background: var(--dot-color, #4A7C59);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    transition: none;
+  }
+}
+
+.nav-btn {
+  appearance: none;
+  flex: none;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #D4CFC4;
+  background: #FFFFFF;
+  color: #4D4334;
+  font: 700 13px/1.1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-btn.primary {
+  min-width: 104px;
+  background: #1D6B3F;
+  border-color: #1D6B3F;
+  color: #FFFFFF;
+}
+
+.nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (max-width: 380px) {
+  .nav-bar {
+    gap: 5px;
+  }
+  .nav-btn {
+    padding: 10px 9px;
+    font-size: 12.5px;
+  }
+  .nav-btn.primary {
+    min-width: 90px;
+    padding: 10px 9px;
+  }
+  .dot-nav {
+    gap: 4px;
+  }
+}
+
+button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+button:focus-visible {
+  outline: 3px solid #2C2416;
+  outline-offset: 2px;
+}
+
+#measure {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 </style>
 </head>
 <body>
-    <div class="widget-outer">
-        <div class="title-bar">
-            <h1>The Biblical Storyline</h1>
-        <span class="course-tag lesson-code">201-06</span>
-        </div>
+<main class="widget-outer" id="widget" role="region" aria-label="The Biblical Storyline interactive visual">
+  <header class="title-bar">
+    <h1>The Biblical Storyline</h1>
+    <span class="course-tag lesson-code">201-06</span>
+  </header>
 
-        <div class="diagram-wrapper">
-            <div class="diagram-container">
-                <div id="diagram-title" class="diagram-title"></div>
-                <svg class="story-svg" viewBox="0 0 350 370" aria-hidden="true">
-                    <path id="story-path" class="story-path" d="M 26 98 C 86 98, 108 101, 126 126 C 149 157, 154 206, 176 240 C 188 257, 205 235, 224 210 C 248 180, 278 132, 304 98 C 314 86, 322 82, 332 78"></path>
-                    <circle class="story-point creation" cx="48" cy="98" r="10"></circle>
-                    <circle class="story-point fall" cx="140" cy="149" r="10"></circle>
-                    <circle class="story-point redemption" cx="224" cy="214" r="10"></circle>
-                    <circle class="story-point restoration" cx="304" cy="98" r="10"></circle>
-                </svg>
-                <div id="label-layer" class="label-layer"></div>
-            </div>
-        </div>
+  <section class="stage">
+    <div id="stageHeading" class="stage-heading">The Four Movements</div>
+    <svg id="story-svg" viewBox="0 0 400 242" width="100%" role="img" aria-label="Creation, Fall, Redemption, and Restoration storyline arc" aria-describedby="story-desc">
+      <defs>
+        <filter id="marker-ink" filterUnits="userSpaceOnUse" x="0" y="0" width="400" height="242">
+          <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="2" seed="17" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.0" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <radialGradient id="dawnGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FCE6A6" stop-opacity="0.72"/>
+          <stop offset="65%" stop-color="#F7D88B" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
 
-        <div id="card-area">
-            <div class="verse-card-wrapper">
-                <div class="verse-card">
-                    <div id="card-bar" class="verse-card-bar"></div>
-                    <div class="verse-card-content">
-                        <div class="verse-card-meta">
-                            <h2 id="card-title" class="verse-card-title"></h2>
-                            <div id="card-step" class="verse-card-step"></div>
-                        </div>
-                        <p id="card-text" class="verse-card-text"></p>
-                    </div>
-                </div>
-                <div class="nav-bar">
-                    <button id="back-btn" class="nav-btn">← Back</button>
-                    <div id="dot-nav" class="dot-nav"></div>
-                    <button id="next-btn" class="nav-btn primary">Next →</button>
-                </div>
-            </div>
-        </div>
+      <!-- Warm golden glow behind Restoration sunrise -->
+      <circle cx="318" cy="68" r="38" fill="url(#dawnGlow)"/>
+
+      <!-- 4 ultra-simple 30-second whiteboard icons beside the 4 stations -->
+      <g filter="url(#marker-ink)">
+        <!-- 1. Creation: simple sketched green sprout/leaf above node (60, 78) -->
+        <g transform="translate(60, 50)" stroke="#3D7350" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 0 10 L 0 -1" stroke-width="2"/>
+          <path d="M 0 4 C -9 2 -11 -6 -3 -9 C 1 -6 1 0 0 4 Z" fill="#DDF0E3" stroke-width="1.6"/>
+          <path d="M 0 1 C 8 -1 11 -8 4 -11 C 0 -8 -1 -2 0 1 Z" fill="#DDF0E3" stroke-width="1.6"/>
+        </g>
+
+        <!-- 2. Fall: simple sketched broken valley crack below node (152, 166) -->
+        <g transform="translate(152, 184)" stroke="#9B3B2A" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.78">
+          <path d="M -20 0 L -8 -2 L -2 5 L 6 -1 L 20 1" stroke-width="1.8"/>
+          <path d="M -2 5 L 1 11" stroke-width="1.5"/>
+        </g>
+
+        <!-- 3. Redemption: clean hand-inked cross right above the upward rescue turn (238, 152) -->
+        <g transform="translate(238, 126)" stroke="#2E5D7E" stroke-linecap="round">
+          <path d="M 0 -16 L 0 10" stroke-width="3.4"/>
+          <path d="M -9 -8 L 9 -8" stroke-width="3.2"/>
+        </g>
+
+        <!-- 4. Restoration: simple sunrise rays crowning the high point (318, 68) -->
+        <g transform="translate(318, 68)" stroke="#C68E12" stroke-width="1.8" stroke-linecap="round" opacity="0.85">
+          <line x1="0" y1="-22" x2="0" y2="-30"/>
+          <line x1="-14" y1="-17" x2="-20" y2="-23"/>
+          <line x1="14" y1="-17" x2="20" y2="-23"/>
+          <line x1="-22" y1="-6" x2="-29" y2="-8"/>
+          <line x1="22" y1="-6" x2="29" y2="-8"/>
+        </g>
+      </g>
+
+      <!-- Continuous hand-inked whiteboard storyline curve: Creation -> Fall -> Redemption -> Restoration -->
+      <g filter="url(#marker-ink)">
+        <!-- Full solid arc (Steps 1-6) -->
+        <path id="storyPathSolid" class="story-line"
+              d="M 24 78 C 58 78, 92 78, 114 102 C 132 122, 138 164, 156 167 C 184 172, 212 167, 238 152 C 264 136, 280 86, 318 68 C 336 60, 354 57, 372 55"/>
+        <!-- Step 7 ("Your Story"): solid through Redemption, dashed upward into Restoration -->
+        <path id="storyPathPast" class="story-line" opacity="0"
+              d="M 24 78 C 58 78, 92 78, 114 102 C 132 122, 138 164, 156 167 C 184 172, 212 167, 238 152"/>
+        <path id="storyPathFuture" class="story-line-future"
+              d="M 238 152 C 264 136, 280 86, 318 68 C 336 60, 354 57, 370 55"/>
+        <!-- Upward arrow tip at the end of the arc -->
+        <polyline id="arcArrow" points="363,50 373,55 365,62"
+                  fill="none" stroke="#5A4E3C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Four crisp color-coded whiteboard milestone nodes on the arc -->
+      <g filter="url(#marker-ink)">
+        <circle cx="60" cy="78" r="9" fill="#E3F2E7" stroke="#3D7350" stroke-width="2.8"/>
+        <circle cx="60" cy="78" r="3.4" fill="#3D7350"/>
+
+        <circle cx="152" cy="166" r="9" fill="#F8E2DF" stroke="#9B3B2A" stroke-width="2.8"/>
+        <circle cx="152" cy="166" r="3.4" fill="#9B3B2A"/>
+
+        <circle cx="238" cy="152" r="9" fill="#E1EDF5" stroke="#2E5D7E" stroke-width="2.8"/>
+        <circle cx="238" cy="152" r="3.4" fill="#2E5D7E"/>
+
+        <circle cx="318" cy="68" r="9" fill="#FCF0D0" stroke="#B8860B" stroke-width="2.8"/>
+        <circle cx="318" cy="68" r="3.4" fill="#B8860B"/>
+      </g>
+
+      <!-- 4 clean non-overlapping whiteboard callouts (populated cleanly per step) -->
+      <g id="notesLayer" class="note-group"></g>
+    </svg>
+    <p id="story-desc" class="sr-only">A sweeping storyline curve showing Creation, Fall, Redemption, and Restoration across the Bible and your own story.</p>
+  </section>
+
+  <section class="card-area" aria-live="polite">
+    <div class="verse-card">
+      <div class="verse-card-bar" id="cardBar"></div>
+      <div class="verse-card-content" id="cardContent">
+        <h2 class="verse-card-title" id="cardTitle"></h2>
+        <p class="verse-card-text" id="cardText"></p>
+      </div>
     </div>
 
-    <script>
-        const scenarios = [
-            {
-                title: "The Four Movements",
-                body: "Many stories in the Bible echo the same pattern: something good, something broken, God stepping in, and a new beginning. This is the biblical storyline.",
-                stepLabel: "1 of 7",
-                accent: "#5A4E3C",
-                dashed: false,
-                labels: {
-                    creation: "Creation",
-                    fall: "Fall",
-                    redemption: "Redemption",
-                    restoration: "Restoration"
-                }
-            },
-            {
-                title: "The Bible's Big Story",
-                body: "From Genesis to Revelation, the Bible tells one continuous story. God creates a good world, sin breaks it, Jesus comes to rescue, and one day God will make all things new.",
-                stepLabel: "2 of 7",
-                accent: "#4A7C59",
-                dashed: false,
-                labels: {
-                    creation: "God creates the world",
-                    fall: "Humanity falls into sin",
-                    redemption: "Jesus comes to redeem",
-                    restoration: "Restored relationship with God"
-                }
-            },
-            {
-                title: "Noah and the Flood",
-                body: "Humanity fell so far that God grieved He had made them. But He provided an ark, a way of rescue through judgment, and set a rainbow in the sky as a promise to start again.",
-                stepLabel: "3 of 7",
-                accent: "#8A4E42",
-                dashed: false,
-                labels: {
-                    creation: "A good world and a righteous man",
-                    fall: "Humanity corrupts everything",
-                    redemption: "God provides the ark",
-                    restoration: "Covenant and a rainbow"
-                }
-            },
-            {
-                title: "Joseph to Egypt",
-                body: "Betrayed by his brothers and imprisoned for years, Joseph was raised from the pit to the palace. What others meant for evil, God meant for good.",
-                stepLabel: "4 of 7",
-                accent: "#55697B",
-                dashed: false,
-                labels: {
-                    creation: "Dreams and a father's favor",
-                    fall: "Betrayed, sold, imprisoned",
-                    redemption: "God raises him from pit to palace",
-                    restoration: "God meant it for good"
-                }
-            },
-            {
-                title: "Moses and the Exodus",
-                body: "God's people cried out from slavery for four hundred years. God heard them, sent a deliverer, and led them out through blood and water into the land He had promised.",
-                stepLabel: "5 of 7",
-                accent: "#B8860B",
-                dashed: false,
-                labels: {
-                    creation: "God's chosen people, Israel",
-                    fall: "Enslaved in Egypt for 400 years",
-                    redemption: "God parts the sea and leads them out",
-                    restoration: "Promised Land and God's presence"
-                }
-            },
-            {
-                title: "Paul the Apostle",
-                body: "A man who hunted the church was met by Jesus on the road and turned inside out. The greatest destroyer became the greatest builder.",
-                stepLabel: "6 of 7",
-                accent: "#55697B",
-                dashed: false,
-                labels: {
-                    creation: "Trained and zealous for God",
-                    fall: "Persecutes the church",
-                    redemption: "Jesus meets him on the road",
-                    restoration: "From persecuting to preaching"
-                }
-            },
-            {
-                title: "Your Story",
-                body: "Made in God's image, yet born into a broken world with a heart bent away from Him. Jesus came to rescue.",
-                stepLabel: "7 of 7",
-                accent: "#B8860B",
-                dashed: true,
-                labels: {
-                    creation: "Made in God's image with purpose",
-                    fall: "A heart bent away from God",
-                    redemption: "Jesus comes for you",
-                    restoration: "Being made new, day by day"
-                }
-            }
-        ];
+    <div class="nav-bar">
+      <button type="button" class="nav-btn" id="backBtn">&#8592; Back</button>
+      <div class="step-nav">
+        <span class="step-count" id="stepCount" aria-live="polite">Step 1 of 7</span>
+        <div class="dot-nav" id="dotNav"></div>
+      </div>
+      <button type="button" class="nav-btn primary" id="nextBtn">Next &#8594;</button>
+    </div>
+  </section>
+</main>
 
-        const positions = {
-            creation: { top: 28, left: 38, width: 158 },
-            fall: { top: 137, left: 66, width: 148 },
-            redemption: { top: 210, left: 220, width: 144 },
-            restoration: { top: 30, left: 242, width: 140 }
-        };
+<div id="measure" aria-hidden="true"></div>
 
-        const labelOrder = ["creation", "fall", "redemption", "restoration"];
+<script>
+(function () {
+  'use strict';
 
-        let currentStep = 0;
+  var SVG_NS = 'http://www.w3.org/2000/svg';
 
-        const pathEl = document.getElementById("story-path");
-        const labelLayer = document.getElementById("label-layer");
-        const diagramTitle = document.getElementById("diagram-title");
-        const cardBar = document.getElementById("card-bar");
-        const cardTitle = document.getElementById("card-title");
-        const cardText = document.getElementById("card-text");
-        const cardStep = document.getElementById("card-step");
-        const backBtn = document.getElementById("back-btn");
-        const nextBtn = document.getElementById("next-btn");
-        const dotNav = document.getElementById("dot-nav");
+  var scenarios = [
+    {
+      title: 'The Four Movements',
+      body: 'Many stories in the Bible echo the same pattern: something good, something broken, God stepping in, and a new beginning. This is the biblical storyline.',
+      accent: '#5A4E3C',
+      dashed: false,
+      overview: true,
+      labels: {
+        creation: ['Creation'],
+        fall: ['Fall'],
+        redemption: ['Redemption'],
+        restoration: ['Restoration']
+      }
+    },
+    {
+      title: 'The Bible\'s Big Story',
+      body: 'From Genesis to Revelation, the Bible tells one continuous story. God creates a good world, sin breaks it, Jesus comes to rescue, and one day God will make all things new.',
+      accent: '#3D7350',
+      dashed: false,
+      labels: {
+        creation: ['God creates', 'the world'],
+        fall: ['Humanity falls', 'into sin'],
+        redemption: ['Jesus comes', 'to redeem'],
+        restoration: ['Restored', 'relationship', 'with God']
+      }
+    },
+    {
+      title: 'Noah and the Flood',
+      body: 'Humanity fell so far that God grieved He had made them. But He provided an ark, a way of rescue through judgment, and set a rainbow in the sky as a promise to start again.',
+      accent: '#9B3B2A',
+      dashed: false,
+      labels: {
+        creation: ['A good world &', 'a righteous man'],
+        fall: ['Humanity corrupts', 'everything'],
+        redemption: ['God provides', 'the ark'],
+        restoration: ['Covenant and', 'a rainbow']
+      }
+    },
+    {
+      title: 'Joseph to Egypt',
+      body: 'Betrayed by his brothers and imprisoned for years, Joseph was raised from the pit to the palace. What others meant for evil, God meant for good.',
+      accent: '#2E5D7E',
+      dashed: false,
+      labels: {
+        creation: ['Dreams and a', 'father\'s favor'],
+        fall: ['Betrayed, sold,', 'imprisoned'],
+        redemption: ['God raises him from', 'pit to palace'],
+        restoration: ['God meant it', 'for good']
+      }
+    },
+    {
+      title: 'Moses and the Exodus',
+      body: 'God\'s people cried out from slavery for four hundred years. God heard them, sent a deliverer, and led them out through blood and water into the land He had promised.',
+      accent: '#B8860B',
+      dashed: false,
+      labels: {
+        creation: ['God\'s chosen', 'people, Israel'],
+        fall: ['Enslaved in Egypt', 'for 400 years'],
+        redemption: ['God parts the sea', '& leads them out'],
+        restoration: ['Promised Land &', 'God\'s presence']
+      }
+    },
+    {
+      title: 'Paul the Apostle',
+      body: 'A man who hunted the church was met by Jesus on the road and turned inside out. The greatest destroyer became the greatest builder.',
+      accent: '#2E5D7E',
+      dashed: false,
+      labels: {
+        creation: ['Trained and', 'zealous for God'],
+        fall: ['Persecutes', 'the church'],
+        redemption: ['Jesus meets him', 'on the road'],
+        restoration: ['From persecuting', 'to preaching']
+      }
+    },
+    {
+      title: 'Your Story',
+      body: 'Made in God\'s image, yet born into a broken world with a heart bent away from Him. Jesus came to rescue.',
+      accent: '#B8860B',
+      dashed: true,
+      labels: {
+        creation: ['Made in God\'s', 'image with', 'purpose'],
+        fall: ['A heart bent', 'away from God'],
+        redemption: ['Jesus comes', 'for you'],
+        restoration: ['Being made new,', 'day by day']
+      }
+    }
+  ];
 
-        function renderDots() {
-            dotNav.innerHTML = "";
-            scenarios.forEach((_, index) => {
-                const dot = document.createElement("button");
-                dot.className = "dot";
-                dot.type = "button";
-                dot.setAttribute("aria-label", "Step " + (index + 1) + " of " + scenarios.length);
-                if (index < currentStep) {
-                    dot.classList.add("visited");
-                }
-                if (index === currentStep) {
-                    dot.classList.add("active");
-                }
-                dot.addEventListener("click", () => {
-                    currentStep = index;
-                    render();
-                });
-                dotNav.appendChild(dot);
-            });
+  // 4 clean, guaranteed non-overlapping whiteboard callout slots sitting on open white paper
+  var slots = [
+    { key: 'creation',    eyebrow: 'CREATION',    color: '#3D7350', x: 58,  y: 103, anchor: 'middle' },
+    { key: 'fall',        eyebrow: 'FALL',        color: '#9B3B2A', x: 112, y: 204, anchor: 'middle' },
+    { key: 'redemption',  eyebrow: 'REDEMPTION',  color: '#2E5D7E', x: 266, y: 184, anchor: 'middle' },
+    { key: 'restoration', eyebrow: 'RESTORATION', color: '#9E7108', x: 340, y: 102, anchor: 'middle' }
+  ];
+
+  var TOTAL = scenarios.length;
+  var currentStep = 0;
+
+  var el = function (id) { return document.getElementById(id); };
+  var stageHeading = el('stageHeading');
+  var notesLayer = el('notesLayer');
+  var storyPathSolid = el('storyPathSolid');
+  var storyPathPast = el('storyPathPast');
+  var storyPathFuture = el('storyPathFuture');
+  var arcArrow = el('arcArrow');
+  var cardBar = el('cardBar');
+  var cardTitle = el('cardTitle');
+  var cardText = el('cardText');
+  var backBtn = el('backBtn');
+  var nextBtn = el('nextBtn');
+  var stepCount = el('stepCount');
+  var dotNav = el('dotNav');
+
+  function svgEl(tag, attrs) {
+    var node = document.createElementNS(SVG_NS, tag);
+    for (var k in attrs) node.setAttribute(k, attrs[k]);
+    return node;
+  }
+
+  // Build 7 standard 7px/18px pill dots
+  var dotBtns = [];
+  for (var i = 0; i < TOTAL; i++) {
+    (function (idx) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'dot';
+      dot.style.setProperty('--dot-color', scenarios[idx].accent);
+      dot.setAttribute('aria-label', 'Go to step ' + (idx + 1));
+      dot.addEventListener('click', function () {
+        if (idx < currentStep) {
+          currentStep = idx;
+          render();
         }
+      });
+      dotNav.appendChild(dot);
+      dotBtns.push(dot);
+    })(i);
+  }
 
-        function renderLabels(step) {
-            labelLayer.innerHTML = "";
-            labelOrder.forEach((key) => {
-                const tag = document.createElement("div");
-                const layout = positions[key];
-                tag.className = `story-tag ${key}`;
-                tag.style.top = `${layout.top}px`;
-                tag.style.left = `${layout.left}px`;
-                tag.style.width = `${layout.width}px`;
-                tag.innerHTML = `<span>${step.labels[key]}</span>`;
-                labelLayer.appendChild(tag);
-            });
-        }
-
-        function animateLine(isDashed) {
-            const totalLength = pathEl.getTotalLength();
-            pathEl.classList.remove("your-story");
-            pathEl.style.setProperty("--path-length", `${totalLength}`);
-            pathEl.style.strokeDasharray = `${totalLength}`;
-            pathEl.style.strokeDashoffset = `${totalLength}`;
-            pathEl.style.animation = "none";
-            pathEl.getBoundingClientRect();
-            pathEl.style.animation = "drawLine 0.8s ease forwards";
-
-            if (isDashed) {
-                window.setTimeout(() => {
-                    pathEl.style.animation = "none";
-                    pathEl.style.strokeDasharray = "none";
-                    pathEl.style.strokeDashoffset = "0";
-                    pathEl.classList.add("your-story");
-                }, 820);
-            }
-        }
-
-        function render() {
-            const step = scenarios[currentStep];
-            document.documentElement.style.setProperty("--card-accent", step.accent);
-
-            diagramTitle.textContent = step.title;
-            cardBar.style.background = step.accent;
-            cardTitle.textContent = step.title;
-            cardText.textContent = step.body;
-            cardStep.textContent = step.stepLabel;
-
-            backBtn.disabled = currentStep === 0;
-            nextBtn.textContent = currentStep === scenarios.length - 1 ? "Start Over" : "Next →";
-
-            pathEl.classList.remove("your-story");
-            pathEl.style.strokeDasharray = "none";
-            pathEl.style.strokeDashoffset = "0";
-            pathEl.style.animation = "none";
-            animateLine(step.dashed);
-
-            renderLabels(step);
-            renderDots();
-        }
-
-        backBtn.addEventListener("click", () => {
-            if (currentStep > 0) {
-                currentStep -= 1;
-                render();
-            }
+  function renderNotes(sc) {
+    notesLayer.innerHTML = '';
+    slots.forEach(function (slot) {
+      var lines = sc.labels[slot.key];
+      if (sc.overview) {
+        var big = svgEl('text', {
+          x: slot.x,
+          y: slot.y + 8,
+          'text-anchor': slot.anchor,
+          class: 'svg-sans',
+          'font-size': '14',
+          'font-weight': '800',
+          fill: slot.color
         });
-
-        nextBtn.addEventListener("click", () => {
-            if (currentStep === scenarios.length - 1) {
-                currentStep = 0;
-            } else {
-                currentStep += 1;
-            }
-            render();
+        big.textContent = lines[0];
+        notesLayer.appendChild(big);
+      } else {
+        var eye = svgEl('text', {
+          x: slot.x,
+          y: slot.y,
+          'text-anchor': slot.anchor,
+          class: 'svg-sans',
+          'font-size': '9.5',
+          'font-weight': '800',
+          'letter-spacing': '0.7',
+          fill: slot.color
         });
+        eye.textContent = slot.eyebrow;
+        notesLayer.appendChild(eye);
 
-        render();
-    
-// Size every card to the tallest step so the buttons never move (A-standard pattern).
-function gtFitCards(items) {
-    var area = document.getElementById('card-area');
-    if (!area || !area.clientWidth) return;
-    var m = document.createElement('div'), max = 0;
-    m.id = 'measure'; m.style.width = area.clientWidth + 'px';
+        lines.forEach(function (ln, li) {
+          var t = svgEl('text', {
+            x: slot.x,
+            y: slot.y + 14 + li * 13.5,
+            'text-anchor': slot.anchor,
+            class: 'svg-sans',
+            'font-size': '11.5',
+            'font-weight': '600',
+            fill: '#3D3426'
+          });
+          t.textContent = ln;
+          notesLayer.appendChild(t);
+        });
+      }
+    });
+  }
+
+  function render() {
+    var sc = scenarios[currentStep];
+    var isFirst = currentStep === 0;
+    var isLast = currentStep === TOTAL - 1;
+
+    document.documentElement.style.setProperty('--card-accent', sc.accent);
+    stageHeading.textContent = sc.title;
+    cardBar.style.background = sc.accent;
+    cardTitle.textContent = sc.title;
+    cardText.textContent = sc.body;
+
+    if (sc.dashed) {
+      storyPathSolid.setAttribute('opacity', '0');
+      storyPathPast.setAttribute('opacity', '1');
+      storyPathFuture.classList.add('is-on');
+      arcArrow.setAttribute('stroke', '#B8860B');
+    } else {
+      storyPathSolid.setAttribute('opacity', '1');
+      storyPathPast.setAttribute('opacity', '0');
+      storyPathFuture.classList.remove('is-on');
+      arcArrow.setAttribute('stroke', '#5A4E3C');
+    }
+
+    renderNotes(sc);
+
+    dotBtns.forEach(function (dot, idx) {
+      var isSeen = idx < currentStep;
+      var isCur = idx === currentStep;
+      dot.className = 'dot' + (isSeen ? ' seen' : '') + (isCur ? ' current' : '');
+      if (isCur) dot.setAttribute('aria-current', 'step');
+      else dot.removeAttribute('aria-current');
+    });
+
+    backBtn.disabled = isFirst;
+    backBtn.style.visibility = isFirst ? 'hidden' : 'visible';
+    stepCount.textContent = 'Step ' + (currentStep + 1) + ' of ' + TOTAL;
+    nextBtn.textContent = isLast ? '\u21BB Start Over' : 'Next \u2192';
+  }
+
+  backBtn.addEventListener('click', function () {
+    if (currentStep > 0) {
+      currentStep -= 1;
+      render();
+    }
+  });
+
+  nextBtn.addEventListener('click', function () {
+    if (currentStep >= TOTAL - 1) currentStep = 0;
+    else currentStep += 1;
+    render();
+  });
+
+  function fitCards() {
+    var area = document.querySelector('.card-area');
+    var measure = el('measure');
+    if (!area || !area.clientWidth || !measure) return;
+    measure.style.width = (area.clientWidth - 24) + 'px';
     document.documentElement.style.setProperty('--card-h', '0px');
-    items.forEach(function (it) {
-        m.insertAdjacentHTML('beforeend', '<div class="verse-card-wrapper"><div class="verse-card"><div class="verse-card-content">' +
-            (it.title ? '<h2 class="verse-card-title">' + it.title + '</h2>' : '') +
-            (it.text ? '<p class="verse-card-text">' + it.text + '</p>' : '') +
-            (it.ref ? '<p class="verse-card-ref">' + it.ref + '</p>' : '') + '</div></div></div>');
+    var maxH = 0;
+    scenarios.forEach(function (sc) {
+      measure.innerHTML = '<div class="verse-card"><div class="verse-card-content" style="min-height:0">' +
+        '<h2 class="verse-card-title">' + sc.title + '</h2>' +
+        '<p class="verse-card-text">' + sc.body + '</p></div></div>';
+      var h = measure.querySelector('.verse-card-content').offsetHeight;
+      if (h > maxH) maxH = h;
     });
-    document.body.appendChild(m);
-    m.querySelectorAll('.verse-card-content').forEach(function (c) { max = Math.max(max, c.offsetHeight); });
-    document.body.removeChild(m);
-    document.documentElement.style.setProperty('--card-h', Math.max(max, 112) + 'px');
-}
-// Refit only when the width changes. The page briefly resizes this frame's height to measure it,
-// and refitting on that would start a measure-resize loop that jolts the page while scrolling.
-function gtWatchWidth(fn) {
-    var rt = null, lastWidth = window.innerWidth;
-    window.addEventListener('resize', function () {
-        if (window.innerWidth === lastWidth) return;
-        lastWidth = window.innerWidth;
-        clearTimeout(rt); rt = setTimeout(fn, 150);
-    });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fn);
-}
-function gtFit() { gtFitCards(scenarios.map(function (s) { return { title: s.title, text: s.body }; })); }
-gtFit(); gtWatchWidth(gtFit);
+    measure.innerHTML = '';
+    document.documentElement.style.setProperty('--card-h', Math.max(Math.ceil(maxH), 112) + 'px');
+    postHeight();
+  }
+
+  function postHeight() {
+    if (window.parent && window.parent !== window) {
+      var outer = el('widget');
+      if (outer) {
+        window.parent.postMessage({ type: 'gt-widget-height', height: Math.ceil(outer.getBoundingClientRect().height) }, '*');
+      }
+    }
+  }
+
+  var lastW = window.innerWidth;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth !== lastW) {
+      lastW = window.innerWidth;
+      fitCards();
+    }
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCards);
+
+  render();
+  fitCards();
+})();
 </script>
 </body>
 </html>
