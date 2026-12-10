@@ -403,9 +403,12 @@
     
         /* Keep "↻ Start Over" on one line on the narrowest phones, so the
            nav row stays one line tall on every step (widgets/widget.md). */
-        .nav-btn.nav-btn { white-space: nowrap; }
+        .nav-btn.nav-btn { white-space: nowrap; flex-shrink: 0; }
+        .dot-nav { min-width: 0; }
         @media (max-width: 380px) {
             .nav-btn.nav-btn { min-width: 84px; padding-left: 10px; padding-right: 10px; }
+            .dot-nav { gap: 0; }
+            .dot-btn { min-width: 17px; padding: 0; }
         }
 </style>
 </head>
