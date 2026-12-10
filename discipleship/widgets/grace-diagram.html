@@ -400,7 +400,14 @@
                 animation: none !important;
             }
         }
-    </style>
+    
+        /* Keep "↻ Start Over" on one line on the narrowest phones, so the
+           nav row stays one line tall on every step (widgets/widget.md). */
+        .nav-btn.nav-btn { white-space: nowrap; }
+        @media (max-width: 380px) {
+            .nav-btn.nav-btn { min-width: 84px; padding-left: 10px; padding-right: 10px; }
+        }
+</style>
 </head>
 <body>
 

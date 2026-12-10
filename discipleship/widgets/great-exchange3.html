@@ -281,7 +281,14 @@
         .title-bar { background: #2C2416; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
         .title-bar h1 { font: 600 17px/1.15 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #FAF8F3; margin: 0; letter-spacing: 0.2px; text-align: left; }
         .title-bar .course-tag { font: 600 11px/1 system-ui, -apple-system, sans-serif; letter-spacing: 0.9px; text-transform: uppercase; color: #E5DEC9; white-space: nowrap; flex-shrink: 0; }
-    </style>
+    
+        /* Keep "↻ Start Over" on one line on the narrowest phones, so the
+           nav row stays one line tall on every step (widgets/widget.md). */
+        .nav-btn.nav-btn { white-space: nowrap; }
+        @media (max-width: 380px) {
+            .nav-btn.nav-btn { min-width: 84px; padding-left: 10px; padding-right: 10px; }
+        }
+</style>
 </head>
 <body>
 <div class="widget-outer">
