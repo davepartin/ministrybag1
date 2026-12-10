@@ -370,6 +370,7 @@ function indexPage(lessons, soon) {
 function sitemap(lessons) {
     const urls = [
         SITE + '/',
+        SITE + '/info/',
         SITE + '/lessons/',
         ...lessons.map(l => l.url),
         SITE + '/tools/',
