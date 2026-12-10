@@ -57,8 +57,9 @@ function createServer() {
   const widgetHtml = fs.readFileSync(path.join(ROOT, 'widgets', 'front-yard-life.html'), 'utf8');
   assert('front-yard-life.html has zero Unicode em dashes', !widgetHtml.includes('\u2014'));
   assert('front-yard-life.html never references localStorage', !/localStorage/i.test(widgetHtml));
-  assert('203-03.json preserves The Open Table and Listen boxes',
-    lessonData.blocks.some((b) => b.type === 'box' && b.title === 'The Open Table') &&
+  // Dave cut The Open Table box on 2026-12-10; its paper-plates line moved into the entertaining paragraph.
+  assert('203-03.json keeps the Front Yard Life and Listen boxes',
+    lessonData.blocks.some((b) => b.type === 'box' && b.title === 'Front Yard Life') &&
     lessonData.blocks.some((b) => b.type === 'box' && b.title === 'Ask, Follow Up, Remember'));
 
   const activeQuestions = lessonData.blocks.filter((b) => b.type === 'question');
