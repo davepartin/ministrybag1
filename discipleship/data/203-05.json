@@ -74,7 +74,7 @@
     },
     {
       "type": "text",
-      "text": "Peter says always be prepared, not always talk about spiritual things. Shape your story and learn the gospel now, so that when a friend asks why you seem different, or a coworker opens up about a hard season, you are ready. Not polished, just ready."
+      "text": "Peter says always be prepared, not always talk about spiritual things. Shape your story and learn the gospel now, so that when a friend asks why you seem different, or a coworker opens up about a hard season, you are ready."
     },
     {
       "type": "heading",
@@ -144,8 +144,8 @@
     },
     {
       "type": "question",
-      "id": "203-05-3",
-      "text": "5.3 - Which part of the 3 Circles feels hardest to explain in your own words?",
+      "id": "203-05-draw",
+      "text": "5.3 - Practice drawing the 3 Circles alone or with someone. What did you learn by doing this?",
       "height": "tall"
     },
     {
@@ -209,6 +209,14 @@
       "id": "203-05-prayer",
       "text": "What is a prayer request for this week?",
       "height": "short"
+    }
+  ],
+  "retiredQuestions": [
+    {
+      "type": "question",
+      "id": "203-05-3",
+      "text": "5.3 - Which part of the 3 Circles feels hardest to explain in your own words?",
+      "height": "tall"
     }
   ]
 }
