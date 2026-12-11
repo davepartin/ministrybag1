@@ -494,14 +494,51 @@
     '  .widget-outer:not(.is-instant) .v5-stage-item {',
     '    transition: opacity 0.48s ease var(--fade-delay, 0ms);',
     '  }',
-    '  .widget-outer .dot {',
-    '    transition: width 0.25s ease, background-color 0.25s ease;',
+    '  .widget-outer .step-dot-fill {',
+    '    transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;',
     '  }',
     '  .widget-outer .nav-btn.primary,',
     '  .widget-outer .verse-card-bar,',
     '  .widget-outer .card-heading {',
     '    transition: background-color 0.24s ease, border-color 0.24s ease, color 0.24s ease;',
     '  }',
+    '}',
+    '.step-strip {',
+    '  display: flex;',
+    '  justify-content: center;',
+    '  align-items: center;',
+    '  gap: 8px;',
+    '  padding: 6px 12px 5px;',
+    '  background: var(--tray);',
+    '  border-bottom: 1px solid var(--border);',
+    '}',
+    '.step-dot {',
+    '  appearance: none;',
+    '  min-width: 28px;',
+    '  min-height: 28px;',
+    '  padding: 4px;',
+    '  border: none;',
+    '  background: transparent;',
+    '  display: inline-flex;',
+    '  align-items: center;',
+    '  justify-content: center;',
+    '  cursor: pointer;',
+    '  border-radius: 50%;',
+    '}',
+    '.step-dot-fill {',
+    '  width: 16px;',
+    '  height: 16px;',
+    '  border-radius: 50%;',
+    '  border: 2.5px solid var(--dot-color, var(--ink));',
+    '  background: #FFFFFF;',
+    '  display: block;',
+    '}',
+    '.step-dot.passed .step-dot-fill {',
+    '  background: color-mix(in srgb, var(--dot-color, var(--ink)) 22%, #FFFFFF);',
+    '}',
+    '.step-dot.active .step-dot-fill {',
+    '  background: var(--dot-color, var(--ink));',
+    '  transform: scale(1.12);',
     '}',
     '.card-area { background: var(--tray); padding: 7px 12px 10px; }',
     '.verse-card {',
@@ -558,13 +595,7 @@
     '.nav-btn.primary { background: var(--step-color); border-color: var(--step-color); color: #FFFFFF; }',
     '.nav-btn.primary { background: color-mix(in srgb, var(--step-color) 80%, #000); border-color: color-mix(in srgb, var(--step-color) 80%, #000); }',
     '.nav-btn:disabled { opacity: 0.36; cursor: default; }',
-    '/* House step row: "Step 2 of 6" above small pill dots, between Back and Next. */',
-    '.step-nav { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; }',
-    '.step-count { font: 600 12px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #6B6358; white-space: nowrap; }',
-    '.dot-nav { display: flex; align-items: center; justify-content: center; gap: 5px; }',
-    '.dot { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 999px; background: #D4CFC4; cursor: default; }',
-    '.dot.seen { background: var(--dot-color, #2C2416); cursor: pointer; }',
-    '.dot.current { width: 18px; background: var(--dot-color, #2C2416); }',
+    '.step-count { font: 600 12px system-ui, -apple-system, sans-serif; color: var(--muted); }',
     'button:focus-visible { outline: 3px solid #E0A526; outline-offset: 2px; }',
     '@media (max-width: 395px) {',
     '  .card-area { padding: 6px 10px 8px; }',
@@ -1502,6 +1533,22 @@
       window.GC_WELCOME_LOOP = welcomeLoop;
     }
 
+    var strip = el('div', { 'class': 'step-strip', id: 'step-strip', role: 'group', 'aria-label': 'Lesson steps' });
+    var dotButtons = CONFIG.steps.map(function (st, idx) {
+      var btn = el('button', {
+        'class': 'step-dot',
+        type: 'button',
+        'data-step': String(idx),
+        'aria-label': st.pillLabel,
+        'aria-pressed': 'false'
+      });
+      btn.style.setProperty('--dot-color', st.accent);
+      btn.appendChild(el('span', { 'class': 'step-dot-fill', 'aria-hidden': 'true' }));
+      btn.addEventListener('click', function () { goTo(idx); });
+      strip.appendChild(btn);
+      return btn;
+    });
+    host.appendChild(strip);
 
     var cardArea = el('section', { 'class': 'card-area', id: 'card-area', 'aria-live': 'polite' });
     var verseCard = el('div', { 'class': 'verse-card' });
@@ -1522,28 +1569,10 @@
 
     var navBar = el('div', { 'class': 'nav-bar' });
     var prevBtn = el('button', { 'class': 'nav-btn', id: 'prev-btn', type: 'button' }, '\u2190 Back');
-    var stepNav = el('div', { 'class': 'step-nav' });
-    var countEl = el('span', { 'class': 'step-count', id: 'step-count', 'aria-live': 'polite' });
-    var dotNav = el('div', { 'class': 'dot-nav', id: 'dot-nav', role: 'group', 'aria-label': 'Steps' });
-    // One dot per step after Begin (step 0 is the opening screen).
-    var dotButtons = CONFIG.steps.slice(1).map(function (st, i) {
-      var idx = i + 1;
-      var btn = el('button', {
-        'class': 'dot',
-        type: 'button',
-        'data-step': String(idx),
-        'aria-label': 'Go to step ' + idx
-      });
-      btn.style.setProperty('--dot-color', st.accent);
-      btn.addEventListener('click', function () { if (idx <= currentStep) goTo(idx); });
-      dotNav.appendChild(btn);
-      return btn;
-    });
-    stepNav.appendChild(countEl);
-    stepNav.appendChild(dotNav);
+    var countEl = el('span', { 'class': 'step-count', id: 'step-count' });
     var nextBtn = el('button', { 'class': 'nav-btn primary', id: 'next-btn', type: 'button' }, 'Begin \u2192');
     navBar.appendChild(prevBtn);
-    navBar.appendChild(stepNav);
+    navBar.appendChild(countEl);
     navBar.appendChild(nextBtn);
     cardArea.appendChild(navBar);
     host.appendChild(cardArea);
@@ -1841,13 +1870,10 @@
       document.documentElement.style.setProperty('--step-dark', nextStep.accentDark);
       bundle.svgDesc.textContent = nextStep.desc;
 
-      dotButtons.forEach(function (btn, i) {
-        var idx = i + 1;
-        btn.classList.toggle('current', idx === currentStep);
-        btn.classList.toggle('seen', idx < currentStep);
-        btn.disabled = idx > currentStep;
-        if (idx === currentStep) btn.setAttribute('aria-current', 'step');
-        else btn.removeAttribute('aria-current');
+      dotButtons.forEach(function (btn, idx) {
+        btn.classList.toggle('active', idx === currentStep);
+        btn.classList.toggle('passed', idx > 0 && idx < currentStep);
+        btn.setAttribute('aria-pressed', idx === currentStep ? 'true' : 'false');
       });
 
       headingEl.textContent = nextStep.heading;
