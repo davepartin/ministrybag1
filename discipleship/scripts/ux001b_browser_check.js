@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
  * UX-001b browser check. Synthetic navigation only.
- * Grace widget Start Over, See the whole picture, keyboard, layout and iframe resize.
- * Does not read learner answers or credentials.
+ * Grace widget house footer: disabled Back, Ready, Begin on the opening
+ * slide; no See the whole picture button; Start Over, keyboard, layout
+ * and iframe resize. Does not read learner answers or credentials.
  */
 'use strict';
 
@@ -211,6 +212,41 @@ async function checkAlignedOverview(page, prefix) {
     }
 }
 
+async function introFooter(page) {
+    return page.evaluate(function () {
+        var iframe = document.querySelector('#session-8.active iframe.gt-widget-frame');
+        var doc = iframe && iframe.contentDocument;
+        if (!doc) return {};
+        var buttons = Array.prototype.slice.call(doc.querySelectorAll('button')).map(function (btn) {
+            return (btn.textContent || '').replace(/\s+/g, ' ').trim();
+        });
+        var back = Array.prototype.slice.call(doc.querySelectorAll('button')).find(function (btn) {
+            return /^\u2190?\s*Back/i.test((btn.textContent || '').replace(/\s+/g, ' ').trim());
+        });
+        var style = back ? iframe.contentWindow.getComputedStyle(back) : null;
+        var count = doc.querySelector('.step-count, #step-count, #stepCount');
+        var nav = doc.querySelector('.house-step-nav, .gt-step-nav, .step-nav');
+        var pills = nav ? Array.prototype.slice.call(nav.querySelectorAll('.dot, .step-dot, .step-dot-btn, .step-pill')).filter(function (d) {
+            return iframe.contentWindow.getComputedStyle(d).display !== 'none';
+        }) : [];
+        var current = pills.filter(function (d) {
+            return d.classList.contains('current') || d.classList.contains('house-current') || d.getAttribute('aria-current') === 'step';
+        });
+        var card = doc.querySelector('.verse-card');
+        return {
+            buttons: buttons,
+            hasBack: !!back,
+            backDisabled: !!(back && back.disabled),
+            backVisible: !!(back && style && style.visibility !== 'hidden' && style.display !== 'none' && back.getBoundingClientRect().width > 0),
+            label: count ? (count.textContent || '').trim() : '',
+            pillN: pills.length,
+            currentN: current.length,
+            hasCard: !!card,
+            cardText: card ? (card.innerText || '').replace(/\s+/g, ' ').trim() : ''
+        };
+    });
+}
+
 async function checkViewport(browser, vp) {
     var context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
     var page = await context.newPage();
@@ -222,93 +258,29 @@ async function checkViewport(browser, vp) {
 
     var introNames = await controlNames(page);
     assert(prefix + 'intro has Begin', introNames.some(function (n) { return /^begin/i.test(n); }), JSON.stringify(introNames));
-    assert(prefix + 'intro has See the whole picture', introNames.some(function (n) { return /see the whole picture/i.test(n); }), JSON.stringify(introNames));
+    assert(prefix + 'intro has no See the whole picture', !introNames.some(function (n) { return /see the whole picture/i.test(n); }), JSON.stringify(introNames));
+    assert(prefix + 'intro has no See the whole story', !introNames.some(function (n) { return /see the whole story/i.test(n); }), JSON.stringify(introNames));
+
+    var footer = await introFooter(page);
+    assert(prefix + 'intro Back is visible', footer.backVisible, JSON.stringify(footer));
+    assert(prefix + 'intro Back is disabled', footer.backDisabled, JSON.stringify(footer));
+    assert(prefix + 'intro label is Ready', footer.label === 'Ready', JSON.stringify(footer));
+    assert(prefix + 'intro dots are unlit', footer.pillN > 0 && footer.currentN === 0, JSON.stringify(footer));
+    assert(prefix + 'intro verse is in the white card', /for by grace you have been saved through faith/i.test(footer.cardText) && /Ephesians 2:8/i.test(footer.cardText), footer.cardText);
 
     var introH = await iframeHeight(page);
-
-    await frame.getByRole('button', { name: /see the whole picture/i }).click();
-    await page.waitForTimeout(350);
-    assert(prefix + 'opening overview focuses Return', await activeControl(page) === 'return');
-    var fromIntro = await overviewLabels(page);
-    var names = fromIntro.labels.map(function (l) { return l.name; }).sort();
-    assert(
-        prefix + 'overview from intro shows four names',
-        names.join(',') === 'Grace,Justified,Mercy,Righteous',
-        JSON.stringify(names)
-    );
-    var missingDesc = fromIntro.labels.filter(function (l) { return !l.desc; });
-    assert(prefix + 'overview keeps existing definitions', missingDesc.length === 0, JSON.stringify(fromIntro.labels));
-    var clipped = fromIntro.labels.filter(function (l) { return !l.inIframe; });
-    assert(prefix + 'overview labels stay inside iframe', clipped.length === 0, JSON.stringify(clipped));
-    assert(prefix + 'overview has Return to steps', fromIntro.hasReturn, JSON.stringify(fromIntro));
-    assert(prefix + 'overview does not show Begin', !fromIntro.hasBegin, JSON.stringify(fromIntro));
-    var overviewH = await iframeHeight(page);
-    assert(
-        prefix + 'overview iframe is compact',
-        overviewH.style > 50 && overviewH.style <= 560,
-        JSON.stringify(overviewH)
-    );
-    assert(
-        prefix + 'overview is shorter than or equal to intro-plus-tour card budget',
-        overviewH.style <= Math.max(introH.style, 560),
-        JSON.stringify({ intro: introH, overview: overviewH })
-    );
-    console.log(prefix + 'overview height ' + overviewH.style + 'px; labels in viewport: ' +
-        fromIntro.labels.filter(function (l) { return l.inViewport; }).length + '/4');
-
-    await frame.getByRole('button', { name: /return to steps/i }).click();
-    await page.waitForTimeout(250);
-    var afterReturnIntro = await controlNames(page);
-    assert(
-        prefix + 'return from intro overview restores Begin',
-        afterReturnIntro.some(function (n) { return /^begin/i.test(n); }),
-        JSON.stringify(afterReturnIntro)
-    );
+    assert(prefix + 'intro iframe is compact', introH.style > 50 && introH.style <= 700, JSON.stringify(introH));
 
     await frame.getByRole('button', { name: /^begin/i }).click();
     await page.waitForTimeout(150);
+    assert(prefix + 'Begin opens Mercy', /mercy/i.test(await cardTitle(page)), await cardTitle(page));
     await frame.getByRole('button', { name: /^next/i }).click();
     await page.waitForTimeout(150);
     var midTitle = await cardTitle(page);
     assert(prefix + 'mid-tour is Justified', /justified/i.test(midTitle), midTitle);
 
-    await frame.getByRole('button', { name: /see the whole picture/i }).click();
-    await page.waitForTimeout(250);
-    await frame.getByRole('button', { name: /return to steps/i }).click();
-    await page.waitForTimeout(250);
-    assert(prefix + 'return to Justified focuses Next', await activeControl(page) === 'next');
-    var restoredTitle = await cardTitle(page);
-    assert(prefix + 'return preserves Justified step', /justified/i.test(restoredTitle), restoredTitle);
-
-    await frame.getByRole('button', { name: /see the whole picture/i }).click();
-    await page.waitForTimeout(200);
-    await frame.getByRole('button', { name: /return to steps/i }).click();
-    await page.waitForTimeout(200);
-    await frame.getByRole('button', { name: /see the whole picture/i }).click();
-    await page.waitForTimeout(200);
-    var switchNames = await controlNames(page);
-    assert(prefix + 'repeated switch stays in overview', switchNames.some(function (n) { return /return to steps/i.test(n); }), JSON.stringify(switchNames));
-    await frame.getByRole('button', { name: /return to steps/i }).click();
-    await page.waitForTimeout(200);
-    assert(prefix + 'repeated switch restores Justified', /justified/i.test(await cardTitle(page)), await cardTitle(page));
-
     var guidedH = await iframeHeight(page);
-    await frame.getByRole('button', { name: /see the whole picture/i }).click();
-    await page.waitForTimeout(350);
-    var shrunk = await iframeHeight(page);
-    assert(
-        prefix + 'iframe shrinks for overview',
-        shrunk.style > 50 && shrunk.style < guidedH.style,
-        JSON.stringify({ guided: guidedH, overview: shrunk })
-    );
-    await frame.getByRole('button', { name: /return to steps/i }).click();
-    await page.waitForTimeout(350);
-    var grown = await iframeHeight(page);
-    assert(
-        prefix + 'iframe grows after return to steps',
-        grown.style >= shrunk.style,
-        JSON.stringify({ overview: shrunk, returned: grown })
-    );
+    assert(prefix + 'guided iframe stays compact', guidedH.style > 50 && guidedH.style <= 700, JSON.stringify(guidedH));
 
     await walkToLast(frame);
     await page.waitForTimeout(150);
@@ -325,17 +297,6 @@ async function checkViewport(browser, vp) {
         JSON.stringify(afterRestart)
     );
 
-    await frame.getByRole('button', { name: /see the whole picture/i }).click();
-    await page.waitForTimeout(200);
-    await frame.getByRole('button', { name: /start over/i }).click();
-    await page.waitForTimeout(250);
-    var overviewRestart = await controlNames(page);
-    assert(
-        prefix + 'Restart from overview returns to Begin',
-        overviewRestart.some(function (n) { return /^begin/i.test(n); }),
-        JSON.stringify(overviewRestart)
-    );
-
     await frame.getByRole('button', { name: /^begin/i }).click();
     await page.waitForTimeout(150);
     await frame.getByRole('button', { name: /^next/i }).click();
@@ -347,56 +308,31 @@ async function checkViewport(browser, vp) {
     await page.waitForTimeout(150);
     var backIntro = await controlNames(page);
     assert(prefix + 'Back from Mercy returns to Begin', backIntro.some(function (n) { return /^begin/i.test(n); }), JSON.stringify(backIntro));
+    var backFooter = await introFooter(page);
+    assert(prefix + 'Back to intro keeps Back visible and disabled', backFooter.backVisible && backFooter.backDisabled, JSON.stringify(backFooter));
 
     var begin = frame.getByRole('button', { name: /^begin/i });
     await begin.focus();
-    await begin.press('Tab');
-    var focusedOverview = await page.evaluate(function () {
-        var iframe = document.querySelector('#session-8.active iframe.gt-widget-frame');
-        var active = iframe.contentDocument.activeElement;
-        return active ? (active.textContent || '').replace(/\s+/g, ' ').trim() : '';
-    });
-    assert(prefix + 'Tab from Begin reaches See the whole picture', /see the whole picture/i.test(focusedOverview), focusedOverview);
-    await frame.getByRole('button', { name: /see the whole picture/i }).press('Enter');
-    await page.waitForTimeout(250);
-    var kbOverview = await controlNames(page);
-    assert(prefix + 'keyboard Enter opens overview', kbOverview.some(function (n) { return /return to steps/i.test(n); }), JSON.stringify(kbOverview));
-    await frame.getByRole('button', { name: /return to steps/i }).press('Enter');
-    await page.waitForTimeout(250);
-    var kbReturn = await controlNames(page);
-    assert(prefix + 'keyboard Enter returns to Begin', kbReturn.some(function (n) { return /^begin/i.test(n); }), JSON.stringify(kbReturn));
+    await begin.press('Enter');
+    await page.waitForTimeout(200);
+    assert(prefix + 'keyboard Enter on Begin opens Mercy', /mercy/i.test(await cardTitle(page)), await cardTitle(page));
+    await frame.getByRole('button', { name: /^next/i }).press('Enter');
+    await page.waitForTimeout(150);
+    assert(prefix + 'keyboard Enter on Next opens Justified', /justified/i.test(await cardTitle(page)), await cardTitle(page));
 
-    await frame.getByRole('button', { name: /see the whole picture/i }).click();
-    await page.waitForTimeout(250);
-    await checkAlignedOverview(page, prefix + 'normal ');
-    var normalFit = await overviewLabels(page);
-    var inViewNormal = normalFit.labels.filter(function (l) { return l.inViewport; }).length;
+    await walkToLast(frame);
+    await frame.getByRole('button', { name: /start over/i }).click();
+    await page.waitForTimeout(200);
+
+    var boxes = await overviewLabels(page);
+    var names = boxes.labels.map(function (l) { return l.name; }).sort();
+    assert(prefix + 'intro still shows four names', names.join(',') === 'Grace,Justified,Mercy,Righteous', JSON.stringify(names));
+    assert(prefix + 'intro labels stay inside iframe', boxes.labels.every(function (l) { return l.inIframe; }), JSON.stringify(boxes.labels));
     await setBanner(page, 'error');
     await page.waitForTimeout(150);
-    await checkAlignedOverview(page, prefix + 'save-error ');
     var errorFit = await overviewLabels(page);
-    var inViewError = errorFit.labels.filter(function (l) { return l.inViewport; }).length;
-    console.log(prefix + 'overview labels in viewport: normal ' + inViewNormal + '/4, save-error banner ' + inViewError + '/4');
-    assert(prefix + 'overview labels remain inside iframe with save-error banner', errorFit.labels.every(function (l) { return l.inIframe; }), JSON.stringify(errorFit.labels));
+    assert(prefix + 'intro labels remain inside iframe with save-error banner', errorFit.labels.every(function (l) { return l.inIframe; }), JSON.stringify(errorFit.labels));
     await setBanner(page, 'hidden');
-
-    var mercy = frame.getByRole('button', { name: /Mercy.*PUNISHMENT/i });
-    assert(prefix + 'overview tile exposes teaching in native button name',
-        await mercy.count() === 1 && await mercy.evaluate(function (el) { return el.tagName === 'BUTTON'; }));
-    await mercy.focus();
-    await mercy.press('Space');
-    assert(prefix + 'Space on overview Mercy opens Mercy and focuses Next',
-        /mercy/i.test(await cardTitle(page)) && await activeControl(page) === 'next');
-    await frame.getByRole('button', { name: /see the whole picture/i }).click();
-    await frame.getByRole('button', { name: /Grace.*GIFT/i }).press('Enter');
-    assert(prefix + 'Enter on overview Grace opens Grace and focuses Next',
-        /grace/i.test(await cardTitle(page)) && await activeControl(page) === 'next');
-    await frame.getByRole('button', { name: /^next/i }).click();
-    await frame.getByRole('button', { name: /see the whole picture/i }).click();
-    await frame.getByRole('button', { name: /return to steps/i }).click();
-    assert(prefix + 'return preserves final cycle step and focuses Restart',
-        await activeControl(page) === 'restart' && /Give Grace, Show Mercy, & Forgive/i.test(await cardTitle(page)));
-
 
     assert(prefix + 'no outer overflow after interactions', (await overflowX(page)) <= 1, String(await overflowX(page)));
 

@@ -1,6 +1,6 @@
 # Growing Together Team Board
 
-WIDGET-STEP-FOOTER REVIEW, December 11: House step footer (Ready / Step N of M over 7px pills between Back and Next) applied to remaining stepped widgets under discipleship/. Overlay plus append in widgets/house-step-nav.js. Non-stepped widgets unchanged. Stop at REVIEW. [Evidence](logs/2026-12-11-WIDGET-STEP-FOOTER-cursor.md).
+WIDGET-STEP-FOOTER REVIEW, December 11: House footer plus Dave's opening-nav pass on PR #534. Greyed-out visible Back on the first slide, Ready + Begin on overview intros, no standalone "See the whole picture" screens. Stop at REVIEW. [Evidence](logs/2026-12-11-WIDGET-STEP-FOOTER-cursor.md).
 
 ART-203-09-APOLLOS DONE, December 4 (Dave approved in chat; recorded in DAVE.md): four Apollos farewell marker frames replace the Tentmakers dissolve before The Tentmakers in 203-09. Stops `[0, 0.2, 0.4, 0.6]`. Lesson copy and saved-answer IDs unchanged. Old files kept unused. Stop at REVIEW. [Evidence](logs/2026-12-04-ART-203-09-APOLLOS-discipleshipbot.md).
 

@@ -109,7 +109,70 @@ Ahead pills are not tappable by design. Checks that jump forward now call click(
 
 Known on main, out of scope: widget_203_frames "203-09 desktop frame" since PR #519.
 
-ux001b_browser_check.js still cannot find "See the whole picture" after Begin then Next. That button lives only on the grace-diagram intro, on main as well as here. Footer change did not remove it from step screens. Left the widget behavior as it was.
+## Dave opening-nav pass (same PR)
+
+Dave reviewed the preview with four screenshots and asked for one opening standard on every stepped widget:
+
+1. Greyed-out `← Back` stays visible and disabled on the first slide (Bible Bookshelf style). Never hide it.
+2. Opening overview = `Ready` + unlit small dots + `Begin →`. If an overview was counted as Step 1 (201-06 The Four Movements), make it Ready so Step 1 is the first real step. Widgets that genuinely start on Step 1 keep disabled Back, Step 1 of N, first pill lit, Next.
+3. Drop standalone intro layouts and "See the whole picture" / "See the whole story" buttons. Put the opening verse in the white card with the same footer.
+4. Numbered steps: active Back, Step X of Y, Next.
+
+Shared helper: `GTHouseStepNav.openingBar` and `introCard`.
+
+### Hidden Back made visible and disabled
+
+stop-turn-walk, guide-spirit2, help-someone-up, learning-circle2, church-and-parachurch, cornerstone, covenant-triangle, deep-roots, five-gardeners, fruit-of-spirit, baptism-picture, armor-of-god, climb-down-lift-up, biblical-storyline, three-circles intro, unused great-command.html.
+
+### Explore / Walk / Next on opening changed to Begin
+
+- bible-bookshelf2: Explore → Begin
+- valley-road: Walk the road → Begin
+- biblical-storyline: opening was Next / Step 1 of 7; now Ready + Begin, then Step 1 of 6
+
+### Standalone intro / "See the whole picture" removed
+
+Opening verse or intro copy now sits in the white card with disabled Back, Ready, unlit dots, Begin:
+
+- grace-diagram (See the whole picture)
+- oia-method (See the whole picture)
+- cross-the-road (Show whole road)
+- mission-map (Show whole map)
+- three-spaces (Show whole diagram)
+- shape, wheel, worship-is (stacked Begin only)
+- valley-road (Walk the road)
+- starting-gun intro now includes disabled Back and unlit dots (already had Begin)
+
+great-exchange3 still starts on Step 1 of N with disabled Back and Next (no overview slide).
+
+### Checks (this pass)
+
+Synthetic data only.
+
+- `bash scripts/qa_foundation.sh`: All foundation QA checks passed. (415 John/credential checks, 1717 lesson image checks, assets, 37 lesson pages, sitemap crawl.)
+- `widget_step_footer_browser_check.js`: 224 passed, 0 failed (disabled Back, Ready + Begin on opening, no See the whole picture/story, plus house footer after Begin).
+- `ux001b_browser_check.js`: Browser UX-001b checks passed (375/390/1280). Intro is disabled Back + Ready + Begin; no See the whole picture; verse in the white card.
+- `widget_201_08_frame_browser_check.js`: ALL 201-08 FRAME EMBEDDED CHECKS PASSED.
+- widget_101_03_lords_prayer: 225 passed
+- widget_101_04_rdr: 248 passed
+- widget_101_06_bless: 465 passed
+- widget_101_07_stop_turn_walk: 446 passed
+- widget_201_05_bookshelf: passed at 375, 390, 1280, reduced motion
+- widget_201_10_learning_circle: 236 passed
+- widget_202_05_mosaic: 218 passed
+- mosaic_lesson: 288 passed across 6 cases
+- widget_202_06_reflect: 264 passed
+- widget_202_07_help_someone_up: 87 passed
+- widget_202_08_frame: 243 passed
+- widget_202_09_starting_gun: 294 passed
+- widget_202_10_baptism: 170 passed
+- widget_203_01_commission: 241 passed
+- widget_203_04_climb_down: 626 passed
+- widget_203_05_three_circles: 42 passed
+- widget_203_06_light: 268 passed
+- widget_203_10_marks: 182 passed
+- widget_203_10_cross: 117 passed
+- studio_v5: 519 passed across 12 cases
 
 ## Not done
 

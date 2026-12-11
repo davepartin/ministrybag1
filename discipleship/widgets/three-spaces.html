@@ -250,13 +250,16 @@
         }
         if (step === -1) {
             paint(null, true);
-            var wrap = document.createElement('div'); wrap.className = 'begin-wrapper';
-            var intro = document.createElement('p'); intro.className = 'begin-text';
-            intro.textContent = 'Where does your week actually happen?';
-            wrap.appendChild(intro);
-            wrap.appendChild(button('Begin →', 'begin', 'begin-btn', function () { setFocus('next'); go(0); }));
-            wrap.appendChild(button('Show whole diagram', 'overview', 'overview-btn', function () { resumeStep = step; mode = 'overview'; setFocus('return'); render(); }));
-            card.appendChild(wrap); el('status').textContent = ''; applyFocus(); return;
+            var colors = steps.map(function (st) { return st.color || GREEN; });
+            card.appendChild(GTHouseStepNav.introCard({
+                text: 'Where does your week actually happen?',
+                color: GREEN,
+                total: steps.length,
+                colors: colors,
+                go: go,
+                onBegin: function () { setFocus('next'); go(0); }
+            }));
+            el('status').textContent = ''; applyFocus(); return;
         }
         var s = steps[step]; paint(s, false);
         var wrapper = document.createElement('div'); wrapper.className = 'verse-card-wrapper';

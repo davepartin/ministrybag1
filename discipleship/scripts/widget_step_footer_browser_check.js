@@ -24,7 +24,11 @@ const JOBS = [
   { file: 'one-body.html', begin: true, clicks: 0, label: /Step 1 of /, pills: null },
   { file: 'starting-gun.html', begin: true, stay: true, clicks: 1, label: 'Step 2 of 4', pills: 4 },
   { file: 'read-discover-respond.html', begin: true, clicks: 0, label: /Step 1 of /, pills: null },
-  { file: 'armor-of-god.html', begin: true, clicks: 2, label: /Step 3 of /, pills: null }
+  { file: 'armor-of-god.html', begin: true, clicks: 2, label: /Step 3 of /, pills: null },
+  { file: 'biblical-storyline.html', begin: true, clicks: 0, label: 'Step 1 of 6', pills: 6 },
+  { file: 'fruit-of-spirit.html', begin: true, clicks: 0, label: /Step 1 of /, pills: null },
+  { file: 'valley-road.html', begin: true, clicks: 0, label: /Step 1 of /, pills: null },
+  { file: 'great-exchange3.html', begin: false, startAtStep1: true, clicks: 0, label: /Step 1 of /, pills: null }
 ];
 
 (async () => {
@@ -45,8 +49,40 @@ const JOBS = [
     await page.goto(BASE + '/widgets/' + job.file, { waitUntil: 'load' });
     await page.waitForTimeout(250);
 
+    const opening = await page.evaluate(() => {
+      const buttons = [...document.querySelectorAll('button')].map(b => (b.textContent || '').replace(/\s+/g, ' ').trim());
+      const back = [...document.querySelectorAll('button')].find(b => /^(←\s*)?Back$/i.test((b.textContent || '').replace(/\s+/g, ' ').trim()));
+      const style = back ? getComputedStyle(back) : null;
+      const count = document.querySelector('.house-step-nav .step-count, .gt-step-nav .step-count, .step-nav .step-count, .step-count, #step-count, #stepCount');
+      const nav = document.querySelector('.house-step-nav, .gt-step-nav, .step-nav');
+      const pills = nav ? [...nav.querySelectorAll('.step-dot, .step-dot-btn, .step-pill, .dot')].filter(d => getComputedStyle(d).display !== 'none') : [];
+      const current = pills.filter(d => d.classList.contains('current') || d.classList.contains('house-current') || d.getAttribute('aria-current') === 'step');
+      return {
+        buttons,
+        hasBack: !!back,
+        backDisabled: !!(back && back.disabled),
+        backVisible: !!(back && style && style.visibility !== 'hidden' && style.display !== 'none' && back.getBoundingClientRect().width > 0),
+        label: count ? count.textContent.trim() : '',
+        pillN: pills.length,
+        currentN: current.length
+      };
+    });
+    const tag = job.file;
+    ck(tag + ' opening Back visible', opening.backVisible);
+    ck(tag + ' opening Back disabled', opening.backDisabled);
+    ck(tag + ' no See the whole picture/story', !opening.buttons.some(n => /see the whole (picture|story)/i.test(n) || /show whole /i.test(n)));
+    if (job.startAtStep1) {
+      ck(tag + ' starts at Step 1 ' + opening.label, /Step 1 of /.test(opening.label));
+      ck(tag + ' first pill lit', opening.currentN === 1);
+      ck(tag + ' opening Next not Begin', opening.buttons.some(n => /^Next/i.test(n)) && !opening.buttons.some(n => /^Begin/i.test(n)));
+    } else {
+      ck(tag + ' opening Ready', opening.label === 'Ready');
+      ck(tag + ' opening Begin not Explore', opening.buttons.some(n => /^Begin/i.test(n)) && !opening.buttons.some(n => /^(Explore|Walk the road)/i.test(n)));
+      ck(tag + ' opening dots unlit', opening.pillN > 0 && opening.currentN === 0);
+    }
+
     if (job.begin) {
-      const begin = page.getByRole('button', { name: /^(Begin|Explore|Walk the road)/i }).first();
+      const begin = page.getByRole('button', { name: /^Begin/i }).first();
       if (await begin.count()) await begin.click();
       await page.waitForTimeout(job.file.indexOf('great-command') !== -1 ? 700 : 220);
     }
@@ -86,7 +122,6 @@ const JOBS = [
       };
     });
 
-    const tag = job.file;
     ck(tag + ' house nav present', state.hasNav);
     if (job.label instanceof RegExp) ck(tag + ' step label ' + state.label, job.label.test(state.label));
     else ck(tag + ' step label ' + JSON.stringify(state.label), state.label === job.label);

@@ -326,7 +326,7 @@ button:focus-visible {
         <span class="step-count" id="step-count"></span>
         <div class="dot-nav" id="dot-nav" role="group" aria-label="Steps"></div>
       </div>
-      <button class="nav-btn primary" id="next-btn" type="button">Explore &rarr;</button>
+      <button class="nav-btn primary" id="next-btn" type="button">Begin &rarr;</button>
     </div>
   </section>
 </main>
@@ -734,7 +734,7 @@ button:focus-visible {
 
     prevBtn.disabled = nextStep === 0;
     if (nextStep === 0) {
-      nextBtn.textContent = 'Explore \u2192';
+      nextBtn.textContent = 'Begin \u2192';
     } else if (nextStep === SHELVES.length) {
       nextBtn.textContent = '\u21BA All Shelves';
     } else {

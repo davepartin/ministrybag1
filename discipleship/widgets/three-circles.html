@@ -737,11 +737,13 @@
             var nav = document.createElement('div');
             nav.className = 'nav-bar';
             var back = document.createElement('button');
-            back.className = 'nav-btn hidden';
+            back.className = 'nav-btn';
             back.textContent = '← Back';
+            back.disabled = true;
             var next = document.createElement('button');
             next.className = 'nav-btn primary';
             next.style.background = ACCENT;
+            next.setAttribute('data-control', 'begin');
             next.textContent = 'Begin →';
             next.addEventListener('click', function () { step = 0; render(); });
             nav.appendChild(back);
@@ -804,9 +806,9 @@
         var backBtn = document.createElement('button');
         backBtn.className = 'nav-btn';
         backBtn.textContent = '← Back';
-        if (step === 0) backBtn.disabled = true;
         backBtn.addEventListener('click', function () {
             if (step > 0) { step -= 1; render(); }
+            else { step = -1; render(); }
         });
         nav.appendChild(backBtn);
 

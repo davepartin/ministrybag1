@@ -232,12 +232,14 @@
         area.innerHTML = '';
         if (mode === 'intro') {
             paint(null);
-            var wrap = document.createElement('div'); wrap.className = 'begin-wrapper';
-            var intro = document.createElement('p'); intro.className = 'begin-text';
-            intro.append('Trials will come.', document.createElement('br'), 'What is God doing in them?');
-            wrap.appendChild(intro);
-            wrap.appendChild(button('Walk the road →', 'begin', 'begin-btn', function () { go('walk', 0, 'next'); }));
-            area.appendChild(wrap);
+            var colors = steps.map(function (st) { return st.color; });
+            area.appendChild(GTHouseStepNav.introCard({
+                text: 'Trials will come. What is God doing in them?',
+                color: colors[0],
+                total: steps.length,
+                colors: colors,
+                onBegin: function () { go('walk', 0, 'next'); }
+            }));
             el('status').textContent = '';
             applyFocus();
             return;

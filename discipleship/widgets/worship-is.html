@@ -195,12 +195,14 @@
         area.innerHTML = '';
         if (mode === 'intro') {
             paint(null, -1);
-            var wrap = document.createElement('div'); wrap.className = 'begin-wrapper';
-            var intro = document.createElement('p'); intro.className = 'begin-text';
-            intro.append('Worship is bigger than a song.', document.createElement('br'), 'Build it one phrase at a time.');
-            wrap.appendChild(intro);
-            wrap.appendChild(button('Begin →', 'begin', 'begin-btn', function () { go('steps', 0, 'next'); }));
-            area.appendChild(wrap);
+            var colors = steps.map(function (st) { return st.color; });
+            area.appendChild(GTHouseStepNav.introCard({
+                text: 'Worship is bigger than a song. Build it one phrase at a time.',
+                color: GOLD,
+                total: steps.length,
+                colors: colors,
+                onBegin: function () { go('steps', 0, 'next'); }
+            }));
             el('status').textContent = '';
             applyFocus();
             return;

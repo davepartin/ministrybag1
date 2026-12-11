@@ -985,11 +985,11 @@ button:focus-visible,
     count.className = 'step-count';
 
     if (s.mode === 'intro') {
-      count.textContent = 'Ready';
-      navEl.appendChild(count);
-      navEl.appendChild(makeBtn('Begin \u2192', 'begin', 'nav-btn primary begin-btn single-begin', function () {
-        go(TEMPTED, 'run', false);
-      }));
+      GTHouseStepNav.openingBar(navEl, {
+        total: RUN.length,
+        colors: RUN.map(function (st) { return st.color; }),
+        onBegin: function () { go(TEMPTED, 'run', false); }
+      });
     } else if (s.mode === 'tempted') {
       navEl.appendChild(makeBtn('Stay and look', 'stay', 'nav-btn choice-solid', function () {
         go(STAY[0], 'next', false);

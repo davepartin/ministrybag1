@@ -11,6 +11,11 @@
  * 2. Builder (widgets that draw Back / "N of M" / Next with no tray): call
  *    GTHouseStepNav.append(nav, { step, total, go, colors }) instead of
  *    inserting a lone count span.
+ *
+ * Opening overview: GTHouseStepNav.openingBar or introCard. Always show a
+ * greyed-out disabled Back, Ready plus unlit dots, and Begin. Put intro
+ * copy in the white card. Do not hide Back or add a See the whole picture
+ * button.
  */
 (function () {
     'use strict';
@@ -28,6 +33,7 @@
         '.house-dots .house-seen, .gt-step-nav .dot.seen { background: var(--dot-color, var(--pill-color, var(--color, #1A6B55))); cursor: pointer; }',
         '.house-dots .house-current, .gt-step-nav .dot.current { width: 18px; background: var(--dot-color, var(--pill-color, var(--color, #1A6B55))); }',
         '.house-dots [aria-disabled="true"] { pointer-events: none; }',
+        '.nav-bar > .nav-btn:disabled { opacity: 0.36; cursor: default; }',
         '@media (prefers-reduced-motion: reduce) { .house-dots .step-dot, .house-dots .step-dot-btn, .house-dots .step-pill, .gt-step-nav .dot { transition: none; } }'
     ].join('\n');
 
@@ -89,6 +95,73 @@
         return wrap;
     }
 
+    function openingBar(nav, opts) {
+        ensureCss();
+        var back = document.createElement('button');
+        back.type = 'button';
+        back.className = 'nav-btn';
+        back.setAttribute('data-control', 'back');
+        back.textContent = '\u2190 Back';
+        back.disabled = true;
+        nav.appendChild(back);
+        append(nav, {
+            step: -1,
+            total: opts.total,
+            go: opts.go,
+            colors: opts.colors,
+            readyText: opts.readyText || 'Ready'
+        });
+        var begin = document.createElement('button');
+        begin.type = 'button';
+        begin.className = 'nav-btn primary';
+        begin.setAttribute('data-control', 'begin');
+        begin.textContent = 'Begin \u2192';
+        if (opts.beginColor) {
+            begin.style.background = opts.beginColor;
+            begin.style.borderColor = opts.beginColor;
+        }
+        if (typeof opts.onBegin === 'function') begin.addEventListener('click', opts.onBegin);
+        nav.appendChild(begin);
+        return nav;
+    }
+
+    function introCard(opts) {
+        ensureCss();
+        var wrapper = document.createElement('div');
+        wrapper.className = 'verse-card-wrapper';
+        var card = document.createElement('div');
+        card.className = 'verse-card';
+        var bar = document.createElement('div');
+        bar.className = 'verse-card-bar';
+        bar.style.background = opts.color || '#1D6B3F';
+        var content = document.createElement('div');
+        content.className = 'verse-card-content';
+        if (opts.title) {
+            var heading = document.createElement('h2');
+            heading.className = opts.titleClass || 'card-title';
+            heading.textContent = opts.title;
+            content.appendChild(heading);
+        }
+        var text = document.createElement('p');
+        text.className = opts.textClass || 'card-text';
+        text.textContent = opts.text || '';
+        content.appendChild(text);
+        if (opts.ref) {
+            var ref = document.createElement('p');
+            ref.className = opts.refClass || 'card-ref';
+            ref.textContent = opts.ref;
+            content.appendChild(ref);
+        }
+        card.appendChild(bar);
+        card.appendChild(content);
+        wrapper.appendChild(card);
+        var nav = document.createElement('div');
+        nav.className = 'nav-bar';
+        openingBar(nav, opts);
+        wrapper.appendChild(nav);
+        return wrapper;
+    }
+
     function initOverlay() {
         var strip = document.querySelector(STRIP);
         var count = document.querySelector('.nav-bar .step-count, .nav-bar #step-count, nav.nav-bar #step-count');
@@ -144,6 +217,8 @@
 
     window.GTHouseStepNav = {
         append: append,
+        openingBar: openingBar,
+        introCard: introCard,
         ensureCss: ensureCss
     };
 

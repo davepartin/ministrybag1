@@ -1097,7 +1097,6 @@ button:focus-visible {
     stepCount.textContent = s.countLabel;
     nextBtn.textContent = s.nextLabel;
     prevBtn.disabled = (idx === 0);
-    prevBtn.style.visibility = (idx === 0) ? 'hidden' : 'visible';
 
     dotBtns.forEach(function (dot, i) {
       var stepNum = i + 1;
