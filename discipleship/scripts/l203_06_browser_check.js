@@ -41,7 +41,7 @@ function assert(name, condition, detail) {
                 retired: ['203-06-devos', '203-06-story', '203-06-faithful', '203-7-1', '203-07-bless'].some(function (id) { return !!document.getElementById('question-203-' + id); }),
                 parable: document.body.textContent.indexOf('A City on a Hill') !== -1,
                 litBox: text.indexOf('LIT: Love, Integrity, Teamwork') !== -1 && text.indexOf('Your care for others leads to kindness.') !== -1 && text.indexOf('boasting is removed because you know you need God') !== -1,
-                memory: text.indexOf("four M's and four P's") !== -1,
+                memory: text.indexOf("four M's and four P's") === -1 && text.indexOf("be-attitudes") !== -1,
                 grace: text.indexOf('Let your light shine bright.') !== -1 && text.indexOf('three words: love, integrity, and teamwork. That is what teachers and bosses hope for: someone who cares, someone they can trust, and someone who is good to work with.') !== -1 && !/lit you|light yourself/i.test(text),
                 noLight: text.indexOf('Grateful') === -1 && text.indexOf('full-time ministry') === -1,
                 widget: (function () { var f = session.querySelector('iframe[src*="go-be-a-light"]'); var doc = f && f.contentDocument; return !!(doc && doc.querySelector('#pill-2') && doc.querySelector('#next-btn') && doc.title === 'Go Be a Light' && f.getBoundingClientRect().width <= window.innerWidth); })(),
@@ -55,7 +55,7 @@ function assert(name, condition, detail) {
         assert(width + ': retired 203-06 IDs are not rendered', info.retired === false);
         assert(width + ': City on a Hill parable renders', info.parable);
         assert(width + ': LIT box shows Love, Integrity, Teamwork with the Beatitudes', info.litBox);
-        assert(width + ': four M\'s and four P\'s memory line renders', info.memory);
+        assert(width + ': be-attitudes intro renders and the four M\'s and four P\'s line is gone (Dave, 2026-12-11)', info.memory);
         assert(width + ': review says Let your light shine bright; teachers-and-bosses line closes the intro; no lit-you wording', info.grace);
         assert(width + ': Grateful and full-time ministry are gone', info.noLight);
         assert(width + ': LIT city widget loads within page width', info.widget);
