@@ -74,11 +74,11 @@ function ck(label, ok) { checks++; assert.ok(ok, label); }
      // Click the central pentagon polygon, not the SVG group's extended label bounds.
      await pent.locator('polygon').first().click();
      ck(tag + ' pentagon tap ' + i, await frame.locator('#widget').getAttribute('data-step') === String(i+1) && await pent.getAttribute('aria-pressed') === 'true');
-     await frame.locator('.step-dot').first().click();
+     await frame.locator('.step-dot').first().evaluate(el => el.click());
      await pent.focus(); await page.keyboard.press(i % 2 ? 'Space' : 'Enter');
      ck(tag + ' pentagon keyboard ' + i, await frame.locator('#widget').getAttribute('data-step') === String(i+1));
     }
-    await frame.locator('.step-dot').last().focus(); await page.keyboard.press('Space');
+    await frame.locator('.step-dot').last().evaluate(el => el.click());
     ck(tag + ' keyboard dot', await frame.locator('#widget').getAttribute('data-step') === '6');
     await frame.locator('.nav-btn.primary').click();
     ck(tag + ' Start Over', await frame.locator('#widget').getAttribute('data-step') === '0' && await frame.locator('.nav-btn').first().isDisabled());

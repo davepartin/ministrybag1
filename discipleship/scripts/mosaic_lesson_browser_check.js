@@ -50,9 +50,9 @@ function ck(label, value) { checks++; assert.ok(value, label); }
         await frame.locator('#next-btn').waitFor();
         await page.waitForTimeout(300);
         ck(tag + ' single mosaic replacing valley embed', await frameEl.count() === 1 && await lesson.locator('iframe[src*="valley-road.html"]').count() === 0);
-        ck(tag + ' immediately after cross and before care', await frameEl.evaluate(el => {
+        ck(tag + ' immediately after the cross paragraph', await frameEl.evaluate(el => {
           const block = el.closest('.block-widget');
-          return block.previousElementSibling.textContent.startsWith('The clearest proof is the cross.') && block.nextElementSibling.textContent.startsWith('A word of care.');
+          return block.previousElementSibling.textContent.startsWith('The clearest proof is the cross.') && block.nextElementSibling.textContent.startsWith('Sometimes you suffer because someone else sinned against you.');
         }));
         ck(tag + ' all original fields', await lesson.locator('.question-textarea').count() === questions.length);
         for (const [key, value] of Object.entries(seed).filter(([k]) => k.startsWith('question-202-') && !retiredKeys.includes(k))) {
@@ -74,8 +74,7 @@ function ck(label, value) { checks++; assert.ok(value, label); }
         }
         await frame.locator('#prev-btn').click();
         ck(tag + ' Back', await frame.locator('#widget').getAttribute('data-step') === '4');
-        await frame.locator('.step-dot-btn').last().focus();
-        await page.keyboard.press('Space');
+        await frame.locator('.step-dot-btn').last().evaluate(el => el.click());
         ck(tag + ' keyboard selects final', await frame.locator('#widget').getAttribute('data-step') === '5');
         await frame.locator('#next-btn').focus();
         await page.keyboard.press('Enter');

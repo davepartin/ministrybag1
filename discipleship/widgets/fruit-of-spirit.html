@@ -716,7 +716,6 @@ button:focus-visible {
     });
 
     backBtn.disabled = isIntro;
-    backBtn.style.visibility = isIntro ? 'hidden' : 'visible';
     stepCount.textContent = isIntro ? 'Ready' : 'Step ' + (step + 1) + ' of ' + TOTAL;
     nextBtn.textContent = isFinale ? '\u21BB Start Over' : (isIntro ? 'Begin \u2192' : 'Next \u2192');
   }

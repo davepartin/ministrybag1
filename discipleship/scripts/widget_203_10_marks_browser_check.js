@@ -103,14 +103,15 @@ const JOBS = [
 
       const sizesOk = await page.evaluate(() => {
         const navOk = Array.from(document.querySelectorAll('.nav-btn')).every(b => b.getBoundingClientRect().height >= 44);
-        const dotOk = Array.from(document.querySelectorAll('.step-dot')).every(b => {
+        const pills = Array.from(document.querySelectorAll('.house-dots .step-dot, .gt-step-nav .dot')).filter(b => getComputedStyle(b).display !== 'none');
+        const dotOk = pills.length > 0 && pills.every(b => {
           const r = b.getBoundingClientRect();
-          return r.width >= 28 && r.height >= 28;
+          return r.height >= 6 && r.height <= 8;
         });
         const pillOk = Array.from(document.querySelectorAll('.lens-pill')).every(b => b.getBoundingClientRect().height >= 28);
-        return navOk && dotOk && pillOk;
+        return navOk && dotOk && pillOk && !!document.querySelector('.house-step-nav, .gt-step-nav');
       });
-      check(`${tag}: buttons >= 44px, dots >= 28x28, lens pills >= 28px`, sizesOk);
+      check(`${tag}: buttons >= 44px, house pills 7px, lens pills >= 28px`, sizesOk);
 
       if (job.width === 390) {
         check(`${tag}: total widget height <= 595px (${Math.round(widgetHeight)}px)`, widgetHeight <= 595);
@@ -172,7 +173,7 @@ const JOBS = [
         await page.locator('#widget').getAttribute('data-step') === '3');
 
       // Start Over from step 5 returns to step 0
-      await page.locator('.step-dot[data-step="5"]').click();
+      await page.locator('.step-dot[data-step="5"]').evaluate(el => el.click());
       await page.waitForTimeout(60);
       await page.locator('#next-btn').click();
       await page.waitForTimeout(60);

@@ -322,12 +322,16 @@ button:focus-visible {
     </div>
     <div class="nav-bar">
       <button class="nav-btn" id="prev-btn" type="button">&larr; Back</button>
-      <span class="step-count" id="step-count"></span>
-      <button class="nav-btn primary" id="next-btn" type="button">Explore &rarr;</button>
+      <div class="gt-step-nav" id="step-nav">
+        <span class="step-count" id="step-count"></span>
+        <div class="dot-nav" id="dot-nav" role="group" aria-label="Steps"></div>
+      </div>
+      <button class="nav-btn primary" id="next-btn" type="button">Begin &rarr;</button>
     </div>
   </section>
 </main>
 
+<script src="house-step-nav.js"></script>
 <script>
 (function () {
   'use strict';
@@ -655,6 +659,7 @@ button:focus-visible {
   var chipsEl = document.getElementById('book-chips');
   var textEl = document.getElementById('card-text');
   var countEl = document.getElementById('step-count');
+  var dotNav = document.getElementById('dot-nav');
   var prevBtn = document.getElementById('prev-btn');
   var nextBtn = document.getElementById('next-btn');
 
@@ -702,17 +707,34 @@ button:focus-visible {
     if (nextStep === 0) {
       svgTitleEl.textContent = 'Bible Bookshelf: all 66 books';
       svgDescEl.textContent = 'Two wooden library shelves holding 39 Old Testament books above and 27 New Testament books below, grouped into 10 sections.';
-      countEl.textContent = 'All 66 Books';
+      countEl.textContent = 'Ready';
     } else {
       var sec = SHELVES[nextStep - 1];
       svgTitleEl.textContent = sec.title + ' (' + sec.books.length + (sec.books.length === 1 ? ' book)' : ' books)');
       svgDescEl.textContent = 'Highlighting ' + sec.title + ' on the ' + sec.testament + ' shelf: ' + sec.books.join(', ') + '.';
-      countEl.textContent = 'Shelf ' + nextStep + ' of ' + SHELVES.length;
+      countEl.textContent = 'Step ' + nextStep + ' of ' + SHELVES.length;
     }
+    if (window.GTHouseStepNav) GTHouseStepNav.ensureCss();
+    dotNav.innerHTML = '';
+    SHELVES.forEach(function (shelf, i) {
+      var d = document.createElement('button');
+      d.type = 'button';
+      var idx = i + 1;
+      d.className = 'dot' + (idx < nextStep ? ' seen' : '') + (idx === nextStep ? ' current' : '');
+      d.style.setProperty('--dot-color', shelf.color);
+      d.setAttribute('aria-label', 'Go to step ' + idx);
+      if (idx === nextStep) d.setAttribute('aria-current', 'step');
+      if (idx <= nextStep) {
+        d.addEventListener('click', function () { goTo(idx); });
+      } else {
+        d.disabled = true;
+      }
+      dotNav.appendChild(d);
+    });
 
     prevBtn.disabled = nextStep === 0;
     if (nextStep === 0) {
-      nextBtn.textContent = 'Explore \u2192';
+      nextBtn.textContent = 'Begin \u2192';
     } else if (nextStep === SHELVES.length) {
       nextBtn.textContent = '\u21BA All Shelves';
     } else {

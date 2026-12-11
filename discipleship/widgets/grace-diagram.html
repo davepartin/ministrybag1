@@ -426,6 +426,7 @@
 
 </main>
 
+<script src="house-step-nav.js"></script>
 <script>
     // ---- Data ----
     const stops = [
@@ -730,28 +731,17 @@
             panel.appendChild(nav);
             cardArea.appendChild(panel);
         } else if (showIntro) {
-            const wrap = document.createElement('div');
-            wrap.className = 'begin-wrapper';
-            const beginVerse = document.createElement('p');
-            beginVerse.className = 'begin-verse';
-            beginVerse.innerHTML = '"For by grace you have been saved through faith." <span class="begin-ref">Ephesians 2:8</span>';
-            wrap.appendChild(beginVerse);
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'begin-btn';
-            btn.setAttribute('data-control', 'begin');
-            btn.textContent = 'Begin \u2192';
-            btn.addEventListener('click', () => { step = 0; setFocus('next'); render(); });
-            wrap.appendChild(btn);
-
-            const overviewBtn = document.createElement('button');
-            overviewBtn.type = 'button';
-            overviewBtn.className = 'overview-btn';
-            overviewBtn.setAttribute('data-control', 'overview');
-            overviewBtn.textContent = 'See the whole picture';
-            overviewBtn.addEventListener('click', goOverview);
-            wrap.appendChild(overviewBtn);
-            cardArea.appendChild(wrap);
+            cardArea.appendChild(GTHouseStepNav.introCard({
+                text: '"For by grace you have been saved through faith."',
+                ref: 'Ephesians 2:8',
+                color: '#2C2416',
+                beginColor: '#2C2416',
+                textClass: 'verse-card-text',
+                refClass: 'verse-card-ref',
+                total: stops.length,
+                colors: stops.map(function (s) { return s.color; }),
+                onBegin: function () { step = 0; setFocus('next'); render(); }
+            }));
         } else {
             const wrapper = document.createElement('div');
             wrapper.className = 'verse-card-wrapper';
@@ -804,30 +794,6 @@
                 render();
             });
 
-            const dots = document.createElement('div');
-            dots.className = 'dot-nav';
-            dots.setAttribute('role', 'group');
-            dots.setAttribute('aria-label', 'Cycle steps');
-            stops.forEach((s, i) => {
-                const clickable = isActive(i);
-                const dotBtn = document.createElement('button');
-                dotBtn.type = 'button';
-                dotBtn.className = 'dot-btn' + (clickable ? ' active-dot' : '');
-                dotBtn.setAttribute('aria-label', 'Step ' + (i + 1) + ' of ' + stops.length + ': ' + s.label);
-                dotBtn.setAttribute('aria-pressed', step === i ? 'true' : 'false');
-                if (!clickable) {
-                    dotBtn.disabled = true;
-                } else {
-                    dotBtn.addEventListener('click', () => { step = i; render(); });
-                }
-                const pill = document.createElement('span');
-                pill.className = 'dot-pill';
-                pill.style.width = (step === i ? '20px' : '8px');
-                pill.style.background = step === i ? stops[i].color : (clickable ? stops[i].color + '66' : '#D4CFC4');
-                dotBtn.appendChild(pill);
-                dots.appendChild(dotBtn);
-            });
-
             const nextBtn = document.createElement('button');
             nextBtn.type = 'button';
             nextBtn.className = 'nav-btn primary';
@@ -847,7 +813,12 @@
             });
 
             nav.appendChild(backBtn);
-            nav.appendChild(dots);
+            GTHouseStepNav.append(nav, {
+                step: step,
+                total: stops.length,
+                colors: stops.map(function (s) { return s.color; }),
+                go: function (i) { step = i; render(); }
+            });
             nav.appendChild(nextBtn);
             wrapper.appendChild(nav);
 
@@ -891,7 +862,7 @@ function gtWatchWidth(fn) {
     });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fn);
 }
-function gtFit() { gtFitCards(stops.map(function (s) { return { title: s.cardTitle, text: s.verse, ref: s.ref }; })); }
+function gtFit() { gtFitCards([{ text: '"For by grace you have been saved through faith."', ref: 'Ephesians 2:8' }].concat(stops.map(function (s) { return { title: s.cardTitle, text: s.verse, ref: s.ref }; }))); }
 gtFit(); gtWatchWidth(gtFit);
 </script>
 </body>

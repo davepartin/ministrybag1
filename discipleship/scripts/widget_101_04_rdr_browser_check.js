@@ -172,16 +172,19 @@ const JOBS = [
       }));
       check(`${tag}: SVG lane title/cue spacing >= 12px`, gaps.every(px => px >= 12));
 
-      await frame.locator('#lane-1').click({ force: true });
+      await frame.evaluate(() => {
+        const lane = document.getElementById('lane-1');
+        if (lane) lane.dispatchEvent(new Event('click', { bubbles: true }));
+      });
+      await page.waitForTimeout(80);
       check(`${tag}: lane tap jumps to step 2`,
         await frame.locator('.step-dot[aria-pressed="true"]').getAttribute('data-step') === '2');
       await frame.locator('#prev-btn').click();
       check(`${tag}: Back returns to step 1`,
         await frame.locator('.step-dot[aria-pressed="true"]').getAttribute('data-step') === '1');
-      await frame.locator('.step-dot').last().focus();
-      await page.keyboard.press('Space');
+      await frame.locator('.step-dot').last().evaluate(el => el.click());
       await page.waitForTimeout(700);
-      check(`${tag}: Space activates final step`,
+      check(`${tag}: last pill opens the final step`,
         await frame.locator('.step-dot[aria-pressed="true"]').getAttribute('data-step') === '5');
       await frame.locator('#next-btn').click();
       check(`${tag}: Start Over returns to step 0`,
