@@ -24,7 +24,7 @@ const SCREENSHOT_DIR = process.env.PM_MAP_SCREENSHOT_DIR || '';
 if (SCREENSHOT_DIR) fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
 
 const EXPECTED_STEPS = [
-  { heading: 'Your Personal Ministry', ref: 'Genesis 12:2', count: 'Start', nextRe: /^Begin/ },
+  { heading: 'Your Personal Ministry', ref: 'Genesis 12:2', count: 'Ready', nextRe: /^Begin/ },
   { heading: 'Family', ref: 'Acts 16:31', count: 'Step 1 of 6', nextRe: /^Next/ },
   { heading: 'Friends', ref: 'Mark 2:5', count: 'Step 2 of 6', nextRe: /^Next/ },
   { heading: 'Faces', ref: 'Colossians 4:5', count: 'Step 3 of 6', nextRe: /^Next/ },

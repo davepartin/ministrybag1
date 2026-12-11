@@ -934,7 +934,7 @@ button:focus-visible {
     });
     prevBtn.disabled = current === 0;
     nextBtn.textContent = current === 0 ? 'Begin →' : (current === STEPS.length - 1 ? '↻ Start Over' : 'Next →');
-    var label = current === 0 ? 'Start' : ('Step ' + current + ' of ' + (STEPS.length - 1));
+    var label = current === 0 ? 'Ready' : ('Step ' + current + ' of ' + (STEPS.length - 1));
     countEl.textContent = label;
     if (announce) statusEl.textContent = label + ': ' + st.heading;
   }
@@ -963,5 +963,6 @@ button:focus-visible {
   fitCardHeight();
 })();
 </script>
+<script src="house-step-nav.js"></script>
 </body>
 </html>
