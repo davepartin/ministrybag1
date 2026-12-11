@@ -426,6 +426,7 @@
 
 </main>
 
+<script src="house-step-nav.js"></script>
 <script>
     // ---- Data ----
     const stops = [
@@ -804,30 +805,6 @@
                 render();
             });
 
-            const dots = document.createElement('div');
-            dots.className = 'dot-nav';
-            dots.setAttribute('role', 'group');
-            dots.setAttribute('aria-label', 'Cycle steps');
-            stops.forEach((s, i) => {
-                const clickable = isActive(i);
-                const dotBtn = document.createElement('button');
-                dotBtn.type = 'button';
-                dotBtn.className = 'dot-btn' + (clickable ? ' active-dot' : '');
-                dotBtn.setAttribute('aria-label', 'Step ' + (i + 1) + ' of ' + stops.length + ': ' + s.label);
-                dotBtn.setAttribute('aria-pressed', step === i ? 'true' : 'false');
-                if (!clickable) {
-                    dotBtn.disabled = true;
-                } else {
-                    dotBtn.addEventListener('click', () => { step = i; render(); });
-                }
-                const pill = document.createElement('span');
-                pill.className = 'dot-pill';
-                pill.style.width = (step === i ? '20px' : '8px');
-                pill.style.background = step === i ? stops[i].color : (clickable ? stops[i].color + '66' : '#D4CFC4');
-                dotBtn.appendChild(pill);
-                dots.appendChild(dotBtn);
-            });
-
             const nextBtn = document.createElement('button');
             nextBtn.type = 'button';
             nextBtn.className = 'nav-btn primary';
@@ -847,7 +824,12 @@
             });
 
             nav.appendChild(backBtn);
-            nav.appendChild(dots);
+            GTHouseStepNav.append(nav, {
+                step: step,
+                total: stops.length,
+                colors: stops.map(function (s) { return s.color; }),
+                go: function (i) { step = i; render(); }
+            });
             nav.appendChild(nextBtn);
             wrapper.appendChild(nav);
 

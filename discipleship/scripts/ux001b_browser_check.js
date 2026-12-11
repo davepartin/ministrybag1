@@ -27,6 +27,9 @@ function assert(name, condition, detail) {
 }
 
 function launchBrowser() {
+    if (process.env.GT_CHROMIUM_PATH) {
+        return chromium.launch({ headless: true, executablePath: process.env.GT_CHROMIUM_PATH });
+    }
     var channel = process.env.GT_BROWSER_CHANNEL;
     if (channel) {
         return chromium.launch({ headless: true, channel: channel });

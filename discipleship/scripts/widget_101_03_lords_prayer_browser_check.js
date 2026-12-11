@@ -160,7 +160,7 @@ const JOBS = [
       check(`${tag}: clicking line 3 closes line 7 and opens Pray His Agenda First`,
         await frame.locator('.prayer-item[open]').count() === 1 &&
         await frame.locator('.prayer-item[data-step="3"][open]').count() === 1 &&
-        await frame.locator('#step-count').textContent() === 'Step 3 of 6');
+        await frame.locator('#step-count').textContent() === 'Step 3 of 7');
 
       await frame.locator('.prayer-item[data-step="3"] summary').click();
       await page.waitForTimeout(100);
@@ -173,20 +173,20 @@ const JOBS = [
       await page.waitForTimeout(100);
       check(`${tag}: clicking line 6 opens Engage in Spiritual Warfare`,
         await frame.locator('.prayer-item[data-step="6"][open]').count() === 1 &&
-        await frame.locator('#step-count').textContent() === 'Step 6 of 6');
+        await frame.locator('#step-count').textContent() === 'Step 6 of 7');
 
       await frame.locator('#prev-btn').click();
       await page.waitForTimeout(100);
       check(`${tag}: Back moves from line 6 to line 5`,
         await frame.locator('.prayer-item[data-step="5"][open]').count() === 1 &&
-        await frame.locator('#step-count').textContent() === 'Step 5 of 6');
+        await frame.locator('#step-count').textContent() === 'Step 5 of 7');
 
       await frame.locator('#next-btn').click();
       await frame.locator('#next-btn').click();
       await page.waitForTimeout(100);
       check(`${tag}: Next reaches closing Amen`,
         await frame.locator('.prayer-item[data-step="7"][open]').count() === 1 &&
-        await frame.locator('#step-count').textContent() === 'Amen');
+        await frame.locator('#step-count').textContent() === 'Step 7 of 7');
 
       await frame.locator('#next-btn').click();
       await page.waitForTimeout(100);

@@ -153,13 +153,7 @@ svg#scene {
 }
 
 .step-strip {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0;
-  padding: 4px 4px;
-  background: var(--tray);
-  border-bottom: 1px solid var(--border);
+  display: none !important;
 }
 
 .strip-cue {
@@ -581,11 +575,12 @@ button:focus-visible,
     </svg>
   </div>
 
-  <div class="step-strip" id="step-strip" role="group" aria-label="Story Path Steps"></div>
+  <div class="step-strip" id="step-strip" data-house-nav="skip" role="group" aria-label="Story Path Steps"></div>
   <div class="card-area" id="card-area"></div>
   <p class="sr-only" id="status" aria-live="polite"></p>
 </div>
 
+<script src="house-step-nav.js"></script>
 <script>
 (function () {
   var GREEN = '#1F684A', GREEN_DARK = '#164E37';
@@ -990,7 +985,7 @@ button:focus-visible,
     count.className = 'step-count';
 
     if (s.mode === 'intro') {
-      count.textContent = 'Moment of Choice';
+      count.textContent = 'Ready';
       navEl.appendChild(count);
       navEl.appendChild(makeBtn('Begin \u2192', 'begin', 'nav-btn primary begin-btn single-begin', function () {
         go(TEMPTED, 'run', false);
@@ -1009,8 +1004,12 @@ button:focus-visible,
         if (s.idx === 0) go(TEMPTED, 'stay', false);
         else go(STAY[s.idx - 1], 'back', false);
       }));
-      count.textContent = 'Pit ' + (s.idx + 1) + ' of ' + STAY.length;
-      navEl.appendChild(count);
+      GTHouseStepNav.append(navEl, {
+        step: s.idx,
+        total: STAY.length,
+        colors: STAY.map(function (st) { return st.color; }),
+        go: function (i) { go(STAY[i], 'next', false); }
+      });
       if (s.idx < STAY.length - 1) {
         navEl.appendChild(makeBtn('Next \u2192', 'next', 'nav-btn danger', function () {
           go(STAY[s.idx + 1], 'next', false);
@@ -1025,8 +1024,12 @@ button:focus-visible,
         if (s.idx === 0) go(TEMPTED, 'run', false);
         else go(RUN[s.idx - 1], 'back', false);
       }));
-      count.textContent = 'RUN ' + (s.idx + 1) + ' of ' + RUN.length;
-      navEl.appendChild(count);
+      GTHouseStepNav.append(navEl, {
+        step: s.idx,
+        total: RUN.length,
+        colors: RUN.map(function (st) { return st.color; }),
+        go: function (i) { go(RUN[i], 'next', false); }
+      });
       if (s.idx < RUN.length - 1) {
         navEl.appendChild(makeBtn('Next \u2192', 'next', 'nav-btn primary', function () {
           go(RUN[s.idx + 1], 'next', false);

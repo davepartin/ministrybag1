@@ -92,13 +92,14 @@ const JOBS = [
 
       const sizesOk = await page.evaluate(() => {
         const navOk = Array.from(document.querySelectorAll('.nav-btn')).every(b => b.getBoundingClientRect().height >= 44);
-        const dotOk = Array.from(document.querySelectorAll('.step-dot')).every(b => {
+        const pills = Array.from(document.querySelectorAll('.house-dots .step-dot, .gt-step-nav .dot')).filter(b => getComputedStyle(b).display !== 'none');
+        const pillOk = pills.length > 0 && pills.every(b => {
           const r = b.getBoundingClientRect();
-          return r.width >= 28 && r.height >= 28;
+          return r.height >= 6 && r.height <= 8;
         });
-        return navOk && dotOk;
+        return navOk && pillOk && !!document.querySelector('.house-step-nav, .gt-step-nav');
       });
-      check(`${tag}: buttons >= 44px and dots >= 28x28`, sizesOk);
+      check(`${tag}: buttons >= 44px and house pills 7px`, sizesOk);
 
       if (job.width === 390) {
         check(`${tag}: total widget height <= 560px (${Math.round(widgetHeight)}px)`, widgetHeight <= 560);

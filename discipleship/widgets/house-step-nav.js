@@ -1,59 +1,103 @@
 /*
  * House step label and dots (widgets/widget.md, "Step Label and Dots").
  *
- * Several older widgets draw a separate tray of large ringed dots above the
- * card and a step label between Back and Next. This script folds that tray
- * into the house pattern without touching the artwork or teaching copy:
+ * Two ways to use it:
  *
- *   - the label and a row of small 7px pill dots sit together, centered,
- *     between Back and Next;
- *   - the opening screen says "Ready" and has no dot of its own;
- *   - the current dot stretches to 18px; seen steps show their step color;
- *     steps ahead are #D4CFC4 and cannot be tapped;
- *   - the widget's own click handlers and state classes keep working,
- *     because the same dot buttons are moved, not rebuilt.
+ * 1. Overlay (widgets that still draw a tray of large ringed dots above the
+ *    card): load this file after the widget's own script. The tray is moved
+ *    under the step label between Back and Next and restyled as 7px pills.
+ *    The opening screen says "Ready" and has no dot of its own.
  *
- * Load it after the widget's own script: <script src="house-step-nav.js"></script>
+ * 2. Builder (widgets that draw Back / "N of M" / Next with no tray): call
+ *    GTHouseStepNav.append(nav, { step, total, go, colors }) instead of
+ *    inserting a lone count span.
  */
 (function () {
     'use strict';
 
-    var DOT = '.step-dot, .step-dot-btn';
+    var DOT = '.step-dot, .step-dot-btn, .step-pill, .step-dots > button';
+    var STRIP = '.step-strip, #dot-strip, .step-dots';
     var CSS = [
-        '.house-step-nav { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-width: 0; }',
-        '.house-step-nav .step-count { font: 600 12px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #6B6358; white-space: nowrap; text-align: center; }',
-        '.house-step-nav .house-dots { display: flex; align-items: center; justify-content: center; gap: 5px; margin: 0; padding: 0; min-height: 0; background: none; border: 0; box-shadow: none; position: static; }',
-        '.house-dots .step-dot, .house-dots .step-dot-btn { appearance: none; -webkit-appearance: none; flex: none; width: 7px; height: 7px; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 999px; background: #D4CFC4; box-shadow: none; transform: none; cursor: default; transition: width 0.25s ease, background 0.25s ease; }',
+        '.house-step-nav, .gt-step-nav { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-width: 0; }',
+        '.house-step-nav .step-count, .gt-step-nav .step-count { font: 600 12px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #6B6358; white-space: nowrap; text-align: center; }',
+        '.house-step-nav .house-dots, .gt-step-nav .dot-nav { display: flex; align-items: center; justify-content: center; gap: 5px; margin: 0; padding: 0; min-height: 0; background: none; border: 0; box-shadow: none; position: static; }',
+        '.house-step-nav .house-dots > *, .gt-step-nav .dot, .house-dots .step-dot, .house-dots .step-dot-btn, .house-dots .step-pill, .house-dots .step-dots > button { appearance: none; -webkit-appearance: none; flex: none; width: 7px; height: 7px; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 999px; background: #D4CFC4; box-shadow: none; transform: none; cursor: default; font-size: 0; line-height: 0; color: transparent; overflow: hidden; transition: width 0.25s ease, background 0.25s ease; }',
+        '.house-dots .step-dot::before, .house-dots .step-dot-btn::before, .house-dots .step-pill::before, .house-dots .step-dots > button::before { content: none; display: none; }',
         '.house-dots .step-dot-fill { display: none; }',
-        '.house-dots .house-start { display: none; }',
-        '.house-dots .house-seen { background: var(--dot-color, #1A6B55); cursor: pointer; }',
-        '.house-dots .house-current { width: 18px; background: var(--dot-color, #1A6B55); }',
+        '.house-dots .house-start, .house-dots .strip-cue, .house-dots .strip-divider { display: none; }',
+        '.house-dots .house-seen, .gt-step-nav .dot.seen { background: var(--dot-color, var(--pill-color, var(--color, #1A6B55))); cursor: pointer; }',
+        '.house-dots .house-current, .gt-step-nav .dot.current { width: 18px; background: var(--dot-color, var(--pill-color, var(--color, #1A6B55))); }',
         '.house-dots [aria-disabled="true"] { pointer-events: none; }',
-        '@media (prefers-reduced-motion: reduce) { .house-dots .step-dot, .house-dots .step-dot-btn { transition: none; } }'
+        '@media (prefers-reduced-motion: reduce) { .house-dots .step-dot, .house-dots .step-dot-btn, .house-dots .step-pill, .gt-step-nav .dot { transition: none; } }'
     ].join('\n');
 
+    function ensureCss() {
+        if (document.getElementById('house-step-nav-css')) return;
+        var style = document.createElement('style');
+        style.id = 'house-step-nav-css';
+        style.textContent = CSS;
+        document.head.appendChild(style);
+    }
+
     function isCurrent(dot) {
-        return dot.classList.contains('active') || dot.classList.contains('is-active') || dot.getAttribute('aria-pressed') === 'true';
+        return dot.classList.contains('active') ||
+            dot.classList.contains('is-active') ||
+            dot.getAttribute('aria-pressed') === 'true';
     }
 
     function readyLabel(count) {
         var t = count.textContent.trim();
-        if (t === 'Start' || t === 'Blank Paper') count.textContent = 'Ready';
+        if (t === 'Start' || t === 'Blank Paper' || t === 'All 66 Books' || t === 'Moment of Choice') {
+            count.textContent = 'Ready';
+        }
     }
 
-    function init() {
-        var strip = document.querySelector('.step-strip, #dot-strip');
-        var count = document.querySelector('.step-count');
-        if (!strip || !count || !strip.querySelector(DOT)) return false;
+    function append(nav, opts) {
+        ensureCss();
+        var step = opts.step;
+        var total = opts.total;
+        var wrap = document.createElement('div');
+        wrap.className = 'gt-step-nav';
+        var count = document.createElement('span');
+        count.className = 'step-count';
+        count.setAttribute('aria-live', 'polite');
+        count.textContent = step < 0 ? (opts.readyText || 'Ready') : ('Step ' + (step + 1) + ' of ' + total);
+        var dots = document.createElement('div');
+        dots.className = 'dot-nav';
+        dots.setAttribute('role', 'group');
+        dots.setAttribute('aria-label', 'Steps');
+        var i;
+        for (i = 0; i < total; i++) {
+            var d = document.createElement('button');
+            d.type = 'button';
+            d.className = 'dot' + (i < step ? ' seen' : '') + (i === step ? ' current' : '');
+            if (opts.colors && opts.colors[i]) d.style.setProperty('--dot-color', opts.colors[i]);
+            d.setAttribute('aria-label', 'Go to step ' + (i + 1));
+            if (i === step) d.setAttribute('aria-current', 'step');
+            if (i <= step && typeof opts.go === 'function') {
+                d.addEventListener('click', (function (idx) {
+                    return function () { opts.go(idx); };
+                })(i));
+            } else {
+                d.disabled = true;
+            }
+            dots.appendChild(d);
+        }
+        wrap.appendChild(count);
+        wrap.appendChild(dots);
+        nav.appendChild(wrap);
+        return wrap;
+    }
+
+    function initOverlay() {
+        var strip = document.querySelector(STRIP);
+        var count = document.querySelector('.nav-bar .step-count, .nav-bar #step-count, nav.nav-bar #step-count');
+        if (!strip || !count) return false;
+        if (strip.getAttribute('data-house-nav') === 'skip') return false;
+        if (!strip.querySelector(DOT)) return false;
         if (strip.getAttribute('data-house-nav') === 'on') return true;
         strip.setAttribute('data-house-nav', 'on');
-
-        if (!document.getElementById('house-step-nav-css')) {
-            var style = document.createElement('style');
-            style.id = 'house-step-nav-css';
-            style.textContent = CSS;
-            document.head.appendChild(style);
-        }
+        ensureCss();
 
         var nav = document.createElement('div');
         nav.className = 'step-nav house-step-nav';
@@ -62,31 +106,32 @@
         nav.appendChild(strip);
         strip.classList.add('house-dots');
 
+        function setClass(el, name, on) {
+            if (on) {
+                if (!el.classList.contains(name)) el.classList.add(name);
+            } else if (el.classList.contains(name)) {
+                el.classList.remove(name);
+            }
+        }
+        function setAttr(el, name, value) {
+            if (value === null) {
+                if (el.hasAttribute(name)) el.removeAttribute(name);
+            } else if (el.getAttribute(name) !== value) {
+                el.setAttribute(name, value);
+            }
+        }
         function sync() {
             var dots = Array.prototype.slice.call(strip.querySelectorAll(DOT));
             var cur = -1;
             dots.forEach(function (d, i) { if (cur === -1 && isCurrent(d)) cur = i; });
             dots.forEach(function (d, i) {
-                // The first dot belongs to the opening screen, which shows "Ready" instead.
-                d.classList.toggle('house-start', i === 0);
-                d.classList.toggle('house-current', i > 0 && i === cur);
-                d.classList.toggle('house-seen', i > 0 && i < cur);
                 var ahead = i > cur;
-                if (i === 0 || ahead) {
-                    d.setAttribute('tabindex', '-1');
-                } else {
-                    d.removeAttribute('tabindex');
-                }
-                if (ahead) {
-                    d.setAttribute('aria-disabled', 'true');
-                } else {
-                    d.removeAttribute('aria-disabled');
-                }
-                if (i === cur && i > 0) {
-                    d.setAttribute('aria-current', 'step');
-                } else {
-                    d.removeAttribute('aria-current');
-                }
+                setClass(d, 'house-start', i === 0);
+                setClass(d, 'house-current', i > 0 && i === cur);
+                setClass(d, 'house-seen', i > 0 && i < cur);
+                setAttr(d, 'tabindex', (i === 0 || ahead) ? '-1' : null);
+                setAttr(d, 'aria-disabled', ahead ? 'true' : null);
+                setAttr(d, 'aria-current', (i === cur && i > 0) ? 'step' : null);
             });
             readyLabel(count);
         }
@@ -97,13 +142,18 @@
         return true;
     }
 
-    if (!init()) {
+    window.GTHouseStepNav = {
+        append: append,
+        ensureCss: ensureCss
+    };
+
+    if (!initOverlay()) {
         var watcher = new MutationObserver(function () {
-            if (init()) watcher.disconnect();
+            if (initOverlay()) watcher.disconnect();
         });
         watcher.observe(document.documentElement, { childList: true, subtree: true });
         document.addEventListener('DOMContentLoaded', function () {
-            if (init()) watcher.disconnect();
+            if (initOverlay()) watcher.disconnect();
         });
     }
 })();

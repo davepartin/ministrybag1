@@ -127,6 +127,7 @@
     <div id="card-area" aria-live="polite"></div>
     <p class="sr-only" id="status" aria-live="polite"></p>
 </div>
+<script src="house-step-nav.js"></script>
 <script>
     var GREEN = '#1D6B3F', GOLD = '#B8892B';
     var INTRO = ['What keeps a follower of Jesus', 'moving forward?'];
@@ -212,7 +213,8 @@
         wrapper.appendChild(buildCard(s));
         var nav = document.createElement('div'); nav.className = 'nav-bar';
         nav.appendChild(button('← Back', 'back', 'nav-btn', function () { setFocus(step === 0 ? 'begin' : 'back'); go(step - 1); }));
-        var count = document.createElement('span'); count.className = 'step-count'; count.textContent = (step + 1) + ' of ' + steps.length; nav.appendChild(count);
+        var colors = steps.map(function (st) { return st.color || (typeof colorOf === 'function' ? colorOf(st) : '#1D6B3F'); });
+        GTHouseStepNav.append(nav, { step: step, total: steps.length, go: go, colors: colors });
         if (step < steps.length - 1) nav.appendChild(button('Next →', 'next', 'nav-btn primary', function () { setFocus('next'); go(step + 1); }));
         else nav.appendChild(button('↻ Restart', 'restart', 'nav-btn primary', function () { setFocus('begin'); go(-1); }));
         wrapper.appendChild(nav); card.appendChild(wrapper);

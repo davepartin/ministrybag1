@@ -26,6 +26,19 @@ const REGION = [0, 0.3, 0.62, 1, 1];
     ck(t + ' title', (await p.title()) === 'Go Be a Light');
     ck(t + ' lesson code', (await p.textContent('.lesson-code')).trim() === '203-06');
     ck(t + ' five step dots', (await p.locator('.step-dot').count()) === 5);
+    ck(t + ' house footer between Back and Next', await p.evaluate(() => {
+      const nav = document.querySelector('.house-step-nav, .gt-step-nav');
+      const prev = document.getElementById('prev-btn');
+      const next = document.getElementById('next-btn');
+      if (!nav || !prev || !next) return false;
+      const pills = [...nav.querySelectorAll('.step-dot, .dot')].filter(d => getComputedStyle(d).display !== 'none');
+      return nav.getBoundingClientRect().left >= prev.getBoundingClientRect().right - 1 &&
+        nav.getBoundingClientRect().right <= next.getBoundingClientRect().left + 1 &&
+        pills.length === 4 && pills.every(d => {
+          const h = d.getBoundingClientRect().height;
+          return h >= 6 && h <= 8;
+        });
+    }));
     let heights = [];
     for (let i = 0; i < 5; i++) {
       const s = await p.evaluate(() => {

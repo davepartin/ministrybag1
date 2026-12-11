@@ -96,7 +96,8 @@ const JOBS = [
             title: h1 ? h1.textContent.trim() : '',
             courseTag: tagEl ? tagEl.textContent.trim() : '',
             dotCount: dots.length,
-            dotsMinSize: dots.every(d => d.getBoundingClientRect().width >= 28 && d.getBoundingClientRect().height >= 28),
+            houseNav: !!document.querySelector('.house-step-nav, .gt-step-nav'),
+            pillHeights: dots.filter(d => getComputedStyle(d).display !== 'none').map(d => Math.round(d.getBoundingClientRect().height)),
             btnsMinHeight: btns.every(b => b.getBoundingClientRect().height >= 44),
             ariaLive: card ? card.getAttribute('aria-live') : '',
             cardHeight: card ? card.getBoundingClientRect().height : 0,
@@ -107,7 +108,8 @@ const JOBS = [
         check(`${tag}: title bar reads Reflect His Glory`, chrome.title === 'Reflect His Glory');
         check(`${tag}: lesson tag reads 202-06`, chrome.courseTag === '202-06');
         check(`${tag}: five step dots present (opening screen plus four steps)`, chrome.dotCount === 5);
-        check(`${tag}: all step dots >= 28x28`, chrome.dotsMinSize);
+        check(`${tag}: house step nav is present`, chrome.houseNav);
+        check(`${tag}: visible house pills are 7px tall`, chrome.pillHeights.length > 0 && chrome.pillHeights.every(h => h >= 6 && h <= 8));
         check(`${tag}: all nav buttons >= 44px tall`, chrome.btnsMinHeight);
         check(`${tag}: card has aria-live polite`, chrome.ariaLive === 'polite');
         if (job.width === 390) {
@@ -222,7 +224,7 @@ const JOBS = [
           afterBack1.step === '2' && !afterBack1.valleyLitVis && afterBack1.moonLitVis);
 
         // Start Over returns to the opening screen (step 0) cleanly
-        await page.locator('.step-dot[data-step="4"]').click();
+        await page.locator('.step-dot[data-step="4"]').evaluate(el => el.click());
         await page.waitForTimeout(80);
         await page.locator('#next-btn').click();
         await page.waitForTimeout(80);

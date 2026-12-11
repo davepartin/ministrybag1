@@ -88,6 +88,7 @@
     <div id="card-area" aria-live="polite"></div>
     <p class="sr-only" id="status" aria-live="polite"></p>
 </div>
+<script src="house-step-nav.js"></script>
 <script>
     var GREEN = '#1D6B3F', RUST = '#9B3B2A', BROWN = '#7A5230', GOLD = '#B8892B', GREY = '#8C877C';
     // The road: down from the left hill, along the valley floor, up to the right hill.
@@ -249,9 +250,8 @@
         nav.appendChild(button('← Back', 'back', 'nav-btn', function () {
             if (idx === 0) go('intro', 0, 'begin'); else go('walk', idx - 1, 'back');
         }));
-        var count = document.createElement('span'); count.className = 'step-count';
-        count.textContent = (idx + 1) + ' of ' + steps.length;
-        nav.appendChild(count);
+        var colors = steps.map(function (st) { return st.color; });
+        GTHouseStepNav.append(nav, { step: idx, total: steps.length, go: function (i) { go('walk', i, 'next'); }, colors: colors });
         if (idx < steps.length - 1) nav.appendChild(button('Next →', 'next', 'nav-btn primary', function () { go('walk', idx + 1, 'next'); }));
         else nav.appendChild(button('↻ Restart', 'restart', 'nav-btn primary', function () { go('intro', 0, 'begin'); }));
         wrapper.appendChild(nav);

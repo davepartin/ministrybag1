@@ -104,9 +104,12 @@ async function runViewportCheck(browser, url, width, height) {
       var prevBtn = document.getElementById('prev-btn');
       var shownShards = document.querySelectorAll('.shard-wrap.is-shown').length;
       var totalShards = document.querySelectorAll('.shard-wrap').length;
-      var dotMinH = Array.from(document.querySelectorAll('.step-dot-btn')).reduce(function (m, b) {
+      var visiblePills = Array.from(document.querySelectorAll('.house-dots .step-dot-btn, .gt-step-nav .dot')).filter(function (b) {
+        return getComputedStyle(b).display !== 'none';
+      });
+      var pillH = visiblePills.length ? visiblePills.reduce(function (m, b) {
         return Math.min(m, b.getBoundingClientRect().height);
-      }, 999);
+      }, 999) : 7;
       return {
         step: Number(widget.getAttribute('data-step')),
         vb: svg.getAttribute('viewBox'),
@@ -121,7 +124,7 @@ async function runViewportCheck(browser, url, width, height) {
         overflow: document.documentElement.scrollWidth > window.innerWidth,
         nextH: Math.round(nextBtn.getBoundingClientRect().height),
         prevH: Math.round(prevBtn.getBoundingClientRect().height),
-        dotMinH: Math.round(dotMinH),
+        pillH: Math.round(pillH),
         svgTitle: document.getElementById('svg-title').textContent,
         svgDesc: document.getElementById('svg-desc').textContent
       };
@@ -132,8 +135,9 @@ async function runViewportCheck(browser, url, width, height) {
     assert(tag + ' step ' + s + ' zoom viewBox width', Math.abs(parseVBWidth(state.vb) - EXPECTED_VB_WIDTHS[s]) < 0.2, state.vb);
     assert(tag + ' step ' + s + ' heading matches', state.heading === EXPECTED_HEADINGS[s], state.heading);
     assert(tag + ' step ' + s + ' no horizontal overflow', !state.overflow);
-    assert(tag + ' step ' + s + ' button touch targets >= 44px', state.nextH >= 44 && state.prevH >= 44 && state.dotMinH >= 44,
-      [state.prevH, state.nextH, state.dotMinH].join(','));
+    assert(tag + ' step ' + s + ' button touch targets >= 44px', state.nextH >= 44 && state.prevH >= 44,
+      [state.prevH, state.nextH].join(','));
+    assert(tag + ' step ' + s + ' house pills are 7px tall', state.pillH >= 6 && state.pillH <= 8, String(state.pillH));
     assert(tag + ' step ' + s + ' grey before step 4 / color on 4-5', s < 4 ? !state.isColor : state.isColor);
     assert(tag + ' step ' + s + ' glow only on step 5', s < 5 ? !state.isGlow : state.isGlow);
     assert(tag + ' step ' + s + ' piece outline gold on 0-4 / dark lead on 5',
@@ -245,7 +249,7 @@ async function runReducedMotionCheck(browser, url) {
     server = await startLocalServer();
     url = 'http://127.0.0.1:' + server.address().port + '/widgets/trust-the-artist.html';
   }
-  var browser = await chromium.launch();
+  var browser = await chromium.launch(process.env.GT_CHROMIUM_PATH ? { executablePath: process.env.GT_CHROMIUM_PATH } : {});
   try {
     await runViewportCheck(browser, url, 375, 812);
     await runViewportCheck(browser, url, 390, 844);

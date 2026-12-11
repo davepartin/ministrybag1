@@ -99,6 +99,7 @@
     <div id="card-area" aria-live="polite"></div>
     <p class="sr-only" id="status" aria-live="polite"></p>
 </div>
+<script src="house-step-nav.js"></script>
 <script>
     var GREEN = '#1D6B3F', GOLD = '#B8892B', NAVY = '#2E4A7A';
     // Built in the order worship happens: God's worth shines first, then you reflect it.
@@ -212,9 +213,8 @@
         nav.appendChild(button('← Back', 'back', 'nav-btn', function () {
             if (idx === 0) go('intro', 0, 'begin'); else go('steps', idx - 1, 'back');
         }));
-        var count = document.createElement('span'); count.className = 'step-count';
-        count.textContent = (idx + 1) + ' of ' + steps.length;
-        nav.appendChild(count);
+        var colors = steps.map(function (st) { return st.color; });
+        GTHouseStepNav.append(nav, { step: idx, total: steps.length, go: function (i) { go('steps', i, 'next'); }, colors: colors });
         if (idx < steps.length - 1) nav.appendChild(button('Next →', 'next', 'nav-btn primary', function () { go('steps', idx + 1, 'next'); }));
         else nav.appendChild(button('↻ Restart', 'restart', 'nav-btn primary', function () { go('intro', 0, 'begin'); }));
         wrapper.appendChild(nav);
