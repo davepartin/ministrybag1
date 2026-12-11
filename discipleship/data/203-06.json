@@ -80,11 +80,12 @@
     },
     {
       "type": "box",
-      "title": "LIT: Love, Integrity, Teamwork",
+      "title": "Love, Integrity, Teamwork",
       "content": [
         "<strong>L: Love. Your care for others leads to kindness.</strong> <em>Mourn:</em> you feel what is broken in the people around you. <em>Merciful:</em> you are patient, respectful, and quick to forgive.",
         "<strong>I: Integrity. You do right even when it is hard.</strong> <em>Meal:</em> you hunger and thirst for what is right. <em>Pure in heart:</em> you are the same person when no one is watching. <em>Persecuted:</em> you keep doing right even when it costs you.",
-        "<strong>T: Teamwork. You put the team ahead of yourself.</strong> <em>Poor in spirit:</em> boasting is removed because you know you need God. <em>Meek:</em> you use your strength to help others succeed. <em>Peacemakers:</em> you build the team up instead of taking sides."
+        "<strong>T: Teamwork. You put the team ahead of yourself.</strong> <em>Poor in spirit:</em> boasting is removed because you know you need God. <em>Meek:</em> you use your strength to help others succeed. <em>Peacemakers:</em> you build the team up instead of taking sides.",
+        "<strong>Memory help:</strong> There are 4 M's and 4 P's of the Beatitudes."
       ]
     },
     {
@@ -97,13 +98,7 @@
     {
       "type": "question",
       "id": "203-06-light",
-      "text": "6.2 - Which part of LIT is hardest for you at work or school right now: love, integrity, or teamwork?",
-      "height": "tall"
-    },
-    {
-      "type": "question",
-      "id": "203-06-shine",
-      "text": "6.3 - What is one way you can let your light shine at work or school this week?",
+      "text": "6.2 - Which part is hardest for you at work or school right now and why: love, integrity, or teamwork?",
       "height": "tall"
     },
     {
@@ -116,8 +111,8 @@
     },
     {
       "type": "question",
-      "id": "203-06-people",
-      "text": "6.4 - Who in your 2nd Space will you begin praying for by name this week?",
+      "id": "203-06-shine",
+      "text": "6.3 - What is one way you can let your light shine at work or school this week?",
       "height": "tall"
     },
     {
@@ -174,6 +169,12 @@
       "type": "question",
       "id": "203-06-story",
       "text": "6.1 - If the people at your work or school watched you this week, what would they see?",
+      "height": "tall"
+    },
+    {
+      "type": "question",
+      "id": "203-06-people",
+      "text": "6.4 - Who in your 2nd Space will you begin praying for by name this week?",
       "height": "tall"
     }
   ]
