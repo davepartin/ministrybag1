@@ -847,7 +847,7 @@ button:focus-visible,
 
     var header = el('header', { 'class': 'title-bar' });
     header.appendChild(el('h1', null, 'Peaks and Valleys'));
-    header.appendChild(el('span', { 'class': 'course-tag' }, '6-Dot Example'));
+    header.appendChild(el('span', { 'class': 'course-tag' }, '101-01'));
     host.appendChild(header);
 
     var stage = el('div', { 'class': 'stage', id: 'stage' });
@@ -889,7 +889,7 @@ button:focus-visible,
     var navBar = el('div', { 'class': 'nav-bar' });
     var prevBtn = el('button', { 'class': 'nav-btn', id: 'prev-btn', type: 'button' }, '\u2190 Back');
     var countEl = el('span', { 'class': 'step-count', id: 'step-count' });
-    var nextBtn = el('button', { 'class': 'nav-btn primary', id: 'next-btn', type: 'button' }, 'Place Dot 1 \u2192');
+    var nextBtn = el('button', { 'class': 'nav-btn primary', id: 'next-btn', type: 'button' }, 'Begin \u2192');
     navBar.appendChild(prevBtn);
     navBar.appendChild(countEl);
     navBar.appendChild(nextBtn);
@@ -1037,14 +1037,14 @@ button:focus-visible,
         btn.setAttribute('aria-pressed', idx === currentStep ? 'true' : 'false');
       });
 
-      countEl.textContent = currentStep === 0 ? 'Blank Paper' : ('Dot ' + currentStep + ' of ' + POINTS.length);
+      countEl.textContent = currentStep === 0 ? 'Ready' : ('Step ' + currentStep + ' of ' + POINTS.length);
       prevBtn.disabled = currentStep === 0;
       if (currentStep === 0) {
-        nextBtn.textContent = 'Place Dot 1 \u2192';
+        nextBtn.textContent = 'Begin \u2192';
       } else if (currentStep === POINTS.length) {
         nextBtn.textContent = '\u21BB Start Over';
       } else {
-        nextBtn.textContent = 'Next Dot \u2192';
+        nextBtn.textContent = 'Next \u2192';
       }
     }
 
@@ -1110,5 +1110,6 @@ button:focus-visible,
   }
 })();
 </script>
+<script src="house-step-nav.js"></script>
 </body>
 </html>

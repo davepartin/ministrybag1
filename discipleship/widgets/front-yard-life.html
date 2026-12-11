@@ -889,10 +889,10 @@ button:focus-visible {
     nextBtn.textContent = current === 0
       ? 'Begin \u2192'
       : (current === STEPS.length - 1 ? '\u21BB Start Over' : 'Next \u2192');
-    countEl.textContent = current === 0 ? 'Start' : ('Step ' + current + ' of ' + (STEPS.length - 1));
+    countEl.textContent = current === 0 ? 'Ready' : ('Step ' + current + ' of ' + (STEPS.length - 1));
 
     if (announce) {
-      statusEl.textContent = (current === 0 ? 'Start' : ('Step ' + current + ' of ' + (STEPS.length - 1))) + ': ' + st.heading;
+      statusEl.textContent = (current === 0 ? 'Ready' : ('Step ' + current + ' of ' + (STEPS.length - 1))) + ': ' + st.heading;
     }
   }
 
@@ -939,5 +939,6 @@ button:focus-visible {
   fitCardHeight();
 })();
 </script>
+<script src="house-step-nav.js"></script>
 </body>
 </html>

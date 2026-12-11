@@ -250,8 +250,8 @@ function createServer() {
     await frame.locator('#next-btn').click();
     await page.waitForTimeout(waitStep);
     const ptrOutline = await frame.locator('#next-btn').evaluate((el) => getComputedStyle(el).outlineStyle);
-    assert(cfg.name + ' Start Over resets to Start and pointer click stays quiet',
-      (await frame.locator('#step-count').textContent()).trim() === 'Start' &&
+    assert(cfg.name + ' Start Over resets to Ready and pointer click stays quiet',
+      (await frame.locator('#step-count').textContent()).trim() === 'Ready' &&
       (await frame.locator('#prev-btn').isDisabled()) &&
       ptrOutline === 'none',
       'outline=' + ptrOutline);
