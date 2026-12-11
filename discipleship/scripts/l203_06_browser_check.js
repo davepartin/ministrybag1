@@ -9,7 +9,7 @@
 var { chromium } = require('playwright');
 
 var BASE = process.env.L20306_BASE_URL || 'http://127.0.0.1:8765/index.html';
-var IDS = ['203-06-space', '203-06-light', '203-06-shine', '203-06-people', '203-06-key', '203-06-step', '203-06-prayer'];
+var IDS = ['203-06-space', '203-06-light', '203-06-shine', '203-06-key', '203-06-step', '203-06-prayer'];
 var failed = 0;
 var passed = 0;
 
@@ -40,22 +40,22 @@ function assert(name, condition, detail) {
                 present: ids.map(function (id) { return !!document.getElementById('question-203-' + id); }),
                 retired: ['203-06-devos', '203-06-story', '203-06-faithful', '203-7-1', '203-07-bless'].some(function (id) { return !!document.getElementById('question-203-' + id); }),
                 parable: document.body.textContent.indexOf('A City on a Hill') !== -1,
-                litBox: text.indexOf('LIT: Love, Integrity, Teamwork') !== -1 && text.indexOf('Your care for others leads to kindness.') !== -1 && text.indexOf('boasting is removed because you know you need God') !== -1,
-                memory: text.indexOf("four M's and four P's") !== -1,
+                litBox: text.indexOf('Love, Integrity, Teamwork') !== -1 && text.indexOf('Your care for others leads to kindness.') !== -1 && text.indexOf('boasting is removed because you know you need God') !== -1,
+                memory: text.indexOf("be-attitudes") !== -1 && text.indexOf("Memory help: There are 4 M's and 4 P's") !== -1,
                 grace: text.indexOf('Let your light shine bright.') !== -1 && text.indexOf('three words: love, integrity, and teamwork. That is what teachers and bosses hope for: someone who cares, someone they can trust, and someone who is good to work with.') !== -1 && !/lit you|light yourself/i.test(text),
                 noLight: text.indexOf('Grateful') === -1 && text.indexOf('full-time ministry') === -1,
                 widget: (function () { var f = session.querySelector('iframe[src*="go-be-a-light"]'); var doc = f && f.contentDocument; return !!(doc && doc.querySelector('#pill-2') && doc.querySelector('#next-btn') && doc.title === 'Go Be a Light' && f.getBoundingClientRect().width <= window.innerWidth); })(),
-                widgetAfterLit: (function () { var all = [].slice.call(session.querySelectorAll('*')); var f = session.querySelector('iframe[src*="go-be-a-light"]'); var box = [].filter.call(session.querySelectorAll('*'), function (e) { return e.children.length === 0 && e.textContent.trim() === 'LIT: Love, Integrity, Teamwork'; })[0]; return !!(f && box && (box.compareDocumentPosition(f) & Node.DOCUMENT_POSITION_FOLLOWING)); })(),
+                widgetAfterLit: (function () { var all = [].slice.call(session.querySelectorAll('*')); var f = session.querySelector('iframe[src*="go-be-a-light"]'); var box = [].filter.call(session.querySelectorAll('*'), function (e) { return e.children.length === 0 && e.textContent.trim() === 'Love, Integrity, Teamwork'; })[0]; return !!(f && box && (box.compareDocumentPosition(f) & Node.DOCUMENT_POSITION_FOLLOWING)); })(),
                 personal: text.indexOf('not a break from your personal ministry') !== -1,
                 scrollWidth: document.documentElement.scrollWidth,
                 viewport: window.innerWidth
             };
         }, IDS);
-        assert(width + ': all seven current 203-06 questions render', info.present.every(Boolean), JSON.stringify(info.present));
+        assert(width + ': all six current 203-06 questions render', info.present.every(Boolean), JSON.stringify(info.present));
         assert(width + ': retired 203-06 IDs are not rendered', info.retired === false);
         assert(width + ': City on a Hill parable renders', info.parable);
         assert(width + ': LIT box shows Love, Integrity, Teamwork with the Beatitudes', info.litBox);
-        assert(width + ': four M\'s and four P\'s memory line renders', info.memory);
+        assert(width + ': be-attitudes intro and the box memory help render (Dave, 2026-12-11)', info.memory);
         assert(width + ': review says Let your light shine bright; teachers-and-bosses line closes the intro; no lit-you wording', info.grace);
         assert(width + ': Grateful and full-time ministry are gone', info.noLight);
         assert(width + ': LIT city widget loads within page width', info.widget);
