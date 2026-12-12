@@ -8,7 +8,7 @@
 var { chromium } = require('playwright');
 
 var BASE = process.env.L20309_BASE_URL || 'http://127.0.0.1:8765/index.html';
-var IDS = ['203-09-story', '203-09-serve', '203-09-plant', '203-09-nations', '203-09-key', '203-09-step', '203-09-prayer'];
+var IDS = ['203-09-everyday', '203-09-serve', '203-09-plant', '203-09-nations', '203-09-key', '203-09-step', '203-09-prayer'];
 var failed = 0;
 var passed = 0;
 
@@ -29,7 +29,7 @@ function assert(name, condition, detail) {
         var page = await browser.newPage({ viewport: { width: width, height: 844 } });
         page.on('pageerror', function (err) { errors.push(String(err)); });
         await page.goto(BASE + '#203-9', { waitUntil: 'domcontentloaded' });
-        await page.waitForSelector('#question-203-203-09-story', { timeout: 20000 });
+        await page.waitForSelector('#question-203-203-09-everyday', { timeout: 20000 });
         var widgetSelector = '#session-9.active iframe[src*="church-and-parachurch.html"]';
         await page.locator(widgetSelector).scrollIntoViewIfNeeded();
         await page.frameLocator(widgetSelector).locator('#next-btn').waitFor();
