@@ -20,10 +20,11 @@ const seed = {[storage.MIGRATION_FLAG]: true, [foreignKey]: 'SYN-other-lesson-pr
 for (const [i, q] of active.entries()) if (q.id !== '203-10-invite') seed['question-203-' + q.id] = 'SYN-current-' + i;
 for (const [i, q] of retired.entries()) seed['question-203-' + q.id] = 'SYN-earlier-' + i;
 const approved = [
-    'Some of these words may show you how much you still need to grow.',
-    'You do not have to know how they will respond to take the next loving step.',
+    'Some of these marks may show you how much you still need to grow.',
     'Growing Deep began with a Father running toward His wayward son.',
-    'Keep loving, keep sharing the good news, and help another person follow Jesus.',
+    'Israel could have won that day with swords, but a meal did what a battle could not',
+    'Choose three marks of genuine love from Romans 12.',
+    'The LORD bless you and keep you',
     // The story card was reworked on main (Opened Eyes and a Table for Enemies); it quotes 2 Kings 6:23 itself.
     'did not come again on raids into the land of Israel'
 ];
