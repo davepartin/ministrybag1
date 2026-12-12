@@ -76,6 +76,13 @@ Dave is doing a final, part-by-part pass on all 37 lessons in 101, 201, 202 and 
 
 | Lesson | Final pass with Dave | Dave field | Evidence |
 |---|---|---|---|
+| 101-01 | 2026-11-13 to 2026-11-17 (Dave's own edits, then question flow and Your Story So Far; Dave confirmed in chat 2026-12-12 that his 101 final pass is complete) | approved 2026-12-12 | reviews/101-editorial-status.md; DAVE.md approval record, FLOW-101-01-02 and BELOW-101-01 |
+| 101-02 | 2026-11-14 to 2026-12-02 (whole lesson approved Gold 2026-11-14; flow edits 2026-11-17; series-grade fixes 2026-12-02; Dave confirmed in chat 2026-12-12 that his 101 final pass is complete) | approved 2026-12-12 | reviews/101-editorial-status.md; DAVE.md approval record, FLOW-101-01-02 and WEEK1-TEXT-FIXES |
+| 101-03 | 2026-11-16 to 2026-12-02 (Dave's exact edits in two rounds; series-grade fixes 2026-12-02; Dave confirmed in chat 2026-12-12 that his 101 final pass is complete) | approved 2026-12-12 | DAVE.md approval record, DAVE-101-03-EDITS and WEEK1-TEXT-FIXES |
+| 101-04 | 2026-11-16 to 2026-11-17 (simpler lesson approved; review line; Dave confirmed in chat 2026-12-12 that his 101 final pass is complete) | approved 2026-12-12 | DAVE.md approval record, SIMPLIFY-101-04 and REVIEW-LINES-101 |
+| 101-05 | 2026-11-17 (six part-by-part approvals; Dave confirmed in chat 2026-12-12 that his 101 final pass is complete) | approved 2026-12-12 | DAVE.md approval record, VOICE-101-05 |
+| 101-06 | 2026-11-11 to 2026-11-17 (six wording edits; three part-by-part approvals; Dave confirmed in chat 2026-12-12 that his 101 final pass is complete) | approved 2026-12-12 | DAVE.md approval record, REWORK-101-06 and CLEANUP-101-06 |
+| 101-07 | 2026-11-16 to 2026-12-02 (rewrite approved and nine exact edits; series-grade fixes 2026-12-02; Dave confirmed in chat 2026-12-12 that his 101 final pass is complete) | approved 2026-12-12 | DAVE.md approval record, L-101-07, DAVE-101-07-EDITS and WEEK1-TEXT-FIXES |
 | 201-01 | 2026-12-01 | approved 2026-12-01 | logs/2026-12-01-PARTS-201-01-03-claude.md |
 | 201-02 | 2026-12-01 | approved 2026-12-01 | logs/2026-12-01-PARTS-201-01-03-claude.md |
 | 201-03 | 2026-12-01 | approved 2026-12-01 | logs/2026-12-01-PARTS-201-01-03-claude.md |
@@ -92,7 +99,7 @@ Dave is doing a final, part-by-part pass on all 37 lessons in 101, 201, 202 and 
 | 203-04 | 2026-12-10 (reviewed 2026-12-04; cleaner, shorter pass and 4.1 (PRs #522, #524)) | approved 2026-12-10 | DAVE.md approval record, LEAN-203-04; DAVE.md approval record, Q41-203-04 |
 | 203-05 | 2026-12-10 (reviewed 2026-12-04; cleaner, shorter pass and 5.3 (PRs #526, #527)) | approved 2026-12-10 | DAVE.md approval record, LEAN-203-05; DAVE.md approval record, Q53-203-05 |
 
-Not yet through Dave's final pass (as of 2026-12-11): the 101 course, all of 202, and 203-06 to 203-10. On 2026-12-04, 202-03 to 202-10 and 203-06 to 203-10 were reviewed under the review standard (Scripture, rules and learner care) and Dave approved them as reviewed (DAVE.md: PARTS-202-03-SECOND, PARTS-202-04, REVIEW-202-05-08, REVIEW-202-09, REVIEW-202-10, REVIEW-203-03-07, REVIEW-203-08-09, REVIEW-203-10), but that was not his final pass. 202-01 and 202-02 have had only small approved fixes.
+Not yet through Dave's final pass (as of 2026-12-12): all of 202, and 203-06 to 203-10. On 2026-12-04, 202-03 to 202-10 and 203-06 to 203-10 were reviewed under the review standard (Scripture, rules and learner care) and Dave approved them as reviewed (DAVE.md: PARTS-202-03-SECOND, PARTS-202-04, REVIEW-202-05-08, REVIEW-202-09, REVIEW-202-10, REVIEW-203-03-07, REVIEW-203-08-09, REVIEW-203-10), but that was not his final pass. 202-01 and 202-02 have had only small approved fixes.
 
 ## GitHub workflow
 
