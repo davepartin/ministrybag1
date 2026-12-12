@@ -83,17 +83,13 @@
       box-shadow: 0 4px 16px rgba(26, 95, 122, 0.75);
     }
 
-    .genex-button-img {
-      height: 150px;
-      object-fit: contain;
-      background: #f9f7f4;
-    }
-
-    .growing-together-link {
+    .growing-together-link,
+    .illustrated-tile-link {
       text-decoration: none;
     }
 
-    .growing-together-tile {
+    .growing-together-tile,
+    .illustrated-tile {
       height: 150px;
       display: flex;
       flex-direction: column;
@@ -109,6 +105,24 @@
     .growing-together-subtitle {
       font-size: 8px;
       line-height: 1.2;
+    }
+
+    .illustrated-tile {
+      display: grid;
+      grid-template-rows: 82px 30px;
+      justify-items: center;
+      align-content: center;
+      gap: 8px;
+      font-size: 12px;
+      line-height: 1.15;
+    }
+
+    .illustrated-tile-label {
+      align-self: start;
+    }
+
+    .illustrated-tile-subtitle {
+      font-size: 10px;
     }
 
     /* Remove old background styles and add new blue theme background styles */
@@ -309,11 +323,17 @@
       <a href="https://ministrybag.com/weeklyconnectiontime/" class="button-link">
         <img src="weeklyconnectiontime.png" alt="Weekly Connection Time" class="button-img" />
       </a>
-      <a href="https://ministrybag.com/youthgroupgames/index.html" class="button-link">
-        <img src="youthgroupgamesbutton1.svg" alt="Youth Group Games" class="button-img" />
+      <a href="https://ministrybag.com/youthgroupgames/index.html" class="button-link illustrated-tile-link">
+        <span class="button-img illustrated-tile">
+          <img src="images/home-tiles/youth-group-games.webp" alt="" width="82" height="82" />
+          <span class="illustrated-tile-label">Youth Group<br />Games</span>
+        </span>
       </a>
-      <a href="https://ministrybag.com/worshipchords" class="button-link">
-        <img src="worshipchordsbutton3.png" alt="Worship Chords & Videos" class="button-img" />
+      <a href="https://ministrybag.com/worshipchords" class="button-link illustrated-tile-link">
+        <span class="button-img illustrated-tile">
+          <img src="images/home-tiles/worship-chords.webp" alt="" width="82" height="82" />
+          <span class="illustrated-tile-label">Worship Chords<br />and Videos</span>
+        </span>
       </a>
       <a href="https://ministrybag.com/preachingtraining/" class="button-link">
         <img src="preachingtrainingbutton.png" alt="Preaching Training" class="button-img" />
@@ -321,11 +341,17 @@
       <a href="https://www.churchplantdocs.com/" class="button-link">
         <img src="churchplantdocsbutton.png" alt="Church Plant Docs" class="button-img" />
       </a>
-      <a href="aitools/index.html" class="button-link">
-        <img src="aiinministry.png" alt="AI in Ministry" class="button-img" />
+      <a href="aitools/index.html" class="button-link illustrated-tile-link">
+        <span class="button-img illustrated-tile">
+          <img src="images/home-tiles/ai-in-ministry.webp" alt="" width="82" height="82" />
+          <span class="illustrated-tile-label">Using AI<br />in Ministry</span>
+        </span>
       </a>
-      <a href="https://ministrybag.com/genex/" class="button-link">
-        <img src="genexbutton.jpg" alt="GENEX Genesis and Exodus Alphabet" class="button-img genex-button-img" />
+      <a href="https://ministrybag.com/genex/" class="button-link illustrated-tile-link">
+        <span class="button-img illustrated-tile">
+          <img src="images/home-tiles/genex.webp" alt="" width="82" height="82" />
+          <span class="illustrated-tile-label">GenEx<br /><span class="illustrated-tile-subtitle">Adam to Exodus</span></span>
+        </span>
       </a>
     </div>
   </div>
