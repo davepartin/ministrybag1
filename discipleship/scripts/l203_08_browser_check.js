@@ -58,7 +58,7 @@ function assert(name, condition, detail) {
                 review: bodyText.indexOf('Lesson 8 Review') !== -1,
                 closing: bodyText.indexOf('Closing Reflections') !== -1,
                 sendHeading: bodyText.indexOf('Send') !== -1,
-                partsPass: bodyText.indexOf('What you receive, you give away.') !== -1 && bodyText.indexOf("Let's practice telling your story.") !== -1 && bodyText.indexOf('You never learn something as well as when you help someone else learn it.') !== -1 && bodyText.indexOf('only God can make it grow') !== -1,
+                partsPass: bodyText.indexOf('What you receive, you give away.') !== -1 && bodyText.indexOf("Let's practice telling our stories.") !== -1 && bodyText.indexOf('never learn something as well as when you help someone else learn it.') !== -1 && bodyText.indexOf('only God can make it grow') !== -1,
                 coachingGone: !/Watch what happens|Did you see the word|look across the table|Think of an orchard|Dream for a moment|tasted the food|chewing it up|testimony/.test(bodyText),
                 staleAcronym: /\bSPACE\b/.test(bodyText.replace(/SPACES/g, '')),
                 staleWheel: /wheel/i.test(bodyText) && bodyText.indexOf('The Wheel') !== -1,
