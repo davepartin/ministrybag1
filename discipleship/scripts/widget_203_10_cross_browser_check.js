@@ -145,7 +145,14 @@ async function read(page) {
       JSON.stringify(rs.loop));
     await ctx.close();
 
-    for (const [v, dots, tag] of [['201', 6, '201-01'], ['202', 5, '202-01'], ['203', 5, '203-01']]) {
+    // great-command-v5-203.html was retired on 2026-12-09 (RETIRE-WIDGET-DRAFTS) and now
+    // forwards to great-commission-203.html, so only its forwarding link is checked.
+    const r203 = await browser.newPage();
+    await r203.goto(BASE + 'widgets/great-command-v5-203.html', { waitUntil: 'load' });
+    await r203.waitForTimeout(300);
+    ck('retired 203 version forwards to The Great Commission', /great-commission-203\.html/.test(r203.url()));
+    await r203.close();
+    for (const [v, dots, tag] of [['201', 6, '201-01'], ['202', 5, '202-01']]) {
       const vp = await browser.newPage({ viewport: { width: 390, height: 900 } });
       await vp.goto(BASE + 'widgets/great-command-v5-' + v + '.html', { waitUntil: 'load' });
       await vp.waitForTimeout(300);

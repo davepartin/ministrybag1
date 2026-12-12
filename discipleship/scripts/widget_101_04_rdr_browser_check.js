@@ -10,6 +10,7 @@ const assert = require('assert/strict');
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
+const house = require('./house-step-nav-check');
 
 const ROOT = path.resolve(__dirname, '..');
 const BASE = process.env.RDR_BASE_URL || 'http://127.0.0.1:8798/index.html';
@@ -135,6 +136,8 @@ const JOBS = [
 
         check(`${tag}: active dot step ${s}`,
           await frame.locator('.step-dot[aria-pressed="true"]').getAttribute('data-step') === String(s));
+        const hn = await house.read(frame);
+        check(`${tag}: step ${s} house step label and 7px pill dots ${house.describe(hn)}`, house.ok(hn, s, stepCount - 1));
         check(`${tag}: constant card height step ${s}`,
           await frame.locator('#card-content').evaluate((e, h) => Math.abs(e.getBoundingClientRect().height - h) <= 1, cardHeight));
         check(`${tag}: card content fits step ${s}`, await frame.locator('#card-content').evaluate(e => e.scrollHeight <= e.clientHeight + 1));
@@ -172,16 +175,30 @@ const JOBS = [
       }));
       check(`${tag}: SVG lane title/cue spacing >= 12px`, gaps.every(px => px >= 12));
 
+      // Center the widget so the lesson's sticky header cannot sit over the lane.
+      // The page may scroll smoothly, so let it settle before clicking.
+      await frameEl.evaluate(e => e.scrollIntoView({ block: 'center' }));
+      await page.waitForTimeout(500);
       await frame.locator('#lane-1').click({ force: true });
+      await frame.waitForFunction(() => document.querySelector('.step-dot[aria-pressed="true"]').getAttribute('data-step') === '2', null, { timeout: 2000 }).catch(() => {});
       check(`${tag}: lane tap jumps to step 2`,
         await frame.locator('.step-dot[aria-pressed="true"]').getAttribute('data-step') === '2');
       await frame.locator('#prev-btn').click();
       check(`${tag}: Back returns to step 1`,
         await frame.locator('.step-dot[aria-pressed="true"]').getAttribute('data-step') === '1');
-      await frame.locator('.step-dot').last().focus();
-      await page.keyboard.press('Space');
+      // Ahead dots are a progress hint only, so walk to the last step with Next,
+      // then check that Space on a dot already seen revisits it.
+      for (let n = 2; n <= 5; n++) await frame.locator('#next-btn').click();
       await page.waitForTimeout(700);
-      check(`${tag}: Space activates final step`,
+      await frame.locator('.step-dot[data-step="3"]').focus();
+      await page.keyboard.press('Space');
+      await page.waitForTimeout(300);
+      check(`${tag}: Space on a seen dot revisits step 3`,
+        await frame.locator('.step-dot[aria-pressed="true"]').getAttribute('data-step') === '3');
+      await frame.locator('#next-btn').click();
+      await frame.locator('#next-btn').click();
+      await page.waitForTimeout(700);
+      check(`${tag}: Next reaches the final step`,
         await frame.locator('.step-dot[aria-pressed="true"]').getAttribute('data-step') === '5');
       await frame.locator('#next-btn').click();
       check(`${tag}: Start Over returns to step 0`,

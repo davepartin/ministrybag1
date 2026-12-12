@@ -6,6 +6,7 @@ const assert = require('assert/strict');
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
+const house = require('./house-step-nav-check');
 const data = require('../data/202-05.json');
 const base = process.env.GT_BASE_URL || 'http://127.0.0.1:8801/index.html';
 const shots = process.env.GT_SCREENSHOT_DIR;
@@ -50,9 +51,10 @@ function ck(label, value) { checks++; assert.ok(value, label); }
         await frame.locator('#next-btn').waitFor();
         await page.waitForTimeout(300);
         ck(tag + ' single mosaic replacing valley embed', await frameEl.count() === 1 && await lesson.locator('iframe[src*="valley-road.html"]').count() === 0);
+        // The care paragraph lost its "A word of care." lead-in in EDIT-202-02-05-CARE.
         ck(tag + ' immediately after cross and before care', await frameEl.evaluate(el => {
           const block = el.closest('.block-widget');
-          return block.previousElementSibling.textContent.startsWith('The clearest proof is the cross.') && block.nextElementSibling.textContent.startsWith('A word of care.');
+          return block.previousElementSibling.textContent.startsWith('The clearest proof is the cross.') && block.nextElementSibling.textContent.startsWith('Sometimes you suffer because someone else sinned against you.');
         }));
         ck(tag + ' all original fields', await lesson.locator('.question-textarea').count() === questions.length);
         for (const [key, value] of Object.entries(seed).filter(([k]) => k.startsWith('question-202-') && !retiredKeys.includes(k))) {
@@ -65,6 +67,8 @@ function ck(label, value) { checks++; assert.ok(value, label); }
           if (step) await frame.locator('#next-btn').click();
           await page.waitForTimeout(motion === 'reduce' ? 40 : step === 4 ? 1950 : 1050);
           ck(tag + ' state ' + step, await frame.locator('#widget').getAttribute('data-step') === String(step));
+          const hn = await house.read(frame);
+          ck(tag + ' house step label and 7px pill dots ' + step + ' ' + house.describe(hn), house.ok(hn, step, 5));
           ck(tag + ' card fits ' + step, await frame.locator('#card-content').evaluate((e, h) => e.clientHeight === h && e.scrollHeight <= e.clientHeight + 1, cardH));
           ck(tag + ' page/frame width fits ' + step, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1) && await frame.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
           ck(tag + ' host includes controls ' + step, await frameEl.evaluate(e => e.clientHeight) >= await frame.evaluate(() => Math.max(document.body.scrollHeight, document.documentElement.scrollHeight)) - 1);
@@ -74,9 +78,13 @@ function ck(label, value) { checks++; assert.ok(value, label); }
         }
         await frame.locator('#prev-btn').click();
         ck(tag + ' Back', await frame.locator('#widget').getAttribute('data-step') === '4');
-        await frame.locator('.step-dot-btn').last().focus();
+        // Keyboard on a dot already seen revisits it (ahead dots are a progress hint only).
+        await frame.locator('.step-dot-btn').nth(2).focus();
         await page.keyboard.press('Space');
-        ck(tag + ' keyboard selects final', await frame.locator('#widget').getAttribute('data-step') === '5');
+        ck(tag + ' keyboard selects a seen step', await frame.locator('#widget').getAttribute('data-step') === '2');
+        for (let n = 0; n < 3; n++) await frame.locator('#next-btn').click();
+        await page.waitForTimeout(motion === 'reduce' ? 40 : 1950);
+        ck(tag + ' Next reaches the final step', await frame.locator('#widget').getAttribute('data-step') === '5');
         await frame.locator('#next-btn').focus();
         await page.keyboard.press('Enter');
         ck(tag + ' keyboard Start Over', await frame.locator('#widget').getAttribute('data-step') === '0' && await frame.locator('#prev-btn').isDisabled());

@@ -5,6 +5,7 @@
 // Back on the left, Next on the right, stable card height, no page errors, no sideways scroll,
 // no em dashes, and wording that matches the 203-06 lesson.
 const { chromium } = require('playwright');
+const house = require('./house-step-nav-check');
 const BASE = (process.argv[2] || 'http://127.0.0.1:8765').replace(/\/$/, '');
 const HEADINGS = ['Go Be a Light', 'L: Love', 'I: Integrity', 'T: Teamwork', 'Let It Shine'];
 const REFS = ['Matthew 5:14', 'Matthew 5:7', 'Matthew 5:8', 'Matthew 5:9', 'Matthew 5:16'];
@@ -52,6 +53,8 @@ const REGION = [0, 0.3, 0.62, 1, 1];
         };
       });
       const n = t + ' step ' + i;
+      const hn = await house.read(p);
+      ck(n + ' house step label and 7px pill dots ' + house.describe(hn), house.ok(hn, i, 4));
       ck(n + ' heading', s.heading === HEADINGS[i]);
       ck(n + ' reference', s.ref === REFS[i]);
       ck(n + ' verse is quoted', /^"/.test(s.verse.trim()) && /"$/.test(s.verse.trim()));

@@ -3,6 +3,7 @@
 'use strict';
 const assert = require('assert/strict');
 const { chromium } = require('playwright');
+const house = require('./house-step-nav-check');
 const lessonData = require('../data/101-06.json');
 const base = process.env.BLESS_BASE_URL || 'http://127.0.0.1:8810/index.html';
 const questions = lessonData.blocks.filter(b => b.type === 'question');
@@ -62,6 +63,8 @@ function ck(label, ok) { checks++; assert.ok(ok, label); }
      await page.waitForTimeout(motion === 'reduce' ? 30 : 360);
      ck(tag + ' step ' + step, await frame.locator('#widget').getAttribute('data-step') === String(step));
      ck(tag + ' active named dot ' + step, await frame.locator('.step-dot').nth(step).getAttribute('aria-pressed') === 'true' && !!await frame.locator('.step-dot').nth(step).getAttribute('aria-label'));
+     const hn = await house.read(frame);
+     ck(tag + ' house step label and 7px pill dots ' + step + ' ' + house.describe(hn), house.ok(hn, step, 6));
      ck(tag + ' card stable and fits ' + step, await card.evaluate((e,h) => e.clientHeight === h && e.scrollHeight <= e.clientHeight + 1, height));
      ck(tag + ' no horizontal overflow ' + step, await frame.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1) && await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
      ck(tag + ' iframe full height ' + step, await frameEl.evaluate(e => e.clientHeight) >= await frame.evaluate(() => Math.max(document.body.scrollHeight,document.documentElement.scrollHeight)) - 1);
@@ -74,12 +77,16 @@ function ck(label, ok) { checks++; assert.ok(ok, label); }
      // Click the central pentagon polygon, not the SVG group's extended label bounds.
      await pent.locator('polygon').first().click();
      ck(tag + ' pentagon tap ' + i, await frame.locator('#widget').getAttribute('data-step') === String(i+1) && await pent.getAttribute('aria-pressed') === 'true');
-     await frame.locator('.step-dot').first().click();
+     // The opening screen's dot is hidden in the house pattern, so return there with Back.
+     while (!(await frame.locator('.nav-btn').first().isDisabled())) await frame.locator('.nav-btn').first().click();
      await pent.focus(); await page.keyboard.press(i % 2 ? 'Space' : 'Enter');
      ck(tag + ' pentagon keyboard ' + i, await frame.locator('#widget').getAttribute('data-step') === String(i+1));
     }
-    await frame.locator('.step-dot').last().focus(); await page.keyboard.press('Space');
-    ck(tag + ' keyboard dot', await frame.locator('#widget').getAttribute('data-step') === '6');
+    // Keyboard on a dot already seen revisits it (ahead dots are a progress hint only).
+    await frame.locator('.step-dot').nth(3).focus(); await page.keyboard.press('Space');
+    ck(tag + ' keyboard dot', await frame.locator('#widget').getAttribute('data-step') === '3');
+    for (let n = 0; n < 3; n++) await frame.locator('.nav-btn.primary').click();
+    ck(tag + ' Next back up to the last step', await frame.locator('#widget').getAttribute('data-step') === '6');
     await frame.locator('.nav-btn.primary').click();
     ck(tag + ' Start Over', await frame.locator('#widget').getAttribute('data-step') === '0' && await frame.locator('.nav-btn').first().isDisabled());
     await frame.locator('.nav-btn.primary').focus(); await page.keyboard.press('ArrowRight');
