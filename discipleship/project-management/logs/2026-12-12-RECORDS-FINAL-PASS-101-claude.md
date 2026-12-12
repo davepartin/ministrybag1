@@ -27,14 +27,18 @@ After RECORDS-FINAL-PASS-DEC (PR #530), PLAN.md listed the 101 course as not yet
 - reviews/101-editorial-status.md: a dated December 12 note. Under that file's own definition (Gold means Dave confirms he has completed his personal review), the text of all seven 101 lessons is now Gold. Text stage only; widget and image approvals stay as recorded; not a release or pilot gate. The November 14 five-column view is left as a snapshot, and the note supersedes its Stage column.
 - DAVE.md: one dated decision row recording Dave's confirmation.
 
+## 203-06, same PR
+
+Dave then said: "and i just final pass on 203-06, then merge it". His 203-06 pass is recorded in DAVE.md for 2026-12-11: LEAN-203-06 (PR #531, cleaner and shorter, option C opening), FIX-203-06-INTRO (PR #532), STORY-203-06 (PR #533, "A City on a Hill" shortened) and BRIDGE-203-06 (PR #536, his bridge, 2nd Space and work wording, 6.2). Added to the PLAN.md table and the lesson board as approved 2026-12-11 (the earlier "approved 2026-09-26 text; new art approval pending" is kept in the field as history). The "not yet" note now reads: all of 202, and 203-07 to 203-10. One more DAVE.md row.
+
 ## Verification
-- Compared with main, TASKS.md differs only in the Dave column of the seven L-101 rows, plus one new task row.
+- Compared with main, TASKS.md differs only in the Dave column of the seven L-101 rows and L-203-06, plus one new task row.
 - `bash scripts/qa_foundation.sh`: exit 0.
 No lesson, widget, picture or app file changed.
 
 ## Handoff
 Changed files: project-management/PLAN.md, project-management/TASKS.md, project-management/DAVE.md, project-management/reviews/101-editorial-status.md, this log.
-Remaining work / next command: Dave's final pass on all of 202 and on 203-06 to 203-10.
+Remaining work / next command: Dave's final pass on all of 202 and on 203-07 to 203-10.
 Blocker and unblock action, if any: none.
 Commit / PR / GitHub sync state: see the PR for this branch.
 Pastoral approval evidence, if applicable: Dave in chat 2026-12-12, "101 should already be final pass complete".

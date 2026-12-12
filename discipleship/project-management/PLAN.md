@@ -98,8 +98,9 @@ Dave is doing a final, part-by-part pass on all 37 lessons in 101, 201, 202 and 
 | 203-03 | 2026-12-10 (reviewed 2026-12-04; cleaner, shorter pass 2026-12-10 (PR #514)) | approved 2026-12-10 | DAVE.md approval record, LEAN-203-03 |
 | 203-04 | 2026-12-10 (reviewed 2026-12-04; cleaner, shorter pass and 4.1 (PRs #522, #524)) | approved 2026-12-10 | DAVE.md approval record, LEAN-203-04; DAVE.md approval record, Q41-203-04 |
 | 203-05 | 2026-12-10 (reviewed 2026-12-04; cleaner, shorter pass and 5.3 (PRs #526, #527)) | approved 2026-12-10 | DAVE.md approval record, LEAN-203-05; DAVE.md approval record, Q53-203-05 |
+| 203-06 | 2026-12-11 (Dave part by part 2026-12-11: cleaner, shorter pass and opening (PR #531), intro fix (PR #532), shorter story (PR #533), bridge, work paragraph and 6.2 (PR #536)) | approved 2026-12-11 | DAVE.md approval record, LEAN-203-06, FIX-203-06-INTRO, STORY-203-06 and BRIDGE-203-06 |
 
-Not yet through Dave's final pass (as of 2026-12-12): all of 202, and 203-06 to 203-10. On 2026-12-04, 202-03 to 202-10 and 203-06 to 203-10 were reviewed under the review standard (Scripture, rules and learner care) and Dave approved them as reviewed (DAVE.md: PARTS-202-03-SECOND, PARTS-202-04, REVIEW-202-05-08, REVIEW-202-09, REVIEW-202-10, REVIEW-203-03-07, REVIEW-203-08-09, REVIEW-203-10), but that was not his final pass. 202-01 and 202-02 have had only small approved fixes.
+Not yet through Dave's final pass (as of 2026-12-12): all of 202, and 203-07 to 203-10. On 2026-12-04, 202-03 to 202-10 and 203-06 to 203-10 were reviewed under the review standard (Scripture, rules and learner care) and Dave approved them as reviewed (DAVE.md: PARTS-202-03-SECOND, PARTS-202-04, REVIEW-202-05-08, REVIEW-202-09, REVIEW-202-10, REVIEW-203-03-07, REVIEW-203-08-09, REVIEW-203-10), but that was not his final pass. 202-01 and 202-02 have had only small approved fixes.
 
 ## GitHub workflow
 
