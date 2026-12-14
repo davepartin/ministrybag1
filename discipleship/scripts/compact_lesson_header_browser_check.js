@@ -19,7 +19,7 @@ function check(label, value) { assert.ok(value, label); passed++; }
     await ctx.route('**/scripts/account.js',r=>r.fulfill({body:'',contentType:'text/javascript'}));
     await ctx.addInitScript(flag=>{
      if(window===window.top && !sessionStorage.getItem('header-seeded')) {
-      localStorage.setItem('christianFoundationsResponses',JSON.stringify({[flag]:true,'question-202-202-01-1':'SYN-header-answer'}));
+      localStorage.setItem('christianFoundationsResponses',JSON.stringify({[flag]:true,'question-202-202-01-help':'SYN-header-answer'}));
       sessionStorage.setItem('header-seeded','yes');
      }
     },storage.MIGRATION_FLAG);
@@ -37,7 +37,7 @@ function check(label, value) { assert.ok(value, label); passed++; }
     for(const cls of ['.back-btn','.toc-menu-btn']) {
      const box=await bar.locator(cls).boundingBox();check('44px touch target '+cls,box.width>=44 && box.height>=44);
     }
-    check('answer restored',await page.locator('#question-202-202-01-1').inputValue()==='SYN-header-answer');
+    check('answer restored',await page.locator('#question-202-202-01-help').inputValue()==='SYN-header-answer');
     check('no horizontal overflow',await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     if(width>=375)check('full title fits',await page.locator('.compact-lesson-topic').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
     await page.evaluate(()=>scrollTo(0,900));
@@ -52,9 +52,9 @@ function check(label, value) { assert.ok(value, label); passed++; }
     await page.locator('#toc-toggle-btn').click();await page.locator('#toc-item-1').click();
     await page.waitForFunction(()=>location.hash==='#202-1');
     check('lesson identity restored on return',await bar.evaluate(e=>e.classList.contains('is-compact')));
-    check('answer survives navigation',await page.locator('#question-202-202-01-1').inputValue()==='SYN-header-answer');
+    check('answer survives navigation',await page.locator('#question-202-202-01-help').inputValue()==='SYN-header-answer');
     await page.reload({waitUntil:'networkidle'});
-    check('answer survives reload',await page.locator('#question-202-202-01-1').inputValue()==='SYN-header-answer');
+    check('answer survives reload',await page.locator('#question-202-202-01-help').inputValue()==='SYN-header-answer');
     if(shot && width===390 && motion==='no-preference') {
      fs.mkdirSync(shot,{recursive:true});await page.screenshot({path:path.join(shot,'202-01-compact.png')});
     }
