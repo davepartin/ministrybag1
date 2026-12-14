@@ -16,7 +16,7 @@ var QUESTION_IDS = [
     '201-09-3',
     '201-09-2',
     '201-09-4',
-    '201-09-5',
+    // 201-09-5 was retired into retiredQuestions, so it no longer renders.
     '202-05-key',
     '202-05-step',
     '202-05-prayer'
@@ -203,7 +203,7 @@ function layersAligned(sample) {
                 bw: rest.bw && [rest.bw.naturalWidth, rest.bw.naturalHeight, rest.bw.widthAttr, rest.bw.heightAttr, rest.bw.currentSrc]
             })
         );
-        assert(width + ': all eight saved-answer IDs render', rest.questions.every(Boolean), JSON.stringify(rest.questions));
+        assert(width + ': all seven saved-answer IDs render', rest.questions.every(Boolean), JSON.stringify(rest.questions));
         assert(width + ': page does not scroll sideways', rest.overflowX === false, rest.scrollWidth + ' > ' + rest.viewport);
         assert(width + ': both layers aligned at rest', layersAligned(rest), JSON.stringify({
             color: rest.color && [rest.color.left, rest.color.width, rest.color.height],
