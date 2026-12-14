@@ -22,7 +22,7 @@ var FRAMES = [
     'images/202-01-good-samaritan-seq-4.jpg'
 ];
 var QUESTION_IDS = [
-    '202-01-1',
+    '202-01-help',
     '202-01-2',
     '202-01-3',
     '202-01-key',
