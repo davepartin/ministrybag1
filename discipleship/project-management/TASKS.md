@@ -2,6 +2,7 @@
 
 | Task | Status | Owner / date | Scope |
 |---|---|---|---|
+| FINAL-202-07 | DONE | Claude / claude/202-07-final / 2026-12-14 | Dave in chat 2026-12-14: 202-07 part by part. Opening A ("Your calendar and your bank account tell a story about what you love most..."), no recap; What Is a Steward? two paragraphs into one ("Faithfulness often looks ordinary..."); Time, Talents, Treasure each about 30% shorter, neighbor example tightened. Everything else kept. |
 | FINAL-202-06 | DONE | Claude / claude/202-06-final / 2026-12-14 | Dave in chat 2026-12-14: 202-06 part by part. Opening B ("Everyone worships something, even if they never call it that..."), no recap; Moses story box about 25% shorter with references outside the italics; the paragraph before 6.1 no longer retells the description; "Saved to shine" without the 201 recap. Everything else kept. |
 | FINAL-202-05 | DONE | Claude / claude/202-05-final / 2026-12-14 | Dave in chat 2026-12-14: 202-05 part by part. Opening A ("Sooner or later, every follower of Jesus walks through a season that makes no sense..."), replacing the recap and preview; Joseph story box about 25% shorter. Everything else kept. |
 | FINAL-202-04 | DONE | Claude / claude/202-04-final / 2026-12-14 | Dave in chat 2026-12-14: 202-04 part by part. Opening A ("Every believer carries something God put there on purpose..."), replacing the Lessons 1-3 recap; the paragraph after Ephesians 4:11-13 no longer repeats the five gifts. Everything else kept. |
