@@ -447,22 +447,26 @@ button:focus-visible {
 
   <div class="nav-bar">
     <button type="button" class="nav-btn secondary" id="prev-btn" disabled>&larr; Back</button>
-    <span class="step-count" id="step-count">Ready</span>
+    <div class="gt-step-nav" id="step-nav">
+      <span class="step-count" id="step-count">Ready</span>
+      <div class="dot-nav" id="dot-nav" role="group" aria-label="Steps"></div>
+    </div>
     <button type="button" class="nav-btn primary" id="next-btn">Begin &rarr;</button>
   </div>
 </main>
 
+<script src="house-step-nav.js"></script>
 <script>
 (function () {
   var META = [
     { color: '#2C2416', countLabel: 'Ready', nextLabel: 'Begin \u2192' },
-    { color: '#8C5319', countLabel: 'Step 1 of 6', nextLabel: 'Next \u2192' },
-    { color: '#946806', countLabel: 'Step 2 of 6', nextLabel: 'Next \u2192' },
-    { color: '#2A5B7C', countLabel: 'Step 3 of 6', nextLabel: 'Next \u2192' },
-    { color: '#1F684A', countLabel: 'Step 4 of 6', nextLabel: 'Next \u2192' },
-    { color: '#225E63', countLabel: 'Step 5 of 6', nextLabel: 'Next \u2192' },
-    { color: '#8B1A2B', countLabel: 'Step 6 of 6', nextLabel: 'Next \u2192' },
-    { color: '#4A3F31', countLabel: 'Amen', nextLabel: 'Start Over' }
+    { color: '#8C5319', countLabel: 'Step 1 of 7', nextLabel: 'Next \u2192' },
+    { color: '#946806', countLabel: 'Step 2 of 7', nextLabel: 'Next \u2192' },
+    { color: '#2A5B7C', countLabel: 'Step 3 of 7', nextLabel: 'Next \u2192' },
+    { color: '#1F684A', countLabel: 'Step 4 of 7', nextLabel: 'Next \u2192' },
+    { color: '#225E63', countLabel: 'Step 5 of 7', nextLabel: 'Next \u2192' },
+    { color: '#8B1A2B', countLabel: 'Step 6 of 7', nextLabel: 'Next \u2192' },
+    { color: '#4A3F31', countLabel: 'Step 7 of 7', nextLabel: 'Start Over' }
   ];
 
   var widget = document.getElementById('widget');
@@ -470,6 +474,8 @@ button:focus-visible {
   var prevBtn = document.getElementById('prev-btn');
   var nextBtn = document.getElementById('next-btn');
   var stepCount = document.getElementById('step-count');
+  var dotNav = document.getElementById('dot-nav');
+  var COUNTED = META.length - 1;
 
   var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reducedMotion) {
@@ -496,6 +502,26 @@ button:focus-visible {
     stepCount.textContent = meta.countLabel;
     nextBtn.textContent = meta.nextLabel;
     prevBtn.disabled = (openStep === 0);
+    if (window.GTHouseStepNav) GTHouseStepNav.ensureCss();
+    dotNav.innerHTML = '';
+    var i;
+    for (i = 0; i < COUNTED; i++) {
+      var d = document.createElement('button');
+      d.type = 'button';
+      var idx = i + 1;
+      d.className = 'dot' + (idx < openStep ? ' seen' : '') + (idx === openStep ? ' current' : '');
+      d.style.setProperty('--dot-color', META[idx].color);
+      d.setAttribute('aria-label', 'Go to step ' + idx);
+      if (idx === openStep) d.setAttribute('aria-current', 'step');
+      if (idx <= openStep) {
+        d.addEventListener('click', (function (n) {
+          return function () { openStep(n); };
+        })(idx));
+      } else {
+        d.disabled = true;
+      }
+      dotNav.appendChild(d);
+    }
   }
 
   function openStep(idx) {

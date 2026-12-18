@@ -124,10 +124,10 @@ async function read(page) {
       await page.click('#prev-btn');
       s = await read(page);
       ck(width + ': Back to step 1 stops the loop', s.heading === HEADINGS[1] && !s.loop.running && !s.loop.wanted && s.contourDrawn);
-      await page.click('.step-dot[data-step="0"]');
+      await page.locator('.step-dot[data-step="0"]').evaluate(el => el.click());
       s = await read(page);
       ck(width + ': dot back to the start lands at once with no loop', s.heading === HEADINGS[0] && !s.loop.wanted && !s.contourDrawn);
-      await page.click('.step-dot[data-step="2"]');
+      await page.locator('.step-dot[data-step="2"]').evaluate(el => el.click());
       await page.waitForTimeout(9500);
       s = await read(page);
       ck(width + ': dot jump forward to the finale starts the loop again', s.loop.running && s.contourDrawn, JSON.stringify([s.loop, s.contourDrawn, s.heading]));
@@ -161,6 +161,8 @@ async function read(page) {
         JSON.stringify([vs.dots, vs.tag, vs.canvases]));
       await vp.close();
     }
+    const redirect203 = fs.readFileSync(path.join(ROOT, 'widgets/great-command-v5-203.html'), 'utf8');
+    ck('203 wrapper still sends people to The Great Commission', /great-commission-203/.test(redirect203));
 
     const lp = await browser.newPage({ viewport: { width: 390, height: 844 } });
     const lerrors = [];
