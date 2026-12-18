@@ -185,6 +185,34 @@ Resolution:
 
 Opening-nav behavior from this PR is unchanged.
 
+Post-merge checks (synthetic data only, `GT_CHROMIUM_PATH=/usr/local/bin/google-chrome`, local `http.server` 8765):
+
+- `bash scripts/qa_foundation.sh`: All foundation QA checks passed. (415 John/credential, 1717 images, 37 lesson pages)
+- `widget_step_footer_browser_check.js`: 224 passed, 0 failed
+- `ux001b_browser_check.js`: passed (375/390/1280)
+- `widget_201_08_frame_browser_check.js`: ALL 201-08 FRAME EMBEDDED CHECKS PASSED
+- widget_203_06_light: 288 passed
+- widget_202_05_mosaic: 218 passed
+- mosaic_lesson: 330 passed across 6 cases
+- widget_101_04_rdr: 276 passed
+- widget_101_06_bless: 513 passed
+- widget_202_06_reflect: 280 passed
+- widget_203_01_commission: 273 passed
+- widget_203_10_cross: 118 passed
+- widget_203_frames: 810 passed
+- widget_101_03_lords_prayer: 225 passed
+- widget_101_07_stop_turn_walk: 446 passed
+- widget_201_05_bookshelf: passed at 375, 390, 1280, reduced motion
+- widget_201_10_learning_circle: 236 passed
+- widget_202_07_help_someone_up: 87 passed
+- widget_202_08_frame: 243 passed
+- widget_202_09_starting_gun: 294 passed
+- widget_202_10_baptism: 170 passed
+- widget_203_04_climb_down: 626 passed
+- widget_203_05_three_circles: 42 passed
+- widget_203_10_marks: 182 passed
+- studio_v5: 519 passed across 12 cases
+
 ## Not done
 
 - Stop at REVIEW. Do not merge. Do not deploy by hand.
