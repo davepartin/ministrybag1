@@ -174,6 +174,17 @@ Synthetic data only.
 - widget_203_10_cross: 117 passed
 - studio_v5: 519 passed across 12 cases
 
+## Merged main (2026-12-18)
+
+PR #534 was dirty against main. Merged `origin/main` (`d639b0f9`, Merge #558 lesson-overview-pdf) into `cursor/widget-step-footer-6e5b`. Widget and opening-nav files did not conflict. Conflicts were in TASKS.md and eight browser checks that Claude later rewrote onto main as WIDGET-OLD-DOT-TESTS (`scripts/house-step-nav-check.js`).
+
+Resolution:
+
+- Kept this packet's WIDGET-STEP-FOOTER REVIEW row and Claude's WIDGET-OLD-DOT-TESTS DONE row.
+- Took main's test pattern: ahead pills are a progress hint (walk with Next; keyboard only on a seen dot), mosaic care paragraph without "A word of care.", rdr lane tap after the page scroll settles, retired `great-command-v5-203` forwards to The Great Commission.
+
+Opening-nav behavior from this PR is unchanged.
+
 ## Not done
 
 - Stop at REVIEW. Do not merge. Do not deploy by hand.

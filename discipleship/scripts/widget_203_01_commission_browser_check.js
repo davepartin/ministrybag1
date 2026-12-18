@@ -8,6 +8,7 @@
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
+const house = require('./house-step-nav-check');
 
 const ROOT = path.resolve(__dirname, '..');
 const WIDGET_FILE = path.join(ROOT, 'widgets', 'great-commission-203.html');
@@ -92,14 +93,9 @@ const JOBS = [
 
       const sizesOk = await page.evaluate(() => {
         const navOk = Array.from(document.querySelectorAll('.nav-btn')).every(b => b.getBoundingClientRect().height >= 44);
-        const pills = Array.from(document.querySelectorAll('.house-dots .step-dot, .gt-step-nav .dot')).filter(b => getComputedStyle(b).display !== 'none');
-        const pillOk = pills.length > 0 && pills.every(b => {
-          const r = b.getBoundingClientRect();
-          return r.height >= 6 && r.height <= 8;
-        });
-        return navOk && pillOk && !!document.querySelector('.house-step-nav, .gt-step-nav');
+        return navOk;
       });
-      check(`${tag}: buttons >= 44px and house pills 7px`, sizesOk);
+      check(`${tag}: Back and Next buttons >= 44px`, sizesOk);
 
       if (job.width === 390) {
         check(`${tag}: total widget height <= 560px (${Math.round(widgetHeight)}px)`, widgetHeight <= 560);
@@ -121,6 +117,8 @@ const JOBS = [
 
         check(`${tag}: active dot step ${s}`,
           await page.locator('.step-dot[aria-pressed="true"]').getAttribute('data-step') === String(s));
+        const hn = await house.read(page);
+        check(`${tag}: step ${s} house step label and 7px pill dots ${house.describe(hn)}`, house.ok(hn, s, stepCount - 1));
         check(`${tag}: heading matches step ${s}`,
           await page.locator('#card-heading').textContent() === EXPECTED_HEADINGS[s]);
         check(`${tag}: constant card height step ${s}`,
@@ -189,11 +187,17 @@ const JOBS = [
         await page.locator('#widget').getAttribute('data-step') === '4' &&
         await page.evaluate(() => Number(getComputedStyle(document.getElementById('globe-layer')).opacity) === 0 && Number(getComputedStyle(document.getElementById('wash-4')).opacity) === 0));
 
-      // Keyboard Space on final dot activates step 6
-      await page.locator('.step-dot').last().focus();
+      // Keyboard Space on a dot already seen revisits that step (ahead dots are a progress hint only)
+      await page.locator('.step-dot[data-step="3"]').focus();
       await page.keyboard.press('Space');
       await page.waitForTimeout(80);
-      check(`${tag}: Space on final dot reaches step 6`,
+      check(`${tag}: Space on the step 3 dot revisits step 3`,
+        await page.locator('.step-dot[aria-pressed="true"]').getAttribute('data-step') === '3');
+      for (let n = 4; n <= 6; n++) {
+        await page.locator('#next-btn').click();
+        await page.waitForFunction(k => document.getElementById('widget').getAttribute('data-step') === String(k), n, { timeout: 5000 });
+      }
+      check(`${tag}: Next walks back up to step 6`,
         await page.locator('.step-dot[aria-pressed="true"]').getAttribute('data-step') === '6');
 
       // Start Over returns to step 0

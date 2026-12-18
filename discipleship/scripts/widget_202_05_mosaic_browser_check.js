@@ -11,6 +11,7 @@ var http = require('http');
 var fs = require('fs');
 var path = require('path');
 var { chromium } = require('playwright');
+var house = require('./house-step-nav-check');
 
 var ROOT = path.resolve(__dirname, '..');
 var MIME = {
@@ -104,12 +105,6 @@ async function runViewportCheck(browser, url, width, height) {
       var prevBtn = document.getElementById('prev-btn');
       var shownShards = document.querySelectorAll('.shard-wrap.is-shown').length;
       var totalShards = document.querySelectorAll('.shard-wrap').length;
-      var visiblePills = Array.from(document.querySelectorAll('.house-dots .step-dot-btn, .gt-step-nav .dot')).filter(function (b) {
-        return getComputedStyle(b).display !== 'none';
-      });
-      var pillH = visiblePills.length ? visiblePills.reduce(function (m, b) {
-        return Math.min(m, b.getBoundingClientRect().height);
-      }, 999) : 7;
       return {
         step: Number(widget.getAttribute('data-step')),
         vb: svg.getAttribute('viewBox'),
@@ -124,7 +119,6 @@ async function runViewportCheck(browser, url, width, height) {
         overflow: document.documentElement.scrollWidth > window.innerWidth,
         nextH: Math.round(nextBtn.getBoundingClientRect().height),
         prevH: Math.round(prevBtn.getBoundingClientRect().height),
-        pillH: Math.round(pillH),
         svgTitle: document.getElementById('svg-title').textContent,
         svgDesc: document.getElementById('svg-desc').textContent
       };
@@ -135,9 +129,10 @@ async function runViewportCheck(browser, url, width, height) {
     assert(tag + ' step ' + s + ' zoom viewBox width', Math.abs(parseVBWidth(state.vb) - EXPECTED_VB_WIDTHS[s]) < 0.2, state.vb);
     assert(tag + ' step ' + s + ' heading matches', state.heading === EXPECTED_HEADINGS[s], state.heading);
     assert(tag + ' step ' + s + ' no horizontal overflow', !state.overflow);
-    assert(tag + ' step ' + s + ' button touch targets >= 44px', state.nextH >= 44 && state.prevH >= 44,
+    assert(tag + ' step ' + s + ' Back and Next touch targets >= 44px', state.nextH >= 44 && state.prevH >= 44,
       [state.prevH, state.nextH].join(','));
-    assert(tag + ' step ' + s + ' house pills are 7px tall', state.pillH >= 6 && state.pillH <= 8, String(state.pillH));
+    var hn = await house.read(page);
+    assert(tag + ' step ' + s + ' house step label and 7px pill dots', house.ok(hn, s, 5), house.describe(hn));
     assert(tag + ' step ' + s + ' grey before step 4 / color on 4-5', s < 4 ? !state.isColor : state.isColor);
     assert(tag + ' step ' + s + ' glow only on step 5', s < 5 ? !state.isGlow : state.isGlow);
     assert(tag + ' step ' + s + ' piece outline gold on 0-4 / dark lead on 5',

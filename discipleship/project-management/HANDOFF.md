@@ -1,6 +1,6 @@
 # Resume here
 
-WIDGET-STEP-FOOTER REVIEW, December 11: House footer plus Dave's opening-nav pass on PR #534. Every stepped widget keeps Back visible and greyed-out on the first slide; overview intros use Ready + unlit dots + Begin; standalone "See the whole picture" screens are gone. Stop at REVIEW; do not merge or deploy by hand. Evidence: [task log](logs/2026-12-11-WIDGET-STEP-FOOTER-cursor.md).
+WIDGET-STEP-FOOTER REVIEW, December 11: House footer plus Dave's opening-nav pass on PR #534. Every stepped widget keeps Back visible and greyed-out on the first slide; overview intros use Ready + unlit dots + Begin; standalone "See the whole picture" screens are gone. Merged current main 2026-12-18 to clear conflicts (kept Claude's house-step-nav-check helper). Stop at REVIEW; do not merge or deploy by hand. Evidence: [task log](logs/2026-12-11-WIDGET-STEP-FOOTER-cursor.md).
 
 ART-203-09-APOLLOS DONE, December 4 (Dave approved in chat; recorded in DAVE.md): Dave picked 203-09 for the new Priscilla, Aquila, and Apollos farewell frames. Four marker frames (`203-09-apollos-farewell-seq-1.jpg` .. `4.jpg`) replace the Tentmakers B&W-to-color dissolve, placed right before The Tentmakers with `touchNext` and the story jump kept. Stops `[0, 0.2, 0.4, 0.6]`. Old tentmakers files stay on disk unused. Lesson text and question IDs unchanged. Stop at REVIEW pending Dave's preview check and merge call. Evidence: [task log](logs/2026-12-04-ART-203-09-APOLLOS-discipleshipbot.md).
 

@@ -3,6 +3,7 @@
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const BASE=process.env.GT_BASE_URL||'http://127.0.0.1:8854/discipleship/index.html';
+// widgets/widget.md sets a 12px desktop frame; older Studio Wash widgets keep 16px.
 const widgets=['three-circles','go-be-a-light','armor-of-god','spaces-tables','church-and-parachurch'];
 (async()=>{
  const browser=await chromium.launch({headless:true,...(process.env.GT_CHROMIUM_PATH?{executablePath:process.env.GT_CHROMIUM_PATH}:{})});let checks=0;
@@ -17,7 +18,7 @@ const widgets=['three-circles','go-be-a-light','armor-of-god','spaces-tables','c
   const header=await frame.locator('.title-bar').evaluate(el=>{const h=el.querySelector('h1'),c=el.querySelector('.lesson-code'),r=el.getBoundingClientRect(),hr=h.getBoundingClientRect(),cr=c.getBoundingClientRect();return {code:c.textContent,bg:getComputedStyle(el).backgroundColor,height:r.height,separate:hr.right<=cr.left-8,inside:cr.right<=r.right-8&&hr.left>=r.left+8,overflow:h.scrollWidth>h.clientWidth+1};});
   ck(header.code===code,code+' lesson identity');ck(header.bg==='rgb(44, 36, 22)',code+' dark header');
   ck(header.height<=44,code+' compact header');ck(header.separate&&header.inside&&!header.overflow,code+' title/code fit');
-  if(width>=560){const border=await frame.locator(file==='spaces-tables'?'.app':'.widget-outer').evaluate(el=>({radius:getComputedStyle(el).borderTopLeftRadius,border:getComputedStyle(el).borderLeftWidth}));ck(border.radius==='16px'&&border.border==='1px',code+' desktop frame');}
+  if(width>=560){const border=await frame.locator(file==='spaces-tables'?'.app':'.widget-outer').evaluate(el=>({radius:getComputedStyle(el).borderTopLeftRadius,border:getComputedStyle(el).borderLeftWidth}));ck(['12px','16px'].includes(border.radius)&&border.border==='1px',code+' desktop frame '+JSON.stringify(border));}
   await iframe.evaluate(el=>window.scrollTo(0,scrollY+el.getBoundingClientRect().top-65));
   let states=0,ended=false;
   for(let state=0;state<20;state++){

@@ -14,7 +14,6 @@ var QUESTION_IDS = [
     '203-06-space',
     '203-06-light',
     '203-06-shine',
-    '203-06-people',
     '203-06-key',
     '203-06-step',
     '203-06-prayer'
