@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// /info/ sticky header: brand lockup and Home button stay clear of each other on phones.
+// /info/ sticky header: brand lockup and Open Series button stay clear of each other on phones.
 // Synthetic page load only. No learner data or credentials.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -89,13 +89,13 @@ function ck(cond, label) {
                 ck(geo.name.text === 'Growing Together', label + ': live Growing Together wordmark');
                 ck(geo.series.text === 'Discipleship Series' && geo.series.visible, label + ': Discipleship Series sits under the name');
                 ck(geo.cta.href === '/', label + ': header button opens the home page');
-                ck(geo.cta.text === 'Home', label + ': header button label is Home');
-                ck(geo.cta.h >= 44, label + ': header button keeps a 44px tap target');
+                ck(geo.cta.text === 'Open Series', label + ': header button label is Open Series');
+                ck(geo.cta.h >= 44 && geo.cta.h <= 50, label + ': header button stays one line and 44px tall (' + geo.cta.h + 'px)');
                 const minGap = phone ? 20 : 16;
-                ck(geo.gap >= minGap, label + ': at least ' + minGap + 'px between wordmark and Home (gap ' + geo.gap.toFixed(1) + 'px)');
-                ck(geo.brand.right <= geo.cta.left - (minGap - 0.5), label + ': brand and Home do not overlap');
-                ck(geo.name.right <= geo.cta.left - (minGap - 0.5), label + ': Growing Together does not collide with Home');
-                ck(geo.cta.left >= 8 && geo.cta.right <= job.width - 8, label + ': Home stays inside the viewport');
+                ck(geo.gap >= minGap, label + ': at least ' + minGap + 'px between wordmark and Open Series (gap ' + geo.gap.toFixed(1) + 'px)');
+                ck(geo.brand.right <= geo.cta.left - (minGap - 0.5), label + ': brand and Open Series do not overlap');
+                ck(geo.name.right <= geo.cta.left - (minGap - 0.5), label + ': Growing Together does not collide with Open Series');
+                ck(geo.cta.left >= 8 && geo.cta.right <= job.width - 8, label + ': Open Series stays inside the viewport');
                 ck(geo.brand.left >= 8, label + ': brand stays inside the viewport');
                 ck(errors.length === 0, label + ': no console or page errors');
                 ck(failed.length === 0, label + ': no failed requests (' + failed.join('; ') + ')');
