@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// /info/ sticky header: brand lockup and Start CTA stay clear of each other on phones.
+// /info/ sticky header: brand lockup and Home button stay clear of each other on phones.
 // Synthetic page load only. No learner data or credentials.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -51,18 +51,13 @@ function ck(cond, label) {
                     const name = document.querySelector('.topbar .brand .name');
                     const series = document.querySelector('.topbar .brand .series');
                     const cta = document.querySelector('.topbar .topnav .btn-primary');
-                    const long = document.querySelector('.topbar .topnav .long');
-                    const short = document.querySelector('.topbar .topnav .short');
                     const b = brand.getBoundingClientRect();
                     const m = mark.getBoundingClientRect();
                     const n = name.getBoundingClientRect();
                     const s = series.getBoundingClientRect();
                     const c = cta.getBoundingClientRect();
-                    const cs = getComputedStyle(cta);
-                    const longCs = getComputedStyle(long);
-                    const shortCs = getComputedStyle(short);
-                    function vis(el, display) {
-                        return display !== 'none' && el.getBoundingClientRect().width > 0;
+                    function vis(el) {
+                        return getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().width > 0;
                     }
                     return {
                         overflow: document.documentElement.scrollWidth > innerWidth + 1,
@@ -70,15 +65,13 @@ function ck(cond, label) {
                         brand: { left: b.left, right: b.right, top: b.top, bottom: b.bottom, width: b.width },
                         mark: { w: m.width, h: m.height, src: mark.currentSrc || mark.src, nw: mark.naturalWidth, nh: mark.naturalHeight },
                         name: { text: name.textContent.trim(), right: n.right, top: n.top, bottom: n.bottom },
-                        series: { text: series.textContent.trim(), right: s.right, top: s.top, visible: vis(series, getComputedStyle(series).display) },
+                        series: { text: series.textContent.trim(), right: s.right, top: s.top, visible: vis(series) },
                         cta: {
                             left: c.left, right: c.right, top: c.top, bottom: c.bottom,
                             w: c.width, h: c.height, href: cta.getAttribute('href'),
                             text: cta.innerText.replace(/\s+/g, ' ').trim()
                         },
                         gap: c.left - b.right,
-                        longOn: vis(long, longCs.display),
-                        shortOn: vis(short, shortCs.display),
                         navCount: [...document.querySelectorAll('.topbar .topnav a.navlink')]
                             .filter(a => getComputedStyle(a).display !== 'none').length
                     };
@@ -95,24 +88,20 @@ function ck(cond, label) {
                 ck(/\/images\/brand\/icon-192\.png/.test(geo.mark.src), label + ': tree mark uses the official brand icon');
                 ck(geo.name.text === 'Growing Together', label + ': live Growing Together wordmark');
                 ck(geo.series.text === 'Discipleship Series' && geo.series.visible, label + ': Discipleship Series sits under the name');
-                ck(geo.cta.href === '/#101-01', label + ': header CTA still opens Lesson 1');
-                ck(geo.cta.h >= 44, label + ': header CTA keeps a 44px tap target');
+                ck(geo.cta.href === '/', label + ': header button opens the home page');
+                ck(geo.cta.text === 'Home', label + ': header button label is Home');
+                ck(geo.cta.h >= 44, label + ': header button keeps a 44px tap target');
                 const minGap = phone ? 20 : 16;
-                ck(geo.gap >= minGap, label + ': at least ' + minGap + 'px between wordmark and CTA (gap ' + geo.gap.toFixed(1) + 'px)');
-                ck(geo.brand.right <= geo.cta.left - (minGap - 0.5), label + ': brand and CTA do not overlap');
-                ck(geo.name.right <= geo.cta.left - (minGap - 0.5), label + ': Growing Together does not collide with the CTA');
-                ck(geo.cta.left >= 8 && geo.cta.right <= job.width - 8, label + ': CTA stays inside the viewport');
+                ck(geo.gap >= minGap, label + ': at least ' + minGap + 'px between wordmark and Home (gap ' + geo.gap.toFixed(1) + 'px)');
+                ck(geo.brand.right <= geo.cta.left - (minGap - 0.5), label + ': brand and Home do not overlap');
+                ck(geo.name.right <= geo.cta.left - (minGap - 0.5), label + ': Growing Together does not collide with Home');
+                ck(geo.cta.left >= 8 && geo.cta.right <= job.width - 8, label + ': Home stays inside the viewport');
                 ck(geo.brand.left >= 8, label + ': brand stays inside the viewport');
                 ck(errors.length === 0, label + ': no console or page errors');
                 ck(failed.length === 0, label + ': no failed requests (' + failed.join('; ') + ')');
 
                 if (phone) {
-                    ck(geo.shortOn && !geo.longOn, label + ': phone CTA shortens to Start');
-                    ck(geo.cta.text === 'Start', label + ': phone CTA label is Start');
                     ck(geo.navCount === 0, label + ': section links hide on phones');
-                } else {
-                    ck(geo.longOn && !geo.shortOn, label + ': wider screens keep Start Lesson 1');
-                    ck(geo.cta.text === 'Start Lesson 1', label + ': wider CTA label is Start Lesson 1');
                 }
                 if (job.width >= 1280) ck(geo.navCount === 3, label + ': desktop shows the three section links');
 

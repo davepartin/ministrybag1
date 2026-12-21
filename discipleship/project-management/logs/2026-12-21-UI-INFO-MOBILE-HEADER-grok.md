@@ -34,6 +34,19 @@ Screenshots (header crop and page top) saved for Dave:
 - `/opt/cursor/artifacts/info-header-1280.png` and `info-top-1280.png`
 - extra 360px: `/opt/cursor/artifacts/info-header-360.png` and `info-top-360.png`
 
+## Dave follow-up: header button is Home
+
+Dave reviewed the preview on his phone and asked that the top-right header button go to the home page instead of Lesson 1, with a Home label on both mobile and desktop.
+
+- Header button is now `href="/"` with the label Home at every width. The long/short Start Lesson 1 split is removed.
+- Hero, pastors, and final Start Lesson 1 buttons still open `/#101-01`.
+- `scripts/info_header_browser_check.js` now asserts Home and `/` at 360, 375, 390, 768 and 1280, plus clearance and no overlap.
+
+### Follow-up checks
+
+- `INFO_HEADER_URL=http://127.0.0.1:8765/info/ node scripts/info_header_browser_check.js`: 94 passed. Header button is Home, href `/`, 44px tall, no overlap. Measured clearance: 81px at 360, 96px at 375, 111px at 390.
+- `bash scripts/qa_foundation.sh`: all foundation QA checks passed.
+
 ## Not done
 
-Stop at REVIEW. Do not merge to main and do not deploy. Dave reviews the Firebase preview and gives the merge call.
+Stop at REVIEW. Do not merge to main and do not deploy. Dave reviews the updated Firebase preview and gives the merge call.
