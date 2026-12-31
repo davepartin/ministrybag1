@@ -725,7 +725,7 @@ function render() {
     backBtn.className = 'nav-btn';
     backBtn.textContent = '\u2190 Back';
     if (isIntro) {
-        backBtn.style.visibility = 'hidden';
+        backBtn.disabled = true;
     } else {
         backBtn.style.color = step === 0 ? '#CCC5B8' : '#5A4E3C';
         backBtn.disabled = step === 0;

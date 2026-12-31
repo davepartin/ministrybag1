@@ -660,7 +660,6 @@ button:focus-visible {
     });
 
     backBtn.disabled = isIntro;
-    backBtn.style.visibility = isIntro ? 'hidden' : 'visible';
     stepCount.textContent = isIntro ? 'Ready' : ('Step ' + (step + 1) + ' of ' + TOTAL);
     nextBtn.textContent = isLast ? '\u21BB Start Over' : (isIntro ? 'Begin \u2192' : 'Next \u2192');
     nextBtn.setAttribute('data-control', isLast ? 'restart' : (isIntro ? 'begin' : 'next'));

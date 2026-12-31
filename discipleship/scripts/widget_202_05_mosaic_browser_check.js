@@ -244,7 +244,7 @@ async function runReducedMotionCheck(browser, url) {
     server = await startLocalServer();
     url = 'http://127.0.0.1:' + server.address().port + '/widgets/trust-the-artist.html';
   }
-  var browser = await chromium.launch();
+  var browser = await chromium.launch(process.env.GT_CHROMIUM_PATH ? { executablePath: process.env.GT_CHROMIUM_PATH } : {});
   try {
     await runViewportCheck(browser, url, 375, 812);
     await runViewportCheck(browser, url, 390, 844);

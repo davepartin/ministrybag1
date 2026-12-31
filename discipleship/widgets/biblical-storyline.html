@@ -424,12 +424,12 @@ button:focus-visible {
     </div>
 
     <div class="nav-bar">
-      <button type="button" class="nav-btn" id="backBtn">&#8592; Back</button>
+      <button type="button" class="nav-btn" id="backBtn" disabled>&#8592; Back</button>
       <div class="step-nav">
-        <span class="step-count" id="stepCount" aria-live="polite">Step 1 of 7</span>
+        <span class="step-count" id="stepCount" aria-live="polite">Ready</span>
         <div class="dot-nav" id="dotNav"></div>
       </div>
-      <button type="button" class="nav-btn primary" id="nextBtn">Next &#8594;</button>
+      <button type="button" class="nav-btn primary" id="nextBtn">Begin &#8594;</button>
     </div>
   </section>
 </main>
@@ -539,6 +539,7 @@ button:focus-visible {
   ];
 
   var TOTAL = scenarios.length;
+  var COUNTED = TOTAL - 1;
   var currentStep = 0;
 
   var el = function (id) { return document.getElementById(id); };
@@ -562,18 +563,19 @@ button:focus-visible {
     return node;
   }
 
-  // Build 7 standard 7px/18px pill dots
+  // One pill per counted step after the opening overview.
   var dotBtns = [];
-  for (var i = 0; i < TOTAL; i++) {
+  for (var i = 0; i < COUNTED; i++) {
     (function (idx) {
       var dot = document.createElement('button');
       dot.type = 'button';
       dot.className = 'dot';
-      dot.style.setProperty('--dot-color', scenarios[idx].accent);
+      dot.style.setProperty('--dot-color', scenarios[idx + 1].accent);
       dot.setAttribute('aria-label', 'Go to step ' + (idx + 1));
       dot.addEventListener('click', function () {
-        if (idx < currentStep) {
-          currentStep = idx;
+        var target = idx + 1;
+        if (target <= currentStep) {
+          currentStep = target;
           render();
         }
       });
@@ -633,6 +635,7 @@ button:focus-visible {
     var sc = scenarios[currentStep];
     var isFirst = currentStep === 0;
     var isLast = currentStep === TOTAL - 1;
+    var countedStep = currentStep - 1;
 
     document.documentElement.style.setProperty('--card-accent', sc.accent);
     stageHeading.textContent = sc.title;
@@ -655,17 +658,16 @@ button:focus-visible {
     renderNotes(sc);
 
     dotBtns.forEach(function (dot, idx) {
-      var isSeen = idx < currentStep;
-      var isCur = idx === currentStep;
+      var isSeen = idx < countedStep;
+      var isCur = !isFirst && idx === countedStep;
       dot.className = 'dot' + (isSeen ? ' seen' : '') + (isCur ? ' current' : '');
       if (isCur) dot.setAttribute('aria-current', 'step');
       else dot.removeAttribute('aria-current');
     });
 
     backBtn.disabled = isFirst;
-    backBtn.style.visibility = isFirst ? 'hidden' : 'visible';
-    stepCount.textContent = 'Step ' + (currentStep + 1) + ' of ' + TOTAL;
-    nextBtn.textContent = isLast ? '\u21BB Start Over' : 'Next \u2192';
+    stepCount.textContent = isFirst ? 'Ready' : ('Step ' + currentStep + ' of ' + COUNTED);
+    nextBtn.textContent = isFirst ? 'Begin \u2192' : (isLast ? '\u21BB Start Over' : 'Next \u2192');
   }
 
   backBtn.addEventListener('click', function () {

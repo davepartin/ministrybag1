@@ -631,6 +631,7 @@ button:focus-visible {
   </section>
 </main>
 
+<script src="house-step-nav.js"></script>
 <script>
 (function () {
   'use strict';
@@ -863,7 +864,7 @@ button:focus-visible {
   var pillButtons = steps.map(function (st, idx) {
     var btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'step-pill' + (idx > 0 ? ' is-abc' : '');
+    btn.className = 'step-dot step-pill' + (idx > 0 ? ' is-abc' : '');
     btn.setAttribute('data-step', String(idx));
     btn.setAttribute('aria-label', st.pillLabel);
     btn.textContent = st.pill;

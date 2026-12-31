@@ -207,7 +207,7 @@ async function testViewport(browser, url, width, height, reducedMotion) {
   const { server, url } = await startServer(rootDir);
   let browser;
   try {
-    browser = await chromium.launch();
+    browser = await chromium.launch(process.env.GT_CHROMIUM_PATH ? { executablePath: process.env.GT_CHROMIUM_PATH } : {});
     await testViewport(browser, url, 375, 812, false);
     await testViewport(browser, url, 390, 844, false);
     await testViewport(browser, url, 1280, 800, false);

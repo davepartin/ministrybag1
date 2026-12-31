@@ -108,6 +108,7 @@
     <div id="card-area" aria-live="polite"></div>
     <p class="sr-only" id="status" aria-live="polite"></p>
 </div>
+<script src="house-step-nav.js"></script>
 <script>
     var GREEN = '#1D6B3F', GOLD = '#B8892B', NS = 'http://www.w3.org/2000/svg';
     var INTRO = ['God shaped you on purpose.', 'Where do you fit?'];
@@ -210,19 +211,24 @@
         var card = el('card-area'); card.innerHTML = '';
         if (step === -1) {
             paint(-1);
-            var wrap = document.createElement('div'); wrap.className = 'begin-wrapper';
-            var intro = document.createElement('p'); intro.className = 'begin-text';
-            INTRO.forEach(function (line, i) { if (i) intro.appendChild(document.createElement('br')); intro.appendChild(document.createTextNode(line)); });
-            wrap.appendChild(intro);
-            wrap.appendChild(button('Begin →', 'begin', 'begin-btn', function () { setFocus('next'); go(0); }));
-            card.appendChild(wrap); el('status').textContent = ''; applyFocus(); return;
+            var colors = steps.map(function (st) { return st.color || GREEN; });
+            card.appendChild(GTHouseStepNav.introCard({
+                text: INTRO.join(' '),
+                color: GREEN,
+                total: steps.length,
+                colors: colors,
+                go: go,
+                onBegin: function () { setFocus('next'); go(0); }
+            }));
+            el('status').textContent = ''; applyFocus(); return;
         }
         var s = steps[step]; paint(step);
         var wrapper = document.createElement('div'); wrapper.className = 'verse-card-wrapper';
         wrapper.appendChild(buildCard(s));
         var nav = document.createElement('div'); nav.className = 'nav-bar';
         nav.appendChild(button('← Back', 'back', 'nav-btn', function () { setFocus(step === 0 ? 'begin' : 'back'); go(step - 1); }));
-        var count = document.createElement('span'); count.className = 'step-count'; count.textContent = (step + 1) + ' of ' + steps.length; nav.appendChild(count);
+        var colors = steps.map(function (st) { return st.color || (typeof colorOf === 'function' ? colorOf(st) : '#1D6B3F'); });
+        GTHouseStepNav.append(nav, { step: step, total: steps.length, go: go, colors: colors });
         if (step < steps.length - 1) nav.appendChild(button('Next →', 'next', 'nav-btn primary', function () { setFocus('next'); go(step + 1); }));
         else nav.appendChild(button('↻ Restart', 'restart', 'nav-btn primary', function () { setFocus('begin'); go(-1); }));
         wrapper.appendChild(nav); card.appendChild(wrapper);

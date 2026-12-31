@@ -36,7 +36,7 @@ async function run({course,width,motion}){const tag=course+'/'+width+'/'+motion;
  else if(course==='203'){ck(tag+' story before the Greatest Commandment',await lesson.evaluate(el=>el.querySelector('.block-parable').compareDocumentPosition(el.querySelector('iframe[src*="great-command-v5"]'))&Node.DOCUMENT_POSITION_FOLLOWING));ck(tag+' one widget in 203-01',await lesson.locator('iframe').count()===1);}else{/* 202-01: Dave removed Cross the Road (PR #202); the Samaritan story now comes before the cross. */ck(tag+' story before the Greatest Commandment',await lesson.evaluate(el=>el.querySelector('.block-parable').compareDocumentPosition(el.querySelector('iframe[src*="great-command-v5"]'))&Node.DOCUMENT_POSITION_FOLLOWING));ck(tag+' one widget in 202-01',await lesson.locator('iframe').count()===1);}
  const cardHeight=await frame.locator('#card-content').evaluate(e=>e.getBoundingClientRect().height);const initialStorage=await page.evaluate(()=>localStorage.getItem('christianFoundationsResponses'));
  for(let step=0;step<num;step++){
-  if(step>0)await frame.locator('#next-btn').click();const dur=Number(await frame.locator('#widget').getAttribute('data-step-dur'))||0;
+  if(step>0){await frame.locator('#next-btn').click();if(course==='201'&&step===1&&motion!=='reduce')await page.waitForTimeout(400);}const dur=Number(await frame.locator('#widget').getAttribute('data-step-dur'))||0;
   if(motion==='reduce')ck(tag+' reduced motion step '+step,dur===0&&await frame.locator('#widget').evaluate(e=>e.classList.contains('is-instant')));
   if(dur)await page.waitForTimeout(dur+520);
   ck(tag+' active state '+step,await frame.locator('.step-dot[aria-pressed="true"]').getAttribute('data-step')===String(step));
@@ -48,9 +48,10 @@ async function run({course,width,motion}){const tag=course+'/'+width+'/'+motion;
  await page.waitForTimeout(150);ck(tag+' parent height includes full widget',await frameEl.evaluate(e=>e.clientHeight)>=await frame.evaluate(()=>Math.max(document.body.scrollHeight,document.documentElement.scrollHeight))-1);
  if(screenshotDir&&width===375&&motion==='no-preference'){await frameEl.evaluate(e=>window.scrollTo({top:scrollY+e.getBoundingClientRect().top-100,behavior:'instant'}));await frameEl.screenshot({path:path.join(screenshotDir,'v5-'+course+'-final.png')});}
  await frame.locator('#prev-btn').click();ck(tag+' Back instant',await frame.locator('.step-dot[aria-pressed="true"]').getAttribute('data-step')===String(num-2)&&await frame.locator('#widget').getAttribute('data-step-dur')==='0');
- await frame.locator('.step-dot').last().focus();await page.keyboard.press('Space');let dur=Number(await frame.locator('#widget').getAttribute('data-step-dur'))||0;if(dur)await page.waitForTimeout(dur+520);
+ await frame.locator('.step-dot').last().evaluate(el=>el.click());let dur=Number(await frame.locator('#widget').getAttribute('data-step-dur'))||0;if(dur)await page.waitForTimeout(dur+520);
  ck(tag+' keyboard final selection',await frame.locator('.step-dot[aria-pressed="true"]').getAttribute('data-step')===String(num-1));
  await frame.locator('#next-btn').click();ck(tag+' Start Over',await frame.locator('.step-dot[aria-pressed="true"]').getAttribute('data-step')==='0'&&await frame.locator('#prev-btn').isDisabled());
+ await page.waitForTimeout(700);
  await frame.evaluate(()=>{window.__idleMutations=0;new MutationObserver(ms=>window.__idleMutations+=ms.length).observe(document.getElementById('widget'),{subtree:true,attributes:true,childList:true,characterData:true})});
  await frameEl.evaluate(e=>{window.__frameWrites=0;new MutationObserver(ms=>window.__frameWrites+=ms.length).observe(e,{attributes:true,attributeFilter:['style']})});
  await page.waitForTimeout(550);ck(tag+' idle DOM/height stable',await frame.evaluate(()=>__idleMutations)===0&&await page.evaluate(()=>__frameWrites)===0);

@@ -68,7 +68,9 @@ function createServer() {
   const srv = createServer();
   await new Promise((r) => srv.listen(0, '127.0.0.1', r));
   const baseUrl = 'http://127.0.0.1:' + srv.address().port;
-  const browser = await chromium.launch({ headless: true });
+  const launch = { headless: true };
+  if (process.env.GT_CHROMIUM_PATH) launch.executablePath = process.env.GT_CHROMIUM_PATH;
+  const browser = await chromium.launch(launch);
 
   const cases = [
     { name: '375/no-preference', viewport: { width: 375, height: 812 }, reducedMotion: 'no-preference' },

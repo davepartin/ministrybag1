@@ -243,8 +243,8 @@
         }
 
         .dot {
-            width: 8px;
-            height: 8px;
+            width: 7px;
+            height: 7px;
             border-radius: 999px;
             border: 0;
             background: #D4CFC4;
@@ -256,7 +256,7 @@
         }
 
         .dot.current {
-            width: 20px;
+            width: 18px;
         }
 
         .prayer-modal {
@@ -388,6 +388,7 @@
     </div>
 </div>
 
+<script src="house-step-nav.js"></script>
 <script>
 (function () {
     var NS = 'http://www.w3.org/2000/svg';
@@ -736,16 +737,22 @@
             var nav = document.createElement('div');
             nav.className = 'nav-bar';
             var back = document.createElement('button');
-            back.className = 'nav-btn hidden';
+            back.className = 'nav-btn';
             back.textContent = '← Back';
-            var dots = buildDots(false);
+            back.disabled = true;
             var next = document.createElement('button');
             next.className = 'nav-btn primary';
             next.style.background = ACCENT;
+            next.setAttribute('data-control', 'begin');
             next.textContent = 'Begin →';
             next.addEventListener('click', function () { step = 0; render(); });
             nav.appendChild(back);
-            nav.appendChild(dots);
+            GTHouseStepNav.append(nav, {
+                step: -1,
+                total: stops.length,
+                colors: stops.map(function (s) { return s.color; }),
+                go: function (i) { step = i; render(); }
+            });
             nav.appendChild(next);
             beginWrap.appendChild(nav);
             cardArea.appendChild(beginWrap);
@@ -791,35 +798,6 @@
         cardArea.appendChild(wrapper);
     }
 
-    function rgba(hex, alpha) {
-        var clean = hex.replace('#', '');
-        var num = parseInt(clean, 16);
-        return 'rgba(' + ((num >> 16) & 255) + ',' + ((num >> 8) & 255) + ',' + (num & 255) + ',' + alpha + ')';
-    }
-
-    function buildDots(interactive) {
-        var dots = document.createElement('div');
-        dots.className = 'dot-nav';
-        stops.forEach(function (stop, idx) {
-            var dot = document.createElement(interactive ? 'button' : 'div');
-            dot.className = 'dot' + (interactive && idx <= step ? ' available' : '') + (idx === step ? ' current' : '');
-            if (interactive) {
-                dot.type = 'button';
-                dot.setAttribute('aria-label', 'Step ' + (idx + 1) + ' of ' + stops.length);
-                dot.style.background = idx === step ? stop.color
-                                     : idx < step  ? rgba(stop.color, 0.45)
-                                     : '#D4CFC4';
-                if (idx <= step) {
-                    dot.addEventListener('click', function () { step = idx; render(); });
-                }
-            } else {
-                dot.style.background = '#D4CFC4';
-            }
-            dots.appendChild(dot);
-        });
-        return dots;
-    }
-
     function buildNav(current) {
         var nav = document.createElement('div');
         nav.className = 'nav-bar';
@@ -828,13 +806,18 @@
         var backBtn = document.createElement('button');
         backBtn.className = 'nav-btn';
         backBtn.textContent = '← Back';
-        if (step === 0) backBtn.disabled = true;
         backBtn.addEventListener('click', function () {
             if (step > 0) { step -= 1; render(); }
+            else { step = -1; render(); }
         });
         nav.appendChild(backBtn);
 
-        nav.appendChild(buildDots(true));
+        GTHouseStepNav.append(nav, {
+            step: step,
+            total: stops.length,
+            colors: stops.map(function (s) { return s.color; }),
+            go: function (i) { step = i; render(); }
+        });
 
         if (step === stops.length - 1) {
             var prayerBtn = document.createElement('button');

@@ -64,14 +64,13 @@ async function verifyLessonEmbed(browser, baseUrl, viewport, options = {}) {
   assert.strictEqual(await frame.locator(".course-tag").textContent(), "201-08");
   assert.strictEqual(await frame.locator("header.title-bar h1").textContent(), "The Grace and Mercy Cycle");
 
-  // Overview toggle and return
-  await frame.locator('[data-control="overview"]').click();
-  await frame.locator('[data-control="box-mercy"]').waitFor({ state: "visible", timeout: 5000 });
-  assert.strictEqual(await frame.locator(".grace-box.overview-box").count(), 4);
-  await frame.locator('[data-control="return"]').click();
-  await frame.locator('[data-control="begin"]').waitFor({ state: "visible", timeout: 5000 });
+  assert.strictEqual(await frame.locator('[data-control="overview"]').count(), 0);
+  assert.strictEqual(await frame.getByRole("button", { name: /see the whole/i }).count(), 0);
+  const introBack = frame.getByRole("button", { name: /back/i }).first();
+  assert.strictEqual(await introBack.isVisible(), true);
+  assert.strictEqual(await introBack.isDisabled(), true);
+  assert.strictEqual((await frame.locator(".step-count").innerText()).trim(), "Ready");
 
-  // Step through all 5 stops, check uniform card height, accessible dot buttons, and SVG img semantics
   await frame.locator('[data-control="begin"]').click();
   await frame.locator('[data-control="next"]').waitFor({ state: "visible", timeout: 5000 });
 
@@ -81,7 +80,7 @@ async function verifyLessonEmbed(browser, baseUrl, viewport, options = {}) {
     cardHeights.push(h);
     const svgRole = await frame.locator("svg").first().getAttribute("role");
     assert.strictEqual(svgRole, "img", "SVG should expose role='img'");
-    assert.strictEqual(await frame.locator(".dot-btn").count(), 5, "Expected 5 accessible dot buttons");
+    assert.strictEqual(await frame.locator(".gt-step-nav .dot, .dot-nav .dot").count(), 5, "Expected 5 house footer dots");
     if (i < 4) {
       await frame.locator('[data-control="next"]').click();
     }
@@ -117,7 +116,9 @@ async function verifyLessonEmbed(browser, baseUrl, viewport, options = {}) {
 async function main() {
   const fixture = process.env.GRACE_BASE_URL ? null : await startStaticServer(ROOT);
   const url = process.env.GRACE_BASE_URL || fixture.url;
-  const browser = await chromium.launch({ headless: true });
+  const launch = { headless: true };
+  if (process.env.GT_CHROMIUM_PATH) launch.executablePath = process.env.GT_CHROMIUM_PATH;
+  const browser = await chromium.launch(launch);
   try {
     await verifyLessonEmbed(browser, url, { width: 390, height: 844 });
     await verifyLessonEmbed(browser, url, { width: 375, height: 812 });

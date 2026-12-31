@@ -326,18 +326,18 @@
   </div>
 
   <div class="step-dots" role="group" aria-label="Bridge steps">
-    <button type="button" aria-label="Start: God Gives First" aria-pressed="true"></button>
-    <button type="button" class="time" aria-label="Step 1: Time" aria-pressed="false"></button>
-    <button type="button" class="talents" aria-label="Step 2: Talents" aria-pressed="false"></button>
-    <button type="button" class="treasure" aria-label="Step 3: Treasure" aria-pressed="false"></button>
-    <button type="button" style="--color: #1f684a" aria-label="Step 4: Walk Together" aria-pressed="false"></button>
+    <button type="button" class="step-dot" aria-label="Start: God Gives First" aria-pressed="true"></button>
+    <button type="button" class="step-dot time" aria-label="Step 1: Time" aria-pressed="false"></button>
+    <button type="button" class="step-dot talents" aria-label="Step 2: Talents" aria-pressed="false"></button>
+    <button type="button" class="step-dot treasure" aria-label="Step 3: Treasure" aria-pressed="false"></button>
+    <button type="button" class="step-dot" style="--color: #1f684a" aria-label="Step 4: Walk Together" aria-pressed="false"></button>
   </div>
 
   <div id="card-area">
     <section class="verse-card" aria-live="polite" aria-atomic="true"></section>
     <nav class="nav-bar" aria-label="Bridge navigation">
       <button class="nav-btn" type="button" id="back" disabled>&larr; Back</button>
-      <span id="step-count">Ready</span>
+      <span class="step-count" id="step-count">Ready</span>
       <button class="nav-btn" type="button" id="next">Begin &rarr;</button>
     </nav>
   </div>
@@ -351,6 +351,7 @@
   </div>
 </template>
 
+<script src="house-step-nav.js"></script>
 <script>
   const steps = [
     {

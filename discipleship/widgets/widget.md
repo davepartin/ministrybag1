@@ -203,7 +203,10 @@ Rules:
 
 - Between Back and Next sits one centered column: a small text label on top and a row of small dots under it.
 - The label says `Ready` on the opening screen (before Begin), then `Step 1 of 6`, `Step 2 of 6` and so on. Always use the word "Step", never "Piece", "Stage", "Part" or a theme word. If a widget has no opening screen, it starts at `Step 1 of M`.
-- M counts every screen after Begin, including a closing screen such as "Stand Firm" or "See the whole picture", so the last screen has a number too. One dot per counted step.
+- On the opening overview, `← Back` stays visible and disabled (greyed out). Never hide it, so the footer does not shift. The right button is `Begin →`, not Explore, Start, Walk the road, or Next. Dots stay unlit until Step 1.
+- If an overview slide was previously counted as Step 1, treat it as Ready so Step 1 is the first real step.
+- Put opening verse or intro copy in the normal white text card with that same footer. Do not use a stacked standalone intro, and do not add "See the whole picture" or "See the whole story" buttons.
+- M counts every screen after Begin, including a closing screen such as "Stand Firm", so the last screen has a number too. One dot per counted step.
 - Dots are small pills, `7px` tall. The current step's dot stretches to `18px` wide. Steps already seen may keep their step color; steps ahead are `#D4CFC4`.
 - No large circles, rings, halos, shadows or `28px` dot buttons. Back and Next are the `44px` touch controls; the dots are a progress hint that can also be tapped to revisit a step already seen.
 - Do not put the step number anywhere else (not in the card, the title bar or under the diagram).

@@ -307,13 +307,14 @@
                 </div>
                 <div class="nav-bar">
                     <button id="back-btn" class="nav-btn">← Back</button>
-                    <div id="dot-nav" class="dot-nav"></div>
+                    <div class="gt-step-nav" id="step-nav"></div>
                     <button id="next-btn" class="nav-btn primary">Next →</button>
                 </div>
             </div>
         </div>
     </div>
 
+    <script src="house-step-nav.js"></script>
     <script>
         const svgNs = "http://www.w3.org/2000/svg";
         const axisY = 102;
@@ -463,7 +464,7 @@
         const cardStep = document.getElementById("card-step");
         const backBtn = document.getElementById("back-btn");
         const nextBtn = document.getElementById("next-btn");
-        const dotNav = document.getElementById("dot-nav");
+        const stepNav = document.getElementById("step-nav");
 
         function el(name, attrs = {}, text = "") {
             const node = document.createElementNS(svgNs, name);
@@ -723,21 +724,6 @@
             milestones.forEach(drawMilestone);
         }
 
-        function renderDots() {
-            dotNav.innerHTML = "";
-            states.forEach((_, index) => {
-                const dot = document.createElement("button");
-                dot.className = "dot";
-                if (index < currentStep) dot.classList.add("visited");
-                if (index === currentStep) dot.classList.add("active");
-                dot.addEventListener("click", () => {
-                    currentStep = index;
-                    render();
-                });
-                dotNav.appendChild(dot);
-            });
-        }
-
         function render() {
             const step = states[currentStep];
             document.documentElement.style.setProperty("--card-accent", step.accent);
@@ -746,11 +732,17 @@
             cardTitle.textContent = step.cardTitle;
             cardText.textContent = step.body;
             cardRef.textContent = step.ref;
-            cardStep.textContent = `${currentStep + 1} of ${states.length}`;
+            cardStep.textContent = "";
             backBtn.disabled = currentStep === 0;
             nextBtn.textContent = currentStep === states.length - 1 ? "Start Over" : "Next →";
             renderTimeline();
-            renderDots();
+            stepNav.innerHTML = "";
+            GTHouseStepNav.append(stepNav, {
+                step: currentStep,
+                total: states.length,
+                colors: states.map(function (s) { return s.accent; }),
+                go: function (i) { currentStep = i; render(); }
+            });
         }
 
         backBtn.addEventListener("click", () => {
