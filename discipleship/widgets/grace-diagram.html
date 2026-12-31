@@ -249,72 +249,91 @@
             font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
 
-        /* Navigation */
+        /* Navigation (house pattern, widgets/widget.md "Step Label and Dots") */
         .nav-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-top: 10px;
-            padding: 0 2px;
             gap: 8px;
         }
 
         .nav-btn {
-            background: #FFFFFF;
-            border: 1.5px solid #D4CFC4;
-            border-radius: 10px;
-            padding: 10px 14px;
+            appearance: none;
+            flex: none;
             min-height: 44px;
-            min-width: 106px;
-            text-align: center;
-            font-size: 14px;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            color: #5A4E3C;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1.5px solid #D4CFC4;
+            background: #FFFFFF;
+            color: #4D4334;
+            font: 700 13px/1.1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            white-space: nowrap;
             cursor: pointer;
-            font-weight: 600;
-        }
-
-        .nav-btn.primary {
-            color: #FFFFFF;
-            border: none;
-        }
-
-        .nav-btn:disabled {
-            color: #B8B1A4;
-            border-color: #E2DDD2;
-            background: #FAF8F3;
-            cursor: default;
-        }
-
-        .dot-nav {
-            flex: 1;
-            display: flex;
-            gap: 2px;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .dot-btn {
-            background: transparent;
-            border: none;
-            min-width: 24px;
-            min-height: 28px;
-            padding: 0 2px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
+        }
+
+        .nav-btn.primary {
+            min-width: 104px;
+            color: #FFFFFF;
+            border-color: transparent;
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.35;
             cursor: default;
         }
 
-        .dot-btn.active-dot {
+        /* "Step 2 of 5" above the dots, so a mentor can name the step. */
+        .step-nav {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .step-count {
+            font: 600 12px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: #6B6358;
+            white-space: nowrap;
+        }
+
+        .dot-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            padding: 0;
+            border: 0;
+            border-radius: 999px;
+            background: #D4CFC4;
+            cursor: default;
+            flex: none;
+            transition: width 0.25s ease, background 0.25s ease;
+        }
+
+        .dot.seen {
+            background: var(--dot-color, #6B5232);
             cursor: pointer;
         }
 
-        .dot-pill {
-            display: block;
-            height: 8px;
-            border-radius: 4px;
-            transition: width 0.25s ease, background-color 0.25s ease;
+        .dot.current {
+            width: 18px;
+            background: var(--dot-color, #6B5232);
+        }
+
+        .intro-overview {
+            align-self: flex-start;
+            margin-top: 10px;
         }
 
         /* Begin button */
@@ -395,7 +414,7 @@
 
         @media (prefers-reduced-motion: reduce) {
             .grace-box, .grace-box .box-label, .grace-box .box-desc, .grace-box .box-desc .big,
-            .cross-beam, .arrow-group, .dot-pill, .verse-card {
+            .cross-beam, .arrow-group, .dot, .verse-card {
                 transition: none !important;
                 animation: none !important;
             }
@@ -403,10 +422,7 @@
     
         /* Keep "↻ Start Over" on one line on the narrowest phones, so the
            nav row stays one line tall on every step (widgets/widget.md). */
-        .nav-btn.nav-btn { white-space: nowrap; }
-        @media (max-width: 380px) {
-            .nav-btn.nav-btn { min-width: 84px; padding-left: 10px; padding-right: 10px; }
-        }
+        .nav-btn.nav-btn { white-space: nowrap; flex-shrink: 0; }
 </style>
 </head>
 <body>
@@ -545,6 +561,81 @@
         resumeStep = idx;
         setFocus(idx === stops.length - 1 ? 'restart' : 'next');
         render();
+    }
+
+    // Opening screen, before Begin: "Ready" in the step row (widgets/widget.md).
+    const INTRO = { text: '"For by grace you have been saved through faith."', ref: 'Ephesians 2:8 (ESV)' };
+    const INTRO_COLOR = '#6B5232';
+
+    function deepen(color) {
+        return (window.CSS && CSS.supports('color', 'color-mix(in srgb, red 50%, #000)'))
+            ? 'color-mix(in srgb, ' + color + ' 80%, #000)' : color;
+    }
+
+    // Back, then "Step N of 5" over the dots, then Next / Begin / Start Over.
+    function buildStepNav(isIntro, color) {
+        const nav = document.createElement('div');
+        nav.className = 'nav-bar';
+
+        const backBtn = document.createElement('button');
+        backBtn.type = 'button';
+        backBtn.className = 'nav-btn';
+        backBtn.setAttribute('data-control', 'back');
+        backBtn.textContent = '\u2190 Back';
+        backBtn.disabled = isIntro;
+        backBtn.style.visibility = isIntro ? 'hidden' : 'visible';
+        backBtn.addEventListener('click', () => {
+            step = Math.max(-1, step - 1);
+            setFocus(step === -1 ? 'begin' : 'back');
+            render();
+        });
+
+        const stepNav = document.createElement('div');
+        stepNav.className = 'step-nav';
+        const count = document.createElement('span');
+        count.className = 'step-count';
+        count.setAttribute('aria-live', 'polite');
+        count.textContent = isIntro ? 'Ready' : 'Step ' + (step + 1) + ' of ' + stops.length;
+        const dots = document.createElement('div');
+        dots.className = 'dot-nav';
+        stops.forEach((s, i) => {
+            const clickable = !isIntro && isActive(i);
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'dot' + (clickable && i !== step ? ' seen' : '') + (!isIntro && i === step ? ' current' : '');
+            dot.style.setProperty('--dot-color', s.color);
+            dot.setAttribute('aria-label', 'Go to step ' + (i + 1) + ': ' + s.label);
+            if (!isIntro && i === step) dot.setAttribute('aria-current', 'step');
+            if (clickable) {
+                dot.addEventListener('click', () => { step = i; render(); });
+            } else {
+                dot.disabled = true;
+            }
+            dots.appendChild(dot);
+        });
+        stepNav.appendChild(count);
+        stepNav.appendChild(dots);
+
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'nav-btn primary';
+        const isLast = step === stops.length - 1;
+        const control = isIntro ? 'begin' : (isLast ? 'restart' : 'next');
+        nextBtn.setAttribute('data-control', control);
+        nextBtn.textContent = isIntro ? 'Begin \u2192' : (isLast ? '\u21BB Start Over' : 'Next \u2192');
+        nextBtn.style.background = deepen(color);
+        nextBtn.addEventListener('click', () => {
+            if (isIntro) { step = 0; setFocus('next'); render(); return; }
+            if (isLast) { restartToBegin(); return; }
+            step = Math.min(stops.length - 1, step + 1);
+            setFocus(step === stops.length - 1 ? 'restart' : 'next');
+            render();
+        });
+
+        nav.appendChild(backBtn);
+        nav.appendChild(stepNav);
+        nav.appendChild(nextBtn);
+        return nav;
     }
 
     function render() {
@@ -729,129 +820,56 @@
             nav.appendChild(restartBtn);
             panel.appendChild(nav);
             cardArea.appendChild(panel);
-        } else if (showIntro) {
-            const wrap = document.createElement('div');
-            wrap.className = 'begin-wrapper';
-            const beginVerse = document.createElement('p');
-            beginVerse.className = 'begin-verse';
-            beginVerse.innerHTML = '"For by grace you have been saved through faith." <span class="begin-ref">Ephesians 2:8</span>';
-            wrap.appendChild(beginVerse);
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'begin-btn';
-            btn.setAttribute('data-control', 'begin');
-            btn.textContent = 'Begin \u2192';
-            btn.addEventListener('click', () => { step = 0; setFocus('next'); render(); });
-            wrap.appendChild(btn);
-
-            const overviewBtn = document.createElement('button');
-            overviewBtn.type = 'button';
-            overviewBtn.className = 'overview-btn';
-            overviewBtn.setAttribute('data-control', 'overview');
-            overviewBtn.textContent = 'See the whole picture';
-            overviewBtn.addEventListener('click', goOverview);
-            wrap.appendChild(overviewBtn);
-            cardArea.appendChild(wrap);
         } else {
             const wrapper = document.createElement('div');
             wrapper.className = 'verse-card-wrapper';
 
-            // Card
             const card = document.createElement('div');
             card.className = 'verse-card';
-            card.style.borderColor = current.borderColor + '33';
+            const barColor = showIntro ? INTRO_COLOR : current.color;
+            card.style.borderColor = (showIntro ? INTRO_COLOR : current.borderColor) + '33';
 
             const bar = document.createElement('div');
             bar.className = 'verse-card-bar';
-            bar.style.background = current.color;
+            bar.style.background = barColor;
             card.appendChild(bar);
 
             const content = document.createElement('div');
             content.className = 'verse-card-content';
 
-            const title = document.createElement('h2');
-            title.className = 'verse-card-title';
-            title.innerHTML = current.cardTitle;
-
-            const text = document.createElement('p');
-            text.className = 'verse-card-text';
-            text.innerHTML = current.verse;
-
-            const ref = document.createElement('p');
-            ref.className = 'verse-card-ref';
-            ref.textContent = current.ref;
-
-            content.appendChild(title);
-            content.appendChild(text);
-            content.appendChild(ref);
+            if (showIntro) {
+                const text = document.createElement('p');
+                text.className = 'verse-card-text';
+                text.innerHTML = INTRO.text;
+                const ref = document.createElement('p');
+                ref.className = 'verse-card-ref';
+                ref.textContent = INTRO.ref;
+                const overviewBtn = document.createElement('button');
+                overviewBtn.type = 'button';
+                overviewBtn.className = 'nav-btn intro-overview';
+                overviewBtn.setAttribute('data-control', 'overview');
+                overviewBtn.textContent = 'See the whole picture';
+                overviewBtn.addEventListener('click', goOverview);
+                content.appendChild(text);
+                content.appendChild(ref);
+                content.appendChild(overviewBtn);
+            } else {
+                const title = document.createElement('h2');
+                title.className = 'verse-card-title';
+                title.innerHTML = current.cardTitle;
+                const text = document.createElement('p');
+                text.className = 'verse-card-text';
+                text.innerHTML = current.verse;
+                const ref = document.createElement('p');
+                ref.className = 'verse-card-ref';
+                ref.textContent = current.ref;
+                content.appendChild(title);
+                content.appendChild(text);
+                content.appendChild(ref);
+            }
             card.appendChild(content);
             wrapper.appendChild(card);
-
-            // Navigation
-            const nav = document.createElement('div');
-            nav.className = 'nav-bar';
-
-            const backBtn = document.createElement('button');
-            backBtn.type = 'button';
-            backBtn.className = 'nav-btn';
-            backBtn.setAttribute('data-control', 'back');
-            backBtn.textContent = '\u2190 Back';
-            backBtn.style.color = step === -1 ? '#CCC5B8' : '#5A4E3C';
-            backBtn.disabled = step === -1;
-            backBtn.addEventListener('click', () => {
-                step = Math.max(-1, step - 1);
-                setFocus(step === -1 ? 'begin' : 'back');
-                render();
-            });
-
-            const dots = document.createElement('div');
-            dots.className = 'dot-nav';
-            dots.setAttribute('role', 'group');
-            dots.setAttribute('aria-label', 'Cycle steps');
-            stops.forEach((s, i) => {
-                const clickable = isActive(i);
-                const dotBtn = document.createElement('button');
-                dotBtn.type = 'button';
-                dotBtn.className = 'dot-btn' + (clickable ? ' active-dot' : '');
-                dotBtn.setAttribute('aria-label', 'Step ' + (i + 1) + ' of ' + stops.length + ': ' + s.label);
-                dotBtn.setAttribute('aria-pressed', step === i ? 'true' : 'false');
-                if (!clickable) {
-                    dotBtn.disabled = true;
-                } else {
-                    dotBtn.addEventListener('click', () => { step = i; render(); });
-                }
-                const pill = document.createElement('span');
-                pill.className = 'dot-pill';
-                pill.style.width = (step === i ? '20px' : '8px');
-                pill.style.background = step === i ? stops[i].color : (clickable ? stops[i].color + '66' : '#D4CFC4');
-                dotBtn.appendChild(pill);
-                dots.appendChild(dotBtn);
-            });
-
-            const nextBtn = document.createElement('button');
-            nextBtn.type = 'button';
-            nextBtn.className = 'nav-btn primary';
-            const isLast = step === stops.length - 1;
-            nextBtn.setAttribute('data-control', isLast ? 'restart' : 'next');
-            nextBtn.textContent = isLast ? '\u21BB Start Over' : 'Next \u2192';
-            nextBtn.style.background = current.color; if (window.CSS && CSS.supports('color', 'color-mix(in srgb, red 50%, #000)')) nextBtn.style.background = 'color-mix(in srgb, ' + current.color + ' 80%, #000)';
-            nextBtn.style.boxShadow = `0 2px 8px ${current.color}33`;
-            nextBtn.addEventListener('click', () => {
-                if (isLast) {
-                    restartToBegin();
-                    return;
-                }
-                step = Math.min(stops.length - 1, step + 1);
-                setFocus(step === stops.length - 1 ? 'restart' : 'next');
-                render();
-            });
-
-            nav.appendChild(backBtn);
-            nav.appendChild(dots);
-            nav.appendChild(nextBtn);
-            wrapper.appendChild(nav);
-
-
+            wrapper.appendChild(buildStepNav(showIntro, barColor));
             cardArea.appendChild(wrapper);
         }
 
@@ -873,7 +891,7 @@ function gtFitCards(items) {
         m.insertAdjacentHTML('beforeend', '<div class="verse-card-wrapper"><div class="verse-card"><div class="verse-card-content">' +
             (it.title ? '<h2 class="verse-card-title">' + it.title + '</h2>' : '') +
             (it.text ? '<p class="verse-card-text">' + it.text + '</p>' : '') +
-            (it.ref ? '<p class="verse-card-ref">' + it.ref + '</p>' : '') + '</div></div></div>');
+            (it.ref ? '<p class="verse-card-ref">' + it.ref + '</p>' : '') + (it.extra || '') + '</div></div></div>');
     });
     document.body.appendChild(m);
     m.querySelectorAll('.verse-card-content').forEach(function (c) { max = Math.max(max, c.offsetHeight); });
@@ -891,7 +909,7 @@ function gtWatchWidth(fn) {
     });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fn);
 }
-function gtFit() { gtFitCards(stops.map(function (s) { return { title: s.cardTitle, text: s.verse, ref: s.ref }; })); }
+function gtFit() { gtFitCards(stops.map(function (s) { return { title: s.cardTitle, text: s.verse, ref: s.ref }; }).concat([{ text: INTRO.text, ref: INTRO.ref, extra: '<button type="button" class="nav-btn intro-overview">See the whole picture</button>' }])); }
 gtFit(); gtWatchWidth(gtFit);
 </script>
 </body>
